@@ -1,15 +1,14 @@
-"""Explicit alternative 1-loop beta for the Fonseca--Olgoso--Santiago limit.
+"""One-loop self-mixing candidate in the Fonseca--Olgoso--Santiago convention.
 
-JHEP 07 (2026) 094 Eq.(22), arXiv:2512.15866v1: the six channels
-excluding the extra crossed-Yukawa contraction. In the gaugeless limit,
-these six channels agree numerically with an independently coded Eq.(22).
+JHEP 07 (2026) 094 Eq. (3.10), arXiv:2512.15866v1 Eq. (22): the six
+channels without the additional crossed-Yukawa contraction. Independently
+transcribed gauge and gaugeless terms are checked on A(-4) LLSS and LLHH.
 
-The full gauge-complete extension used here is the seven-term Ward-covariant
-candidate with crossed_yukawa identically zero, retaining the transposed
-fermion gauge Casimir. The general gauge-sector formula is NOT separately
-certified against the independent publication; nor is the conflicting
-September 2026 version of record for arXiv:2512.16890 verified. Thus this
-mode is explicitly unverified as a general physical A(-4) RGE.
+The gauge form used here follows the Ward-covariant candidate with the
+transposed fermion Casimir. The two published gauge forms are equivalent on
+gauge-invariant tensors. Aebischer et al. JHEP 09 (2026) 159 Eq. (4.85)
+retains the unstarred crossed term. Benchmark checks cover this self-mixing
+block; threshold inputs and the complete matched EFT remain separate checks.
 """
 from __future__ import annotations
 

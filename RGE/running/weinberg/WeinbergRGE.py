@@ -7,6 +7,8 @@ trajectory storage, and benchmark substitution live under ``Numerical/``.
 Project convention:
     L_EFT contains (1/2) C5 O5 + h.c.
     m_nu = -(v^2/2) C5.
+    The left-handed lepton index is the row index of the Dirac Yukawa Ye.
+    For L = V L', Ye' = V† Ye and C5' = V^T C5 V.
 """
 
 from __future__ import annotations
@@ -85,7 +87,7 @@ def beta_weinberg_matrix(
     beta = (
         (2 * higgs_quartic - 3 * weak_coupling**2 + 2 * T) * K
         - sp.Rational(3, 2)
-        * (YeYeDag * K + K * YeYeDag.T)
+        * (YeYeDag.T * K + K * YeYeDag)
     )
 
     if expand_result:
@@ -225,8 +227,8 @@ def sm_weinberg_beta(
         * K
         - 1.5
         * (
-            ye_ye_dag @ K
-            + K @ ye_ye_dag.T
+            ye_ye_dag.T @ K
+            + K @ ye_ye_dag
         )
     )
 

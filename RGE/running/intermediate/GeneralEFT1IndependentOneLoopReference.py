@@ -1,11 +1,11 @@
-"""Independent gaugeless one-loop psi^2 phi^2 reference from Fonseca et al.
+"""Independent one-loop psi^2 phi^2 self-mixing reference from Fonseca et al.
 
 Reference: R. M. Fonseca, P. Olgoso, J. Santiago, JHEP 07 (2026) 094,
-  arXiv:2512.15866v1, eqs. (5), (6), (17), (18), (22).
+  Eq. (3.10), corresponding to arXiv:2512.15866v1 Eq. (22).
 
-Assumptions: only a^(5)_{psi phi^2}, Yukawas and scalar quartics are nonzero;
-  all gauge couplings are zero. No dimension-5 dipoles, bosonic dimension-5
-  operators, masses, dimension-6 insertions or trilinear sources are included.
+Assumptions: retain terms linear in a^(5)_{psi phi^2} with gauge couplings,
+  Yukawas and quartics. Other dimension-five coefficients and dimension-six
+  insertions are outside this self-mixing reference.
 
 The reference uses L5 = (1/4) a^(5)_ijab psi_i^T C psi_j phi_a phi_b + hc,
 whereas Batch34 uses L5 = C_ijab psi_i psi_j phi_a phi_b + hc.
@@ -15,7 +15,7 @@ real-linear in a^(5), this module can evaluate eq.(22) using C directly.
 This is intentionally NOT implemented by calling the repository master beta.
 The contraction follows the eight separate terms explicitly printed in eq.(22)
 with independent external swaps (i<->j), (a<->b). It is a numerical
-cross-check, NOT an alternative gauge-complete anomalous dimension.
+cross-check of self-mixing, with the five gauge terms evaluated separately.
 """
 from __future__ import annotations
 
@@ -25,8 +25,8 @@ from typing import Mapping
 import numpy as np
 
 REFERENCES = (
-    'Fonseca-Olgoso-Santiago arXiv:2512.15866v1 Eq.(22) JHEP07(2026)094',
-    'Aebischer-Bresciani-Selimovic arXiv:2512.16890v1 Eq.(4.85)',
+    'Fonseca-Olgoso-Santiago JHEP07(2026)094 Eq.(3.10), arXiv:2512.15866v1 Eq.(22)',
+    'Aebischer-Bresciani-Selimovic JHEP09(2026)159 Eq.(4.85)',
 )
 CHANNELS = (
     'scalar_anomalous_dimension', 'yukawa_wavefunction',
@@ -103,3 +103,31 @@ def sum_reference(channels: Mapping[str,np.ndarray]) -> np.ndarray:
     if set(channels)!=set(CHANNELS):
         raise ValueError('Expected exactly the six non-crossed reference channels')
     return sum((channels[key] for key in CHANNELS), np.zeros_like(channels[CHANNELS[0]]))
+
+
+def equation22_gauge(c: np.ndarray, gauge: tuple) -> np.ndarray:
+    """Five gauge self-mixing terms with all four external permutations.
+
+    The tensor has the same axis conventions as equation22_gaugeless.
+    Each gauge factor supplies (g, ((t_A, theta_A), ...)), with Hermitian
+    generators and theta_A antisymmetric in the real scalar basis.
+    """
+    c = np.asarray(c, dtype=np.complex128)
+    if c.ndim != 4 or c.shape[0] != c.shape[1] or c.shape[2] != c.shape[3]:
+        raise ValueError('Expected C[i,j,a,b] with equal pair dimensions')
+    nf, _, ns, _ = c.shape
+    raw = np.zeros_like(c)
+    for g, generators in gauge:
+        for fermion, scalar in generators:
+            t, theta = np.asarray(fermion), np.asarray(scalar)
+            if t.shape != (nf, nf) or theta.shape != (ns, ns):
+                raise ValueError('Generator dimensions disagree with Wilson tensor')
+            contract = np.einsum
+            raw += g*g*(
+                0.5*contract('ac,bd,ijcd->ijab', theta, theta, c, optimize=True)
+                - contract('bd,ijad->ijab', theta @ theta, c, optimize=True)
+                - 2*contract('bc,ilac,lj->ijab', theta, c, t, optimize=True)
+                + 0.5*contract('ikab,kj->ijab', c, t @ t, optimize=True)
+                + 2*contract('ki,klab,lj->ijab', t, c, t, optimize=True)
+            )
+    return symmetrize_permutation_sum(raw)

@@ -74,9 +74,13 @@ def build_running_context(batch1: Path, mu_f: float, mu_s: float):
         raise NativeWilsonBridgeError('Expected all 17 A(-4) running EFT1 couplings')
     with np.load(batch1/'trajectories.npz',allow_pickle=False) as data:
         mu = np.asarray(data['eft1__mu_gev'],float)
-        points = [tensor_point(float(t),
-                  {key:data['eft1__'+key][i] for key in names})
-                  for i,t in enumerate(mu)]
+        archived = {key: data['eft1__'+key] for key in names}
+    # The A(-4) LLSS boundary uses the barred UV spurions. Map the SM
+    # Yukawas into that same left-Weyl frame before embedding the tensors.
+    for key in ('ye', 'yu', 'yd'):
+        archived[key] = archived[key].conj()
+    points = [tensor_point(float(t), {key: array[i] for key, array in archived.items()})
+              for i, t in enumerate(mu)]
     if len(mu)<3 or not np.isfinite(mu).all():
         raise NativeWilsonBridgeError('Missing full RG trajectory')
     if not np.isclose(mu[0],mu_f,rtol=1e-9) or not np.isclose(mu[-1],mu_s,rtol=1e-9):

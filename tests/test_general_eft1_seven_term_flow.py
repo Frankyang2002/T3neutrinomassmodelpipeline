@@ -1,12 +1,13 @@
-"""Batch 3--4 independent numerical tests, including source regression diagnostics.
+"""Independent numerical tests and source regression diagnostics.
 
 Run: python -m unittest tests.test_general_eft1_seven_term_flow -v
-No physical-A(-4) claims: fixtures deliberately violate gauge selection rules.
+The synthetic algebra fixtures and the archived A(-4) check have distinct scopes.
 """
 from __future__ import annotations
 
 from itertools import permutations
 from math import log
+from pathlib import Path
 import unittest
 
 import numpy as np
@@ -126,6 +127,47 @@ def slow_terms(c,p):
 
 
 class ContractionTests(unittest.TestCase):
+    def test_a4_portal_coordinates_match_the_signed_scalar_eft_log(self):
+        from Numerical.core.RGBetaEvaluator import evaluate_inputform_expression
+        from Numerical.parallel_t3.background.general_batch1_api import decode_native
+        from Numerical.parallel_t3.complete.a4_direct_hard_soft import portal_coordinate_map
+        from Numerical.running.Aminus4EFT1Couplings import BETA_NAMES, one_loop_scalar_higgs_coefficients
+        from Numerical.running.T3A4NativeWilsonBridge import formal_tree_master, three_flavour_wbar
+        from RGE.running.intermediate.GeneralEFT1SixTermReferenceCandidate import six_term_beta_total
+        from scripts.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, SPINOR_ACTION, _json, fixed_order_same_point
+        from scripts.RunT3A4WilsonMixing import build_running_context
+
+        tree_seed, quartic_seed = (_json(A4/'data'/name) for name in (
+            'eft1_after_F_wilson_seed.json', 'eft1_after_F_scalar_quartic_seed.json'))
+        cg, portal_map = portal_coordinate_map(tree_seed, quartic_seed)
+        b = portal_map['lambda_reference_over_lambda_native']
+        self.assertAlmostEqual(b, np.sqrt(2)*3**(-0.25), places=14)
+        self.assertLess(max(portal_map['unit_real_and_imaginary_action_residuals']), 1e-12)
+
+        # The saved RGBeta beta for the trajectory independently selects the
+        # magnitude of the reference quartic, via the Higgs four-point loop.
+        root = Path(__file__).resolve().parents[1]
+        beta_path = (root/'output/studies/general_scalar_extended/complete_scalar_symbolic'
+                     /'thesis_full_general_sym_v1/A_m4/eft1_rgbeta.json')
+        env = dict.fromkeys(BETA_NAMES, 0.)
+        env.update(yu=np.zeros((3, 3)), yd=np.zeros((3, 3)), ye=np.zeros((3, 3)), lambdaT3=1j)
+        scalar_beta = evaluate_inputform_expression(_json(beta_path)['report_betas']['lambdaH'], env)
+        self.assertAlmostEqual(complex(scalar_beta), one_loop_scalar_higgs_coefficients()['lambdaT3'])
+
+        f, s = (_json(B1/name) for name in ('fermion_matching_input.json', 'scalar_matching_input.json'))
+        ref_portal = decode_native(f['native_uv_rgbeta_couplings_at_muF']['lambdaT3']).item()
+        fixed = fixed_order_same_point(f, s, tree_seed, quartic_seed, _json(CLASS_A_UV),
+                                       _json(SPINOR_ACTION), native_portal=ref_portal/b)
+        wbar, _ = three_flavour_wbar(f)
+        tree = formal_tree_master(wbar, cg)
+        mu_f, mu_s = fixed['muF_GeV'], fixed['muS_GeV']
+        ctx = build_running_context(B1, mu_f, mu_s).context(mu_f, mu_f, mu_s)
+        basis = TensorBasis(ctx.nf, ctx.ns, ctx.leptons, ctx.higgs)
+        beta = six_term_beta_total(tree, Couplings(ctx.yukawa, ctx.quartic, ctx.gauge))
+        log_matrix = LOOP*log(mu_s/mu_f)*c5_projection(beta, basis)
+        expected = decode_native(fixed['signed_symmetric_coefficients_GeVinv']['scalar_eft_log'])
+        np.testing.assert_allclose(log_matrix, expected, rtol=1e-10, atol=1e-25)
+
     def test_all_seven_independent_index_loops(self):
         c,p=small_case()
         fast=master_beta(c,p)
@@ -208,6 +250,89 @@ class ContractionTests(unittest.TestCase):
             for _,gens in p.gauge:
                 for t,theta in gens:
                     self.assertLess(gauge_ward_residual(coeff,t,theta),5e-13,name)
+
+    def test_a_minus4_published_self_mixing_and_complex_covariance(self):
+        from Numerical.parallel_t3.complete.two_model_master_wilson_batch13 import (
+            gauge_sectors, sm_yukawa_tensor,
+        )
+        from Numerical.parallel_t3.complete.two_model_scalar_coordinate_batch16 import ROOT_B13
+        from Numerical.running.Aminus4EFT1Couplings import F_LABELS
+        from RGE.running.intermediate.GeneralEFT1CrossedWardCandidate import crossed_candidate
+        from RGE.running.intermediate.GeneralEFT1IndependentOneLoopReference import (
+            equation22_gauge, equation22_gaugeless, sum_reference,
+        )
+        from RGE.running.intermediate.GeneralEFT1SixTermReferenceCandidate import six_term_beta_total
+        from scripts.RunT3A4DirectHardSoft import B1, _json
+
+        root = Path(__file__).resolve().parents[1]
+        model = 'A_-4'
+        endpoint = _json(B1/'fermion_matching_input.json')
+        self.assertTrue(endpoint['all_heavy_fermions_to_integrate_out_together'])
+        state = endpoint['native_uv_rgbeta_couplings_at_muF']
+        gauges = gauge_sectors(state, model, np.eye(8))
+        yukawa = sm_yukawa_tensor(state, tuple(F_LABELS))
+        with np.load(root/ROOT_B13/model/'full_tensor_candidate.npz', allow_pickle=False) as data:
+            llss = data['C_tree_muF']
+        quartic_path = (root/'output/parallel_t3/thesis_scalar_coordinate_batch16_v1'/model/
+                        'recomputed_EFT1_delta.npz')
+        with np.load(quartic_path, allow_pickle=False) as data:
+            quartic = data['quartic_reconstructed']
+        scale = np.linalg.norm(llss)
+        self.assertGreater(scale, 0)
+        llss = llss/scale  # compare rates per unit Wilson coefficient
+
+        leptons = np.array([[F_LABELS.index(f'L[{p},{w}]') for w in (1, 2)] for p in (1, 2, 3)])
+        h = np.array([[0, 0, 1, 1j], [-1, -1j, 0, 0]])/np.sqrt(2)
+        kappa = np.array([[1, 2j, 3-4j], [2j, 2, 0], [3-4j, 0, 3j]])
+        hh = np.einsum('ua,wb->uwab', h, h)
+        llhh = np.zeros_like(llss)
+        llhh[np.ix_(leptons.ravel(), leptons.ravel(), range(4), range(4))] = np.einsum(
+            'pq,uwab->puqwab', kappa, (hh + hh.swapaxes(2, 3))/2,
+        ).reshape(6, 6, 4, 4)
+        llhh /= np.linalg.norm(llhh)
+
+        inputs = Couplings(yukawa, quartic, gauges)
+        allowed = np.zeros_like(llss, dtype=bool)
+        lepton_indices = leptons.ravel()
+        for left, right in ((range(4), range(4)), (range(4, 6), range(6, 12)),
+                            (range(6, 12), range(4, 6))):
+            allowed[np.ix_(lepton_indices, lepton_indices, left, right)] = True
+        rng = np.random.default_rng(20261127)
+        flavour = np.linalg.qr(rng.normal(size=(3, 3)) + 1j*rng.normal(size=(3, 3)))[0]
+        rotation = np.eye(len(F_LABELS), dtype=complex)
+        for indices in leptons.T:
+            rotation[np.ix_(indices, indices)] = flavour
+        rotated_y = np.einsum('pi,qj,pqa->ija', rotation, rotation, yukawa, optimize=True)
+        rotated_inputs = Couplings(rotated_y, quartic, gauges)
+
+        for name, c, coefficients in (('LLSS', llss, (-4.5, -13.5, 0)),
+                                       ('LLHH', llhh, (-3, 0, 0))):
+            with self.subTest(operator=name):
+                reference = sum_reference(equation22_gaugeless(c, yukawa, quartic))
+                for (g, generators), coefficient in zip(gauges, coefficients, strict=True):
+                    gauge_term = equation22_gauge(c, ((g, generators),))
+                    np.testing.assert_allclose(gauge_term, coefficient*g*g*c, rtol=0, atol=1e-12)
+                    reference += gauge_term
+                calculated = six_term_beta_total(c, inputs)
+                np.testing.assert_allclose(calculated, reference, rtol=0, atol=1e-12)
+                self.assertLess(np.linalg.norm(calculated[~allowed]), 1e-12)
+                for _, generators in gauges:
+                    for t, theta in generators:
+                        self.assertLess(gauge_ward_residual(c, t, theta), 1e-11)
+                        self.assertLess(gauge_ward_residual(calculated, t, theta), 1e-11)
+                self.assertLess(np.linalg.norm(crossed_candidate(c, inputs)), 1e-13)
+
+                rotated_c = np.einsum('pi,qj,pqab->ijab', rotation, rotation, c, optimize=True)
+                expected = np.einsum('pi,qj,pqab->ijab', rotation, rotation, calculated, optimize=True)
+                np.testing.assert_allclose(six_term_beta_total(rotated_c, rotated_inputs),
+                                           expected, rtol=0, atol=1e-12)
+
+        # The printed unstarred contraction leaves the gauge-invariant sector
+        # once LLHH is present. The tree-only check cannot expose that defect.
+        crossed = master_beta(llhh, inputs)['crossed_yukawa']
+        self.assertGreater(np.linalg.norm(crossed), 1e-6)
+        t_y, theta_y = gauges[1][1][0]
+        self.assertGreater(gauge_ward_residual(crossed, t_y, theta_y), 1)
 
     def test_original_symbolic_master_if_repo_installed(self):
         try:

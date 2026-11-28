@@ -61,6 +61,25 @@ class ThesisConsistent(unittest.TestCase):
         self.assertEqual(got["top_tick_fontsize"], 18)
         self.assertEqual(got["bottom_tick_fontsize"], 16)
 
+    def test_reports_from_saved_csv_include_zero_and_missing_values(self):
+        numeric = {"model": "A_-4"}
+        for observable in module.OBSERVABLES:
+            numeric[f"{observable}_Running_pct"] = 0.0
+            numeric[f"{observable}_Mixing_off_pct"] = -12.5
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            path = out / "saved.csv"
+            module.write_csv(path, [numeric, {"model": "D_-2"}])
+            with path.open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            module.write_reports(out, "A_-4", rows, ("A_-4", "D_-2"))
+            md = (out / "reports/thesis_consistent_LLSS_report.md").read_text(encoding="utf-8")
+            tex = (out / "reports/thesis_consistent_LLSS_table.tex").read_text(encoding="utf-8")
+            self.assertIn(" | ".join(["+0 / -12.5"] * 5), md)
+            self.assertIn(" | ".join(["N/A"] * 5), md)
+            self.assertIn(" & ".join(["+0", "-12.5"] * 5), tex)
+            self.assertIn(" & ".join(["--"] * 10), tex)
+
     def test_plot_16_by_10_and_report(self):
         from PIL import Image
         baseline = {o: (10.0, 2.0, 400.0) for o in module.OBSERVABLES}

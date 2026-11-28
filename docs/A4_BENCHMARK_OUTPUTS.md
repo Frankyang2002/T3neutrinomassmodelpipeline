@@ -1,6 +1,6 @@
 # A(−4) benchmark output retention
 
-This checkpoint packages the verified A(−4) runner, its support files, and the 14 archived inputs used by its default benchmark. Extract the archive into the project root. The threshold order is all fermions followed by both scalars.
+The compact benchmark checkpoint packages the verified A(−4) runner, its support files, and the 14 archived inputs used by its default benchmark. Extract that ZIP into the project root. The threshold order is all fermions followed by both scalars.
 
 ```powershell
 python -X utf8 -m scripts.RunT3A4VerifiedBenchmark
@@ -54,6 +54,22 @@ These six A(−4) diagnostic runs ended with `Blocked_NativeStage`. The text sea
 | `output/parallel_t3/full_general_final_one_batch/thesis_a4_tracescan_repair_v9/A_-4` | 351,171 | `A-diagnostic-two-heavy-scalar-covariant-loop` |
 
 The repair helper defaults to `thesis_a4_m061_scalar_v2`. The older final batch runner refers to `thesis_final_one_batch_v1`. Retain those until their callers have been reviewed.
+
+From the repo root, preview and archive these six diagnostics:
+
+```powershell
+python -X utf8 -m scripts.ArchiveT3A4Diagnostics archive
+python -X utf8 -m scripts.ArchiveT3A4Diagnostics archive --apply
+```
+
+The default archive is the sibling directory `<repo-name>_a4_diagnostics_archive`.
+The move preserves each project-relative path. Use `--archive-dir` to select a
+different directory on the same volume. To restore the runs to their original
+paths, pass the same archive location when applicable:
+
+```powershell
+python -X utf8 -m scripts.ArchiveT3A4Diagnostics restore --apply
+```
 
 ## Repository inventory
 

@@ -237,7 +237,8 @@ def write_reports(out: Path, reference: str, rows: list[dict], inventory: tuple[
         for obs in OBSERVABLES:
             a = row.get(f"{obs}_Running_pct")
             b = row.get(f"{obs}_Mixing_off_pct")
-            cells.append("N/A" if a is None or b is None else f"{a:+.6g} / {b:+.6g}")
+            cells.append("N/A" if a in (None, "") or b in (None, "")
+                         else f"{float(a):+.6g} / {float(b):+.6g}")
         md.append("| " + model + " | " + " | ".join(cells) + " |")
     md.extend(["", "## Scope and interpretation", "",
                "Frozen: UV on; both renormalisable and Wilson EFT1 running off; scalar matching and SMEFT on.",
@@ -257,7 +258,7 @@ def write_reports(out: Path, reference: str, rows: list[dict], inventory: tuple[
         for obs in OBSERVABLES:
             for nm in ("Running", "Mixing_off"):
                 v = row.get(f"{obs}_{nm}_pct")
-                vals.append("--" if v is None else f"{float(v):+.4g}")
+                vals.append("--" if v in (None, "") else f"{float(v):+.4g}")
         table.append(model.replace("_", r"\_") + " & " + " & ".join(vals) + r" \\")
     table += [r"\hline", r"\end{tabular}",
               r"\caption{Thesis-consistent EFT1 stage-freeze and LLSS-mixing ablation. Percent changes relative to the identical original EFT1-off baseline. Exploratory calculation.}",

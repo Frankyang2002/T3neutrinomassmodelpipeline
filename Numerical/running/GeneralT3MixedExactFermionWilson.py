@@ -23,6 +23,8 @@ from typing import Any, Mapping
 
 import numpy as np
 
+from common.SourceHashes import text_sha256_matches
+
 from Numerical.running.GeneralT3SequentialLeadingLog import require
 
 MIXED = ('B_-1', 'C_-1')
@@ -65,11 +67,7 @@ def read_native(model: str, root: Path) -> tuple[dict, list[dict], dict]:
             and source.get('llss_sha256') == ordered.get('source_synced_matchete_llss_sha256'),
             f'{model}: mixed source and CG-expanded operator provenance differs')
     cg_file = directory / 'mixed_native_tree_llss_cg_registry.json'
-    native_bytes = cg_file.read_bytes()
-    # Git checkouts on Windows can materialise a text JSON with CRLF bytes.
-    digests = {sha256(native_bytes).hexdigest(),
-               sha256(native_bytes.replace(b'\r\n', b'\n')).hexdigest()}
-    require(ordered.get('source_native_cg_sha256') in digests,
+    require(text_sha256_matches(cg_file.read_bytes(), ordered.get('source_native_cg_sha256')),
             f'{model}: native CG registry checksum differs from saved operator source')
     require(source.get('mu_F_gev') == ordered.get('mu_F_gev') == 1e5,
             f'{model}: F threshold mismatch')

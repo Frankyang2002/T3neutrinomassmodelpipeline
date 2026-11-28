@@ -223,15 +223,17 @@ def _majorana_takagi_mass_basis(
     )
 
 
-def _vectorlike_svd_mass_basis(
-    state: T3UVState,
+def vectorlike_svd_mass_basis(
+    matrix: np.ndarray,
+    y1: np.ndarray,
+    y2: np.ndarray,
     *,
-    residual_rtol: float,
-    residual_atol: float,
+    residual_rtol: float = 1.0e-12,
+    residual_atol: float = 1.0e-12,
 ) -> HeavyMassBasisData:
-    """Bi-unitarily diagonalize vectorlike MF and rotate its two heavy indices."""
+    """Diagonalize the Weyl bilinear F^T MF Fc and rotate its Yukawa indices."""
 
-    matrix = np.asarray(state.MF, dtype=complex)
+    matrix = np.asarray(matrix, dtype=complex)
 
     if matrix.shape != (3, 3):
         raise ValueError("MF must be a 3x3 matrix.")
@@ -308,8 +310,9 @@ def _vectorlike_svd_mass_basis(
             "vectorlike heavy masses."
         )
 
-    y1 = np.asarray(state.y1, dtype=complex) @ left_rotation.conj()
-    y2 = np.asarray(state.y2, dtype=complex) @ right_rotation
+    # For MF = U D V†, F = U* F_mass and Fc = V Fc_mass.
+    y1 = np.asarray(y1, dtype=complex) @ left_rotation.conj()
+    y2 = np.asarray(y2, dtype=complex) @ right_rotation
 
     return HeavyMassBasisData(
         masses_gev=masses.copy(),
@@ -361,8 +364,8 @@ def _heavy_mass_basis_data(
             residual_atol=takagi_residual_atol,
         )
 
-    return _vectorlike_svd_mass_basis(
-        state,
+    return vectorlike_svd_mass_basis(
+        matrix, state.y1, state.y2,
         residual_rtol=takagi_residual_rtol,
         residual_atol=takagi_residual_atol,
     )

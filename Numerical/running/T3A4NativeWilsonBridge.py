@@ -18,6 +18,9 @@ from typing import Any, Mapping
 import numpy as np
 
 from Numerical.parallel_t3.background.general_batch1_api import decode_native
+from Numerical.running.FinalC5TrajectoryAdapter import (
+    HeavyMassBasisData, vectorlike_svd_mass_basis,
+)
 
 
 class NativeWilsonBridgeError(ValueError):
@@ -169,35 +172,28 @@ def derive_triplet_map(seed: Mapping[str, Any]) -> CGMap:
     return CGMap(U, b, R, cg_res, unitary_res, ortho_res)
 
 
-def three_flavour_wbar(f_endpoint: Mapping[str, Any]) -> tuple[np.ndarray, dict]:
-    """Conjugated source W12[p,q] in the near-diagonal native MF frame.
+def native_fermion_mass_basis(values: Mapping[str, Any]) -> tuple[HeavyMassBasisData, float]:
+    """Use the full native MF in the A(-4) mass basis throughout matching."""
+    matrix, y1, y2 = (np.asarray(decode_native(values[k]), complex) for k in ('MF', 'y1', 'y2'))
+    _require(all(x.shape == (3, 3) and np.isfinite(x).all() for x in (matrix, y1, y2)),
+             'Expected finite 3x3 heavy MF, y1 and y2')
+    basis = vectorlike_svd_mass_basis(matrix, y1, y2)
+    offdiag = float(np.linalg.norm(matrix-np.diag(np.diag(matrix))) / np.linalg.norm(matrix))
+    return basis, offdiag
 
-    Full MF matrix basis rotation is not silently approximated when large.
-    """
+
+def three_flavour_wbar(f_endpoint: Mapping[str, Any]) -> tuple[np.ndarray, dict]:
+    """Compute the ordered (y1 MF^{-T} y2^T)* in the full Dirac mass basis."""
     _require(f_endpoint.get('model') == 'A_-4' and
              f_endpoint.get('all_heavy_fermions_to_integrate_out_together') is True and
              float(f_endpoint.get('scale_GeV', 0)) == 1e5,
              'Wrong F endpoint or integration order')
-    v = f_endpoint['native_uv_rgbeta_couplings_at_muF']
-    M, y1, y2 = (np.asarray(decode_native(v[k]), complex)
-                 for k in ('MF','y1','y2'))
-    _require(all(x.shape == (3,3) and np.isfinite(x).all()
-                 for x in (M,y1,y2)), 'Not three finite heavy flavours')
-    norm = np.linalg.norm(M)
-    _require(norm > 0, 'Zero heavy mass matrix')
-    rel = float(np.linalg.norm(M-np.diag(np.diag(M)))/norm)
-    _require(rel <= 1e-8,
-             'Heavy MF is non-diagonal; native chiral rotation required')
-    diag = np.diag(M)
-    _require(min(diag.real) > 0 and
-             max(abs(diag.imag)) <= 1e-8*max(abs(diag.real)),
-             'Complex/nonpositive heavy mass basis requires rotation')
-    mr = diag.real
-    Wbar = (y1.conj()/mr[None,:]) @ y2.conj().T
-    return Wbar, {'heavy_fermions':3,'MF_offdiagonal_relative':rel,
-                  'MF_diagonal_GeV':mr.tolist(),
-                  'Wbar_ordered_frobenius_GeVinv':float(np.linalg.norm(Wbar)),
-                  'MF_diagonal_approximation':True}
+    basis, offdiag = native_fermion_mass_basis(f_endpoint['native_uv_rgbeta_couplings_at_muF'])
+    wbar = (basis.y1.conj()/basis.masses_gev[None, :]) @ basis.y2.conj().T
+    return wbar, {'heavy_fermions':3,'MF_offdiagonal_relative':offdiag,
+                  'MF_diagonal_GeV':basis.masses_gev.tolist(),
+                  'Wbar_ordered_frobenius_GeVinv':float(np.linalg.norm(wbar)),
+                  'MF_diagonal_approximation':False}
 
 
 def formal_tree_master(wbar: np.ndarray, cgmap: CGMap, *,

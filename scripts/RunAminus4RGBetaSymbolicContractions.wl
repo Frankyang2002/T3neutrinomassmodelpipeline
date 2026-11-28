@@ -1,15 +1,20 @@
-(* A(-4) EFT1: read-only native RGBeta group-index contraction witness.
-   wolframscript -file scripts/RunAminus4RGBetaSymbolicContractions.wl OUTPUT.json
+(* A(-4) read-only native RGBeta group-index contraction witness.
+   wolframscript -file scripts/RunAminus4RGBetaSymbolicContractions.wl OUTPUT.json [UV]
 
+   The default records EFT1 quartic diagnostics. UV evaluates the closed
+   topology group tensor using the four actual UV registry invariants.
    Do not supply user-made tGen matrices, CG components, index-reduction
    rules, or change package definitions.  This tests only which contractions
    the installed RGBeta runtime actually evaluates.  It does not certify
    a native-to-Matchete component-axis or physical-coupling map.
 *)
 ClearAll["Global`*"];
-If[Length[Rest[$ScriptCommandLine]] =!= 1,
-  Print["Usage: OUTPUT.json"]; Exit[2]];
-$ACOut = ExpandFileName[Last[$ScriptCommandLine]];
+$ACArgs = Rest[$ScriptCommandLine];
+If[!MemberQ[{1, 2}, Length[$ACArgs]] ||
+   (Length[$ACArgs] === 2 && Last[$ACArgs] =!= "UV"),
+  Print["Usage: OUTPUT.json [UV]"]; Exit[2]];
+$ACStage = If[Length[$ACArgs] === 2, "UV", "EFT1"];
+$ACOut = ExpandFileName[First[$ACArgs]];
 If[FileExistsQ[$ACOut] || FileExistsQ[$ACOut <> ".partial"],
   Print["BLOCKED: output already exists: ", $ACOut]; Exit[2]];
 $ACFlags = {"T3_EXPERIMENTAL_GENERAL_FERMIONS",
@@ -28,21 +33,23 @@ If[CheckAbort[Check[Needs["RGBeta`"]; True, $Failed], $Aborted] =!= True,
   Print["BLOCKED: installed RGBeta unavailable"]; Exit[4]];
 Get[$ACModel];
 $ACBuild = CheckAbort[Quiet @ Check[
-  T3RGBetaBuildEFT1[1,3,2,-4], $Failed], $Aborted];
-If[!AssociationQ[$ACBuild], Print["BLOCKED: A(-4) EFT1 build failed"]; Exit[4]];
+  If[$ACStage === "UV", T3RGBetaBuild[1,3,2,-4],
+    T3RGBetaBuildEFT1[1,3,2,-4]], $Failed], $Aborted];
+If[!AssociationQ[$ACBuild],
+  Print["BLOCKED: A(-4) ", $ACStage, " build failed"]; Exit[4]];
 
 ClearAll[ACString, ACProbe, ACRegistryInvariant, ACName,
-  ACRegistryRec, ACNativeDefinitions];
+  ACRegistryValue, ACNativeDefinitions, ACUVVertex, ACUVTopology];
 ACString[x_] := ToString[x,InputForm];
 ACName[x_] := Last @ StringSplit[ACString[x],"`"];
-ACRegistryRec[sym_] := If[AssociationQ[$quartics],
-  Lookup[$quartics,sym,<||>],<||>];
-ACRegistryInvariant[sym_] := Module[{r=ACRegistryRec[sym], keys},
+ACRegistryValue[r_, name_String] := Module[{keys},
   If[!AssociationQ[r], Return[$Failed]];
-  keys=Select[Keys[r],ACName[#]==="Invariant" &];
-  If[Length[keys]=!=1,Return[$Failed]];
-  Lookup[r,First[keys]]
+  keys = Select[Keys[r], ACName[#] === name &];
+  If[Length[keys] =!= 1, Return[$Failed]];
+  Lookup[r, First[keys]]
 ];
+ACRegistryInvariant[sym_] :=
+  ACRegistryValue[Lookup[$quartics, sym, <||>], "Invariant"];
 
 (* The actual products are passed as HoldComplete, not substituted from an
    assumed SU(2) representation.  RGBeta's own up-values and FullSimplify
@@ -68,6 +75,77 @@ ACProbe[id_String,expr_HoldComplete,expected_HoldComplete] := Module[
     "native_difference_inputform"->ACString[reduced],
     "native_exact_target_match"->TrueQ[exact]|>
 ];
+(* Evaluate the registered vertex on distinct free symbols. The sampled
+   Coupling and CouplingBar belong to the RGBeta internal tensors. *)
+ACUVVertex[registry_, sym_, fields_List, indices_List, tensorIndices_List] :=
+ Module[{r, fn, cup, cb, registered, invariant, value, bar, isQuartic},
+  r = Lookup[registry, sym, <||>];
+  registered = ACRegistryValue[r, "Fields"];
+  fn = ACRegistryValue[r, "Invariant"];
+  cup = ACRegistryValue[r, "Coupling"];
+  cb = ACRegistryValue[r, "CouplingBar"];
+  isQuartic = tensorIndices === {};
+  If[registered =!= fields || MemberQ[{fn, cup, cb}, $Failed] ||
+    If[isQuartic, ACRegistryValue[r, "SelfConjugate"] =!= False,
+      ACRegistryValue[r, "Chirality"] =!= Right], Return[$Failed]];
+  {invariant, value, bar} = Quiet @ Check[
+    {Apply[fn, indices], Apply[cup, tensorIndices], Apply[cb, tensorIndices]},
+    {$Failed, $Failed, $Failed}];
+  If[MemberQ[{invariant, value, bar}, $Failed], Return[$Failed]];
+  <|"coupling" -> SymbolName[sym], "fields_inputform" -> ACString[registered],
+    "invariant" -> invariant, "coupling_inputform" -> ACString[value],
+    "coupling_bar_inputform" -> ACString[bar]|>
+];
+
+ACUVTopology[] := Module[{vertices, yL, mass, yR, portal, projector, probes},
+  (* acP, acQ, acH, acK are free. acF, acFc, acT are contracted.
+     Separate uses of the same dummy symbol below are deliberate sums. *)
+  vertices = {
+    ACUVVertex[$yukawas, y1, {Bar[S1], l, F}, {acS, acP, acF}, {acI, acJ}],
+    ACUVVertex[$fermionMasses, MF, {F, Fc}, {acF, acFc}, {acI, acJ}],
+    ACUVVertex[$yukawas, y2, {S2, l, Fc}, {acT, acQ, acFc}, {acI, acJ}],
+    ACUVVertex[$quartics, lambdaT3, {H, H, S1, Bar[S2]},
+      {acH, acK, acS, acT}, {}]
+  };
+  If[MemberQ[vertices, $Failed], Return[$Failed]];
+  {yL, mass, yR, portal} = Lookup[vertices, "invariant"];
+  projector[p_] := (del[SU2L[fund], acQ, acH] del[SU2L[fund], p, acK] +
+                    del[SU2L[fund], acQ, acK] del[SU2L[fund], p, acH])/2;
+  (* The epsilon square tests the inverse transpose needed for F^T MF Fc.
+     The projector compares one S2 leg with one Bar[S2] leg in RGBeta's
+     dual-index notation. It keeps the Higgs indices open. *)
+  probes = {
+    With[{a = yL, b = mass, rhs = -del[SU2L[fund], acP, acFc]},
+      ACProbe["fermion_epsilon_pair", HoldComplete[a b], HoldComplete[rhs]]],
+    With[{c = yR, d = portal, rhs = projector[acFc]},
+      ACProbe["triplet_symmetric_projector", HoldComplete[c d], HoldComplete[rhs]]],
+    With[{a = yL, b = mass, c = yR, d = portal, rhs = -projector[acP]},
+      ACProbe["combined_topology", HoldComplete[a b c d], HoldComplete[rhs]]]
+  };
+  <|"native_uv_operator_registry" ->
+      (Function[v, Append[KeyDrop[v, "invariant"],
+         "invariant_inputform" -> ACString[v["invariant"]]]] /@ vertices),
+    "topology_group_contractions" -> probes,
+    "native_exact_target_matches" ->
+      Count[probes, v_ /; TrueQ[Lookup[v, "native_exact_target_match", False]]]|>
+];
+
+If[$ACStage === "UV",
+  $ACUV = ACUVTopology[];
+  If[!AssociationQ[$ACUV],
+    Print["BLOCKED: A(-4) UV registry fields or tensor functions changed"]; Exit[4]];
+  $ACProbeOK = $ACUV["native_exact_target_matches"] === 3;
+  $ACReport = Join[<|
+    "format" -> "a-minus4-rgbeta-uv-topology-contractions-v1",
+    "status" -> If[$ACProbeOK, "NATIVE_UV_GROUP_CONTRACTIONS_EXACT",
+      "NATIVE_UV_GROUP_CONTRACTIONS_UNRESOLVED_OR_DIFFERENT"],
+    "model" -> "A_-4", "stage" -> "UV", "dimensions_alpha" -> {1,3,2,-4},
+    "source_model_path" -> "RGE/running/rgbeta/T3RGBetaModel.wl",
+    "source_model_sha256" -> $ACSHA,
+    "rgbeta_package_file" -> ACString[FindFile["RGBeta`"]],
+    "native_to_reference_axes_certified" -> False,
+    "signed_physical_action_certified" -> False
+  |>, $ACUV],
 $ACGroupProbes = {
   ACProbe["fund_casimir_3_over_4",
     HoldComplete[tGen[SU2L[fund],acA,aci,acj]*
@@ -164,7 +242,8 @@ $ACReport = <|
   "quartic_projection_certified"->False,
   "physical_matchete_coupling_map_certified"->False,
   "native_to_reference_axes_certified"->False,
-  "source_modified"->False|>;
+  "source_modified"->False|>
+];
 $ACJSON = CheckAbort[Check[ExportString[$ACReport,"RawJSON"],$Failed],$Aborted];
 If[!StringQ[$ACJSON] || StringLength[$ACJSON]<100,
   Print["BLOCKED: native diagnostic is not JSON-serializable"]; Exit[5]];
@@ -175,12 +254,14 @@ If[CheckAbort[Check[Export[$ACTmp,$ACJSON,"Text"],$Failed],$Aborted]===$Failed |
   !FileExistsQ[$ACTmp] || FileByteCount[$ACTmp]<100,
   Print["BLOCKED: native report temporary write failed"];Exit[5]];
 $ACRead = CheckAbort[Check[Import[$ACTmp,"RawJSON"],$Failed],$Aborted];
-If[!AssociationQ[$ACRead] || Lookup[$ACRead,"format",""]=!=
-  "a-minus4-rgbeta-symbolic-contractions-v1",
+If[!AssociationQ[$ACRead] || Lookup[$ACRead,"format",""]=!=$ACReport["format"],
   Print["BLOCKED: native report read-back failed"];Exit[5]];
 If[CheckAbort[Check[RenameFile[$ACTmp,$ACOut],$Failed],$Aborted]===$Failed,
   Print["BLOCKED: native report finalize failed"];Exit[5]];
-Print["Native RGBeta group contractions:",
+If[$ACStage === "UV",
+  Print["A(-4) native RGBeta UV group contractions: ",
+    $ACUV["native_exact_target_matches"], "/3 exact"],
+  Print["Native RGBeta group contractions:",
   Count[$ACGroupProbes,x_/;TrueQ[Lookup[x,"native_exact_target_match",False]]],
   "/4 evaluated to tested targets"];
 Print["Native quartet invariant diagnostics: ",
@@ -189,7 +270,8 @@ Print["Raw adjoint dummy-index reuse: ",
   Count[$ACDoubleCalls,x_/;TrueQ[Lookup[x,
     "same_literal_A_present_in_both_raw_calls",False]]],"/4 paired probes"];
 Print["Quartic projector / group-reduction native symbols found: ",
-  Length[$ACProjectorNames]];
+  Length[$ACProjectorNames]]
+];
 Print["Physical basis / beta certified: NO"];
 Print["Report: ",$ACOut];
 Exit[If[$ACProbeOK,0,6]];

@@ -1,0 +1,64 @@
+{
+  "format": "t3-a4-verified-benchmark-v1",
+  "model": "A_-4",
+  "passed": true,
+  "scope": "Leading-power native matching, fixed-order SMEFT and six-term scalar-EFT running comparison",
+  "threshold_groups": [
+    [
+      "F"
+    ],
+    [
+      "S1",
+      "S2"
+    ]
+  ],
+  "muF_GeV": 100000.0,
+  "muS_GeV": 1000.0,
+  "mu_low_GeV": 91.1876,
+  "reused_inputs": {},
+  "native_C5_fixed_order_relative_residual": 1.6475315245971422e-16,
+  "fixed_order_smeft_C5_low_relative_residual": 3.3503785339752384e-16,
+  "eft1_running_C5_low_relative_shift": 0.036702070517440635,
+  "fixed_order_masses_eV": [
+    0.002271000770466864,
+    0.0138330310203394,
+    0.07884089969983965
+  ],
+  "eft1_running_masses_eV": [
+    0.002174703065660023,
+    0.013277241853345181,
+    0.07595716314606943
+  ],
+  "fixed_order_theta_deg": {
+    "12": 33.552968872276175,
+    "13": 8.432385485866925,
+    "23": 43.13889631657592
+  },
+  "eft1_running_theta_deg": {
+    "12": 33.5867708220356,
+    "13": 8.462130090568605,
+    "23": 43.13905151570196
+  },
+  "reports": {
+    "native_match": {
+      "file": "native_match.json",
+      "sha256": "4d3055e060eb1221f2b264dd91547dacfdd42f53269721e48b41aadbbb10c932"
+    },
+    "benchmark": {
+      "file": "A4_direct_hard_soft_formal_audit.json",
+      "sha256": "e1bc39e01676674bf36842b3d778bbca5d398483e1f29e50f7004ebeb321de7b"
+    },
+    "numerics": {
+      "file": "numerics.json",
+      "sha256": "dfa3bc94b098937a69f4ff2b3ad7052fa3e6623f37c98c4909d58576a6e10ad6"
+    },
+    "fixed_order_smeft": {
+      "file": "fixed_order_smeft.json",
+      "sha256": "0aefba5d912a0495f6314dee941d9ad596ac565d266fc9f897be72d2ae6e68fb"
+    },
+    "eft1_running": {
+      "file": "eft1_running.json",
+      "sha256": "4c6ab12c416e099b11ce7f2794e809bdc4675b9a84ac2d5c880d47f7d51ebccb"
+    }
+  }
+}

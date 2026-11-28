@@ -258,7 +258,7 @@ def run(a4: Path, batch1: Path, uv_cg_path: Path | None = None,
             report['scalar_potential_dictionary'] = scalar_potential_dictionary(tree_source, quartic_seed)
             report['next_physics_blocker'] = (
                 'Verify native RGBeta action components against the reference tensors and '
-                'extend the same-point checks beyond the nearly diagonal A(-4) benchmark.')
+                'establish same-point physical checks for the other models.')
         if eft1_running:
             from scripts.RunT3A4WilsonMixing import build_running_context
 
@@ -329,6 +329,7 @@ def main(argv: list[str] | None=None) -> int:
     temporary.replace(dest)
     norm = report['numerical_formal_channel']['ordered_formal_finite_frobenius_GeVinv']
     print('A(-4) direct hard/soft Laurent source audit: PASSED')
+    print('A(-4) heavy-flavour mass basis:', report['numerical_formal_channel']['MF_mass_basis'])
     print('A(-4) native LLSS Laurent terms audited:', report['fermion_llss_source_audit']['LLSS_source_terms'])
     print('A(-4) ordered formal finite remainder norm [GeV^-1]:',f'{norm:.9e}')
     if 'fixed_order_same_point' in report:

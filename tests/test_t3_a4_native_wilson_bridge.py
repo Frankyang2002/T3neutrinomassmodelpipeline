@@ -34,7 +34,7 @@ from Numerical.running.T3A4NativeWilsonBridge import (
     formal_tree_master, source_cg_from_seed, source_validation,
     spherical_cg, verify_su2_singlet_cg, three_flavour_wbar,
 )
-from Numerical.parallel_t3.background.general_batch1_api import encode_native
+from Numerical.parallel_t3.background.general_batch1_api import decode_native, encode_native
 
 
 def seed() -> dict:
@@ -128,7 +128,6 @@ class NativeCGBridgeTests(unittest.TestCase):
     def test_real_mass_three_flavour_Wbar(self):
         f=first_boundary()
         W,report=three_flavour_wbar(f)
-        from Numerical.parallel_t3.background.general_batch1_api import decode_native
         d=f['native_uv_rgbeta_couplings_at_muF']
         y1=np.asarray(decode_native(d['y1']),complex)
         y2=np.asarray(decode_native(d['y2']),complex)
@@ -136,10 +135,83 @@ class NativeCGBridgeTests(unittest.TestCase):
         np.testing.assert_allclose(W,expected,atol=1e-28)
         self.assertEqual(report['heavy_fermions'],3)
 
-    def test_reject_nondiagonal_MF_without_rotation(self):
-        M=np.diag([1e5,1.1e5,1.2e5]).astype(complex);M[0,1]=.2
-        with self.assertRaises(NativeWilsonBridgeError):
-            three_flavour_wbar(first_boundary(M))
+    def test_reject_zero_heavy_singular_mass(self):
+        with self.assertRaisesRegex(ValueError, 'strictly positive'):
+            three_flavour_wbar(first_boundary(np.diag([1e5, 1.1e5, 0.])))
+
+    def test_a4_matching_is_covariant_under_two_complex_heavy_rotations(self):
+        from Numerical.parallel_t3.complete.a4_direct_hard_soft import (
+            fixed_order_same_point, formal_numeric_direct_remainder, llss_cross_portal_matching,
+            llss_matching_log_check, strict_scalar_threshold_check,
+        )
+        from scripts.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, SPINOR_ACTION, UV_RGBETA, _json
+
+        fermion = _json(B1/'fermion_matching_input.json')
+        scalar = _json(B1/'scalar_matching_input.json')
+        tree = _json(A4/'data/eft1_after_F_wilson_seed.json')
+        quartic = _json(A4/'data/eft1_after_F_scalar_quartic_seed.json')
+        uv, spinor, rge = map(_json, (CLASS_A_UV, SPINOR_ACTION, UV_RGBETA))
+        source = (A4/'data/eft1_after_F_one_loop_inputform.txt').read_text(encoding='utf-8-sig')
+        scalar_source = (A4/'A_EFT1_tree_contracted.txt').read_text(encoding='utf-8-sig')
+
+        rng = np.random.default_rng(184)
+
+        def complex_matrix():
+            return rng.normal(size=(3, 3)) + 1j*rng.normal(size=(3, 3))
+
+        mass = np.diag([7e4, 1.2e5, 1.9e5])
+        y1, y2 = (0.05*complex_matrix() for _ in range(2))
+
+        def point(mf, left_yukawa, right_yukawa):
+            values = {**fermion['native_uv_rgbeta_couplings_at_muF'],
+                      'MF': encode_native(mf), 'y1': encode_native(left_yukawa),
+                      'y2': encode_native(right_yukawa)}
+            return {**fermion, 'native_uv_rgbeta_couplings_at_muF': values}
+
+        def matching_matrices(boundary):
+            fixed = fixed_order_same_point(boundary, scalar, tree, quartic, uv, spinor, rgbeta_inputs=True)
+            formal = formal_numeric_direct_remainder(boundary, scalar)
+            cross = llss_cross_portal_matching(
+                source, tree, quartic, boundary,
+                yukawa_scales=fixed['rgbeta_topology_dictionary']['abs_yukawa_reference_over_native'])
+            llss = llss_matching_log_check(source, tree, boundary, rge, fixed['native_yukawa_CG_frobenius_norms'])
+            threshold = strict_scalar_threshold_check(
+                fixed, scalar_source, tree, quartic, boundary, scalar, rge['metadata'])
+            self.assertLess(fixed['hierarchy_sweep'][0]['leading_power_relative_residual'], 1e-12)
+            return {
+                **fixed['signed_symmetric_coefficients_GeVinv'],
+                **{f'{name}_LLSS_log': llss['channels'][name]['log_slope_times_16pi2_GeVinv']
+                   for name in ('hypercharge', 'lambda12', 'y1_cubic', 'y2_cubic')},
+                'formal': formal['ordered_formal_finite_remainder_GeVinv'],
+                'cross_portal_LLSS': cross['finite_hard_Wbar_muF_GeVinv'],
+                'four_Yukawa_LLSS': llss['four_yukawa_field_matching']['finite_Wbar_muF_GeVinv'],
+                'hypercharge_LLSS': llss['hypercharge_matching']['finite_Wbar_muF_GeVinv'],
+                'scalar_finite': threshold['finite_scalar_bubble_C5_GeVinv'],
+                'scalar_total': threshold['strict_C5_SMEFT_muS_GeVinv'],
+            }
+
+        def assert_relative(actual, expected, label):
+            residual = np.linalg.norm(actual-expected)/np.linalg.norm(expected)
+            self.assertLess(residual, 1e-12, f'{label}: {residual:.3e}')
+
+        reference = matching_matrices(point(mass, y1, y2))
+        wbar = (y1 @ np.linalg.solve(mass.T, y2.T)).conj()
+        for frame in range(2):
+            with self.subTest(frame=frame):
+                left, right = (np.linalg.qr(complex_matrix())[0] for _ in range(2))
+                mf = left.T @ mass @ right
+                weak_y1, weak_y2 = y1 @ left, y2 @ right
+                boundary = point(mf, weak_y1, weak_y2)
+                actual_tree, mass_report = three_flavour_wbar(boundary)
+                self.assertFalse(mass_report['MF_diagonal_approximation'])
+                self.assertGreater(mass_report['MF_offdiagonal_relative'], 0.3)
+                assert_relative(actual_tree, wbar, 'tree mass-basis covariance')
+                assert_relative(actual_tree, (weak_y1 @ np.linalg.solve(mf.T, weak_y2.T)).conj(),
+                                'tree weak-basis solve')
+                wrong = (weak_y1 @ np.linalg.solve(mf, weak_y2.T)).conj()
+                self.assertGreater(np.linalg.norm(actual_tree-wrong)/np.linalg.norm(wbar), 0.1)
+                for label, value in matching_matrices(boundary).items():
+                    assert_relative(decode_native(value), decode_native(reference[label]), label)
 
     def test_reject_old_or_exploratory_first_threshold(self):
         tree='GammaCC GammaCC Coupling[T3EFT1W12, Coupling[T3EFT1W12,'

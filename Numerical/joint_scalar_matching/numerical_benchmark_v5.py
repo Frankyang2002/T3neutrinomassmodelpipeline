@@ -19,6 +19,8 @@ from typing import Any
 
 import numpy as np
 
+from common.SourceHashes import text_sha256_matches
+
 from .fermion_boundary_bridge import SourceBoundary, require, slug
 from .source_quartic_v4 import QuarticChannels, evaluate_channels, POTENTIAL_CONVENTION
 from .large_batch import load_background, evaluate_conditional
@@ -241,11 +243,17 @@ def read_v4_cached_channels(path:Path, seed_path:Path,
     path=Path(path)
     doc=json.loads(path.read_text(encoding='utf-8-sig'))
     seed_path=Path(seed_path)
-    sha=sha256(seed_path.read_bytes()).hexdigest()
+    seed_bytes = seed_path.read_bytes()
+    sha = sha256(seed_bytes).hexdigest()
     require(doc.get('format')==FORMAT and doc.get('model')==boundary.model,
             'cached v4 quartic format/model mismatch')
-    require(doc.get('source_boundary_sha256')==boundary.hash and
-            doc.get('seed_quartic_sha256')==sha,
+    expected_boundary_sha = doc.get('source_boundary_sha256')
+    boundary_matches = expected_boundary_sha == boundary.hash
+    if not boundary_matches:
+        boundary_bytes = boundary.path.read_bytes()
+        boundary_matches = (sha256(boundary_bytes).hexdigest() == boundary.hash and
+                            text_sha256_matches(boundary_bytes, expected_boundary_sha))
+    require(boundary_matches and text_sha256_matches(seed_bytes, doc.get('seed_quartic_sha256')),
             'cached v4 tensor hashes do not match the CURRENT source files')
     d1,d2=_model_dimensions(boundary.model)
     labels=('NewScalar1',)*(2*d1)+('NewScalar2',)*(2*d2)

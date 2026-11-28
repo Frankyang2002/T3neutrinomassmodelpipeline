@@ -1,0 +1,66 @@
+{
+  "format": "t3-a4-verified-benchmark-v1",
+  "model": "A_-4",
+  "passed": true,
+  "scope": "Leading-power native matching, fixed-order SMEFT and six-term scalar-EFT running comparison",
+  "threshold_groups": [
+    [
+      "F"
+    ],
+    [
+      "S1",
+      "S2"
+    ]
+  ],
+  "muF_GeV": 100000.0,
+  "muS_GeV": 1000.0,
+  "mu_low_GeV": 91.1876,
+  "reused_inputs": {
+    "native_match": "C:\\thesistemp\\T3neutrinomassmodelpipeline\\output\\parallel_t3\\a4_verified_benchmark_inputs\\native_match_reference.json"
+  },
+  "native_C5_fixed_order_relative_residual": 1.6475315245971422e-16,
+  "fixed_order_smeft_C5_low_relative_residual": 3.3503785339752384e-16,
+  "eft1_running_C5_low_relative_shift": 0.036702070517440635,
+  "fixed_order_masses_eV": [
+    0.002271000770466864,
+    0.0138330310203394,
+    0.07884089969983965
+  ],
+  "eft1_running_masses_eV": [
+    0.002174703065660023,
+    0.013277241853345181,
+    0.07595716314606943
+  ],
+  "fixed_order_theta_deg": {
+    "12": 33.552968872276175,
+    "13": 8.432385485866925,
+    "23": 43.13889631657592
+  },
+  "eft1_running_theta_deg": {
+    "12": 33.5867708220356,
+    "13": 8.462130090568605,
+    "23": 43.13905151570196
+  },
+  "reports": {
+    "native_match": {
+      "file": "native_match.json",
+      "sha256": "04fd329e0577c29ef678657e6bc9435b5fc31907ea437973cf9734baf757b4fa"
+    },
+    "benchmark": {
+      "file": "A4_direct_hard_soft_formal_audit.json",
+      "sha256": "a4138f9779e25839e2f25f88dbd4a105c406be23194448b26467b3cb61bc437a"
+    },
+    "numerics": {
+      "file": "numerics.json",
+      "sha256": "93fdff6234872f0b2091dd8e3cd7905e397d52ce1d106fca9eebf8013bad4dee"
+    },
+    "fixed_order_smeft": {
+      "file": "fixed_order_smeft.json",
+      "sha256": "67c4981e4cf3e32cb32985841646356c23fb62498a39d45915a009cc3375773b"
+    },
+    "eft1_running": {
+      "file": "eft1_running.json",
+      "sha256": "297a8e24f6cbe570e7b16680a91406134b05356cbf0d9483c15fce1cb2e66b52"
+    }
+  }
+}

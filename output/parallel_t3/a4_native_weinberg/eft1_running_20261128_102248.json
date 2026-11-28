@@ -1,0 +1,824 @@
+{
+  "format": "t3-a4-native-eft1-running-comparison-v1",
+  "model": "A_-4",
+  "passed": true,
+  "scope": "Tree LLSS plus finite hard LLHH with the existing six-term EFT1 evolution and finite joint scalar bubble",
+  "comparison": "Fixed-order native boundary versus EFT1 running and scalar matching with running inputs",
+  "sources": {
+    "batch1_fermion_endpoint": {
+      "path": "C:\\thesistemp\\T3neutrinomassmodelpipeline\\output\\parallel_t3\\full_general_batch1\\thesis_full_general_batch1_v1\\A_-4\\fermion_matching_input.json",
+      "sha256": "cb1fc23e9c0e14e0549b4dbdd7c32d0ae8e0e7f1218a2c947f1c244ac72e3ebd"
+    },
+    "batch1_scalar_endpoint": {
+      "path": "C:\\thesistemp\\T3neutrinomassmodelpipeline\\output\\parallel_t3\\full_general_batch1\\thesis_full_general_batch1_v1\\A_-4\\scalar_matching_input.json",
+      "sha256": "79025cc474617a2dc7a8f101811657e7e92e96f2b5b9d78a1caaf3740187f981"
+    },
+    "batch1_manifest": {
+      "path": "C:\\thesistemp\\T3neutrinomassmodelpipeline\\output\\parallel_t3\\full_general_batch1\\thesis_full_general_batch1_v1\\A_-4\\manifest.json",
+      "sha256": "edb562f6d16b9bb3865662209364a8dd915f6d2f79900b1b96651cfa7be2c736"
+    },
+    "batch1_trajectory": {
+      "path": "C:\\thesistemp\\T3neutrinomassmodelpipeline\\output\\parallel_t3\\full_general_batch1\\thesis_full_general_batch1_v1\\A_-4\\trajectories.npz",
+      "sha256": "3cadceea8ff05868aa414a37bf30d984e99d307f0303f29a0d49e51428a24dec"
+    },
+    "tree_seed": {
+      "path": "C:\\thesistemp\\T3neutrinomassmodelpipeline\\output\\parallel_t3\\full_general_final_one_batch\\thesis_a4_fresh_f_v3\\A_-4\\data\\eft1_after_F_wilson_seed.json",
+      "sha256": "ffd6c04962d7b260a890c3306a4ce9522edd36bac0867a200e2fd3d3505e64a5"
+    },
+    "quartic_seed": {
+      "path": "C:\\thesistemp\\T3neutrinomassmodelpipeline\\output\\parallel_t3\\full_general_final_one_batch\\thesis_a4_fresh_f_v3\\A_-4\\data\\eft1_after_F_scalar_quartic_seed.json",
+      "sha256": "8d0b58eb90b5ae50589cd9e3dfde52b90f2af45eaae0d0a575f7c3f039fa0a98"
+    },
+    "native_numerics": {
+      "path": "output\\parallel_t3\\a4_native_weinberg\\numerics_20261128_094610.json",
+      "sha256": "7553fa86f4aca9d9fcbf14125f7db53c11e8c6653b6749360a814a7df2de8511"
+    },
+    "fixed_order_audit": {
+      "path": "output\\parallel_t3\\rgbeta_topology_followup\\a4_20261128_071420\\A4_direct_hard_soft_formal_audit.json",
+      "sha256": "3db2134475915459f04b31fadd7dbb4d5b902e5c160c49b8a07fe56e3c14ca98"
+    }
+  },
+  "muF_GeV": 100000.0,
+  "muS_GeV": 1000.0,
+  "mu_low_GeV": 91.1876,
+  "eft1_running_topology": {
+    "status": "RunningAminus4TopologyWithFiniteScalarBubble",
+    "fermion_seed_LLHH_GeVinv": [
+      [
+        {
+          "real": -1.772476160866091e-18,
+          "imag": -4.16731229627461e-28
+        },
+        {
+          "real": -2.691338091808525e-17,
+          "imag": 4.256747608700944e-26
+        },
+        {
+          "real": -4.205871983459777e-17,
+          "imag": -2.8532100088574687e-26
+        }
+      ],
+      [
+        {
+          "real": -2.691338091808525e-17,
+          "imag": 4.256747608700944e-26
+        },
+        {
+          "real": -9.461016703126985e-17,
+          "imag": 2.1858425387102893e-25
+        },
+        {
+          "real": -1.0597110106508484e-16,
+          "imag": 7.26505405075689e-27
+        }
+      ],
+      [
+        {
+          "real": -4.205871983459777e-17,
+          "imag": -2.8532100088574687e-26
+        },
+        {
+          "real": -1.0597110106508484e-16,
+          "imag": 7.26505405075689e-27
+        },
+        {
+          "real": -1.0134650150683452e-16,
+          "imag": -2.1816721198034175e-25
+        }
+      ]
+    ],
+    "scalar_EFT_LLHH_muS_GeVinv": [
+      [
+        {
+          "real": -3.1487376957563315e-17,
+          "imag": 9.687459233121085e-28
+        },
+        {
+          "real": 1.1101408574201843e-16,
+          "imag": -1.533154004614266e-25
+        },
+        {
+          "real": 5.119245389928052e-16,
+          "imag": 6.872877534970866e-26
+        }
+      ],
+      [
+        {
+          "real": 1.1101408574201843e-16,
+          "imag": -1.533154004614266e-25
+        },
+        {
+          "real": 1.2049323202986399e-15,
+          "imag": -8.808213793590182e-25
+        },
+        {
+          "real": 1.5833105545491226e-15,
+          "imag": -3.029511958971056e-26
+        }
+      ],
+      [
+        {
+          "real": 5.119245389928052e-16,
+          "imag": 6.872877534970866e-26
+        },
+        {
+          "real": 1.5833105545491226e-15,
+          "imag": -3.029511958971056e-26
+        },
+        {
+          "real": 1.3127067074831332e-15,
+          "imag": 8.798476160100691e-25
+        }
+      ]
+    ],
+    "scalar_finite_muS_GeVinv": [
+      [
+        {
+          "real": 1.4828615763876222e-18,
+          "imag": -1.909733895452863e-28
+        },
+        {
+          "real": -6.655080327688993e-18,
+          "imag": 5.330904847339994e-26
+        },
+        {
+          "real": -2.715825179080262e-17,
+          "imag": -1.4568509422651723e-26
+        }
+      ],
+      [
+        {
+          "real": -6.655080327688993e-18,
+          "imag": 5.330904847339994e-26
+        },
+        {
+          "real": -6.373466876203004e-17,
+          "imag": 3.3191040147972335e-25
+        },
+        {
+          "real": -8.295915672802497e-17,
+          "imag": 1.1666287474562046e-26
+        }
+      ],
+      [
+        {
+          "real": -2.715825179080262e-17,
+          "imag": -1.4568509422651723e-26
+        },
+        {
+          "real": -8.295915672802497e-17,
+          "imag": 1.1666287474562046e-26
+        },
+        {
+          "real": -6.936078560915688e-17,
+          "imag": -3.317185104389806e-25
+        }
+      ]
+    ],
+    "C5_muS_GeVinv": [
+      [
+        {
+          "real": -3.000451538117569e-17,
+          "imag": 7.777725337668222e-28
+        },
+        {
+          "real": 1.0435900541432943e-16,
+          "imag": -1.0000635198802665e-25
+        },
+        {
+          "real": 4.847662872020025e-16,
+          "imag": 5.416026592705694e-26
+        }
+      ],
+      [
+        {
+          "real": 1.0435900541432943e-16,
+          "imag": -1.0000635198802665e-25
+        },
+        {
+          "real": 1.1411976515366098e-15,
+          "imag": -5.489109778792948e-25
+        },
+        {
+          "real": 1.5003513978210977e-15,
+          "imag": -1.8628832115148515e-26
+        }
+      ],
+      [
+        {
+          "real": 4.847662872020025e-16,
+          "imag": 5.416026592705694e-26
+        },
+        {
+          "real": 1.5003513978210977e-15,
+          "imag": -1.8628832115148515e-26
+        },
+        {
+          "real": 1.2433459218739763e-15,
+          "imag": 5.481291055710885e-25
+        }
+      ]
+    ],
+    "strict_fixed_order_C5_muS_GeVinv": [
+      [
+        {
+          "real": -3.1519865091777216e-17,
+          "imag": 1.5557598502622164e-27
+        },
+        {
+          "real": 1.0659506244451777e-16,
+          "imag": -5.080438556531891e-25
+        },
+        {
+          "real": 5.027629798889392e-16,
+          "imag": 1.2194116269464363e-25
+        }
+      ],
+      [
+        {
+          "real": 1.0659506244451777e-16,
+          "imag": -5.080438556531891e-25
+        },
+        {
+          "real": 1.1839690904220865e-15,
+          "imag": -3.2096068205099846e-24
+        },
+        {
+          "real": 1.5582711663258793e-15,
+          "imag": -1.1323401791555466e-25
+        }
+      ],
+      [
+        {
+          "real": 5.027629798889392e-16,
+          "imag": 1.2194116269464363e-25
+        },
+        {
+          "real": 1.5582711663258793e-15,
+          "imag": -1.1323401791555466e-25
+        },
+        {
+          "real": 1.2901017476053065e-15,
+          "imag": 3.20804649180469e-24
+        }
+      ]
+    ],
+    "frozen_EFT1_log_relative_residual": 1.3818534480309293e-16,
+    "frozen_scalar_bubble_relative_residual": 2.977372055937599e-16,
+    "frozen_total_vs_direct_UV_relative_residual": 1.7327503685601097e-16,
+    "running_vs_fixed_order_relative_difference": 0.03670207037667555,
+    "evolved_block_leakage_relative": 2.6202079890190816e-22,
+    "LLHH_projection_relative_residual": 2.0381975048103397e-16,
+    "scalar_bubble_projection_relative_residual": 4.689148986943118e-16,
+    "scalar_squared_masses_at_muS_GeV2": [
+      1588546.3620013418,
+      1416543.8119985426
+    ],
+    "real_scalar_components_integrated_together": 8,
+    "fixed_order_log_added_after_evolution": false,
+    "wilson_solver_evaluations": 699,
+    "wilson_beta": "fonseca_eq22_six_term",
+    "fermion_boundary_basis": "Tree LLSS and finite one-loop LLHH from the direct topology",
+    "finite_one_loop_LLSS_included": false,
+    "complete_joint_scalar_finite_matching_included": false,
+    "complete_physical_C5_certified": false
+  },
+  "archived_running_relative_residuals": {
+    "C5_muS_GeVinv": 2.2006378116611583e-18,
+    "scalar_EFT_LLHH_muS_GeVinv": 2.0848272052018007e-18,
+    "scalar_finite_muS_GeVinv": 0.0
+  },
+  "C5_muS_fixed_GeVinv": [
+    [
+      {
+        "real": -3.1519865091777204e-17,
+        "imag": 1.5557598502622668e-27
+      },
+      {
+        "real": 1.0659506244451798e-16,
+        "imag": -5.08043855653189e-25
+      },
+      {
+        "real": 5.027629798889392e-16,
+        "imag": 1.2194116269464363e-25
+      }
+    ],
+    [
+      {
+        "real": 1.0659506244451798e-16,
+        "imag": -5.08043855653189e-25
+      },
+      {
+        "real": 1.1839690904220867e-15,
+        "imag": -3.2096068205099857e-24
+      },
+      {
+        "real": 1.5582711663258793e-15,
+        "imag": -1.1323401791555452e-25
+      }
+    ],
+    [
+      {
+        "real": 5.027629798889392e-16,
+        "imag": 1.2194116269464363e-25
+      },
+      {
+        "real": 1.5582711663258793e-15,
+        "imag": -1.1323401791555452e-25
+      },
+      {
+        "real": 1.290101747605306e-15,
+        "imag": 3.208046491804688e-24
+      }
+    ]
+  ],
+  "C5_muS_total_shift": {
+    "delta_GeVinv": [
+      [
+        {
+          "real": 1.5153497106015114e-18,
+          "imag": -7.779873164954446e-28
+        },
+        {
+          "real": -2.236057030188546e-18,
+          "imag": 4.0803750366516235e-25
+        },
+        {
+          "real": -1.7996692686936665e-17,
+          "imag": -6.77808967675867e-26
+        }
+      ],
+      [
+        {
+          "real": -2.236057030188546e-18,
+          "imag": 4.0803750366516235e-25
+        },
+        {
+          "real": -4.277143888547684e-17,
+          "imag": 2.6606958426306907e-24
+        },
+        {
+          "real": -5.79197685047816e-17,
+          "imag": 9.4605185800406e-26
+        }
+      ],
+      [
+        {
+          "real": -1.7996692686936665e-17,
+          "imag": -6.77808967675867e-26
+        },
+        {
+          "real": -5.79197685047816e-17,
+          "imag": 9.4605185800406e-26
+        },
+        {
+          "real": -4.675582573132963e-17,
+          "imag": -2.6599173862335994e-24
+        }
+      ]
+    ],
+    "norm_relative_to_fixed_order": 0.036702070376675486
+  },
+  "C5_muS_shift_components": {
+    "LLHH_evolution_beyond_fixed_order": {
+      "delta_GeVinv": [
+        [
+          {
+            "real": 9.038058351605928e-19,
+            "imag": -6.447892966425609e-28
+          },
+          {
+            "real": 5.084861341261778e-19,
+            "imag": 3.7085616982249275e-25
+          },
+          {
+            "real": -6.7965739588886496e-18,
+            "imag": -5.7619833581199e-26
+          }
+        ],
+        [
+          {
+            "real": 5.084861341261778e-19,
+            "imag": 3.7085616982249275e-25
+          },
+          {
+            "real": -1.648707346502117e-17,
+            "imag": 2.4291990798832002e-24
+          },
+          {
+            "real": -2.3707200918052316e-17,
+            "imag": 8.646838370675373e-26
+          }
+        ],
+        [
+          {
+            "real": -6.7965739588886496e-18,
+            "imag": -5.7619833581199e-26
+          },
+          {
+            "real": -2.3707200918052316e-17,
+            "imag": 8.646838370675373e-26
+          },
+          {
+            "real": -1.8151339514315365e-17,
+            "imag": -2.4285545962333967e-24
+          }
+        ]
+      ],
+      "norm_relative_to_fixed_order": 0.014670688463527228
+    },
+    "scalar_quartics_and_masses_at_muS": {
+      "delta_GeVinv": [
+        [
+          {
+            "real": 4.766622905554132e-19,
+            "imag": -3.160654262540187e-29
+          },
+          {
+            "real": -2.1392950006303823e-18,
+            "imag": 8.82281329640737e-27
+          },
+          {
+            "real": -8.730042153873156e-18,
+            "imag": -2.4111336383908147e-27
+          }
+        ],
+        [
+          {
+            "real": -2.1392950006303823e-18,
+            "imag": 8.82281329640737e-27
+          },
+          {
+            "real": -2.048752981076138e-17,
+            "imag": 5.493219636087154e-26
+          },
+          {
+            "real": -2.6667265925628682e-17,
+            "imag": 1.9308371496605812e-27
+          }
+        ],
+        [
+          {
+            "real": -8.730042153873156e-18,
+            "imag": -2.4111336383908147e-27
+          },
+          {
+            "real": -2.6667265925628682e-17,
+            "imag": 1.9308371496605812e-27
+          },
+          {
+            "real": -2.229610508510587e-17,
+            "imag": -5.49005116305023e-26
+          }
+        ]
+      ],
+      "norm_relative_to_fixed_order": 0.01720193154810759
+    },
+    "evolved_LLSS_in_scalar_bubble": {
+      "delta_GeVinv": [
+        [
+          {
+            "real": 1.3488158488549435e-19,
+            "imag": -1.0159147722747042e-28
+          },
+          {
+            "real": -6.052481636842807e-19,
+            "imag": 2.835852054626232e-26
+          },
+          {
+            "real": -2.470076574174838e-18,
+            "imag": -7.74992954799694e-27
+          }
+        ],
+        [
+          {
+            "real": -6.052481636842807e-19,
+            "imag": 2.835852054626232e-26
+          },
+          {
+            "real": -5.796835609694181e-18,
+            "imag": 1.7656456638661955e-25
+          },
+          {
+            "real": -7.545301661100898e-18,
+            "imag": 6.205964943991313e-27
+          }
+        ],
+        [
+          {
+            "real": -2.470076574174838e-18,
+            "imag": -7.74992954799694e-27
+          },
+          {
+            "real": -7.545301661100898e-18,
+            "imag": 6.205964943991313e-27
+          },
+          {
+            "real": -6.308381131908416e-18,
+            "imag": -1.764622783697008e-25
+          }
+        ]
+      ],
+      "norm_relative_to_fixed_order": 0.00486713823172387
+    }
+  },
+  "C5_muS_shift_closure_relative_to_fixed_order": 1.5233533800336238e-16,
+  "C5_low_relative_shift": 0.036702070517440635,
+  "fixed_order_at_low_scale": {
+    "status": "FixedOrderAminus4BoundaryEvolvedInSMEFT",
+    "boundary": "comparisons.sequential_total.actual_GeVinv",
+    "renormalisable_boundary": "Tree continuity from the archived scalar EFT endpoint",
+    "sm_yukawa_convention": "Archived SM Yukawas used as Dirac matrices with doublet-row indices",
+    "muS_GeV": 1000.0,
+    "mu_low_GeV": 91.1876,
+    "vev_GeV": 246.22,
+    "solver_evaluations": 170,
+    "C5_low_GeVinv": [
+      [
+        {
+          "real": -2.8641900540331995e-17,
+          "imag": -5.245883894063792e-28
+        },
+        {
+          "real": 9.686225735076513e-17,
+          "imag": 1.7129807033192707e-25
+        },
+        {
+          "real": 4.568584120516639e-16,
+          "imag": -4.1115389209965056e-26
+        }
+      ],
+      [
+        {
+          "real": 9.686225735076513e-17,
+          "imag": 1.7129807033192707e-25
+        },
+        {
+          "real": 1.0758651989818949e-15,
+          "imag": 1.0821900770695466e-24
+        },
+        {
+          "real": 1.415993877096285e-15,
+          "imag": 3.818030509600551e-26
+        }
+      ],
+      [
+        {
+          "real": 4.568584120516639e-16,
+          "imag": -4.1115389209965056e-26
+        },
+        {
+          "real": 1.415993877096285e-15,
+          "imag": 3.818030509600551e-26
+        },
+        {
+          "real": 1.1723118491237195e-15,
+          "imag": -1.0816660599713217e-24
+        }
+      ]
+    ],
+    "m_nu_low_GeV": [
+      [
+        {
+          "real": 8.681974193406013e-13,
+          "imag": 1.5901398905331918e-23
+        },
+        {
+          "real": -2.9361027123539024e-12,
+          "imag": -5.192411809083115e-21
+        },
+        {
+          "real": -1.3848358065093054e-11,
+          "imag": 1.2462956065715848e-21
+        }
+      ],
+      [
+        {
+          "real": -2.9361027123539024e-12,
+          "imag": -5.192411809083115e-21
+        },
+        {
+          "real": -3.261178105130089e-11,
+          "imag": -3.280350166794121e-20
+        },
+        {
+          "real": -4.2921810588859664e-11,
+          "imag": -1.1573269136701138e-21
+        }
+      ],
+      [
+        {
+          "real": -1.3848358065093054e-11,
+          "imag": 1.2462956065715848e-21
+        },
+        {
+          "real": -4.2921810588859664e-11,
+          "imag": -1.1573269136701138e-21
+        },
+        {
+          "real": -3.5535285818006824e-11,
+          "imag": 3.278761758609655e-20
+        }
+      ]
+    ],
+    "masses_eV": [
+      0.002271000770466864,
+      0.0138330310203394,
+      0.07884089969983965
+    ],
+    "delta_m21_sq_eV2": 0.00018619530271021098,
+    "delta_m31_sq_eV2": 0.006210730020980715,
+    "delta_m32_sq_eV2": 0.006024534718270504,
+    "ordering": "NO",
+    "PMNS_abs": [
+      [
+        0.8243660943197402,
+        0.5467326724010992,
+        0.146642174919666
+      ],
+      [
+        0.48686974197781246,
+        0.5526946299689613,
+        0.6763774836213364
+      ],
+      [
+        0.2887531764024007,
+        0.6289769717029593,
+        0.7218099280176873
+      ]
+    ],
+    "takagi_relative_residual": 2.1749870995566712e-16,
+    "sin2_theta": {
+      "12": 0.30548575866686234,
+      "13": 0.02150392746516992,
+      "23": 0.46754045641163955
+    },
+    "theta_deg": {
+      "12": 33.552968872276175,
+      "13": 8.432385485866925,
+      "23": 43.13889631657592
+    }
+  },
+  "eft1_running_at_low_scale": {
+    "status": "RunningAminus4TopologyEvolvedInSMEFT",
+    "boundary": "eft1_running_topology.C5_muS_GeVinv",
+    "renormalisable_boundary": "Tree continuity from the archived scalar EFT endpoint",
+    "sm_yukawa_convention": "Archived SM Yukawas used as Dirac matrices with doublet-row indices",
+    "muS_GeV": 1000.0,
+    "mu_low_GeV": 91.1876,
+    "vev_GeV": 246.22,
+    "solver_evaluations": 218,
+    "C5_low_GeVinv": [
+      [
+        {
+          "real": -2.726491191507803e-17,
+          "imag": -1.1934973336372787e-27
+        },
+        {
+          "real": 9.483036646534583e-17,
+          "imag": 5.194295244191548e-25
+        },
+        {
+          "real": 4.4050490002350703e-16,
+          "imag": -9.927397994236115e-26
+        }
+      ],
+      [
+        {
+          "real": 9.483036646534583e-17,
+          "imag": 5.194295244191548e-25
+        },
+        {
+          "real": 1.0369990638775388e-15,
+          "imag": 3.35135157399829e-24
+        },
+        {
+          "real": 1.3633624485505762e-15,
+          "imag": 1.1885980837862012e-25
+        }
+      ],
+      [
+        {
+          "real": 4.4050490002350703e-16,
+          "imag": -9.927397994236115e-26
+        },
+        {
+          "real": 1.3633624485505762e-15,
+          "imag": 1.1885980837862012e-25
+        },
+        {
+          "real": 1.1298249610607698e-15,
+          "imag": -3.3501673716416384e-24
+        }
+      ]
+    ],
+    "m_nu_low_GeV": [
+      [
+        {
+          "real": 8.264579415701433e-13,
+          "imag": 3.6177463279528703e-23
+        },
+        {
+          "real": -2.874511742836407e-12,
+          "imag": -1.574502264593084e-20
+        },
+        {
+          "real": -1.3352648050319128e-11,
+          "imag": 3.0092071953207587e-21
+        }
+      ],
+      [
+        {
+          "real": -2.874511742836407e-12,
+          "imag": -1.574502264593084e-20
+        },
+        {
+          "real": -3.1433665159520964e-11,
+          "imag": -1.0158665217593313e-19
+        },
+        {
+          "real": -4.132643913733015e-11,
+          "imag": -3.602895651157101e-21
+        }
+      ],
+      [
+        {
+          "real": -1.3352648050319128e-11,
+          "imag": 3.0092071953207587e-21
+        },
+        {
+          "real": -4.132643913733015e-11,
+          "imag": -3.602895651157101e-21
+        },
+        {
+          "real": -3.424741714043344e-11,
+          "imag": 1.0155075646333633e-19
+        }
+      ]
+    ],
+    "masses_eV": [
+      0.002174703065660023,
+      0.013277241853345181,
+      0.07595716314606943
+    ],
+    "delta_m21_sq_eV2": 0.00017155581780842988,
+    "delta_m31_sq_eV2": 0.005764761299774816,
+    "delta_m32_sq_eV2": 0.0055932054819663865,
+    "ordering": "NO",
+    "PMNS_abs": [
+      [
+        0.8239798736322504,
+        0.5471767286967084,
+        0.14715568429982945
+      ],
+      [
+        0.48748744756346374,
+        0.5522113549199893,
+        0.6763272935239921
+      ],
+      [
+        0.2888133589656824,
+        0.6290152995517667,
+        0.7217524482901049
+      ]
+    ],
+    "takagi_relative_residual": 2.1663253554638446e-16,
+    "sin2_theta": {
+      "12": 0.30602937595661794,
+      "13": 0.021654795421751073,
+      "23": 0.46754315943386776
+    },
+    "theta_deg": {
+      "12": 33.5867708220356,
+      "13": 8.462130090568605,
+      "23": 43.13905151570196
+    }
+  },
+  "low_scale_observable_shifts": {
+    "mass_absolute_shift_eV": [
+      -9.629770480684089e-05,
+      -0.000555789166994218,
+      -0.002883736553770222
+    ],
+    "mass_relative_shift_percent": [
+      -4.240320217374667,
+      -4.017840820113924,
+      -3.657665709992002
+    ],
+    "mass_splitting_shift_eV2": {
+      "delta_m21_sq_eV2": -1.4639484901781102e-05,
+      "delta_m31_sq_eV2": -0.00044596872120589853,
+      "delta_m32_sq_eV2": -0.00043132923630411716
+    },
+    "theta_shift_deg": {
+      "12": 0.033801949759421746,
+      "13": 0.029744604701679833,
+      "23": 0.00015519912604133879
+    },
+    "sin2_theta_shift": {
+      "12": 0.0005436172897556046,
+      "13": 0.00015086795658115354,
+      "23": 2.7030222282120597e-06
+    }
+  }
+}

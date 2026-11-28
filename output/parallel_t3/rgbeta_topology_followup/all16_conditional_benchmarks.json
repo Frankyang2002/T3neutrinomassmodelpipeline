@@ -1,0 +1,977 @@
+{
+  "format": "t3-all16-rgbeta-followup-conditional-benchmarks-v1",
+  "source_commit": "01d8ea89d672daf1e29b537295c86f1e7016d0bb",
+  "entrypoint": "scripts/RunT3All16DynamicSequential16.py",
+  "counts": {
+    "requested": 16,
+    "completed": 16,
+    "ready": 0,
+    "unsupported": 0,
+    "failed": 0
+  },
+  "eft_order": [
+    "UV",
+    "all heavy fermions out",
+    "scalar EFT",
+    "all heavy scalars out",
+    "SMEFT"
+  ],
+  "input_and_scope": "Previously fitted UV parameter points, archived model-specific beta inputs, recomputed fermion-tree LLSS, fixed-order LLSS-to-C5 log and joint scalar finite bubble. The primary numbers omit the available B(-3) hard candidate; its alternate is recorded. The run uses conditional Wilson and scalar basis conventions.",
+  "full_hard_matching_across_models": false,
+  "full_EFT1_Wilson_transport_performed": false,
+  "physical_neutrino_predictions_certified": false,
+  "models": {
+    "A_-4": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.001453649265375785,
+          0.009080625012321786,
+          0.053793803273694416
+        ],
+        "PMNS_absolute": [
+          [
+            0.8177844450788414,
+            0.5541958541035124,
+            0.15522743533786046
+          ],
+          [
+            0.49650093966702175,
+            0.5429488649688841,
+            0.677269035862976
+          ],
+          [
+            0.2910591319592225,
+            0.6309306501696355,
+            0.7191738985667272
+          ]
+        ],
+        "takagi_residual": 1.826143051402783e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 8.034465442767648e-05,
+          "delta_m3l_sq_ev2": 0.0028916601744622085,
+          "sin2_theta12": 0.3147163093767228,
+          "sin2_theta13": 0.02409555668156965,
+          "sin2_theta23": 0.4700187093923261
+        },
+        "oscillation_chi2": 379.9263649945355,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/A_m4/uv_rgbeta.json",
+          "sha256": "5ad75d0006a7a118cf91a4a0dde72bcae577b79a783234d39e4c8802284d3705"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/A_m4/eft1_rgbeta.json",
+          "sha256": "e5c415e5ffab8af45fd125e2ff417329f2e13b7f5e405fb658497936754371d4"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/A_m4",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 3.384506740617602e-16,
+      "weinberg_bubble_projection_residual": 1.4738719016223144e-16,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "A_-2": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.005407340805483052,
+          0.010857937320659237,
+          0.05383156066163158
+        ],
+        "PMNS_absolute": [
+          [
+            0.8247055370690674,
+            0.5466661175625145,
+            0.14497218021657726
+          ],
+          [
+            0.27876954195568876,
+            0.6159516474588184,
+            0.7368114483845798
+          ],
+          [
+            0.4920856831949459,
+            0.5672386833616821,
+            0.6603725891439391
+          ]
+        ],
+        "takagi_residual": 5.964968538918587e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 8.865546827272258e-05,
+          "delta_m3l_sq_ev2": 0.0028685975886802786,
+          "sin2_theta12": 0.30525946175746316,
+          "sin2_theta13": 0.021016933036747756,
+          "sin2_theta23": 0.5545459659017377
+        },
+        "oscillation_chi2": 528.5001488455065,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/A_m2/uv_rgbeta.json",
+          "sha256": "0f88d9d4256263bccc2a50e2b65b499253976f9cd5e101294255e18f66b69a46"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/A_m2/eft1_rgbeta.json",
+          "sha256": "1e802411aea35ac2d315313a0a4136ca5b63b9a38d6a4ccc5ae07c5320ebec4f"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/A_m2",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 0.002755760238846048,
+      "weinberg_bubble_projection_residual": 0.0022845554885508874,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "A_+0": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.0034557184259303535,
+          0.010121377951614781,
+          0.054435426841278396
+        ],
+        "PMNS_absolute": [
+          [
+            0.8238996160499594,
+            0.5426769588528526,
+            0.16337423604396403
+          ],
+          [
+            0.49233074626133216,
+            0.5425625942975337,
+            0.6806146248464616
+          ],
+          [
+            0.28071312573246265,
+            0.6411922875388857,
+            0.7141936652212492
+          ]
+        ],
+        "takagi_residual": 4.0236084586846643e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 9.050030180011926e-05,
+          "delta_m3l_sq_ev2": 0.0029512737055528582,
+          "sin2_theta12": 0.3025743359340706,
+          "sin2_theta13": 0.026691141002948875,
+          "sin2_theta23": 0.4759396395839167
+        },
+        "oscillation_chi2": 760.1622113380463,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/A_p0/uv_rgbeta.json",
+          "sha256": "16e80d8391761914d732477f1f0739da5924d37cb1ea8fae28bec3cad8a4dbe6"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/A_p0/eft1_rgbeta.json",
+          "sha256": "1c40293f83a3bebbbbc1cb8de63fa7a9434313f0a8e23e313ec0d2859b807ce2"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/A_p0",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 0.002994035729678081,
+      "weinberg_bubble_projection_residual": 0.002702669944598827,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "B_-3": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.0038012710317175016,
+          0.010329363083446218,
+          0.0546594433960031
+        ],
+        "PMNS_absolute": [
+          [
+            0.8229043426727389,
+            0.5444455701080276,
+            0.16250373534196863
+          ],
+          [
+            0.488778442622651,
+            0.5325088041673293,
+            0.691035460386554
+          ],
+          [
+            0.2896965254153447,
+            0.6480844039737615,
+            0.7043170653109656
+          ]
+        ],
+        "takagi_residual": 3.7717137735186106e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 9.224608025308693e-05,
+          "delta_m3l_sq_ev2": 0.0029732050909042924,
+          "sin2_theta12": 0.30446102229596744,
+          "sin2_theta13": 0.026407464000092584,
+          "sin2_theta23": 0.4904824039362829
+        },
+        "oscillation_chi2": 860.6878523288776,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/B_m3/uv_rgbeta.json",
+          "sha256": "5d9bea9cb6daeaad21c5b1c81c8028be14b207fa431b6d93c94bfa9b25f440cc"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/B_m3/eft1_rgbeta.json",
+          "sha256": "d04fd50e3d4f323c0f8568dedba7aaf3505da7247add6f503b7bea271ad1dd91"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/B_m3",
+      "hard_matching_policy": "omit",
+      "weinberg_beta_projection_residual": 2.0750182121745388e-16,
+      "weinberg_bubble_projection_residual": 3.626636159993683e-16,
+      "B_minus3_alternative_hard_policy": {
+        "hard_policy": "retain",
+        "masses_eV": [
+          0.002950439981396039,
+          0.008017361974314728,
+          0.04242512723002444
+        ],
+        "oscillation_chi2": 1699.0998751916154
+      }
+    },
+    "B_-1": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.0005634050170277252,
+          0.017035215581871356,
+          0.03248714863421515
+        ],
+        "PMNS_absolute": [
+          [
+            0.5746101128454653,
+            0.42421204876508395,
+            0.6999052478001946
+          ],
+          [
+            0.8046820381964286,
+            0.44890674631854477,
+            0.38854800284358637
+          ],
+          [
+            0.14936544319140058,
+            0.7864647931040702,
+            0.5993021721869599
+          ]
+        ],
+        "takagi_residual": 2.5609092124634813e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 0.00028988114470762064,
+          "delta_m3l_sq_ev2": 0.0010550974011683755,
+          "sin2_theta12": 0.35276288314059934,
+          "sin2_theta13": 0.4898673558982518,
+          "sin2_theta23": 0.2959417560496836
+        },
+        "oscillation_chi2": 726482.5545878131,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/B_m1/uv_rgbeta.json",
+          "sha256": "d6d8690caac11186dea55a7b0cfff4d9ea86666bbb5f0d420b3206712627f13d"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/B_m1/eft1_rgbeta.json",
+          "sha256": "03290f671cb7cfbfc68fd8d65bb9b3d20cdc26316d542fc4bec96b420f2bcb24"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/B_m1",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 2.0029815752929007e-16,
+      "weinberg_bubble_projection_residual": 2.128441216319071e-16,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "B_+1": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.003747021825392607,
+          0.010204823168387982,
+          0.053701115666497885
+        ],
+        "PMNS_absolute": [
+          [
+            0.816712721769159,
+            0.5531689962058134,
+            0.16426926595399824
+          ],
+          [
+            0.4760364772368152,
+            0.48497902501614165,
+            0.7336106717015204
+          ],
+          [
+            0.32614353042851496,
+            0.6773473310872683,
+            0.6594171597923267
+          ]
+        ],
+        "takagi_residual": 1.3887025733777813e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 9.009824333809959e-05,
+          "delta_m3l_sq_ev2": 0.002869769651266616,
+          "sin2_theta12": 0.31448204506156185,
+          "sin2_theta13": 0.026984391737065405,
+          "sin2_theta23": 0.5531099532875366
+        },
+        "oscillation_chi2": 628.7589750590464,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/B_p1/uv_rgbeta.json",
+          "sha256": "43566ee10cada74e4f2202f9d0d2491e50ff1906bf72b168855b5e41d3a4db1e"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/B_p1/eft1_rgbeta.json",
+          "sha256": "ffce189133a018f886f8c6005f23446e6f711e9975115b868f9b891375eb3f56"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/B_p1",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 3.611034105443752e-16,
+      "weinberg_bubble_projection_residual": 3.2500705557105307e-16,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "C_-3": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.0188000665404733,
+          0.02111611737636746,
+          0.056557550736176694
+        ],
+        "PMNS_absolute": [
+          [
+            0.8219184565251416,
+            0.5480200764517089,
+            0.15531917663055023
+          ],
+          [
+            0.49378581889413453,
+            0.5495839200902136,
+            0.6738939678000708
+          ],
+          [
+            0.2839465017963383,
+            0.6305802966983166,
+            0.7223177095527183
+          ]
+        ],
+        "takagi_residual": 1.8183681016453281e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 9.244791112630418e-05,
+          "delta_m3l_sq_ev2": 0.0028453140433489774,
+          "sin2_theta12": 0.30775018398267745,
+          "sin2_theta13": 0.02412404662919206,
+          "sin2_theta23": 0.46535943248594824
+        },
+        "oscillation_chi2": 584.3591764665639,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/C_m3/uv_rgbeta.json",
+          "sha256": "dd1adccaa440aea26fed05de1919b97e9cbf5f5ace75feb3bdb3d30ad55d5d3f"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/C_m3/eft1_rgbeta.json",
+          "sha256": "c8c17c95f56e49762d5a3fe69562514dea9f9c3373d566d8c4cfab5a34205954"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/C_m3",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 2.1218987264563378e-16,
+      "weinberg_bubble_projection_residual": 3.367761797920691e-16,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "C_-1": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.0052914194086945135,
+          0.01734540357158115,
+          0.03608013103891345
+        ],
+        "PMNS_absolute": [
+          [
+            0.6344822230068204,
+            0.31340655153942537,
+            0.7065469850905097
+          ],
+          [
+            0.5703022046159865,
+            0.4271811979965797,
+            0.7016207091358923
+          ],
+          [
+            0.5217161144707616,
+            0.8481111705020589,
+            0.09230242884755854
+          ]
+        ],
+        "takagi_residual": 1.6484670202230487e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 0.00027286390570231114,
+          "delta_m3l_sq_ev2": 0.0012737767364264568,
+          "sin2_theta12": 0.19613690413441512,
+          "sin2_theta13": 0.499208642140489,
+          "sin2_theta23": 0.9829874492891133
+        },
+        "oscillation_chi2": 745986.6857005953,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/C_m1/uv_rgbeta.json",
+          "sha256": "a4c2dcf481c794bc33b2a8b41e5579c3b51ed5db533100d0f2027083883c6dc0"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/C_m1/eft1_rgbeta.json",
+          "sha256": "aa2ffde91efe3bc22cc47bbfdf81e64025ec16d4d65dbf6dc0ac03616967fee1"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/C_m1",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 3.5688892710894554e-16,
+      "weinberg_bubble_projection_residual": 2.4534035858697356e-16,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "C_+1": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.005917290902316745,
+          0.010650169184305704,
+          0.05279754483387147
+        ],
+        "PMNS_absolute": [
+          [
+            0.818802332685064,
+            0.5552040537774409,
+            0.14598355612395109
+          ],
+          [
+            0.32554571423274137,
+            0.6585134617959789,
+            0.6785130865194643
+          ],
+          [
+            0.47284535308512055,
+            0.5080437769548729,
+            0.7199366588549546
+          ]
+        ],
+        "takagi_residual": 4.970765395469185e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 7.841177203169429e-05,
+          "delta_m3l_sq_ev2": 0.002752566408862027,
+          "sin2_theta12": 0.31496379738728936,
+          "sin2_theta13": 0.021311198658594776,
+          "sin2_theta23": 0.47040490087059994
+        },
+        "oscillation_chi2": 153.75423683987643,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/C_p1/uv_rgbeta.json",
+          "sha256": "60606a354d00f15688cfe0b2d22a4ecbc73b28f9c38b4c069dca5d82a3fc0145"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/C_p1/eft1_rgbeta.json",
+          "sha256": "b530392fb89c5ae2b7c8faa613c7cccb65ae408507721898bbbbf8598f07099e"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/C_p1",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 1.8204560005094468e-16,
+      "weinberg_bubble_projection_residual": 3.5558444718697796e-16,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "D_-2": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          9.038047389685589e-05,
+          0.009391281886053288,
+          0.0544534409263322
+        ],
+        "PMNS_absolute": [
+          [
+            0.8261236416140535,
+            0.539726100013501,
+            0.16191190731552696
+          ],
+          [
+            0.4926974670313927,
+            0.5524417178764431,
+            0.6723521059166648
+          ],
+          [
+            0.2734390878188133,
+            0.6352195567785527,
+            0.7223068461110377
+          ]
+        ],
+        "takagi_residual": 3.5565935975218754e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 8.818800683325078e-05,
+          "delta_m3l_sq_ev2": 0.0029651690600874885,
+          "sin2_theta12": 0.2991465286048373,
+          "sin2_theta13": 0.026215465730551793,
+          "sin2_theta23": 0.4642272889142937
+        },
+        "oscillation_chi2": 710.6408907960428,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/D_m2/uv_rgbeta.json",
+          "sha256": "3cbdda211c03419669c5157261c21d0715d870c0d929246926c334c02e2267c9"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/D_m2/eft1_rgbeta.json",
+          "sha256": "6175072db60f53c23a25affc8c02eae49cdd255963ce1974c460009c3f583524"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/D_m2",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 0.0028030135998946795,
+      "weinberg_bubble_projection_residual": 0.0026250001344526918,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "D_+0": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          8.816334349862579e-05,
+          0.009360070332630671,
+          0.054276887703033086
+        ],
+        "PMNS_absolute": [
+          [
+            0.8261269947019186,
+            0.539722166024789,
+            0.16190791248819975
+          ],
+          [
+            0.4926918848789344,
+            0.5524447610162696,
+            0.6723536960559671
+          ],
+          [
+            0.2734390155029441,
+            0.6352202527684292,
+            0.7223062614110403
+          ]
+        ],
+        "takagi_residual": 2.605418146820785e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 8.760314385665599e-05,
+          "delta_m3l_sq_ev2": 0.0029459727659525274,
+          "sin2_theta12": 0.2991417703567847,
+          "sin2_theta13": 0.026214172126286548,
+          "sin2_theta23": 0.464228868053259
+        },
+        "oscillation_chi2": 654.4269063128997,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/D_p0/uv_rgbeta.json",
+          "sha256": "7163ea602a86406d78e84e46015c83af12026f7067cf0b4d4bf09dcbf7fcddec"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/D_p0/eft1_rgbeta.json",
+          "sha256": "9fc143327d352bbad1047b3a83684dc4d751c8e969064eb7185d8a15286a99f3"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/continue_general16_v1/D_p0",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 0.0030908143450657545,
+      "weinberg_bubble_projection_residual": 0.0031979715464181707,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "D_+2": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.0009057187974150569,
+          0.008843666583658974,
+          0.05288653784353537
+        ],
+        "PMNS_absolute": [
+          [
+            0.8168399238923671,
+            0.5581969417080437,
+            0.14556343291946292
+          ],
+          [
+            0.3394444878593258,
+            0.6691247479670782,
+            0.6610972026259935
+          ],
+          [
+            0.46642253204303086,
+            0.4905998837400809,
+            0.7360446832066564
+          ]
+        ],
+        "takagi_residual": 1.7525011009276025e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 7.73901121029354e-05,
+          "delta_m3l_sq_ev2": 0.002796165558535708,
+          "sin2_theta12": 0.3183288033878825,
+          "sin2_theta13": 0.02118871300329898,
+          "sin2_theta23": 0.44651049403089577
+        },
+        "oscillation_chi2": 207.32152299816622,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/D_p2/uv_rgbeta.json",
+          "sha256": "0eec8bd8b14d3cd18600541ad644277323c3f8c8f257adb434fd5347491b31eb"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/D_p2/eft1_rgbeta.json",
+          "sha256": "c55653c7b878426643bc376bc24509d07e314733ab0f834ed67703880964afd4"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/D_p2",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 1.3442628053372756e-16,
+      "weinberg_bubble_projection_residual": 4.469243288404068e-16,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "E_-4": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.002752987987324865,
+          0.010003198805291203,
+          0.05551924672878957
+        ],
+        "PMNS_absolute": [
+          [
+            0.8201527112289025,
+            0.5520966789319947,
+            0.1501292355810239
+          ],
+          [
+            0.32146326523440444,
+            0.6617256216937927,
+            0.6773334265328994
+          ],
+          [
+            0.47329789706770903,
+            0.5072558118998991,
+            0.7201948638563447
+          ]
+        ],
+        "takagi_residual": 2.6634537976495477e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 9.248504347982435e-05,
+          "delta_m3l_sq_ev2": 0.0030748078144738566,
+          "sin2_theta12": 0.31183922078045057,
+          "sin2_theta13": 0.02253878737614257,
+          "sin2_theta23": 0.46935936155181707
+        },
+        "oscillation_chi2": 1067.95029701798,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/E_m4/uv_rgbeta.json",
+          "sha256": "606493e93cfe671336727b5dae7a8bf67c96db4215aceacc562b6195ce6dd9e6"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/E_m4/eft1_rgbeta.json",
+          "sha256": "fb26ad43e4244e172a242c0cb072400273210f91bc123ab1dbdb32f8feb3d3ba"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/E_m4",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 1.7981808401995984e-16,
+      "weinberg_bubble_projection_residual": 2.1144781730493567e-16,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "E_-2": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.003371215609199774,
+          0.010494205152927684,
+          0.05489976845517785
+        ],
+        "PMNS_absolute": [
+          [
+            0.8286267242511345,
+            0.5414660282795034,
+            0.1420995850664413
+          ],
+          [
+            0.4771065546532235,
+            0.5503086221496829,
+            0.6852224134502956
+          ],
+          [
+            0.29282603600732854,
+            0.6355902458399889,
+            0.7143374216918063
+          ]
+        ],
+        "takagi_residual": 7.83891747496215e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 9.876324710802175e-05,
+          "delta_m3l_sq_ev2": 0.0030026194817484282,
+          "sin2_theta12": 0.29922754986485334,
+          "sin2_theta13": 0.020192292076054788,
+          "sin2_theta23": 0.4792060238937146
+        },
+        "oscillation_chi2": 1175.260174390917,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/E_m2/uv_rgbeta.json",
+          "sha256": "b4c0f983579a6c5b5c1a7736ba332cdcb47c4c870a6cd289511d450f6d9c0dd7"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/E_m2/eft1_rgbeta.json",
+          "sha256": "6611922ca0ec4a3848562c4ea4af2ad874200b6023c3d73c4a360405bbee8eb1"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/E_m2",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 0.003488405041803166,
+      "weinberg_bubble_projection_residual": 0.00305608756058435,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "E_+0": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.0013837449141108952,
+          0.0096979980965936,
+          0.05513552879645071
+        ],
+        "PMNS_absolute": [
+          [
+            0.8211230189360679,
+            0.5487567227315665,
+            0.15691732546226392
+          ],
+          [
+            0.488743096387718,
+            0.534054935630171,
+            0.6898662997004558
+          ],
+          [
+            0.29476630320758174,
+            0.6431573563180043,
+            0.706725860222598
+          ]
+        ],
+        "takagi_residual": 2.1797273627623428e-16,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 9.213641709420532e-05,
+          "delta_m3l_sq_ev2": 0.0030380117856769174,
+          "sin2_theta12": 0.3087359608264421,
+          "sin2_theta13": 0.02462304703023006,
+          "sin2_theta23": 0.48792983062944
+        },
+        "oscillation_chi2": 975.1395384741243,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/E_p0/uv_rgbeta.json",
+          "sha256": "589c5728636b0b4be184996f920c7ed9a2b0f02e08e63654d8287af069dc00c1"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/E_p0/eft1_rgbeta.json",
+          "sha256": "5c254ceb40772b899449febd4d312b737d8fb9aa3cbe62c2bb23bc3b6c502bed"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/E_p0",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 0.003491785168723378,
+      "weinberg_bubble_projection_residual": 0.003117980782351445,
+      "B_minus3_alternative_hard_policy": null
+    },
+    "E_+2": {
+      "status": "ConditionalDynamicFToBothScalarsToSMEFTCompleted",
+      "scales_gev": {
+        "UV": 10000000.0,
+        "F": 100000.0,
+        "S": 1000.0,
+        "low": 100.0
+      },
+      "neutrinos": {
+        "ordering": "NO",
+        "masses_ev_m1_m2_m3": [
+          0.0020673532560864807,
+          0.009772016368649977,
+          0.05524641218743464
+        ],
+        "PMNS_absolute": [
+          [
+            0.8243003601122258,
+            0.5468466703946085,
+            0.1465866139768057
+          ],
+          [
+            0.4857623435500785,
+            0.55014665862308,
+            0.6792448745442221
+          ],
+          [
+            0.2907986621489007,
+            0.6311080518296297,
+            0.7191236089909849
+          ]
+        ],
+        "takagi_residual": 8.577023954345232e-17,
+        "oscillation_observables": {
+          "delta_m21_sq_ev2": 9.121835442371171e-05,
+          "delta_m3l_sq_ev2": 0.003047892110098475,
+          "sin2_theta12": 0.30560807582952987,
+          "sin2_theta13": 0.021487635397185047,
+          "sin2_theta23": 0.4715051299140924
+        },
+        "oscillation_chi2": 956.1264821761464,
+        "target_ordering": "NO"
+      },
+      "beta_input": {
+        "uv": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/E_p2/uv_rgbeta.json",
+          "sha256": "4a42d950b7f25e9470ddfd9d6fd6fb6e169b03e09d16912559bd8659c8174836"
+        },
+        "eft1": {
+          "project_path": "output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1/E_p2/eft1_rgbeta.json",
+          "sha256": "f73ee11355ca4cda8d6bc31ed8a4a366e5e3407e376d11bb7d683bbcdf096813"
+        }
+      },
+      "fit_input_directory": "output/studies/general_scalar_extended/thesis_general_all16/thesis16_general_c5_full_v1/E_p2",
+      "hard_matching_policy": "unavailable_soft_only",
+      "weinberg_beta_projection_residual": 2.393147798873353e-16,
+      "weinberg_bubble_projection_residual": 1.7075665736560204e-16,
+      "B_minus3_alternative_hard_policy": null
+    }
+  }
+}

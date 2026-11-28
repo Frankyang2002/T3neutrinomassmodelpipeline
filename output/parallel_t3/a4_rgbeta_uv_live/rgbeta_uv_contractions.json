@@ -1,0 +1,77 @@
+{
+	"format":"a-minus4-rgbeta-uv-topology-contractions-v1",
+	"status":"NATIVE_UV_GROUP_CONTRACTIONS_EXACT",
+	"model":"A_-4",
+	"stage":"UV",
+	"dimensions_alpha":[
+		1,
+		3,
+		2,
+		-4
+	],
+	"source_model_path":"RGE\/running\/rgbeta\/T3RGBetaModel.wl",
+	"source_model_sha256":"147b25f172ebcc3644e3ae1be8a7686fe66e1b7c1673ca17dd10e444ce0fff0d",
+	"rgbeta_package_file":"\"C:\\\\Users\\\\popok\\\\AppData\\\\Roaming\\\\Wolfram\\\\Applications\\\\RGBeta\\\\Kernel\\\\init.m\"",
+	"native_to_reference_axes_certified":false,
+	"signed_physical_action_certified":false,
+	"native_uv_operator_registry":[
+		{
+			"coupling":"y1",
+			"fields_inputform":"{Bar[S1], l, F}",
+			"coupling_inputform":"Sqrt[2]*Matrix[Bar[y1]][acI, acJ]",
+			"coupling_bar_inputform":"Sqrt[2]*Matrix[y1][acI, acJ]",
+			"invariant_inputform":"eps[SU2L[fund], acP, acF]"
+		},
+		{
+			"coupling":"MF",
+			"fields_inputform":"{F, Fc}",
+			"coupling_inputform":"2*Matrix[Bar[MF]][acI, acJ]",
+			"coupling_bar_inputform":"2*Matrix[MF][acI, acJ]",
+			"invariant_inputform":"eps[SU2L[fund], acF, acFc]"
+		},
+		{
+			"coupling":"y2",
+			"fields_inputform":"{S2, l, Fc}",
+			"coupling_inputform":"Sqrt[2]*Matrix[Bar[y2]][acI, acJ]",
+			"coupling_bar_inputform":"Sqrt[2]*Matrix[y2][acI, acJ]",
+			"invariant_inputform":"delS2[SU2L, acT, acQ, acFc]"
+		},
+		{
+			"coupling":"lambdaT3",
+			"fields_inputform":"{H, H, S1, Bar[S2]}",
+			"coupling_inputform":"6*lambdaT3",
+			"coupling_bar_inputform":"6*Bar[lambdaT3]",
+			"invariant_inputform":"delS2[SU2L, acT, acH, acK]"
+		}
+	],
+	"topology_group_contractions":[
+		{
+			"id":"fermion_epsilon_pair",
+			"status":"EVALUATED_MATCH",
+			"source_expression_inputform":"HoldComplete[eps[SU2L[fund], acP, acF]*eps[SU2L[fund], acF, acFc]]",
+			"native_evaluated_inputform":"-del[SU2L[fund], acFc, acP]",
+			"target_inputform":"-del[SU2L[fund], acFc, acP]",
+			"native_difference_inputform":"0",
+			"native_exact_target_match":true
+		},
+		{
+			"id":"triplet_symmetric_projector",
+			"status":"EVALUATED_MATCH",
+			"source_expression_inputform":"HoldComplete[delS2[SU2L, acT, acQ, acFc]*delS2[SU2L, acT, acH, acK]]",
+			"native_evaluated_inputform":"(del[SU2L[fund], acFc, acK]*del[SU2L[fund], acH, acQ])\/2 + (del[SU2L[fund], acFc, acH]*del[SU2L[fund], acK, acQ])\/2",
+			"target_inputform":"(del[SU2L[fund], acFc, acK]*del[SU2L[fund], acH, acQ] + del[SU2L[fund], acFc, acH]*del[SU2L[fund], acK, acQ])\/2",
+			"native_difference_inputform":"0",
+			"native_exact_target_match":true
+		},
+		{
+			"id":"combined_topology",
+			"status":"EVALUATED_MATCH",
+			"source_expression_inputform":"HoldComplete[eps[SU2L[fund], acP, acF]*eps[SU2L[fund], acF, acFc]*delS2[SU2L, acT, acQ, acFc]*delS2[SU2L, acT, acH, acK]]",
+			"native_evaluated_inputform":"-(del[SU2L[fund], acFc, acP]*((del[SU2L[fund], acFc, acK]*del[SU2L[fund], acH, acQ])\/2 + (del[SU2L[fund], acFc, acH]*del[SU2L[fund], acK, acQ])\/2))",
+			"target_inputform":"(-(del[SU2L[fund], acH, acQ]*del[SU2L[fund], acK, acP]) - del[SU2L[fund], acH, acP]*del[SU2L[fund], acK, acQ])\/2",
+			"native_difference_inputform":"0",
+			"native_exact_target_match":true
+		}
+	],
+	"native_exact_target_matches":3
+}

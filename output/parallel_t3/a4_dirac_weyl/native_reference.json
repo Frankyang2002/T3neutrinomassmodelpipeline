@@ -1,0 +1,90 @@
+{
+	"format":"t3-a4-native-lorentz-tree-v1",
+	"model":"A_-4",
+	"matchete_version":"0.6.1",
+	"wolfram_version":"15.0.1 for Linux x86 (64-bit) (July 2, 2026)",
+	"only_integrated_multiplet":"F",
+	"active_heavy_sector_scalars":[
+		"S1",
+		"S2"
+	],
+	"tree_eft_dimension":5,
+	"uv_validated":true,
+	"channels":{
+		"y1":{
+			"PL":{
+				"terms_inputform":[
+					"Bar[Coupling[y1, {Index[d$$1, Flavor], Index[d$$1, NFlavor]}, 0]]*Bar[Field[NewScalar1, Scalar, {}, {}]]*CG[Bar[T3Y1CG], {Bar[Index[d$$1, SU2L[fund]]], Bar[Index[d$$1, T3BSMd2]]}]*NCM[Transp[Field[l, Fermion, {Index[d$$1, SU2L[fund]], Index[d$$1, Flavor]}, {}]], DiracProduct[GammaCC, Proj[-1]], Field[NewFermion, Fermion, {Index[d$$1, T3BSMd2], Index[d$$1, NFlavor]}, {}]]"
+				],
+				"prefactors":[
+					1
+				]
+			},
+			"PR":{
+				"terms_inputform":[
+					"CG[T3Y1CG, {Index[d$$1, SU2L[fund]], Index[d$$1, T3BSMd2]}]*Coupling[y1, {Index[d$$1, Flavor], Index[d$$1, NFlavor]}, 0]*Field[NewScalar1, Scalar, {}, {}]*NCM[Bar[Field[l, Fermion, {Index[d$$1, SU2L[fund]], Index[d$$1, Flavor]}, {}]], DiracProduct[GammaCC, Proj[1]], Transp[Bar[Field[NewFermion, Fermion, {Index[d$$1, T3BSMd2], Index[d$$1, NFlavor]}, {}]]]]"
+				],
+				"prefactors":[
+					1
+				]
+			}
+		},
+		"y2":{
+			"PL":{
+				"terms_inputform":[
+					"Bar[Coupling[y2, {Index[d$$1, Flavor], Index[d$$1, NFlavor]}, 0]]*CG[Bar[T3Y2CG], {Bar[Index[d$$1, SU2L[fund]]], Index[d$$1, T3BSMd2], Index[d$$1, T3BSMd3]}]*Field[NewScalar2, Scalar, {Index[d$$1, T3BSMd3]}, {}]*NCM[Bar[Field[NewFermion, Fermion, {Index[d$$1, T3BSMd2], Index[d$$1, NFlavor]}, {}]], DiracProduct[Proj[-1]], Field[l, Fermion, {Index[d$$1, SU2L[fund]], Index[d$$1, Flavor]}, {}]]"
+				],
+				"prefactors":[
+					1
+				]
+			},
+			"PR":{
+				"terms_inputform":[
+					"Bar[Field[NewScalar2, Scalar, {Index[d$$1, T3BSMd3]}, {}]]*CG[T3Y2CG, {Index[d$$1, SU2L[fund]], Bar[Index[d$$1, T3BSMd2]], Index[d$$1, T3BSMd3]}]*Coupling[y2, {Index[d$$1, Flavor], Index[d$$1, NFlavor]}, 0]*NCM[Bar[Field[l, Fermion, {Index[d$$1, SU2L[fund]], Index[d$$1, Flavor]}, {}]], DiracProduct[Proj[1]], Field[NewFermion, Fermion, {Index[d$$1, T3BSMd2], Index[d$$1, NFlavor]}, {}]]"
+				],
+				"prefactors":[
+					1
+				]
+			}
+		},
+		"LLSS":{
+			"PL":{
+				"terms_inputform":[
+					"(Bar[Coupling[y1, {Index[d$$1, Flavor], Index[d$$1, NFlavor]}, 0]]*Bar[Coupling[y2, {Index[d$$2, Flavor], Index[d$$1, NFlavor]}, 0]]*Bar[Field[NewScalar1, Scalar, {}, {}]]*CG[T3MixCG, {Bar[Index[d$$1, SU2L[fund]]], Bar[Index[d$$2, SU2L[fund]]], Index[d$$1, T3BSMd3]}]*Field[NewScalar2, Scalar, {Index[d$$1, T3BSMd3]}, {}]*NCM[Transp[Field[l, Fermion, {Index[d$$2, SU2L[fund]], Index[d$$2, Flavor]}, {}]], DiracProduct[GammaCC, Proj[-1]], Field[l, Fermion, {Index[d$$1, SU2L[fund]], Index[d$$1, Flavor]}, {}]])\/Coupling[MF, {}, 0]"
+				],
+				"prefactors":[
+					1
+				]
+			},
+			"PR":{
+				"terms_inputform":[
+					"(Bar[Field[NewScalar2, Scalar, {Index[d$$1, T3BSMd3]}, {}]]*CG[Bar[T3MixCG], {Index[d$$1, SU2L[fund]], Index[d$$2, SU2L[fund]], Index[d$$1, T3BSMd3]}]*Coupling[y1, {Index[d$$1, Flavor], Index[d$$1, NFlavor]}, 0]*Coupling[y2, {Index[d$$2, Flavor], Index[d$$1, NFlavor]}, 0]*Field[NewScalar1, Scalar, {}, {}]*NCM[Bar[Field[l, Fermion, {Index[d$$1, SU2L[fund]], Index[d$$1, Flavor]}, {}]], DiracProduct[GammaCC, Proj[1]], Transp[Bar[Field[l, Fermion, {Index[d$$2, SU2L[fund]], Index[d$$2, Flavor]}, {}]]]])\/Coupling[MF, {}, 0]"
+				],
+				"prefactors":[
+					1
+				]
+			}
+		}
+	},
+	"mass":{
+		"terms_inputform":[
+			"-(Coupling[MF, {}, 0]*NCM[Bar[Field[NewFermion, Fermion, {Index[d$$1, T3BSMd2], Index[d$$1, NFlavor]}, {}]], Field[NewFermion, Fermion, {Index[d$$1, T3BSMd2], Index[d$$1, NFlavor]}, {}]])"
+		],
+		"prefactors":[
+			-1
+		]
+	},
+	"native_cc_square_inputform":"-1",
+	"native_cc_transpose_inputform":"-GammaCC",
+	"source_hashes":{
+		"Lagrangian\/model\/T3ModelCatalog.wl":"37db11d670107f51a7f24cd086907acbe197b1617d72c863b954dda6fdd36220",
+		"Lagrangian\/model\/LagrangianBuilder.wl":"dbe102874c84c0ae8013eeceb78571e0ae3d44f35e95cf9c8d1e0ba952f32e8b",
+		"Lagrangian\/model\/T3Fields.wl":"2f27f080ab02d1225aab7e5928aba19f238ec6d5dcdd41b72ee2d2c7298e24ab",
+		"Lagrangian\/model\/SU2Invariants.wl":"c71bf61587ef84063c0888bd7df2bfb3c4eb471184851a016bbf0b8b54b9fb4d",
+		"Lagrangian\/interactions\/ScalarPotential.wl":"320dda9d07f1e581b838bfe01f241a2ba8a6881c76ca29b7aeb9c7099c4264dd",
+		"Lagrangian\/interactions\/T3Topology.wl":"e6e24c4a673bddff980885f8354b388ceaa19e53c8b2faa79ba3289a87de1511",
+		"Lagrangian\/interactions\/GeneralScalarOperators.wl":"45d0bdf6fc1565b5601abd74b0f68649ffa78a8eeda6328e0c2f94cbcdb8b470",
+		"Lagrangian\/interactions\/GeneralScalarVerifiedQuartics.wl":"ca9f0a88cb29a22abcca4b7079b69923a6a6a2ab4a5d9429d9c2ccbfb78e3d3a"
+	},
+	"script_sha256":"cbcc2d414a37c04cb9a06a6ac79f1755ac1bc5921c7f46bc29335f42cedbf798"
+}

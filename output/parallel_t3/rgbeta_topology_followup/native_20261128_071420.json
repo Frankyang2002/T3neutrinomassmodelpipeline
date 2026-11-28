@@ -1,0 +1,2273 @@
+{
+	"format":"t3-rgbeta-topology-audit-v1",
+	"rgbeta_version":"v1.2.0",
+	"wolfram_version":"15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)",
+	"audit_script_sha256":"9009f87e9c604a08a71609fb076596df26268ce9a3b6c3b74f327e0f407d623e",
+	"model_source":"RGE\/running\/rgbeta\/T3RGBetaModel.wl",
+	"model_sha256":"147b25f172ebcc3644e3ae1be8a7686fe66e1b7c1673ca17dd10e444ce0fff0d",
+	"catalogue_source":"RGE\/general\/generated\/general_rgbeta_quartic_registry.json",
+	"catalogue_sha256":"86a096410384641efa8f751b2aa98e8fee4bb6d3cccb4cfd116c559b71182eea",
+	"physical_action_certified":false,
+	"nongauge_beta_functions_tested":false,
+	"threshold_matching_performed":false,
+	"counts":{
+		"stages_built":32,
+		"gauge_exact":96,
+		"uv_topology_native_symbolic_exact":12,
+		"uv_topology_external_component_exact":16
+	},
+	"models":{
+		"A_+0":{
+			"dimensions_alpha":[
+				1,
+				3,
+				2,
+				0
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(59*gY^4)\/3",
+						"targets":[
+							"(59*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"59\/6"
+					},
+					"g2":{
+						"native_value":"-g2^4",
+						"targets":[
+							"-g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-1\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"-1\/2*(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - (del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2",
+					"targets":[
+						"(-(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2"
+					],
+					"differences":[
+						"0"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"eps[SU2L[fund], taP, taF]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"eps[SU2L[fund], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"delS2[SU2L, taT, taQ, taFc]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"delS2[SU2L, taT, taH, taK]",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(47*gY^4)\/3",
+						"targets":[
+							"(47*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"47\/6"
+					},
+					"g2":{
+						"native_value":"-5*g2^4",
+						"targets":[
+							"-5*g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-5\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"A_-2":{
+			"dimensions_alpha":[
+				1,
+				3,
+				2,
+				-2
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(55*gY^4)\/3",
+						"targets":[
+							"(55*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"55\/6"
+					},
+					"g2":{
+						"native_value":"-g2^4",
+						"targets":[
+							"-g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-1\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"-1\/2*(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - (del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2",
+					"targets":[
+						"(-(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2"
+					],
+					"differences":[
+						"0"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"eps[SU2L[fund], taP, taF]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"eps[SU2L[fund], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"delS2[SU2L, taT, taQ, taFc]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"delS2[SU2L, taT, taH, taK]",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(43*gY^4)\/3",
+						"targets":[
+							"(43*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"43\/6"
+					},
+					"g2":{
+						"native_value":"-5*g2^4",
+						"targets":[
+							"-5*g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-5\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"A_-4":{
+			"dimensions_alpha":[
+				1,
+				3,
+				2,
+				-4
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(163*gY^4)\/3",
+						"targets":[
+							"(163*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"163\/6"
+					},
+					"g2":{
+						"native_value":"-g2^4",
+						"targets":[
+							"-g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-1\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"-1\/2*(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - (del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2",
+					"targets":[
+						"(-(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2"
+					],
+					"differences":[
+						"0"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"eps[SU2L[fund], taP, taF]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"eps[SU2L[fund], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"delS2[SU2L, taT, taQ, taFc]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"delS2[SU2L, taT, taH, taK]",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(55*gY^4)\/3",
+						"targets":[
+							"(55*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"55\/6"
+					},
+					"g2":{
+						"native_value":"-5*g2^4",
+						"targets":[
+							"-5*g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-5\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"B_-1":{
+			"dimensions_alpha":[
+				2,
+				2,
+				1,
+				-1
+			],
+			"mass_type":"Majorana",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(43*gY^4)\/3",
+						"targets":[
+							"(43*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"43\/6"
+					},
+					"g2":{
+						"native_value":"(-17*g2^4)\/3",
+						"targets":[
+							"(-17*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-17\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP])\/2 + (eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2",
+					"targets":[
+						"(eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2",
+						"(-(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2 + del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ]"
+					],
+					"differences":[
+						"0",
+						"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ] - 2*del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ] + eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"eps[SU2L[fund], taS, taP]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, F}",
+							"kernel":"1",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, F}",
+							"kernel":"eps[SU2L[fund], taT, taQ]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"(del[SU2L[fund], taH, taT]*del[SU2L[fund], taK, taS])\/2 + (del[SU2L[fund], taH, taS]*del[SU2L[fund], taK, taT])\/2",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(43*gY^4)\/3",
+						"targets":[
+							"(43*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"43\/6"
+					},
+					"g2":{
+						"native_value":"(-17*g2^4)\/3",
+						"targets":[
+							"(-17*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-17\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"B_+1":{
+			"dimensions_alpha":[
+				2,
+				2,
+				1,
+				1
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"25*gY^4",
+						"targets":[
+							"25*gY^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"25\/2"
+					},
+					"g2":{
+						"native_value":"(-17*g2^4)\/3",
+						"targets":[
+							"(-17*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-17\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP])\/2 + (eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2",
+					"targets":[
+						"(eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2",
+						"(-(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2 + del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ]"
+					],
+					"differences":[
+						"0",
+						"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ] - 2*del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ] + eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"eps[SU2L[fund], taS, taP]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"1",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"eps[SU2L[fund], taT, taQ]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"(del[SU2L[fund], taH, taT]*del[SU2L[fund], taK, taS])\/2 + (del[SU2L[fund], taH, taS]*del[SU2L[fund], taK, taT])\/2",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"17*gY^4",
+						"targets":[
+							"17*gY^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"17\/2"
+					},
+					"g2":{
+						"native_value":"(-17*g2^4)\/3",
+						"targets":[
+							"(-17*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-17\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"B_-3":{
+			"dimensions_alpha":[
+				2,
+				2,
+				1,
+				-3
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"25*gY^4",
+						"targets":[
+							"25*gY^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"25\/2"
+					},
+					"g2":{
+						"native_value":"(-17*g2^4)\/3",
+						"targets":[
+							"(-17*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-17\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP])\/2 + (eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2",
+					"targets":[
+						"(eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2",
+						"(-(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2 + del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ]"
+					],
+					"differences":[
+						"0",
+						"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ] - 2*del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ] + eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"eps[SU2L[fund], taS, taP]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"1",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"eps[SU2L[fund], taT, taQ]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"(del[SU2L[fund], taH, taT]*del[SU2L[fund], taK, taS])\/2 + (del[SU2L[fund], taH, taS]*del[SU2L[fund], taK, taT])\/2",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"17*gY^4",
+						"targets":[
+							"17*gY^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"17\/2"
+					},
+					"g2":{
+						"native_value":"(-17*g2^4)\/3",
+						"targets":[
+							"(-17*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-17\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"C_-1":{
+			"dimensions_alpha":[
+				2,
+				2,
+				3,
+				-1
+			],
+			"mass_type":"Majorana",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(43*gY^4)\/3",
+						"targets":[
+							"(43*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"43\/6"
+					},
+					"g2":{
+						"native_value":"(7*g2^4)\/3",
+						"targets":[
+							"(7*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"7\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP])\/4 + (del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/4 + (del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ])\/2",
+					"targets":[
+						"((del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2 + del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ])\/2"
+					],
+					"differences":[
+						"0"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"delS2[SU2L, taF, taS, taP]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, F}",
+							"kernel":"del[SU2L[S2], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, F}",
+							"kernel":"delS2[SU2L, taFc, taT, taQ]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"(del[SU2L[fund], taH, taT]*del[SU2L[fund], taK, taS])\/2 + (del[SU2L[fund], taH, taS]*del[SU2L[fund], taK, taT])\/2",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(43*gY^4)\/3",
+						"targets":[
+							"(43*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"43\/6"
+					},
+					"g2":{
+						"native_value":"(-17*g2^4)\/3",
+						"targets":[
+							"(-17*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-17\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"C_+1":{
+			"dimensions_alpha":[
+				2,
+				2,
+				3,
+				1
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"41*gY^4",
+						"targets":[
+							"41*gY^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"41\/2"
+					},
+					"g2":{
+						"native_value":"(31*g2^4)\/3",
+						"targets":[
+							"(31*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"31\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP])\/4 + (del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/4 + (del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ])\/2",
+					"targets":[
+						"((del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2 + del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ])\/2"
+					],
+					"differences":[
+						"0"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"delS2[SU2L, taF, taS, taP]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"del[SU2L[S2], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"delS2[SU2L, taFc, taT, taQ]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"(del[SU2L[fund], taH, taT]*del[SU2L[fund], taK, taS])\/2 + (del[SU2L[fund], taH, taS]*del[SU2L[fund], taK, taT])\/2",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"17*gY^4",
+						"targets":[
+							"17*gY^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"17\/2"
+					},
+					"g2":{
+						"native_value":"(-17*g2^4)\/3",
+						"targets":[
+							"(-17*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-17\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"C_-3":{
+			"dimensions_alpha":[
+				2,
+				2,
+				3,
+				-3
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"41*gY^4",
+						"targets":[
+							"41*gY^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"41\/2"
+					},
+					"g2":{
+						"native_value":"(31*g2^4)\/3",
+						"targets":[
+							"(31*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"31\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP])\/4 + (del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/4 + (del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ])\/2",
+					"targets":[
+						"((del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2 + del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ])\/2"
+					],
+					"differences":[
+						"0"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"delS2[SU2L, taF, taS, taP]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"del[SU2L[S2], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"delS2[SU2L, taFc, taT, taQ]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"(del[SU2L[fund], taH, taT]*del[SU2L[fund], taK, taS])\/2 + (del[SU2L[fund], taH, taS]*del[SU2L[fund], taK, taT])\/2",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"17*gY^4",
+						"targets":[
+							"17*gY^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"17\/2"
+					},
+					"g2":{
+						"native_value":"(-17*g2^4)\/3",
+						"targets":[
+							"(-17*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-17\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"D_+0":{
+			"dimensions_alpha":[
+				3,
+				1,
+				2,
+				0
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(55*gY^4)\/3",
+						"targets":[
+							"(55*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"55\/6"
+					},
+					"g2":{
+						"native_value":"-g2^4",
+						"targets":[
+							"-g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-1\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP])\/2 + (del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2",
+					"targets":[
+						"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2"
+					],
+					"differences":[
+						"0"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"delS2[SU2L, taS, taP, taF]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"eps[SU2L[fund], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"eps[SU2L[fund], taQ, taFc]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"delS2[SU2L, taS, taH, taK]",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(43*gY^4)\/3",
+						"targets":[
+							"(43*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"43\/6"
+					},
+					"g2":{
+						"native_value":"-5*g2^4",
+						"targets":[
+							"-5*g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-5\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"D_-2":{
+			"dimensions_alpha":[
+				3,
+				1,
+				2,
+				-2
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(59*gY^4)\/3",
+						"targets":[
+							"(59*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"59\/6"
+					},
+					"g2":{
+						"native_value":"-g2^4",
+						"targets":[
+							"-g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-1\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP])\/2 + (del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2",
+					"targets":[
+						"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2"
+					],
+					"differences":[
+						"0"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"delS2[SU2L, taS, taP, taF]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"eps[SU2L[fund], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"eps[SU2L[fund], taQ, taFc]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"delS2[SU2L, taS, taH, taK]",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(47*gY^4)\/3",
+						"targets":[
+							"(47*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"47\/6"
+					},
+					"g2":{
+						"native_value":"-5*g2^4",
+						"targets":[
+							"-5*g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-5\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"D_+2":{
+			"dimensions_alpha":[
+				3,
+				1,
+				2,
+				2
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(163*gY^4)\/3",
+						"targets":[
+							"(163*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"163\/6"
+					},
+					"g2":{
+						"native_value":"-g2^4",
+						"targets":[
+							"-g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-1\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP])\/2 + (del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2",
+					"targets":[
+						"(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2"
+					],
+					"differences":[
+						"0"
+					],
+					"status":"EXACT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"delS2[SU2L, taS, taP, taF]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"eps[SU2L[fund], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"eps[SU2L[fund], taQ, taFc]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"delS2[SU2L, taS, taH, taK]",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(55*gY^4)\/3",
+						"targets":[
+							"(55*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"55\/6"
+					},
+					"g2":{
+						"native_value":"-5*g2^4",
+						"targets":[
+							"-5*g2^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-5\/2"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"E_+0":{
+			"dimensions_alpha":[
+				3,
+				3,
+				2,
+				0
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(59*gY^4)\/3",
+						"targets":[
+							"(59*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"59\/6"
+					},
+					"g2":{
+						"native_value":"g2^4\/3",
+						"targets":[
+							"g2^4\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"1\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(3*eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP])\/8 + (3*eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/8 - (eps[SU2L[fund], taK, taQ]*eps[SU2L[fund], taP, taH])\/8 - (eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taP, taK])\/8 - (eps[SU2L[fund], taH, taK]*eps[SU2L[fund], taP, taQ])\/8 - (eps[SU2L[fund], taK, taH]*eps[SU2L[fund], taP, taQ])\/8",
+					"targets":[
+						"(-(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2 + del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ]",
+						"(eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2"
+					],
+					"differences":[
+						"(4*del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + 4*del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ] - 8*del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ] + eps[SU2L[fund], taK, taQ]*(3*eps[SU2L[fund], taH, taP] - eps[SU2L[fund], taP, taH]) + eps[SU2L[fund], taH, taQ]*(3*eps[SU2L[fund], taK, taP] - eps[SU2L[fund], taP, taK]) - (eps[SU2L[fund], taH, taK] + eps[SU2L[fund], taK, taH])*eps[SU2L[fund], taP, taQ])\/8",
+						"(-(eps[SU2L[fund], taK, taQ]*(eps[SU2L[fund], taH, taP] + eps[SU2L[fund], taP, taH])) - eps[SU2L[fund], taH, taQ]*(eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taP, taK]) - (eps[SU2L[fund], taH, taK] + eps[SU2L[fund], taK, taH])*eps[SU2L[fund], taP, taQ])\/8"
+					],
+					"status":"UNRESOLVED_OR_DIFFERENT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"delS2[SU2L, taS, taP, taF]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"eps[SU2L[fund], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"delS2[SU2L, taT, taQ, taFc]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"((del[SU2L[fund], i$32399, taK]*del[SU2L[fund], j$32399, taH])\/2 + (del[SU2L[fund], i$32399, taH]*del[SU2L[fund], j$32399, taK])\/2)*delS2[SU2L, taS, k$32399, l$32399]*delS2[SU2L, taT, m$32399, n$32399]*eps[SU2L[fund], i$32399, k$32399]*eps[SU2L[fund], j$32399, m$32399]*eps[SU2L[fund], l$32399, n$32399]",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(47*gY^4)\/3",
+						"targets":[
+							"(47*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"47\/6"
+					},
+					"g2":{
+						"native_value":"(-11*g2^4)\/3",
+						"targets":[
+							"(-11*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-11\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"E_-2":{
+			"dimensions_alpha":[
+				3,
+				3,
+				2,
+				-2
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(59*gY^4)\/3",
+						"targets":[
+							"(59*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"59\/6"
+					},
+					"g2":{
+						"native_value":"g2^4\/3",
+						"targets":[
+							"g2^4\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"1\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(3*eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP])\/8 + (3*eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/8 - (eps[SU2L[fund], taK, taQ]*eps[SU2L[fund], taP, taH])\/8 - (eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taP, taK])\/8 - (eps[SU2L[fund], taH, taK]*eps[SU2L[fund], taP, taQ])\/8 - (eps[SU2L[fund], taK, taH]*eps[SU2L[fund], taP, taQ])\/8",
+					"targets":[
+						"(-(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2 + del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ]",
+						"(eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2"
+					],
+					"differences":[
+						"(4*del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + 4*del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ] - 8*del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ] + eps[SU2L[fund], taK, taQ]*(3*eps[SU2L[fund], taH, taP] - eps[SU2L[fund], taP, taH]) + eps[SU2L[fund], taH, taQ]*(3*eps[SU2L[fund], taK, taP] - eps[SU2L[fund], taP, taK]) - (eps[SU2L[fund], taH, taK] + eps[SU2L[fund], taK, taH])*eps[SU2L[fund], taP, taQ])\/8",
+						"(-(eps[SU2L[fund], taK, taQ]*(eps[SU2L[fund], taH, taP] + eps[SU2L[fund], taP, taH])) - eps[SU2L[fund], taH, taQ]*(eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taP, taK]) - (eps[SU2L[fund], taH, taK] + eps[SU2L[fund], taK, taH])*eps[SU2L[fund], taP, taQ])\/8"
+					],
+					"status":"UNRESOLVED_OR_DIFFERENT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"delS2[SU2L, taS, taP, taF]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"eps[SU2L[fund], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"delS2[SU2L, taT, taQ, taFc]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"((del[SU2L[fund], i$34421, taK]*del[SU2L[fund], j$34421, taH])\/2 + (del[SU2L[fund], i$34421, taH]*del[SU2L[fund], j$34421, taK])\/2)*delS2[SU2L, taS, k$34421, l$34421]*delS2[SU2L, taT, m$34421, n$34421]*eps[SU2L[fund], i$34421, k$34421]*eps[SU2L[fund], j$34421, m$34421]*eps[SU2L[fund], l$34421, n$34421]",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(47*gY^4)\/3",
+						"targets":[
+							"(47*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"47\/6"
+					},
+					"g2":{
+						"native_value":"(-11*g2^4)\/3",
+						"targets":[
+							"(-11*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-11\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"E_+2":{
+			"dimensions_alpha":[
+				3,
+				3,
+				2,
+				2
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(179*gY^4)\/3",
+						"targets":[
+							"(179*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"179\/6"
+					},
+					"g2":{
+						"native_value":"g2^4\/3",
+						"targets":[
+							"g2^4\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"1\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(3*eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP])\/8 + (3*eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/8 - (eps[SU2L[fund], taK, taQ]*eps[SU2L[fund], taP, taH])\/8 - (eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taP, taK])\/8 - (eps[SU2L[fund], taH, taK]*eps[SU2L[fund], taP, taQ])\/8 - (eps[SU2L[fund], taK, taH]*eps[SU2L[fund], taP, taQ])\/8",
+					"targets":[
+						"(-(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2 + del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ]",
+						"(eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2"
+					],
+					"differences":[
+						"(4*del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + 4*del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ] - 8*del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ] + eps[SU2L[fund], taK, taQ]*(3*eps[SU2L[fund], taH, taP] - eps[SU2L[fund], taP, taH]) + eps[SU2L[fund], taH, taQ]*(3*eps[SU2L[fund], taK, taP] - eps[SU2L[fund], taP, taK]) - (eps[SU2L[fund], taH, taK] + eps[SU2L[fund], taK, taH])*eps[SU2L[fund], taP, taQ])\/8",
+						"(-(eps[SU2L[fund], taK, taQ]*(eps[SU2L[fund], taH, taP] + eps[SU2L[fund], taP, taH])) - eps[SU2L[fund], taH, taQ]*(eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taP, taK]) - (eps[SU2L[fund], taH, taK] + eps[SU2L[fund], taK, taH])*eps[SU2L[fund], taP, taQ])\/8"
+					],
+					"status":"UNRESOLVED_OR_DIFFERENT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"delS2[SU2L, taS, taP, taF]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"eps[SU2L[fund], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"delS2[SU2L, taT, taQ, taFc]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"((del[SU2L[fund], i$36443, taK]*del[SU2L[fund], j$36443, taH])\/2 + (del[SU2L[fund], i$36443, taH]*del[SU2L[fund], j$36443, taK])\/2)*delS2[SU2L, taS, k$36443, l$36443]*delS2[SU2L, taT, m$36443, n$36443]*eps[SU2L[fund], i$36443, k$36443]*eps[SU2L[fund], j$36443, m$36443]*eps[SU2L[fund], l$36443, n$36443]",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(71*gY^4)\/3",
+						"targets":[
+							"(71*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"71\/6"
+					},
+					"g2":{
+						"native_value":"(-11*g2^4)\/3",
+						"targets":[
+							"(-11*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-11\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		},
+		"E_-4":{
+			"dimensions_alpha":[
+				3,
+				3,
+				2,
+				-4
+			],
+			"mass_type":"Dirac",
+			"UV":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[
+					"F",
+					"Fc"
+				],
+				"heavy_flavours_per_weyl_field":3,
+				"gauge":{
+					"gY":{
+						"native_value":"(179*gY^4)\/3",
+						"targets":[
+							"(179*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"179\/6"
+					},
+					"g2":{
+						"native_value":"g2^4\/3",
+						"targets":[
+							"g2^4\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"1\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				},
+				"uv_topology":{
+					"native_value":"(3*eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP])\/8 + (3*eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/8 - (eps[SU2L[fund], taK, taQ]*eps[SU2L[fund], taP, taH])\/8 - (eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taP, taK])\/8 - (eps[SU2L[fund], taH, taK]*eps[SU2L[fund], taP, taQ])\/8 - (eps[SU2L[fund], taK, taH]*eps[SU2L[fund], taP, taQ])\/8",
+					"targets":[
+						"(-(del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP]) - del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ])\/2 + del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ]",
+						"(eps[SU2L[fund], taH, taQ]*eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taH, taP]*eps[SU2L[fund], taK, taQ])\/2"
+					],
+					"differences":[
+						"(4*del[SU2L[fund], taH, taQ]*del[SU2L[fund], taK, taP] + 4*del[SU2L[fund], taH, taP]*del[SU2L[fund], taK, taQ] - 8*del[SU2L[fund], taH, taK]*del[SU2L[fund], taP, taQ] + eps[SU2L[fund], taK, taQ]*(3*eps[SU2L[fund], taH, taP] - eps[SU2L[fund], taP, taH]) + eps[SU2L[fund], taH, taQ]*(3*eps[SU2L[fund], taK, taP] - eps[SU2L[fund], taP, taK]) - (eps[SU2L[fund], taH, taK] + eps[SU2L[fund], taK, taH])*eps[SU2L[fund], taP, taQ])\/8",
+						"(-(eps[SU2L[fund], taK, taQ]*(eps[SU2L[fund], taH, taP] + eps[SU2L[fund], taP, taH])) - eps[SU2L[fund], taH, taQ]*(eps[SU2L[fund], taK, taP] + eps[SU2L[fund], taP, taK]) - (eps[SU2L[fund], taH, taK] + eps[SU2L[fund], taK, taH])*eps[SU2L[fund], taP, taQ])\/8"
+					],
+					"status":"UNRESOLVED_OR_DIFFERENT",
+					"exact_external_component_match":true,
+					"external_component_axis_order":[
+						"H",
+						"H",
+						"L",
+						"L"
+					],
+					"max_external_component_residual":"0",
+					"vertices":[
+						{
+							"name":"y1",
+							"fields":"{Bar[S1], l, F}",
+							"kernel":"delS2[SU2L, taS, taP, taF]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y1]][taI, taJ]",
+							"coupling_bar":"Sqrt[2]*Matrix[y1][taI, taJ]"
+						},
+						{
+							"name":"MF",
+							"fields":"{F, Fc}",
+							"kernel":"eps[SU2L[fund], taF, taFc]",
+							"coupling":"2*Matrix[Bar[MF]][taJ, taKf]",
+							"coupling_bar":"2*Matrix[MF][taJ, taKf]"
+						},
+						{
+							"name":"y2",
+							"fields":"{S2, l, Fc}",
+							"kernel":"delS2[SU2L, taT, taQ, taFc]",
+							"coupling":"Sqrt[2]*Matrix[Bar[y2]][taL, taKf]",
+							"coupling_bar":"Sqrt[2]*Matrix[y2][taL, taKf]"
+						},
+						{
+							"name":"lambdaT3",
+							"fields":"{H, H, S1, Bar[S2]}",
+							"kernel":"((del[SU2L[fund], i$38465, taK]*del[SU2L[fund], j$38465, taH])\/2 + (del[SU2L[fund], i$38465, taH]*del[SU2L[fund], j$38465, taK])\/2)*delS2[SU2L, taS, k$38465, l$38465]*delS2[SU2L, taT, m$38465, n$38465]*eps[SU2L[fund], i$38465, k$38465]*eps[SU2L[fund], j$38465, m$38465]*eps[SU2L[fund], l$38465, n$38465]",
+							"coupling":"6*lambdaT3",
+							"coupling_bar":"6*Bar[lambdaT3]"
+						}
+					]
+				}
+			},
+			"EFT1":{
+				"status":"BUILT",
+				"heavy_weyl_fields":[],
+				"heavy_flavours_per_weyl_field":0,
+				"gauge":{
+					"gY":{
+						"native_value":"(71*gY^4)\/3",
+						"targets":[
+							"(71*gY^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"71\/6"
+					},
+					"g2":{
+						"native_value":"(-11*g2^4)\/3",
+						"targets":[
+							"(-11*g2^4)\/3"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-11\/6"
+					},
+					"g3":{
+						"native_value":"-14*g3^4",
+						"targets":[
+							"-14*g3^4"
+						],
+						"differences":[
+							"0"
+						],
+						"status":"EXACT",
+						"expected_b":"-7"
+					}
+				}
+			}
+		}
+	}
+}

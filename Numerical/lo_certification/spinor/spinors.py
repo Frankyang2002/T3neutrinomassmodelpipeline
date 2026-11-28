@@ -128,8 +128,8 @@ def exchange_probe() -> dict:
             if a != b:
                 assert wedge(fields[a], fields[b]) == wedge(fields[b], fields[a])
     A, B = fields[0], fields[1]
-    # Heavy Dirac EOM: u=-B/M, v=A/M.
-    u = tuple(-x*(1/M) for x in B)
+    # Heavy Dirac EOM: u=B/M, v=A/M.
+    u = tuple(x*(1/M) for x in B)
     v = tuple(x*(1/M) for x in A)
     dirac_uv = -M*wedge(u, v) + wedge(u, A) + wedge(v, B)
     dirac_contact = wedge(A, B)*(1/M)

@@ -189,8 +189,8 @@ def exact_two_current_saddle() -> dict:
     for phase_sign in (+1,-1):
         A, B = q, tuple(phase_sign*z for z in p)
         # L = -M eta.eps.chi + eta.eps.A + chi.eps.B.
-        # Eta = -B/M, chi = A/M, so L_on-shell = +A.eps.B/M.
-        eta = tuple(-z*(Fraction(1)/mass) for z in B)
+        # Eta = B/M, chi = A/M, so L_on-shell = +A.eps.B/M.
+        eta = tuple(z*(Fraction(1)/mass) for z in B)
         chi = tuple(z*(Fraction(1)/mass) for z in A)
         uv = -mass*wedge(eta,chi) + wedge(eta,A) + wedge(chi,B)
         eff = wedge(A,B)*(Fraction(1)/mass)

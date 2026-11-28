@@ -29,6 +29,7 @@ from Numerical.lo_certification.spinor.a_minus4_connected_amplitude_gate import 
     exact_two_current_saddle, native_cg_identity, sample_connected_amplitudes, validate_actions,
 )
 from Numerical.parallel_t3.background.general_batch1_api import decode_native, encode_native
+from Numerical.running.T3A4NativeWilsonBridge import native_fermion_mass_basis
 
 
 class DirectBridgeError(ValueError):
@@ -390,26 +391,6 @@ def _mass_log_divided_difference(a: float, b: float, mass_sq: np.ndarray) -> np.
     return np.log(b/mass_sq)+f
 
 
-def _diagonal_fermion_inputs(values: dict[str, Any]) -> tuple[np.ndarray, np.ndarray, np.ndarray, complex, float]:
-    mf = np.asarray(decode_native(values['MF']), complex)
-    y1 = np.asarray(decode_native(values['y1']), complex)
-    y2 = np.asarray(decode_native(values['y2']), complex)
-    _require(all(x.shape == (3,3) and np.isfinite(x).all() for x in (mf,y1,y2)),
-             'Expected finite full 3x3 heavy MF/y1/y2')
-    _require(np.linalg.norm(mf) > 0, 'Zero heavy mass matrix')
-    offdiag = float(np.linalg.norm(mf-np.diag(np.diag(mf))) / np.linalg.norm(mf))
-    _require(offdiag <= 1e-8,
-             f'Unverified general heavy-flavour chiral rotation (offdiag={offdiag:g})')
-    masses = np.diag(mf)
-    _require(np.min(masses.real) > 0 and
-             np.max(abs(masses.imag)) <= 1e-8*np.max(abs(masses.real)),
-             'Complex or nonpositive heavy eigenmasses need chiral basis rotation')
-    masses = masses.real
-    lam = complex(np.asarray(decode_native(values['lambdaT3'])))
-    _require(np.isfinite(lam), 'Invalid lambdaT3')
-    return masses, y1, y2, lam, offdiag
-
-
 def formal_numeric_direct_remainder(f_matching: dict[str, Any],
                                     s_matching: dict[str, Any], *,
                                     mu_f: float = 1e5) -> dict[str, Any]:
@@ -428,8 +409,11 @@ def formal_numeric_direct_remainder(f_matching: dict[str, Any],
     _require(f_matching.get('all_heavy_fermions_to_integrate_out_together') is True and
              s_matching.get('both_heavy_scalar_multiplets_to_integrate_out_together') is True,
              'F or S multiplets not integrated at common thresholds')
-    masses, y1, y2, lam, offdiag = _diagonal_fermion_inputs(
-        f_matching['native_uv_rgbeta_couplings_at_muF'])
+    values = f_matching['native_uv_rgbeta_couplings_at_muF']
+    basis, offdiag = native_fermion_mass_basis(values)
+    masses, y1, y2 = basis.masses_gev, basis.y1, basis.y2
+    lam = complex(decode_native(values['lambdaT3']))
+    _require(np.isfinite(lam), 'Invalid lambdaT3')
     sm = s_matching['scalar_quadratic_terms_GeV2']
     a, b = float(sm['mS1Sq']), float(sm['mS2Sq'])
     loop = _mass_log_divided_difference(a, b, masses**2)
@@ -445,7 +429,7 @@ def formal_numeric_direct_remainder(f_matching: dict[str, Any],
         'model':'A_-4',
         'integrated_heavy_fields_in_order':[['F'],['S1','S2']],
         'common_coupling_approximation':'F-boundary lambdaT3, y1, y2 held fixed in one-loop direct channel',
-        'MF_mass_basis':'native nearly diagonal only; off-diagonal relative Frobenius <=1e-8',
+        'MF_mass_basis':'Full biunitary SVD with both Yukawas rotated',
         'MF_offdiagonal_relative_Frobenius':offdiag,
         'all_three_heavy_masses_GeV':masses.tolist(),
         'scalar_mass_squares_from_EFT1_renormalisable_RG_GeV2':[a,b],
@@ -525,8 +509,9 @@ def llss_cross_portal_matching(source: str, tree_seed: dict, quartic_seed: dict,
     _require(map_error < 1e-12, 'Cross-portal V4 = -L4 coordinate check failed')
 
     values = f_matching['native_uv_rgbeta_couplings_at_muF']
-    heavy, y1, y2, _, _ = _diagonal_fermion_inputs(values)
-    y1, y2 = y1/yukawa_scales[0], y2/yukawa_scales[1]
+    basis, _ = native_fermion_mass_basis(values)
+    heavy = basis.masses_gev
+    y1, y2 = basis.y1/yukawa_scales[0], basis.y2/yukawa_scales[1]
     portal, a, b = (complex(decode_native(values[k]).item()) for k in ('lambda12', 'mS1Sq', 'mS2Sq'))
     _require(all(np.isfinite(z) and z.imag == 0 for z in (portal, a, b)),
              'Expected real cross-portal and scalar masses')
@@ -788,7 +773,8 @@ def llss_matching_log_check(source: str, tree_seed: dict, f_matching: dict,
              meta['ReportBetaConvention'] == '16*pi^2*dX/dln(mu); gauge BetaTerm divided by 2*g',
              'Expected the A(-4) UV RGBeta one-loop conventions')
     values = f_matching['native_uv_rgbeta_couplings_at_muF']
-    masses, y1, y2, _, _ = _diagonal_fermion_inputs(values)
+    basis, _ = native_fermion_mass_basis(values)
+    masses, y1, y2 = basis.masses_gev, basis.y1, basis.y2
     gauge_and_quartic = [complex(decode_native(values[k]).item()) for k in ('gY', 'g2', 'lambda12')]
     _require(all(np.isfinite(x) and x.imag == 0 for x in gauge_and_quartic), 'Expected real gauge and cross-portal couplings')
     g_y, g_2, lambda12 = (x.real for x in gauge_and_quartic)
@@ -802,14 +788,18 @@ def llss_matching_log_check(source: str, tree_seed: dict, f_matching: dict,
     slopes['charged_lepton_yukawa'] = np.zeros_like(logs)
     ye = decode_native(values['ye'])
     cg = derive_triplet_map(tree_seed)
-    inv = np.diag(1/masses)
-    tree = formal_tree_master((native['y1']@inv@native['y2'].T).conj(), cg)
+    ordered_tree = (native['y1']/masses[None, :]) @ native['y2'].T
+    tree = formal_tree_master(ordered_tree.conj(), cg)
 
+    # Check the UV beta in the input frame, independently of the SVD used
+    # for the native LLSS matching logs in the mass basis.
+    mf, y1, y2 = (decode_native(values[k]) for k in ('MF', 'y1', 'y2'))
+    inv = np.linalg.solve(mf.T, np.eye(3))
     zeros = np.zeros_like(y1)
 
     def uv_slope(y, *, gy=0., g2=0., lepton=None):
         y1, y2 = y
-        point = dict(gY=gy, g2=g2, y1=y1, y2=y2, ye=zeros if lepton is None else lepton, MF=np.diag(masses))
+        point = dict(gY=gy, g2=g2, y1=y1, y2=y2, ye=zeros if lepton is None else lepton, MF=mf)
         d1, d2, dm = (evaluate_inputform_expression(uv_rge['report_betas'][k], point) for k in ('y1', 'y2', 'MF'))
         # Native mass term has indices (F,Fc), so the tree uses MF^{-T}.
         return (d1@inv@y2.T + y1@inv@d2.T - y1@inv@dm.T@inv@y2.T).conj()/np.prod(scales)
@@ -919,7 +909,9 @@ def fixed_order_same_point(f_matching: dict[str, Any], s_matching: dict[str, Any
     group = complex(group_tensor[0, 0, 1, 1])  # nu, nu, H0, H0
 
     values = f_matching['native_uv_rgbeta_couplings_at_muF']
-    masses, y1, y2, lam, offdiag = _diagonal_fermion_inputs(values)
+    basis, offdiag = native_fermion_mass_basis(values)
+    masses, y1, y2 = basis.masses_gev, basis.y1, basis.y2
+    lam = complex(decode_native(values['lambdaT3']))
     dictionary = None
     if rgbeta_inputs:
         _require(native_portal is None, 'RGBeta inputs already determine the native portal')
@@ -1001,7 +993,7 @@ def fixed_order_same_point(f_matching: dict[str, Any], s_matching: dict[str, Any
         'operator': '+(C5[p,q]/2)*(nu_p^T epsilon nu_q)*(H0)^2 + h.c.',
         'convention': 'GammaCC represented by +i gamma^2 gamma^0; epsilon_12 = +1; no fitted scale or sign',
         'input_point': ('Mapped RGBeta muF couplings' if rgbeta_inputs else 'Archive muF couplings used as native inputs')
-                       + '; MF projected onto its positive diagonal',
+                       + '; MF and both Yukawas rotated to the full Dirac mass basis',
         'rgbeta_topology_dictionary': dictionary,
         'muF_GeV': mu_f, 'muS_GeV': mu_s, 'heavy_masses_GeV': masses.tolist(),
         'scalar_squared_masses_GeV2': [a, b], 'MF_offdiagonal_relative_Frobenius': offdiag,

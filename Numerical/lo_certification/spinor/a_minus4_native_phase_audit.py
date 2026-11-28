@@ -144,7 +144,7 @@ def exact_dirac_saddle() -> dict:
     b=(G.var('b0'),G.var('b1'))
     # Declared UV L = -M (u.v) + (u.A) + (v.B), with eps_12=+1.
     # Integrating u,v by their Grassmann EOM gives + (A.B)/M.
-    u=tuple(-x*(Fraction(1)/m) for x in b)
+    u=tuple(x*(Fraction(1)/m) for x in b)
     v=tuple(x*(Fraction(1)/m) for x in a)
     uv=-m*wedge(u,v)+wedge(u,a)+wedge(v,b)
     eft=wedge(a,b)*(Fraction(1)/m)

@@ -1265,8 +1265,9 @@ def strict_scalar_threshold_check(same_point: dict, tree_source: str, tree_seed:
 
 
 def evolve_topology(same_point: dict, cg: Any, trajectory: Any,
-                    f_matching: dict, s_matching: dict) -> dict:
-    """Evolve the signed LLSS tree and hard LLHH seeds, then match both scalars."""
+                    f_matching: dict, s_matching: dict, *,
+                    finite_llss_wbar: np.ndarray | None = None) -> dict:
+    """Evolve the signed LLSS and hard LLHH seeds, then match both scalars."""
     from Numerical.parallel_t3.threshold.matching import match_scalar_threshold
     from Numerical.parallel_t3.wilson.coordinates import embed_c5
     from Numerical.running.T3A4NativeWilsonBridge import formal_tree_master, three_flavour_wbar
@@ -1325,7 +1326,7 @@ def evolve_topology(same_point: dict, cg: Any, trajectory: Any,
         full_wilson_ms=final, full_quartic_ms=at_s.quartic,
         scalar_mass2_background=np.diag(np.repeat(masses_s, [2, 6])),
         mode='rge_improved', **matching_indices)
-    return {
+    result = {
         'status': 'RunningAminus4TopologyWithFiniteScalarBubble',
         'fermion_seed_LLHH_GeVinv': encode_native(coefficients['fermion_finite']),
         'scalar_EFT_LLHH_muS_GeVinv': encode_native(matched['c5_eft1']),
@@ -1349,3 +1350,31 @@ def evolve_topology(same_point: dict, cg: Any, trajectory: Any,
         'complete_joint_scalar_finite_matching_included': False,
         'complete_physical_C5_certified': False,
     }
+    if finite_llss_wbar is not None:
+        # The Wilson evolution is linear on the fixed renormalisable trajectory.
+        # Evolve the extra seed separately to resolve its small effect directly.
+        delta_seed = formal_tree_master(finite_llss_wbar, cg)
+        delta_flow = evolve(basis, delta_seed, mu_f, mu_s, trajectory.mu, samples, points=2,
+                            rtol=1e-8, atol=1e-25, beta_mode=flow['beta_mode'])
+        threshold_args = dict(full_quartic_ms=at_s.quartic,
+                              scalar_mass2_background=np.diag(np.repeat(masses_s, [2, 6])),
+                              mode='rge_improved', **matching_indices)
+        delta = match_scalar_threshold(full_wilson_ms=delta_flow['final'], **threshold_args)
+        combined = match_scalar_threshold(full_wilson_ms=final+delta_flow['final'], **threshold_args)
+        c5_shift = delta['c5_smeft_at_ms']
+        c5_base = matched['c5_smeft_at_ms']
+        closure = relative(combined['c5_smeft_at_ms'], c5_base+c5_shift)
+        _require(closure < 1e-10, 'Finite LLSS threshold contributions failed to add linearly')
+        result['finite_llss_impact'] = {
+            'scope': 'Isolated finite one-loop LLSS boundary correction on the same EFT1 trajectory',
+            'first_overall_C5_loop_order_of_shift': 2,
+            'delta_Wbar_muF_GeVinv': encode_native(finite_llss_wbar),
+            'delta_LLHH_from_EFT1_running_muS_GeVinv': encode_native(delta['c5_eft1']),
+            'delta_C5_from_scalar_bubble_muS_GeVinv': encode_native(delta['c5_scalar_bubble']),
+            'delta_C5_muS_GeVinv': encode_native(c5_shift),
+            'C5_with_finite_LLSS_muS_GeVinv': encode_native(combined['c5_smeft_at_ms']),
+            'fractional_C5_shift_muS': float(np.linalg.norm(c5_shift)/np.linalg.norm(c5_base)),
+            'scalar_threshold_linearity_residual': closure,
+            'wilson_solver_evaluations': delta_flow['solver']['nfev'],
+        }
+    return result

@@ -110,7 +110,12 @@ def _run_smeft(c5: np.ndarray, scalar_endpoint: dict, mu_low_gev: float,
 
 def run(a4: Path, batch1: Path, uv_cg_path: Path | None = None,
         *, mu_low_gev: float | None = None, eft1_running: bool = False,
-        llss_rg_check: bool = False, scalar_threshold_check: bool = False) -> dict:
+        llss_rg_check: bool = False, scalar_threshold_check: bool = False,
+        llss_finite_impact: bool = False) -> dict:
+    if llss_finite_impact:
+        llss_rg_check = eft1_running = True
+        if mu_low_gev is None:
+            mu_low_gev = 91.1876
     need_uv_rge = llss_rg_check or scalar_threshold_check
     _require((mu_low_gev is None and not eft1_running and not need_uv_rge) or uv_cg_path is not None,
              'RG checks and evolution require the signed UV CG comparison')
@@ -264,8 +269,12 @@ def run(a4: Path, batch1: Path, uv_cg_path: Path | None = None,
 
             cg, portal_map = portal_coordinate_map(tree_seed, quartic_seed)
             trajectory = build_running_context(batch1, same_point['muF_GeV'], same_point['muS_GeV'])
+            delta_wbar = (decode_native(report['fermion_llss_rg_check']
+                                       ['renormalised_LLSS_boundary']['one_loop_Wbar_GeVinv'])
+                          if llss_finite_impact else None)
             report['eft1_running_topology'] = {
-                **evolve_topology(same_point, cg, trajectory, f_matching, s_matching),
+                **evolve_topology(same_point, cg, trajectory, f_matching, s_matching,
+                                  finite_llss_wbar=delta_wbar),
                 'portal_coordinate_map': portal_map,
                 'lambdaT3_reference_at_muF': dictionary['lambdaT3_reference_at_muF'],
             }
@@ -276,6 +285,21 @@ def run(a4: Path, batch1: Path, uv_cg_path: Path | None = None,
                 report['running_topology_smeft'] = _run_smeft(
                     c5, s_matching, mu_low_gev, boundary='eft1_running_topology.C5_muS_GeVinv',
                     status='RunningAminus4TopologyEvolvedInSMEFT')
+                if llss_finite_impact:
+                    impact = report['eft1_running_topology']['finite_llss_impact']
+                    corrected = _run_smeft(
+                        decode_native(impact['C5_with_finite_LLSS_muS_GeVinv']),
+                        s_matching, mu_low_gev,
+                        boundary='eft1_running_topology.finite_llss_impact.C5_with_finite_LLSS_muS_GeVinv',
+                        status='Aminus4SMEFTWithIsolatedFiniteLLSSBoundaryCorrection')
+                    base = report['running_topology_smeft']
+                    low = decode_native(base['C5_low_GeVinv'])
+                    shift = decode_native(corrected['C5_low_GeVinv']) - low
+                    impact['SMEFT_with_finite_LLSS'] = corrected
+                    impact['delta_C5_low_GeVinv'] = encode_native(shift)
+                    impact['fractional_C5_shift_low'] = float(np.linalg.norm(shift)/np.linalg.norm(low))
+                    impact['mass_shifts_eV'] = (np.asarray(corrected['masses_eV'])
+                                                - np.asarray(base['masses_eV'])).tolist()
             else:
                 if scalar_threshold_check:
                     boundary = 'strict_scalar_threshold_check.strict_C5_SMEFT_muS_GeVinv'
@@ -302,6 +326,8 @@ def main(argv: list[str] | None=None) -> int:
                    help='Run the signed topology with scalar-EFT Wilson evolution and a joint scalar bubble')
     p.add_argument('--llss-rg-check', action='store_true',
                    help='Check LLSS matching logs and all finite terms in the archived LLSS inventory')
+    p.add_argument('--llss-finite-impact', action='store_true',
+                   help='Propagate the finite LLSS correction through EFT1 and SMEFT using the same inputs')
     p.add_argument('--scalar-threshold-check', action='store_true',
                    help='Audit the A(-4) scalar operator inventory and strict one-loop scalar matching')
     args = p.parse_args(argv)
@@ -311,6 +337,8 @@ def main(argv: list[str] | None=None) -> int:
         p.error('--eft1-running requires --uv-cg-registry')
     if args.llss_rg_check and args.uv_cg_registry is None:
         p.error('--llss-rg-check requires --uv-cg-registry')
+    if args.llss_finite_impact and args.uv_cg_registry is None:
+        p.error('--llss-finite-impact requires --uv-cg-registry')
     if args.scalar_threshold_check and args.uv_cg_registry is None:
         p.error('--scalar-threshold-check requires --uv-cg-registry')
     dest = args.output_dir/'A4_direct_hard_soft_formal_audit.json'
@@ -319,7 +347,8 @@ def main(argv: list[str] | None=None) -> int:
     try:
         report = run(args.a4_dir.resolve(), args.batch1_a4_dir.resolve(), args.uv_cg_registry,
                      mu_low_gev=args.smeft_low_scale, eft1_running=args.eft1_running,
-                     llss_rg_check=args.llss_rg_check, scalar_threshold_check=args.scalar_threshold_check)
+                     llss_rg_check=args.llss_rg_check, scalar_threshold_check=args.scalar_threshold_check,
+                     llss_finite_impact=args.llss_finite_impact)
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
         p.exit(2, 'BLOCKED: '+str(exc)+'\n')
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -360,6 +389,11 @@ def main(argv: list[str] | None=None) -> int:
               f'{running["frozen_total_vs_direct_UV_relative_residual"]:.3e}')
         print('A(-4) scalar-EFT running vs fixed-order C5 shift:',
               f'{running["running_vs_fixed_order_relative_difference"]:.3%}')
+        if impact := running.get('finite_llss_impact'):
+            print('A(-4) finite LLSS contribution to C5 at muS:',
+                  f'{impact["fractional_C5_shift_muS"]:.6%}')
+            print('A(-4) finite LLSS contribution to C5 at the low scale:',
+                  f'{impact["fractional_C5_shift_low"]:.6%}')
     if 'strict_scalar_threshold_check' in report:
         threshold = report['strict_scalar_threshold_check']
         maximum = max(row['total_vs_direct_UV_leading_power_relative_residual']

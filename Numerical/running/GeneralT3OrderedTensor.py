@@ -196,7 +196,8 @@ def _encode_matrix(mat: np.ndarray) -> dict:
 
 
 def project_ordered_term(term: Mapping[str, Any], registry: list[dict],
-                         model: str, *, max_entries: int = 3000) -> dict:
+                         model: str, *, max_entries: int = 3000,
+                         component_basis: RealScalarBasis | None = None) -> dict:
     """Exact scalar/CG expansion of an already source-factorised PL term.
 
     The external flavour matrix is kept ordered. A tensor entry is a 3x3
@@ -208,7 +209,9 @@ def project_ordered_term(term: Mapping[str, Any], registry: list[dict],
     )
     from RGE.running.intermediate.IntermediateMatcheteParsing import parse_mathematica_scalar
 
-    basis = scalar_basis(model)
+    basis = scalar_basis(model) if component_basis is None else component_basis
+    if basis.model != model:
+        raise ValueError("Component basis and source model do not agree")
     source = term["operator_template_unit_flavor_inputform"]
     if "Coupling[" in source:
         raise ValueError("Unfactorised coupling remains in template")

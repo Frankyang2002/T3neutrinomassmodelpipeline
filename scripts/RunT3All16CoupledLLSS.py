@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from Numerical.parallel_t3.background.general_batch1_api import decode_native, e
 from Numerical.parallel_t3.complete.a4_direct_hard_soft import split_matchete_sum
 from Numerical.parallel_t3.complete.two_model_master_wilson_batch13 import sm_yukawa_tensor
 from Numerical.parallel_t3.threshold.matching import bubble_amplitude, extract_lepton_sectors, project_master
-from Numerical.parallel_t3.threshold.matching import scalar_gauge_ward_residuals
+from Numerical.parallel_t3.threshold.matching import mass_eigenbasis, scalar_gauge_ward_residuals
 from Numerical.parallel_t3.threshold.renormalisable import (
     fermion_gauge_matching, fermion_lepton_matching, scalar_threshold_audit,
 )
@@ -34,10 +35,13 @@ from scripts.CheckT3All16SignedBaselinePortal import (
 )
 from scripts.RunT3A4DirectHardSoft import _run_smeft
 from scripts.RunT3All16IndexedLLSS import combine, load_archive, load_live, project, registry
+from scripts.RunT3BCMajoranaEndToEnd import common_scalar_scale
 from scripts.RunT3BCMajoranaLLSSQuarticAudit import llss
 from scripts.RunT3D2LLSSRunningBenchmark import beta_small
+from scripts.T3FermionScalarThreshold import match_fermion_scalar
 
 HIGGS = np.arange(4)
+ROOT = Path(__file__).resolve().parents[1]
 SM_NAMES = ("gY", "g2", "g3", "lambdaH", "ye", "yu", "yd")
 LEPTON_LABELS = tuple(label for label in F_LABELS if label.startswith(("L[", "ec[")))
 LEPTON_BLOCK = np.array([F_LABELS.index(label) for label in LEPTON_LABELS])
@@ -141,7 +145,7 @@ def lepton_reduction_check(c, point, full):
     return relative(expected, got)
 
 
-def transport(seeds, point, *, rtol):
+def transport(seeds, point, *, rtol, mu_s=MU_S, mu_f=MU_F):
     initial = np.stack(seeds)
     norms = np.linalg.norm(initial.reshape(len(initial), -1), axis=1)
     scale = np.where(norms > 0, norms, 1.)[:, None, None, None, None]
@@ -151,25 +155,25 @@ def transport(seeds, point, *, rtol):
         derivative = [beta_small(c, background) for c in flat.reshape(initial.shape)]
         return (HBAR * np.stack(derivative)).ravel()
 
-    out = solve_ivp(rhs, (np.log(MU_F), np.log(MU_S)), (initial / scale).ravel(),
+    out = solve_ivp(rhs, (np.log(mu_f), np.log(mu_s)), (initial / scale).ravel(),
                     rtol=rtol, atol=rtol * 1e-4, method="DOP853", max_step=0.8)
     insist(out.success and np.isfinite(out.y).all(), "Wilson evolution failed")
     return out.y[:, -1].reshape(initial.shape) * scale, out.nfev
 
 
-def scalar_match(wilson, quartic, mass, *, tree=None):
+def scalar_match(wilson, quartic, mass, *, tree=None, mu_s=MU_S):
     """Match all scalar eigenstates together, using evolved LLSS unless tree is supplied."""
     size = len(mass)
     args = (LEPTONS, HIGGS, np.arange(4, size))
     hh, ss = extract_lepton_sectors(wilson, *args, number_of_real_scalars=size)
     if tree is not None:
         _, ss = extract_lepton_sectors(tree, *args, number_of_real_scalars=size)
-    bubble = bubble_amplitude(ss, quartic[:4, :4, 4:, 4:], mass[4:, 4:], MU_S, detailed=False)
+    bubble = bubble_amplitude(ss, quartic[:4, :4, 4:, 4:], mass[4:, 4:], mu_s, detailed=False)
     return project_master(hh + bubble["amplitude"], tolerance=1e-9)[0], bubble["masses2"]
 
 
-def run_smeft(c5, sm, low):
-    point = {"scale_GeV": MU_S, "no_heavy_fermions_active": True,
+def run_smeft(c5, sm, low, *, mu_s=MU_S):
+    point = {"scale_GeV": mu_s, "no_heavy_fermions_active": True,
              "native_eft1_rgbeta_couplings_at_muS": encode_native(sm)}
     result = _run_smeft(c5, point, low, boundary="T3 baseline real-scalar component matching",
                         status="All16CoupledScalarEFTBaseline")
@@ -210,7 +214,8 @@ def rgbeta_scalar_control(model, sm, mass, formulas, gauge):
     return checks
 
 
-def audit(model, indexed_path, low, *, finite_thresholds=False):
+def audit(model, indexed_path, low, *, finite_thresholds=False, fermion_scalar=False):
+    finite_thresholds = finite_thresholds or fermion_scalar
     sm = {name: _baseline(name, mu_f=MU_F, mu_s=MU_S) for name in SM_NAMES}
     rng = np.random.default_rng(42)
     values = {name: .15 * (rng.normal(size=(3, 3)) + 1j * rng.normal(size=(3, 3))) for name in ("y1", "y2")}
@@ -236,9 +241,7 @@ def audit(model, indexed_path, low, *, finite_thresholds=False):
     base = initial[0]
     tree = base.copy()
     tree[:, :, :4, :4] = 0.
-    strict = base + HBAR * np.log(MU_S / MU_F) * beta_small(tree, inputs)
-    strict_c5, _ = scalar_match(strict, q_f, mass_f, tree=tree)
-    checks["strict_vs_direct_UV"] = relative(strict_c5, decode_3(reference["C5_GeVinv"]["UV_radial_leading_power"]))
+    q_uv, mass_uv = q_f, mass_f
     checks["reduced_vs_full_Wilson_beta"] = lepton_reduction_check(total_initial, inputs, point(sm, q_f, full=True))
     only_hh = base - tree
     beta_hh = beta_small(only_hh, point(sm, pure_h))
@@ -272,17 +275,42 @@ def audit(model, indexed_path, low, *, finite_thresholds=False):
         threshold_report["fermion_gauge_shift_below_minus_above"] = delta
         threshold_report["fermion_Ye_shift_below_minus_above"] = encode(delta_ye)
         threshold_sources[uv_path.name] = sha(uv_path)
+    if fermion_scalar:
+        scalars = np.arange(4, len(mass_f))
+        llss_tree = tree[np.ix_(LEPTONS.ravel(), LEPTONS.ravel(), scalars, scalars)]
+        mass_f, q_f, to_symmetric, threshold_checks, sources = match_fermion_scalar(
+            ROOT, model, values, sm["ye"], MASSES, MU_F, mass_f, q_f, llss_tree, delta_ye, gauge[0]
+        )
+        initial = [to_symmetric @ c @ to_symmetric.T for c in initial]
+        total_initial = sum(initial)
+        threshold_report["fermion_scalar_matching"] = {
+            "checks": threshold_checks,
+            "scalar_masses_above_mu_F_GeV": np.sqrt(mass_eigenbasis(mass_uv[4:, 4:])[0]).tolist(),
+            "scalar_masses_below_mu_F_GeV": np.sqrt(mass_eigenbasis(mass_f[4:, 4:])[0]).tolist(),
+            "scalar_quartic_shift_norm": float(np.linalg.norm(q_f - q_uv)),
+        }
+        threshold_sources.update(sources)
 
     def solve(rtol, seeds):
-        background, n_bg = evolve(model, sm_f, mass_f, q_f, MU_F, MU_S, rtol=rtol)
-        def at(t):
-            g, _, q = background(float(np.clip(np.exp(t), MU_S, MU_F)))
-            return point(g, q)
-        result, n_w = transport(seeds, at, rtol=rtol)
-        return background(MU_S), result, (n_bg, n_w)
+        floor = min(MU_S, np.sqrt(mass_eigenbasis(mass_f[4:, 4:])[0].min()) / 2) if fermion_scalar else MU_S
+        background, n_bg = evolve(model, sm_f, mass_f, q_f, MU_F, floor, rtol=rtol)
+        mu_s, balance = common_scalar_scale(background, floor) if fermion_scalar else (MU_S, 0.)
 
-    (sm_s, mass_s, q_s), final, fine_evals = solve(1e-9, initial)
-    (coarse_sm, coarse_mass, coarse_q), coarse, coarse_evals = solve(2e-7, [*initial, total_initial])
+        def at(t):
+            g, _, q = background(float(np.clip(np.exp(t), floor, MU_F)))
+            return point(g, q)
+
+        result, n_w = transport(seeds, at, rtol=rtol, mu_s=mu_s)
+        return background(mu_s), result, (n_bg, n_w), mu_s, balance
+
+    (sm_s, mass_s, q_s), final, fine_evals, mu_s, balance = solve(1e-9, initial)
+    (coarse_sm, coarse_mass, coarse_q), coarse, coarse_evals, coarse_mu_s, _ = solve(2e-7, [*initial, total_initial])
+    if fermion_scalar:
+        checks["scalar_scale_balance"] = balance
+        checks["scalar_scale_solver_convergence"] = relative(coarse_mu_s, mu_s)
+    strict = base + HBAR * np.log(mu_s / MU_F) * beta_small(tree, inputs)
+    strict_c5, _ = scalar_match(strict, q_uv, mass_uv, tree=tree, mu_s=mu_s)
+    checks["strict_vs_direct_UV"] = relative(strict_c5, decode_3(reference["C5_GeVinv"]["UV_radial_leading_power"]))
     checks["mass_solver_convergence"] = relative(coarse_mass, mass_s)
     checks["quartic_solver_convergence"] = relative(coarse_q, q_s)
     checks["SM_solver_convergence"] = max(relative(coarse_sm[key], sm_s[key]) for key in sm_s)
@@ -294,28 +322,29 @@ def audit(model, indexed_path, low, *, finite_thresholds=False):
     total = final.sum(axis=0)
     checks["endpoint_Wilson_Ward"] = max(gauge_ward_residual(total, t, theta)
                                          for _, pairs in inputs[0].gauge[:2] for t, theta in pairs)
-    c5, squared = scalar_match(total, q_s, mass_s)
-    by_source = {name: scalar_match(c, q_s, mass_s)[0] for name, c in zip(pieces, final)}
+    c5, squared = scalar_match(total, q_s, mass_s, mu_s=mu_s)
+    by_source = {name: scalar_match(c, q_s, mass_s, mu_s=mu_s)[0] for name, c in zip(pieces, final)}
     checks["scalar_matching_superposition"] = relative(sum(by_source.values()), c5)
     rotation = np.eye(len(mass_s))
     rotation[4:, 4:] = np.linalg.qr(rng.normal(size=mass_s[4:, 4:].shape))[0]
     rotated = np.einsum("ai,bj,ck,dl,ijkl->abcd", rotation, rotation, rotation, rotation, q_s, optimize=True)
-    rotated_c5, _ = scalar_match(rotation @ total @ rotation.T, rotated, rotation @ mass_s @ rotation.T)
+    rotated_c5, _ = scalar_match(rotation @ total @ rotation.T, rotated, rotation @ mass_s @ rotation.T,
+                                 mu_s=mu_s)
     checks["scalar_threshold_basis_covariance"] = relative(rotated_c5, c5)
 
     sm_below = sm_s
     if finite_thresholds:
-        sm_below, scalar_report, scalar_checks = scalar_threshold_audit(mass_s, q_s, sm_s, gauge, MU_S)
+        sm_below, scalar_report, scalar_checks = scalar_threshold_audit(mass_s, q_s, sm_s, gauge, mu_s)
         checks.update(scalar_checks)
         threshold_report["scalar_threshold"] = scalar_report
     insist(max(checks.values()) < 2e-8, f"{model}: running benchmark checks failed {checks}")
 
-    low_all = run_smeft(c5, sm_below, low)
-    low_base = run_smeft(by_source["tree_and_hard_LLHH"], sm_below, low)
+    low_all = run_smeft(c5, sm_below, low, mu_s=mu_s)
+    low_base = run_smeft(by_source["tree_and_hard_LLHH"], sm_below, low, mu_s=mu_s)
     low_llss_shift = relative(decode_native(low_all["C5_low_GeVinv"]), decode_native(low_base["C5_low_GeVinv"]))
     if finite_thresholds:
         low_all["renormalisable_boundary"] = "Finite one-loop scalar-potential and gauge matching at muS"
-        before = run_smeft(c5, sm_s, low)
+        before = run_smeft(c5, sm_s, low, mu_s=mu_s)
         threshold_report["scalar_threshold_effect_on_low_C5"] = relative(
             decode_native(low_all["C5_low_GeVinv"]), decode_native(before["C5_low_GeVinv"])
         )
@@ -324,6 +353,7 @@ def audit(model, indexed_path, low, *, finite_thresholds=False):
         "four_Yukawa_input": "indexed split masses" if indexed_path is not None else "common-mass archive control",
         "low_scale_finite_LLSS_relative_shift": low_llss_shift,
         "running_vs_strict_relative_shift_at_muS": relative(c5, strict_c5),
+        **({"mu_S_GeV": mu_s} if fermion_scalar else {}),
         "scalar_masses_GeV_at_muS": np.sqrt(squared).tolist(),
         "SMEFT": low_all,
         **({"renormalisable_thresholds": threshold_report} if finite_thresholds else {}),
@@ -335,13 +365,23 @@ def audit(model, indexed_path, low, *, finite_thresholds=False):
     }
 
 
+def indexed_checksum_matches(source, fingerprint):
+    raw = source.read_bytes()
+    if sha256(raw).hexdigest() == fingerprint:
+        return True
+    lf = raw.replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    # Git normalises line endings when moving an export between Windows/Linux.
+    return raw in (lf, crlf) and any(sha256(version).hexdigest() == fingerprint for version in (lf, crlf))
+
+
 def indexed_source(model, run_dir, reuse_dirs, validated):
     row = validated["models"].get(model, {})
     insist(row.get("status") == "Passed", f"{model}: indexed threshold validation is pending")
     fingerprint = row["source_sha256"]["indexed_llss.json"]
     for directory in (run_dir, *reuse_dirs):
         path = directory / model / "indexed_llss.json"
-        if path.is_file() and sha(path) == fingerprint:
+        if path.is_file() and indexed_checksum_matches(path, fingerprint):
             return path
     raise FileNotFoundError(f"{model}: missing indexed source matching the validated checksum")
 
@@ -355,9 +395,12 @@ def main():
     parser.add_argument("--low-scale", type=float, default=91.1876)
     parser.add_argument("--finite-thresholds", action="store_true",
                         help="Apply finite gauge/Ye matching at muF and finite potential/gauge matching at muS")
+    parser.add_argument("--fermion-scalar-matching", action="store_true",
+                        help="Also match the scalar potential at muF and solve for a common scalar threshold")
     args = parser.parse_args()
-    if not 0 < args.low_scale <= MU_S:
-        parser.error("--low-scale must be positive and at or below mu_S")
+    if not 0 < args.low_scale <= (MU_F if args.fermion_scalar_matching else MU_S):
+        parser.error("--low-scale must be positive and at or below the matching scale")
+    finite_thresholds = args.finite_thresholds or args.fermion_scalar_matching
     validated = read_json(args.indexed_run_dir / "summary.json")
     chosen = dict.fromkeys(args.model or ALL_MODELS)
     results = {}
@@ -365,17 +408,23 @@ def main():
     for model in chosen:
         try:
             source = indexed_source(model, args.indexed_run_dir, args.reuse_run_dir, validated)
-            row = audit(model, source, args.low_scale, finite_thresholds=args.finite_thresholds)
+            row = audit(model, source, args.low_scale, finite_thresholds=finite_thresholds,
+                        fermion_scalar=args.fermion_scalar_matching)
+            row["validated_indexed_source_sha256"] = validated["models"][model]["source_sha256"]["indexed_llss.json"]
             results[model] = {"status": "Passed", **row}
             print(f"{model}: max check {max(row['checks'].values()):.3e}; "
                   f"finite LLSS impact at low scale {100 * row['low_scale_finite_LLSS_relative_shift']:.6f}%", flush=True)
-            if args.finite_thresholds:
+            if finite_thresholds:
                 thresholds = row["renormalisable_thresholds"]
                 scalar = thresholds["scalar_threshold"]["finite_shift_below_minus_above"]
                 print(f"  delta mH^2 {scalar['mH_squared_GeV2']:+.6g} GeV^2; "
                       f"delta lambdaH {scalar['lambdaH']:+.6e}; "
                       f"scalar-threshold low C5 shift {100*thresholds['scalar_threshold_effect_on_low_C5']:.6g}%",
                       flush=True)
+            if args.fermion_scalar_matching:
+                match = thresholds["fermion_scalar_matching"]
+                print(f"  muS {row['mu_S_GeV']:.6g} GeV; fermion–scalar check {max(match['checks'].values()):.3e}; "
+                      f"same-point strict UV residual {row['checks']['strict_vs_direct_UV']:.3e}", flush=True)
         except (OSError, ValueError, RuntimeError, KeyError) as error:
             results[model] = {"status": "Failed", "reason": str(error)}
             print(f"{model}: FAILED, {error}", flush=True)
@@ -383,16 +432,20 @@ def main():
         report = {
             "requested": len(chosen), "passed": count_passed, "failed": len(results) - count_passed,
             "pending": len(chosen) - len(results), "models": results,
-            "mu_F_GeV": MU_F, "mu_S_GeV": MU_S, "low_scale_GeV": args.low_scale,
+            "mu_F_GeV": MU_F, "mu_S_GeV": None if args.fermion_scalar_matching else MU_S, "low_scale_GeV": args.low_scale,
             "fermion_masses_GeV": MASSES.tolist(), "input_scalar_masses_GeV": np.sqrt(SCALAR_SQUARES).tolist(),
             "input_topology_portal": {"real": PORTAL.real, "imag": PORTAL.imag},
             "initial_archived_heavy_quartic_coefficient": INIT_QUARTIC,
-            "finite_thresholds": args.finite_thresholds,
+            "finite_thresholds": finite_thresholds,
+            "fermion_scalar_matching": args.fermion_scalar_matching,
             "scope": "Baseline y1/y2 and archived scalar directions in native coordinates. "
-                     + ("Finite gauge and charged-lepton Yukawa matching at muF, and finite Higgs-potential and gauge "
-                        "matching at muS. The scalar potential at muF uses tree continuity. The Higgs quadratic jump "
-                        "is reported with low-scale masses evaluated at a fixed VEV. "
-                        if args.finite_thresholds else "Renormalisable thresholds use tree continuity. ")
+                     + ("Finite gauge, charged-lepton and scalar-potential matching at muF, followed by "
+                        "finite Higgs-potential and gauge matching at the running scalar geometric mean. "
+                        if args.fermion_scalar_matching else
+                        "Finite gauge and charged-lepton Yukawa matching at muF, and finite Higgs-potential "
+                        "and gauge matching at muS. The scalar potential at muF uses tree continuity. "
+                        if finite_thresholds else "Renormalisable thresholds use tree continuity. ")
+                     + "Low-scale masses use a fixed VEV. "
                      + "Wilson initial conditions use "
                      "finite one-loop matching. Evolved C5 includes the selected higher-order insertions from "
                      "one-loop LLSS evolution and scalar decoupling. The strict UV comparison is first order in loops.",

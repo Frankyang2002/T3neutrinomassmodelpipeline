@@ -490,8 +490,10 @@ T3RGBetaMixInvariant[2, 2] :=
 
 T3RGBetaMixInvariant[3, 3] :=
     (
-        delS2[SU2L, a, #1, #2] *
-        T3RGBetaS2TripleInvariant[a, #3, #4] &
+        Module[{a},
+            delS2[SU2L, a, #1, #2] *
+            T3RGBetaS2TripleInvariant[a, #3, #4]
+        ] &
     );
 
 
@@ -568,8 +570,10 @@ T3RGBetaAddRGClosedQuartics[
             lambdaS1Adj,
             {Bar @ S1, S1, Bar @ S1, S1},
             GroupInvariant -> (
-                tGen[SU2L @ S2, A, #1, #2] *
-                tGen[SU2L @ S2, A, #3, #4] / 2 &
+                Module[{adj},
+                    tGen[SU2L @ S2, adj, #1, #2] *
+                    tGen[SU2L @ S2, adj, #3, #4] / 2
+                ] &
             )
         ];
     ];
@@ -598,8 +602,10 @@ T3RGBetaAddRGClosedQuartics[
             lambda12Adj,
             {Bar @ S1, S1, Bar @ S2, S2},
             GroupInvariant -> (
-                tGen[T3RGBetaRep[dS1], A, #1, #2] *
-                tGen[T3RGBetaRep[dS2], A, #3, #4] &
+                Module[{adj},
+                    tGen[T3RGBetaRep[dS1], adj, #1, #2] *
+                    tGen[T3RGBetaRep[dS2], adj, #3, #4]
+                ] &
             )
         ];
     ];

@@ -73,14 +73,14 @@ def verified_fermion_boundary(data, model, row):
     return sm, mass, q, checks
 
 
-def common_scalar_scale(at, lower):
+def common_scalar_scale(at, lower, *, upper=MU):
     """Use the geometric mean of all running real scalar eigenmasses."""
     def balance(log_mu):
-        _, m, _ = at(float(np.clip(np.exp(log_mu), lower, MU)))
+        _, m, _ = at(float(np.clip(np.exp(log_mu), lower, upper)))
         squares, _ = mass_eigenbasis(m[4:,4:])
         return log_mu - .5*np.log(squares).mean()
 
-    log_mu = brentq(balance, np.log(lower), np.log(MU), xtol=1e-12)
+    log_mu = brentq(balance, np.log(lower), np.log(upper), xtol=1e-12)
     return float(np.exp(log_mu)), abs(float(balance(log_mu)))
 
 

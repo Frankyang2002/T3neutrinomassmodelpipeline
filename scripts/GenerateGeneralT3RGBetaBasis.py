@@ -163,8 +163,8 @@ def invariants(names: list[str], dims: list[int]) -> list[str]:
             result.append('(' + signed_pair(db[0],db[1],names,2) + ' * '
                           +signed_pair(tr[0],tr[1],names,3) + ')')
         if names[tr[0]] != names[tr[1]]:
-            result.append('(delS2[SU2L, a, #'+str(db[0]+1)+', #'+str(db[1]+1)+'] * '
-                          +'T3RGBetaS2TripleInvariant[a, #'+str(tr[0]+1)+', #'+str(tr[1]+1)+'])')
+            result.append(f'Module[{{a}}, delS2[SU2L, a, #{db[0]+1}, #{db[1]+1}] * '
+                          f'T3RGBetaS2TripleInvariant[a, #{tr[0]+1}, #{tr[1]+1}]]')
         return result
     raise ValueError(f'Unsupported SU(2) factor content {names}: {types}')
 

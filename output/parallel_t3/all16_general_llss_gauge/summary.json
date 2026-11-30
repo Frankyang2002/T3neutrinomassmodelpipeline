@@ -1,0 +1,5540 @@
+{
+  "passed": 16,
+  "failed": {},
+  "models": {
+    "A_-4": {
+      "checks": {
+        "baseline_native/lambda12Inv1": 1.6983274572820028e-16,
+        "baseline_native/lambdaS2Inv1": 1.3569306378898473e-18,
+        "baseline_native/lambdaS2Inv2": 2.664958868972118e-18,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 1.7379235801461623e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 3.0479535780360613e-16,
+        "quartic_superposition": 4.1184076720926046e-33,
+        "full_quartic_LLSS_Ward": 2.1659386485036556e-16
+      },
+      "native_extra_quartic_directions": {},
+      "full_quartic_hard_LLSS_over_tree": 0.0001661112273482426,
+      "extra_quartic_hard_LLSS_over_tree": 0.0,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 5.051770417283668e-16,
+              "tree_Ward_identity": 2.1415457616989278e-16,
+              "transported_native_constant_vs_beta": 1.683923472427892e-16,
+              "transported_native_pole_vs_beta": 5.051770417283668e-16,
+              "transported_native_log_vs_beta": 5.051770417283668e-16,
+              "finite_scale_variation_vs_gauge_beta": 2.180891900747678e-16
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.4516323138374583e-15,
+              "tree_Ward_identity": 4.5624901744834435e-16,
+              "transported_native_constant_vs_beta": 4.1910461253096827e-16,
+              "transported_native_pole_vs_beta": 1.4516323138374583e-15,
+              "transported_native_log_vs_beta": 1.4516323138374583e-15,
+              "finite_scale_variation_vs_gauge_beta": 6.48488882458937e-16
+            },
+            "baseline_native_terms": 6,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.009778543435459641
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.001267299229235571
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 2.6014098318409243e-16,
+          "scalar_background_quartic_Ward": 4.241611639159264e-16,
+          "scalar_background_mass_Ward": 2.6182787749291307e-19,
+          "Wilson_superposition": 1.5567201522128555e-16,
+          "Wilson_solver_convergence": 4.768037409689689e-16,
+          "scalar_threshold_superposition": 3.012263855021048e-16,
+          "SMEFT_superposition": 5.428473606507087e-16
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.0,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.019466930405021288,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.768981709297101e-09,
+                -6.453846211913636e-09,
+                2.8244939705725125e-09
+              ],
+              [
+                -6.453846211913636e-09,
+                -3.166267553888767e-09,
+                3.6698779879782664e-09
+              ],
+              [
+                2.8244939705725125e-09,
+                3.6698779879782664e-09,
+                1.525779255784638e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.882827544939571e-09,
+                9.758243041404726e-10,
+                7.147344783494905e-11
+              ],
+              [
+                9.758243041404726e-10,
+                3.274588299735576e-08,
+                -4.52903114417151e-09
+              ],
+              [
+                7.147344783494905e-11,
+                -4.52903114417151e-09,
+                -2.708796255714051e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.3019869854061463e-09,
+                -5.6541840801458625e-09,
+                2.4745316155838456e-09
+              ],
+              [
+                -5.6541840801458625e-09,
+                -2.7739520219930634e-09,
+                3.2151703202602694e-09
+              ],
+              [
+                2.4745316155838456e-09,
+                3.2151703202602694e-09,
+                1.3367342892175778e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.2778220349548956e-09,
+                8.549150482243173e-10,
+                6.261769654495483e-11
+              ],
+              [
+                8.549150482243173e-10,
+                2.8688513148833665e-08,
+                -3.967872109638345e-09
+              ],
+              [
+                6.261769654495483e-11,
+                -3.967872109638345e-09,
+                -2.3731747720315377e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.0013843974273504143,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                1.6460580447626183e-12,
+                1.6092616063828417e-11,
+                -7.0168950513640036e-12
+              ],
+              [
+                1.6092616063828417e-11,
+                -1.2064422054103997e-12,
+                1.1056691828576072e-11
+              ],
+              [
+                -7.0168950513640036e-12,
+                1.1056691828576072e-11,
+                -1.0017030018701832e-11
+              ]
+            ],
+            "imag": [
+              [
+                1.2569822402095482e-11,
+                -5.846793676106345e-12,
+                6.344751241019277e-12
+              ],
+              [
+                -5.846793676106345e-12,
+                -3.205253049516389e-11,
+                5.132993992352984e-12
+              ],
+              [
+                6.344751241019277e-12,
+                5.132993992352984e-12,
+                -1.1728314409085518e-11
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                1.4421036397236606e-12,
+                1.4098664667285042e-11,
+                -6.147482992967605e-12
+              ],
+              [
+                1.4098664667285042e-11,
+                -1.0569583075838564e-12,
+                9.686738230522495e-12
+              ],
+              [
+                -6.147482992967605e-12,
+                9.686738230522495e-12,
+                -8.775913980580775e-12
+              ]
+            ],
+            "imag": [
+              [
+                1.1012361741688175e-11,
+                -5.1223482304725826e-12,
+                5.558619597879568e-12
+              ],
+              [
+                -5.1223482304725826e-12,
+                -2.80810703024302e-11,
+                4.49700235058205e-12
+              ],
+              [
+                5.558619597879568e-12,
+                4.49700235058205e-12,
+                -1.0275169206758496e-11
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                3.303429089045871e-09,
+                -5.640085415478571e-09,
+                2.468384132590878e-09
+              ],
+              [
+                -5.640085415478571e-09,
+                -2.775008980300643e-09,
+                3.224857058490792e-09
+              ],
+              [
+                2.468384132590878e-09,
+                3.224857058490792e-09,
+                1.3279583752369965e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.26680967321321e-09,
+                8.49792699993844e-10,
+                6.817631614283438e-11
+              ],
+              [
+                8.49792699993844e-10,
+                2.8660432078531222e-08,
+                -3.963375107287763e-09
+              ],
+              [
+                6.817631614283438e-11,
+                -3.963375107287763e-09,
+                -2.383449941238297e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+        "eft1_after_F_scalar_quartic_seed.json": "2f607d804c8b250ce6e2776c7be6fe71addabad1280dc6b6b0f1448d3eda3781",
+        "eft1_after_F_one_loop_inputform.txt": "b04945ad6f29e53b99bccc17e421c27752002dc227dc21522cb56dc09af4c81a",
+        "eft1_after_F_wilson_seed.json": "e6b8f10e59b9a7aa2a0e6272c517cf1a161e9e099cc628b7feb1421219825afb"
+      }
+    },
+    "A_-2": {
+      "checks": {
+        "baseline_native/lambda12Inv1": 1.6983274572820028e-16,
+        "baseline_native/lambdaS2Inv1": 1.3569306378898473e-18,
+        "baseline_native/lambdaS2Inv2": 2.664958868972118e-18,
+        "lambdaT3ExtraQ000004I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 2.1811209113864408e-32,
+        "lambdaT3ExtraQ000004I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 3.634471019376216e-32,
+        "lambdaT3ExtraQ000004I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 2.1811209113864408e-32,
+        "lambdaT3ExtraQ000004I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 3.634471019376216e-32,
+        "lambdaT3ExtraQ000013I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 1.5299184516053782e-32,
+        "lambdaT3ExtraQ000013I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 2.4338689117776434e-32,
+        "lambdaT3ExtraQ000013I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 2.004958401335607e-32,
+        "lambdaT3ExtraQ000013I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 3.4117814562449963e-32,
+        "lambdaT3ExtraQ001102I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 1.6317121129829328e-16,
+        "lambdaT3ExtraQ001102I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 2.2178805128417918e-16,
+        "lambdaT3ExtraQ001102I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 1.6317121129829328e-16,
+        "lambdaT3ExtraQ001102I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 2.2178805128417918e-16,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 2.1846962134401725e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 1.416912820233713e-16,
+        "quartic_superposition": 2.0103324536240849e-16,
+        "full_quartic_LLSS_Ward": 4.523710201991156e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ000004I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 1.5210185799836612e-25
+        },
+        "lambdaT3ExtraQ000013I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 7.097773049497357e-26
+        },
+        "lambdaT3ExtraQ001102I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 6.661154434888103e-10
+        },
+        "lambdaT3ExtraQ020101I1": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ110002I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.00044387576928548524,
+      "extra_quartic_hard_LLSS_over_tree": 0.0003928444255054999,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 5.051770417283668e-16,
+              "tree_Ward_identity": 2.496199181613153e-16,
+              "pure_conjugate_tree_reflection": 2.0463412941702398e-16,
+              "reflection_commutes_with_gauge_generators": 4.4742286341514776e-17,
+              "transported_native_constant_vs_beta": 1.858489986079649e-16,
+              "transported_native_pole_vs_beta": 5.575469958238943e-16,
+              "transported_native_log_vs_beta": 5.575469958238943e-16,
+              "finite_scale_variation_vs_gauge_beta": 2.1748509772579936e-16
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 6.662311317746421e-17,
+              "tree_Ward_identity": 1.7347579857443733e-16,
+              "pure_conjugate_tree_reflection": 2.0463412941702398e-16,
+              "reflection_commutes_with_gauge_generators": 0.0,
+              "transported_native_constant_vs_beta": 2.042001693097759e-17,
+              "transported_native_pole_vs_beta": 6.126005079293276e-17,
+              "transported_native_log_vs_beta": 6.126005079293276e-17,
+              "finite_scale_variation_vs_gauge_beta": 1.9640815058102208e-17
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 2.868105747589391e-16,
+          "scalar_background_quartic_Ward": 4.547837779821666e-16,
+          "scalar_background_mass_Ward": 2.1056274507135877e-16,
+          "Wilson_superposition": 2.0934045397084512e-16,
+          "Wilson_solver_convergence": 4.795398370349082e-16,
+          "scalar_threshold_superposition": 1.3784125205952663e-15,
+          "SMEFT_superposition": 1.0648377136829436e-15
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.00017903555739767378,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.021952787733609723,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.3531018784369103e-09,
+                -6.717883286793351e-09,
+                2.6321729222516772e-09
+              ],
+              [
+                -6.717883286793351e-09,
+                -2.113372018781602e-09,
+                3.6947502089969167e-09
+              ],
+              [
+                2.6321729222516772e-09,
+                3.6947502089969167e-09,
+                1.4633068796609128e-09
+              ]
+            ],
+            "imag": [
+              [
+                -5.46418905665646e-09,
+                7.008072078726401e-10,
+                7.816744954106659e-10
+              ],
+              [
+                7.008072078726401e-10,
+                3.1536173736786855e-08,
+                -3.6017036644358564e-09
+              ],
+              [
+                7.816744954106659e-10,
+                -3.6017036644358564e-09,
+                -2.0382055077099474e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                2.8278284076361748e-14,
+                1.1668173958753612e-12,
+                8.326845296170441e-13
+              ],
+              [
+                1.1668173958753612e-12,
+                -2.19620236871144e-12,
+                6.319380478620487e-13
+              ],
+              [
+                8.326845296170441e-13,
+                6.319380478620487e-13,
+                7.228772348362649e-13
+              ]
+            ],
+            "imag": [
+              [
+                2.1970481794187713e-12,
+                7.869589676183179e-13,
+                -1.261274268051445e-12
+              ],
+              [
+                7.869589676183179e-13,
+                -3.5021358283606158e-12,
+                -1.554989268169776e-12
+              ],
+              [
+                -1.261274268051445e-12,
+                -1.554989268169776e-12,
+                -1.4350386606312834e-12
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                2.9376555689910124e-09,
+                -5.885543634785106e-09,
+                2.3060545203271518e-09
+              ],
+              [
+                -5.885543634785106e-09,
+                -1.8515271564035406e-09,
+                3.2369816669343598e-09
+              ],
+              [
+                2.3060545203271518e-09,
+                3.2369816669343598e-09,
+                1.282010540522336e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.787180942974925e-09,
+                6.139778298344258e-10,
+                6.848273486622611e-10
+              ],
+              [
+                6.139778298344258e-10,
+                2.762887062183398e-08,
+                -3.155463312004078e-09
+              ],
+              [
+                6.848273486622611e-10,
+                -3.155463312004078e-09,
+                -1.7856821292607697e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                2.4774630091811868e-14,
+                1.022249777805944e-12,
+                7.2951739123858e-13
+              ],
+              [
+                1.022249777805944e-12,
+                -1.924094901649793e-12,
+                5.536428066467556e-13
+              ],
+              [
+                7.2951739123858e-13,
+                5.536428066467556e-13,
+                6.333163927845955e-13
+              ]
+            ],
+            "imag": [
+              [
+                1.9248358843841065e-12,
+                6.894554646116652e-13,
+                -1.105006134902504e-12
+              ],
+              [
+                6.894554646116652e-13,
+                -3.0682243987321294e-12,
+                -1.3623307310703893e-12
+              ],
+              [
+                -1.105006134902504e-12,
+                -1.3623307310703893e-12,
+                -1.2572446112005409e-12
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.0,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                2.937655568991019e-09,
+                -5.885543634785107e-09,
+                2.3060545203271534e-09
+              ],
+              [
+                -5.885543634785107e-09,
+                -1.8515271564035391e-09,
+                3.236981666934362e-09
+              ],
+              [
+                2.3060545203271534e-09,
+                3.236981666934362e-09,
+                1.282010540522337e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.787180942974931e-09,
+                6.139778298344276e-10,
+                6.848273486622621e-10
+              ],
+              [
+                6.139778298344276e-10,
+                2.762887062183395e-08,
+                -3.1554633120040835e-09
+              ],
+              [
+                6.848273486622621e-10,
+                -3.1554633120040835e-09,
+                -1.7856821292607695e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+        "eft1_after_F_scalar_quartic_seed.json": "2f607d804c8b250ce6e2776c7be6fe71addabad1280dc6b6b0f1448d3eda3781",
+        "eft1_after_F_one_loop_inputform.txt": "2ea274071de505cfae9bf4bb764ea89ab508591ec828646e10be7b606cd40386",
+        "eft1_after_F_wilson_seed.json": "e6b8f10e59b9a7aa2a0e6272c517cf1a161e9e099cc628b7feb1421219825afb"
+      }
+    },
+    "A_+0": {
+      "checks": {
+        "baseline_native/lambda12Inv1": 1.6983274572820028e-16,
+        "baseline_native/lambdaS2Inv1": 1.3569306378898473e-18,
+        "baseline_native/lambdaS2Inv2": 2.664958868972118e-18,
+        "lambdaT3ExtraQ000211I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 2.950470376108943e-16,
+        "lambdaT3ExtraQ000211I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 3.380729882000637e-16,
+        "lambdaT3ExtraQ000211I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 2.950470376108943e-16,
+        "lambdaT3ExtraQ000211I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 3.380729882000637e-16,
+        "lambdaT3ExtraQ000400I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 1.6339924999169727e-32,
+        "lambdaT3ExtraQ000400I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 2.4917359530497077e-32,
+        "lambdaT3ExtraQ000400I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 1.6339924999169727e-32,
+        "lambdaT3ExtraQ000400I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 2.4917359530497077e-32,
+        "lambdaT3ExtraQ001300I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 1.2186199229661333e-32,
+        "lambdaT3ExtraQ001300I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 1.546643035415813e-32,
+        "lambdaT3ExtraQ001300I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 1.84792755281995e-32,
+        "lambdaT3ExtraQ001300I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 2.5210097887761756e-32,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 4.663551434815721e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 3.8375542994065915e-16,
+        "quartic_superposition": 1.4308268692217769e-16,
+        "full_quartic_LLSS_Ward": 2.9099140551057525e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ000211I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 6.684764530181395e-10
+        },
+        "lambdaT3ExtraQ000400I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 6.646345864627341e-26
+        },
+        "lambdaT3ExtraQ001300I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 2.8833197853213964e-26
+        },
+        "lambdaT3ExtraQ021010I1": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ110200I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.00047409760018889276,
+      "extra_quartic_hard_LLSS_over_tree": 0.00040044485202073756,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 5.051770417283668e-16,
+              "tree_Ward_identity": 3.023176396093614e-16,
+              "pure_conjugate_tree_reflection": 1.6543293232140904e-16,
+              "reflection_commutes_with_gauge_generators": 0.0,
+              "transported_native_constant_vs_beta": 1.7235594615937053e-16,
+              "transported_native_pole_vs_beta": 5.170678384781115e-16,
+              "transported_native_log_vs_beta": 5.170678384781115e-16,
+              "finite_scale_variation_vs_gauge_beta": 1.8547225520886512e-16
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 6.085879695744401e-17,
+              "tree_Ward_identity": 1.4664559536433063e-16,
+              "pure_conjugate_tree_reflection": 1.6543293232140904e-16,
+              "reflection_commutes_with_gauge_generators": 0.0,
+              "transported_native_constant_vs_beta": 2.4011792342193693e-17,
+              "transported_native_pole_vs_beta": 7.203537702658097e-17,
+              "transported_native_log_vs_beta": 7.203537702658097e-17,
+              "finite_scale_variation_vs_gauge_beta": 2.5135416142804046e-17
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 4.2577807595615625e-16,
+          "scalar_background_quartic_Ward": 2.6212790186108515e-16,
+          "scalar_background_mass_Ward": 2.1766834666898843e-16,
+          "Wilson_superposition": 1.8357172471047489e-16,
+          "Wilson_solver_convergence": 7.888749307809309e-16,
+          "scalar_threshold_superposition": 6.335311164139189e-16,
+          "SMEFT_superposition": 7.024881396972428e-16
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.0001628793597019719,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.022816525865677575,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.6526221998084965e-09,
+                -5.7734501004528725e-09,
+                2.747795040938319e-09
+              ],
+              [
+                -5.7734501004528725e-09,
+                -2.5178580385849005e-09,
+                3.424411231515634e-09
+              ],
+              [
+                2.747795040938319e-09,
+                3.424411231515634e-09,
+                9.139973732828162e-10
+              ]
+            ],
+            "imag": [
+              [
+                -4.962126344452035e-09,
+                1.3296993077687735e-09,
+                -1.7035345403545485e-10
+              ],
+              [
+                1.3296993077687735e-09,
+                3.1323014144835586e-08,
+                -5.115100707197073e-09
+              ],
+              [
+                -1.7035345403545485e-10,
+                -5.115100707197073e-09,
+                -1.8989803469959117e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                -2.0050107239762034e-13,
+                9.052671555275957e-13,
+                -3.4976357447249203e-13
+              ],
+              [
+                9.052671555275957e-13,
+                -1.796146237915118e-12,
+                -2.3572836870380915e-12
+              ],
+              [
+                -3.4976357447249203e-13,
+                -2.3572836870380915e-12,
+                1.888490521014193e-12
+              ]
+            ],
+            "imag": [
+              [
+                -2.2946482660171254e-13,
+                -1.4681877603679367e-12,
+                -2.6046652796217355e-14
+              ],
+              [
+                -1.4681877603679367e-12,
+                -1.9833915705250157e-12,
+                2.748734211305906e-13
+              ],
+              [
+                -2.6046652796217355e-14,
+                2.748734211305906e-13,
+                1.822672088447476e-12
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.2000222353907974e-09,
+                -5.058056334085424e-09,
+                2.4073187854713306e-09
+              ],
+              [
+                -5.058056334085424e-09,
+                -2.205867841117999e-09,
+                3.0000962350601636e-09
+              ],
+              [
+                2.4073187854713306e-09,
+                3.0000962350601636e-09,
+                8.007468609319049e-10
+              ]
+            ],
+            "imag": [
+              [
+                -4.347264449604858e-09,
+                1.1649349849860624e-09,
+                -1.4924514527453172e-10
+              ],
+              [
+                1.1649349849860624e-09,
+                2.7441749506977695e-08,
+                -4.48129425355947e-09
+              ],
+              [
+                -1.4924514527453172e-10,
+                -4.48129425355947e-09,
+                -1.6636837219419877e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                -1.7565678977851143e-13,
+                7.930946297945275e-13,
+                -3.0642475539722444e-13
+              ],
+              [
+                7.930946297945275e-13,
+                -1.5735840398646203e-12,
+                -2.0651952806852687e-12
+              ],
+              [
+                -3.0642475539722444e-13,
+                -2.0651952806852687e-12,
+                1.654493656989816e-12
+              ]
+            ],
+            "imag": [
+              [
+                -2.0103161706788948e-13,
+                -1.2862631999492332e-12,
+                -2.2819240751512404e-14
+              ],
+              [
+                -1.2862631999492332e-12,
+                -1.737627624242298e-12,
+                2.408141604789111e-13
+              ],
+              [
+                -2.2819240751512404e-14,
+                2.408141604789111e-13,
+                1.5968305774122896e-12
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.0,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                3.2000222353908002e-09,
+                -5.058056334085426e-09,
+                2.40731878547133e-09
+              ],
+              [
+                -5.058056334085426e-09,
+                -2.2058678411179994e-09,
+                3.0000962350601624e-09
+              ],
+              [
+                2.40731878547133e-09,
+                3.0000962350601624e-09,
+                8.007468609319041e-10
+              ]
+            ],
+            "imag": [
+              [
+                -4.347264449604859e-09,
+                1.1649349849860651e-09,
+                -1.4924514527453133e-10
+              ],
+              [
+                1.1649349849860651e-09,
+                2.7441749506977675e-08,
+                -4.481294253559467e-09
+              ],
+              [
+                -1.4924514527453133e-10,
+                -4.481294253559467e-09,
+                -1.6636837219419864e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+        "eft1_after_F_scalar_quartic_seed.json": "2f607d804c8b250ce6e2776c7be6fe71addabad1280dc6b6b0f1448d3eda3781",
+        "eft1_after_F_one_loop_inputform.txt": "2ea274071de505cfae9bf4bb764ea89ab508591ec828646e10be7b606cd40386",
+        "eft1_after_F_wilson_seed.json": "e6b8f10e59b9a7aa2a0e6272c517cf1a161e9e099cc628b7feb1421219825afb"
+      }
+    },
+    "B_-3": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 5.8838133344435905e-18,
+        "baseline_native/lambda12Inv2": 2.0910592939279483e-16,
+        "baseline_native/lambda12Inv1": 1.7165606456141955e-16,
+        "baseline_native/lambdaS2Inv1": 2.9901868363110774e-18,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 1.8454631787447285e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 1.881028241224292e-16,
+        "quartic_superposition": 5.933313021363246e-17,
+        "full_quartic_LLSS_Ward": 1.3140319702492032e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ020002I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.00021897534924515577,
+      "extra_quartic_hard_LLSS_over_tree": 0.0,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 3.9164239793278364e-16,
+              "tree_Ward_identity": 3.63858100149131e-17,
+              "transported_native_constant_vs_beta": 1.2337786522479445e-16,
+              "transported_native_pole_vs_beta": 3.9164239793278364e-16,
+              "transported_native_log_vs_beta": 3.9164239793278364e-16,
+              "finite_scale_variation_vs_gauge_beta": 1.3646898980123874e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0014194725955628804
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 7.024016802561372e-16,
+              "tree_Ward_identity": 2.311161900004854e-16,
+              "transported_native_constant_vs_beta": 2.589346533910539e-16,
+              "transported_native_pole_vs_beta": 7.024016802561372e-16,
+              "transported_native_log_vs_beta": 7.024016802561372e-16,
+              "finite_scale_variation_vs_gauge_beta": 2.3509296150048503e-16
+            },
+            "baseline_native_terms": 6,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0034073129292251205
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0004999512293001345
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 2.4899825090071923e-16,
+          "scalar_background_quartic_Ward": 1.4522530262902461e-16,
+          "scalar_background_mass_Ward": 1.1009630833277742e-20,
+          "Wilson_superposition": 2.0666657757691536e-16,
+          "Wilson_solver_convergence": 4.660376400018179e-16,
+          "scalar_threshold_superposition": 8.09400862349275e-16,
+          "SMEFT_superposition": 1.012514413092037e-15
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.0,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.021533318500548973,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.621207242081455e-09,
+                -6.185625643194689e-09,
+                2.70712941846213e-09
+              ],
+              [
+                -6.185625643194689e-09,
+                -3.0419827758682182e-09,
+                3.5335767672126317e-09
+              ],
+              [
+                2.70712941846213e-09,
+                3.5335767672126317e-09,
+                1.4573821439308313e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.679581559549819e-09,
+                9.32529570910869e-10,
+                7.373823489145115e-11
+              ],
+              [
+                9.32529570910869e-10,
+                3.1424777750502734e-08,
+                -4.345749529979268e-09
+              ],
+              [
+                7.373823489145115e-11,
+                -4.345749529979268e-09,
+                -2.611053139998033e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.1730643979677702e-09,
+                -5.420123003936703e-09,
+                2.3721139766234172e-09
+              ],
+              [
+                -5.420123003936703e-09,
+                -2.6655219556812865e-09,
+                3.096285996243306e-09
+              ],
+              [
+                2.3721139766234172e-09,
+                3.096285996243306e-09,
+                1.2770297247047488e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.100459501859139e-09,
+                8.171242927877487e-10,
+                6.46129056131044e-11
+              ],
+              [
+                8.171242927877487e-10,
+                2.7535801882528e-08,
+                -3.807949932688146e-09
+              ],
+              [
+                6.46129056131044e-11,
+                -3.807949932688146e-09,
+                -2.2879328434529052e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 4.515818600254824e-05,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                -5.152769050593691e-14,
+                -5.037582621512328e-13,
+                2.1965471093956025e-13
+              ],
+              [
+                -5.037582621512328e-13,
+                3.776609262398872e-14,
+                -3.461152589510024e-13
+              ],
+              [
+                2.1965471093956025e-13,
+                -3.461152589510024e-13,
+                3.135700139052383e-13
+              ]
+            ],
+            "imag": [
+              [
+                -3.934818219263748e-13,
+                1.8302621585886812e-13,
+                -1.9861412913088877e-13
+              ],
+              [
+                1.8302621585886812e-13,
+                1.0033624736310515e-12,
+                -1.606816552728304e-13
+              ],
+              [
+                -1.9861412913088877e-13,
+                -1.606816552728304e-13,
+                3.6713953192470985e-13
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                -4.515087630276327e-14,
+                -4.4141561462146416e-13,
+                1.9247177704082724e-13
+              ],
+              [
+                -4.4141561462146416e-13,
+                3.309234682987436e-14,
+                -3.0328245287323255e-13
+              ],
+              [
+                1.9247177704082724e-13,
+                -3.0328245287323255e-13,
+                2.747654279975012e-13
+              ]
+            ],
+            "imag": [
+              [
+                -3.447864419061573e-13,
+                1.603757906027732e-13,
+                -1.740350307795453e-13
+              ],
+              [
+                1.603757906027732e-13,
+                8.791912709653407e-13,
+                -1.4079681632809458e-13
+              ],
+              [
+                -1.740350307795453e-13,
+                -1.4079681632809458e-13,
+                3.2170566747680316e-13
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                3.1730192470914647e-09,
+                -5.420564419551324e-09,
+                2.37230644840046e-09
+              ],
+              [
+                -5.420564419551324e-09,
+                -2.66548886333446e-09,
+                3.0959827137904317e-09
+              ],
+              [
+                2.37230644840046e-09,
+                3.0959827137904317e-09,
+                1.2773044901327464e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.100804288301049e-09,
+                8.172846685783506e-10,
+                6.443887058232447e-11
+              ],
+              [
+                8.172846685783506e-10,
+                2.7536681073798935e-08,
+                -3.808090729504475e-09
+              ],
+              [
+                6.443887058232447e-11,
+                -3.808090729504475e-09,
+                -2.287611137785427e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/general_observable/physical_normalisation/parallel_C_BC_20261103_132200/native/B_-3_native_action.json": "5397ce1bb092830b73286de734bd1c7115db252a1a1253d53fc1ed76cbd3b771",
+        "eft1_after_F_scalar_quartic_seed.json": "0b45ab70e346a29752efd659810e3892c5f9a3e2a549389deaa40781ef58b6bd",
+        "eft1_after_F_one_loop_inputform.txt": "57c1afae0d070ab088c42c75b07e15bcf468c5ffa5d5833ffa0b0a21a9bfd32e",
+        "eft1_after_F_wilson_seed.json": "f6116ad1f41f521fd9a21f094ec6ef361e34fe010d7d3eef3c26ef39ac6bcdbe"
+      }
+    },
+    "B_-1": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 1.0200496443685699e-16,
+        "baseline_native/lambda12Inv2": 1.2588011472881207e-16,
+        "baseline_native/lambda12Inv1": 1.2560149383609738e-16,
+        "baseline_native/lambdaS2Inv1": 1.1734491925857025e-16,
+        "lambdaT3ExtraQ000112I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 3.7661449713978777e-16,
+        "lambdaT3ExtraQ000112I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 4.759696913147024e-16,
+        "lambdaT3ExtraQ000112I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 3.409300770075473e-16,
+        "lambdaT3ExtraQ000112I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 5.646008047502784e-16,
+        "lambdaT3ExtraQ000202I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 4.259377457224845e-16,
+        "lambdaT3ExtraQ000202I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 6.289400756152231e-16,
+        "lambdaT3ExtraQ000202I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 4.259377457224845e-16,
+        "lambdaT3ExtraQ000202I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 6.289400756152231e-16,
+        "lambdaT3ExtraQ001201I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 3.679507633302809e-16,
+        "lambdaT3ExtraQ001201I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 4.622940153627085e-16,
+        "lambdaT3ExtraQ001201I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 3.4248694510113505e-16,
+        "lambdaT3ExtraQ001201I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 5.280866902690164e-16,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 4.969363739008876e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 8.355317534046962e-16,
+        "quartic_superposition": 2.2970673168370107e-16,
+        "full_quartic_LLSS_Ward": 4.074901326438159e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ110101I1": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ110101I2": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ000112I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 5.915609919515689e-10
+        },
+        "lambdaT3ExtraQ000202I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 8.605156437926316e-10
+        },
+        "lambdaT3ExtraQ001201I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 6.024533171283806e-10
+        },
+        "lambdaT3ExtraQ020020I1": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ020200I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.0003547026730902069,
+      "extra_quartic_hard_LLSS_over_tree": 0.000346504241126435,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 3.7395852237860425e-16,
+              "tree_Ward_identity": 8.055308008186632e-17,
+              "transported_native_constant_vs_beta": 1.194465446737781e-16,
+              "transported_native_pole_vs_beta": 3.7395852237860425e-16,
+              "transported_native_log_vs_beta": 3.7395852237860425e-16,
+              "finite_scale_variation_vs_gauge_beta": 1.352218505886256e-16
+            },
+            "baseline_native_terms": 24,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0011713107612089503
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.4412030158687122e-16,
+              "tree_Ward_identity": 8.055308008186632e-17,
+              "transported_native_constant_vs_beta": 4.5530461633409136e-17,
+              "transported_native_pole_vs_beta": 1.4412030158687122e-16,
+              "transported_native_log_vs_beta": 1.4412030158687122e-16,
+              "finite_scale_variation_vs_gauge_beta": 5.688645945701507e-17
+            },
+            "baseline_native_terms": 18,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.001058545882887968
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0006104649012889969
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 2.8835839807931407e-16,
+          "scalar_background_quartic_Ward": 1.7446186135248288e-16,
+          "scalar_background_mass_Ward": 2.137567906514803e-18,
+          "Wilson_superposition": 1.7769707948518032e-16,
+          "Wilson_solver_convergence": 1.0804845779739556e-15,
+          "scalar_threshold_superposition": 4.31996239813107e-16,
+          "SMEFT_superposition": 5.20952933753099e-16
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.0002579024958687384,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.04462308119765576,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.882152522124826e-09,
+                -5.738999843465204e-09,
+                3.2844179221321457e-09
+              ],
+              [
+                -5.738999843465204e-09,
+                1.8109618930723298e-09,
+                5.673840931390457e-09
+              ],
+              [
+                3.2844179221321457e-09,
+                5.673840931390457e-09,
+                -8.913341613590763e-10
+              ]
+            ],
+            "imag": [
+              [
+                -4.041723419512506e-09,
+                2.533518077189262e-09,
+                2.1225919097733945e-09
+              ],
+              [
+                2.533518077189262e-09,
+                3.557867256462987e-08,
+                -5.1730588169380045e-09
+              ],
+              [
+                2.1225919097733945e-09,
+                -5.1730588169380045e-09,
+                -1.7146325481836395e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                -5.69936898498168e-13,
+                2.292224194600701e-12,
+                -2.436577880956821e-12
+              ],
+              [
+                2.292224194600701e-12,
+                6.358772839572662e-14,
+                6.79991829838099e-13
+              ],
+              [
+                -2.436577880956821e-12,
+                6.79991829838099e-13,
+                -5.583510395021173e-13
+              ]
+            ],
+            "imag": [
+              [
+                1.924682597481083e-12,
+                3.057886234511517e-12,
+                6.933157870184451e-13
+              ],
+              [
+                3.057886234511517e-12,
+                3.3812467451089454e-12,
+                4.4780041196529535e-12
+              ],
+              [
+                6.933157870184451e-13,
+                4.4780041196529535e-12,
+                -1.7350194684568498e-12
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.401734041601273e-09,
+                -5.0287955425205825e-09,
+                2.8779762361289637e-09
+              ],
+              [
+                -5.0287955425205825e-09,
+                1.586854403479925e-09,
+                4.971711851056746e-09
+              ],
+              [
+                2.8779762361289637e-09,
+                4.971711851056746e-09,
+                -7.810347735277127e-10
+              ]
+            ],
+            "imag": [
+              [
+                -3.5415579538764745e-09,
+                2.2199938597266012e-09,
+                1.859924412835317e-09
+              ],
+              [
+                2.2199938597266012e-09,
+                3.117579306617601e-08,
+                -4.532900752309506e-09
+              ],
+              [
+                1.859924412835317e-09,
+                -4.532900752309506e-09,
+                -1.5024529542454714e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                -4.994068981413213e-13,
+                2.0085602241985377e-12,
+                -2.1350551011239607e-12
+              ],
+              [
+                2.0085602241985377e-12,
+                5.571871346274328e-14,
+                5.958438877487782e-13
+              ],
+              [
+                -2.1350551011239607e-12,
+                5.958438877487782e-13,
+                -4.892571120819171e-13
+              ]
+            ],
+            "imag": [
+              [
+                1.6865020819803945e-12,
+                2.6794711770477506e-12,
+                6.075190205626499e-13
+              ],
+              [
+                2.6794711770477506e-12,
+                2.9628156767150673e-12,
+                3.9238580037709244e-12
+              ],
+              [
+                6.075190205626499e-13,
+                3.9238580037709244e-12,
+                -1.5203170666612188e-12
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.0006783840838715829,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                -3.5779243062455187e-13,
+                -8.338528622662964e-12,
+                3.4715253513265614e-12
+              ],
+              [
+                -8.338528622662964e-12,
+                7.120746907053483e-13,
+                -3.8832366569023606e-12
+              ],
+              [
+                3.4715253513265614e-12,
+                -3.8832366569023606e-12,
+                4.926152131280107e-12
+              ]
+            ],
+            "imag": [
+              [
+                -5.8130159026564476e-12,
+                2.770186719673383e-12,
+                -2.1336901817975005e-12
+              ],
+              [
+                2.770186719673383e-12,
+                1.9461500628313155e-11,
+                -2.3760586228977507e-12
+              ],
+              [
+                -2.1336901817975005e-12,
+                -2.3760586228977507e-12,
+                6.2462686963839184e-12
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                -3.1351542324685223e-13,
+                -7.30663124456697e-12,
+                3.0419294076166954e-12
+              ],
+              [
+                -7.30663124456697e-12,
+                6.239550720945275e-13,
+                -3.4026920988862036e-12
+              ],
+              [
+                3.0419294076166954e-12,
+                -3.4026920988862036e-12,
+                4.316558571423858e-12
+              ]
+            ],
+            "imag": [
+              [
+                -5.093652031376876e-12,
+                2.427374631087614e-12,
+                -1.86964929069944e-12
+              ],
+              [
+                2.427374631087614e-12,
+                1.7053129659163188e-11,
+                -2.0820250262763984e-12
+              ],
+              [
+                -1.86964929069944e-12,
+                -2.0820250262763984e-12,
+                5.4733154726559585e-12
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                3.401420526178025e-09,
+                -5.036102173765149e-09,
+                2.881018165536582e-09
+              ],
+              [
+                -5.036102173765149e-09,
+                1.5874783585520145e-09,
+                4.968309158957867e-09
+              ],
+              [
+                2.881018165536582e-09,
+                4.968309158957867e-09,
+                -7.767182149562888e-10
+              ]
+            ],
+            "imag": [
+              [
+                -3.5466516059078493e-09,
+                2.2224212343576914e-09,
+                1.8580547635446173e-09
+              ],
+              [
+                2.2224212343576914e-09,
+                3.119284619583516e-08,
+                -4.534982777335781e-09
+              ],
+              [
+                1.8580547635446173e-09,
+                -4.534982777335781e-09,
+                -1.4969796387728167e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/general_observable/physical_normalisation/parallel_C_BC_20261103_132200/native/B_-3_native_action.json": "5397ce1bb092830b73286de734bd1c7115db252a1a1253d53fc1ed76cbd3b771",
+        "eft1_after_F_scalar_quartic_seed.json": "0b45ab70e346a29752efd659810e3892c5f9a3e2a549389deaa40781ef58b6bd",
+        "eft1_after_F_one_loop_inputform.txt": "b234634dcf9ba3974ed653745cd56ffd52ae889ae2cdd0a56346ad82fdcaa0c1",
+        "eft1_after_F_wilson_seed.json": "47bc34933cc18cdc47422cae2f79252141e715163b6c3fda69596a610b5987e9"
+      }
+    },
+    "B_+1": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 5.8838133344435905e-18,
+        "baseline_native/lambda12Inv2": 2.0910592939279483e-16,
+        "baseline_native/lambda12Inv1": 1.7165606456141955e-16,
+        "baseline_native/lambdaS2Inv1": 2.9901868363110774e-18,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 1.8454631787447285e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 1.881028241224292e-16,
+        "quartic_superposition": 5.933313021363246e-17,
+        "full_quartic_LLSS_Ward": 1.3140319702492032e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ022000I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.00021897534924515577,
+      "extra_quartic_hard_LLSS_over_tree": 0.0,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 3.9164239793278364e-16,
+              "tree_Ward_identity": 3.63858100149131e-17,
+              "transported_native_constant_vs_beta": 1.2337786522479445e-16,
+              "transported_native_pole_vs_beta": 3.9164239793278364e-16,
+              "transported_native_log_vs_beta": 3.9164239793278364e-16,
+              "finite_scale_variation_vs_gauge_beta": 1.3646898980123874e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0014194725955628804
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 6.796603541265931e-16,
+              "tree_Ward_identity": 2.311161900004854e-16,
+              "transported_native_constant_vs_beta": 2.5210105317016303e-16,
+              "transported_native_pole_vs_beta": 6.796603541265931e-16,
+              "transported_native_log_vs_beta": 6.796603541265931e-16,
+              "finite_scale_variation_vs_gauge_beta": 2.290252445983184e-16
+            },
+            "baseline_native_terms": 6,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0034073129292251205
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0004999512293001345
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 2.488607587583194e-16,
+          "scalar_background_quartic_Ward": 1.2013412714537213e-16,
+          "scalar_background_mass_Ward": 2.0761427974215566e-17,
+          "Wilson_superposition": 2.7295409294059166e-16,
+          "Wilson_solver_convergence": 4.660219153258647e-16,
+          "scalar_threshold_superposition": 6.935717352757169e-16,
+          "SMEFT_superposition": 5.644000092201495e-16
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.0,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.02266650554486574,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.6171197644536233e-09,
+                -6.1782116059954915e-09,
+                2.703885277714305e-09
+              ],
+              [
+                -6.1782116059954915e-09,
+                -3.0385450755080946e-09,
+                3.5298041454896253e-09
+              ],
+              [
+                2.703885277714305e-09,
+                3.5298041454896253e-09,
+                1.4554930998471902e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.673963620283737e-09,
+                9.313336895310308e-10,
+                7.379920715035559e-11
+              ],
+              [
+                9.313336895310308e-10,
+                3.138824793639123e-08,
+                -4.340681808936697e-09
+              ],
+              [
+                7.379920715035559e-11,
+                -4.340681808936697e-09,
+                -2.6083467587926724e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.16948276651966e-09,
+                -5.413626491555675e-09,
+                2.369271308091367e-09
+              ],
+              [
+                -5.413626491555675e-09,
+                -2.6625096882024383e-09,
+                3.0929802478247477e-09
+              ],
+              [
+                2.369271308091367e-09,
+                3.0929802478247477e-09,
+                1.2753744516137937e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.095536811197307e-09,
+                8.160764078120437e-10,
+                6.466633237081579e-11
+              ],
+              [
+                8.160764078120437e-10,
+                2.750379281846504e-08,
+                -3.803509357392719e-09
+              ],
+              [
+                6.466633237081579e-11,
+                -3.803509357392719e-09,
+                -2.2855613794823736e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 4.5162789810339924e-05,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                -5.147300608000232e-14,
+                -5.032236422048582e-13,
+                2.1942160011073633e-13
+              ],
+              [
+                -5.032236422048582e-13,
+                3.7726012871944846e-14,
+                -3.4574794056373496e-13
+              ],
+              [
+                2.1942160011073633e-13,
+                -3.4574794056373496e-13,
+                3.1323723529898195e-13
+              ]
+            ],
+            "imag": [
+              [
+                -3.9306423426939847e-13,
+                1.8283197692908961e-13,
+                -1.9840334783664864e-13
+              ],
+              [
+                1.8283197692908961e-13,
+                1.002297642287397e-12,
+                -1.6051113020942462e-13
+              ],
+              [
+                -1.9840334783664864e-13,
+                -1.6051113020942462e-13,
+                3.667499022524917e-13
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                -4.5102959353122826e-14,
+                -4.409471566130333e-13,
+                1.9226751438113147e-13
+              ],
+              [
+                -4.409471566130333e-13,
+                3.305722715072996e-14,
+                -3.0296059124305305e-13
+              ],
+              [
+                1.9226751438113147e-13,
+                -3.0296059124305305e-13,
+                2.744738310586302e-13
+              ]
+            ],
+            "imag": [
+              [
+                -3.4442053284909347e-13,
+                1.6020558972863667e-13,
+                -1.7385033430708703e-13
+              ],
+              [
+                1.6020558972863667e-13,
+                8.78258217909246e-13,
+                -1.4064739425504634e-13
+              ],
+              [
+                -1.7385033430708703e-13,
+                -1.4064739425504634e-13,
+                3.2136425484517326e-13
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                3.1694376635603037e-09,
+                -5.414067438712289e-09,
+                2.369463575605751e-09
+              ],
+              [
+                -5.414067438712289e-09,
+                -2.662476630975291e-09,
+                3.0926772872335034e-09
+              ],
+              [
+                2.369463575605751e-09,
+                3.0926772872335034e-09,
+                1.2756489254448525e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.0958812317301645e-09,
+                8.162366134017714e-10,
+                6.449248203650906e-11
+              ],
+              [
+                8.162366134017714e-10,
+                2.7504671076682936e-08,
+                -3.803650004786973e-09
+              ],
+              [
+                6.449248203650906e-11,
+                -3.803650004786973e-09,
+                -2.2852400152275276e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/general_observable/physical_normalisation/parallel_C_BC_20261103_132200/native/B_-3_native_action.json": "5397ce1bb092830b73286de734bd1c7115db252a1a1253d53fc1ed76cbd3b771",
+        "eft1_after_F_scalar_quartic_seed.json": "0b45ab70e346a29752efd659810e3892c5f9a3e2a549389deaa40781ef58b6bd",
+        "eft1_after_F_one_loop_inputform.txt": "57c1afae0d070ab088c42c75b07e15bcf468c5ffa5d5833ffa0b0a21a9bfd32e",
+        "eft1_after_F_wilson_seed.json": "f6116ad1f41f521fd9a21f094ec6ef361e34fe010d7d3eef3c26ef39ac6bcdbe"
+      }
+    },
+    "C_-3": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 4.592032428994615e-18,
+        "baseline_native/lambda12Inv2": 3.6338722271171137e-16,
+        "baseline_native/lambda12Inv1": 3.5720685759004504e-16,
+        "baseline_native/lambdaS2Inv1": 4.337680563999815e-18,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 2.5253327039200923e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 1.9274611407187106e-16,
+        "quartic_superposition": 5.931345672257132e-17,
+        "full_quartic_LLSS_Ward": 1.1426070753833233e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ020002I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.00027522694388969443,
+      "extra_quartic_hard_LLSS_over_tree": 0.0,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 8.112132138092614e-16,
+              "tree_Ward_identity": 3.2856393119972396e-16,
+              "transported_native_constant_vs_beta": 2.5971742840221995e-16,
+              "transported_native_pole_vs_beta": 8.112132138092614e-16,
+              "transported_native_log_vs_beta": 8.112132138092614e-16,
+              "finite_scale_variation_vs_gauge_beta": 2.6181912729165867e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0018199911295939297
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.0870620108739188e-15,
+              "tree_Ward_identity": 3.2856393119972396e-16,
+              "transported_native_constant_vs_beta": 3.434381122081457e-16,
+              "transported_native_pole_vs_beta": 1.0870620108739188e-15,
+              "transported_native_log_vs_beta": 1.0870620108739188e-15,
+              "finite_scale_variation_vs_gauge_beta": 3.766343418828659e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.00265220964303968
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0009318672891602143
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 2.2029840579693486e-16,
+          "scalar_background_quartic_Ward": 1.4522530262902461e-16,
+          "scalar_background_mass_Ward": 1.1009630833277742e-20,
+          "Wilson_superposition": 2.550023542033474e-16,
+          "Wilson_solver_convergence": 3.785989602707471e-16,
+          "scalar_threshold_superposition": 1.369656018450475e-15,
+          "SMEFT_superposition": 1.5515534170581769e-15
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.0,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.021533318500558854,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -2.090704976007126e-09,
+                3.571272630204666e-09,
+                -1.5629618984802462e-09
+              ],
+              [
+                3.571272630204666e-09,
+                1.756289574517702e-09,
+                -2.040111497752398e-09
+              ],
+              [
+                -1.5629618984802462e-09,
+                -2.040111497752398e-09,
+                -8.414199731106088e-10
+              ]
+            ],
+            "imag": [
+              [
+                2.7017576731008707e-09,
+                -5.383961987926687e-10,
+                -4.2572789764147804e-11
+              ],
+              [
+                -5.383961987926687e-10,
+                -1.8143103893476732e-08,
+                2.5090196609641946e-09
+              ],
+              [
+                -4.2572789764147804e-11,
+                2.5090196609641946e-09,
+                1.5074922332462682e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -1.8319695843226894e-09,
+                3.1293094753637048e-09,
+                -1.369540642951987e-09
+              ],
+              [
+                3.1293094753637048e-09,
+                1.5389398186434322e-09,
+                -1.7876415534191218e-09
+              ],
+              [
+                -1.369540642951987e-09,
+                -1.7876415534191218e-09,
+                -7.37293455321431e-10
+              ]
+            ],
+            "imag": [
+              [
+                2.3674013971995097e-09,
+                -4.717669304023826e-10,
+                -3.7304278448850254e-11
+              ],
+              [
+                -4.717669304023826e-10,
+                -1.5897802629229583e-08,
+                2.1985209186980966e-09
+              ],
+              [
+                -3.7304278448850254e-11,
+                2.1985209186980966e-09,
+                1.320938643055309e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 4.5158186002548166e-05,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                2.9749525984322e-14,
+                2.908449682595083e-13,
+                -1.268177064897236e-13
+              ],
+              [
+                2.908449682595083e-13,
+                -2.1804263742697483e-14,
+                1.998297379259956e-13
+              ],
+              [
+                -1.268177064897236e-13,
+                1.998297379259956e-13,
+                -1.810397319379826e-13
+              ]
+            ],
+            "imag": [
+              [
+                2.2717683581041417e-13,
+                -1.0567023499487629e-13,
+                1.1466992091857957e-13
+              ],
+              [
+                -1.0567023499487629e-13,
+                -5.792915942456494e-13,
+                9.276959692560066e-14
+              ],
+              [
+                1.1466992091857957e-13,
+                9.276959692560066e-14,
+                -2.1196810758688252e-13
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                2.606787058754751e-14,
+                2.548514239262028e-13,
+                -1.111236322859264e-13
+              ],
+              [
+                2.548514239262028e-13,
+                -1.9105875350342006e-14,
+                1.7510020580684844e-13
+              ],
+              [
+                -1.111236322859264e-13,
+                1.7510020580684844e-13,
+                -1.5863589381835874e-13
+              ]
+            ],
+            "imag": [
+              [
+                1.990625450474508e-13,
+                -9.259300587601033e-14,
+                1.0047917186899337e-13
+              ],
+              [
+                -9.259300587601033e-14,
+                -5.076013169610023e-13,
+                8.128907980806538e-14
+              ],
+              [
+                1.0047917186899337e-13,
+                8.128907980806538e-14,
+                -1.8573685371755884e-13
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                -1.831943516452102e-09,
+                3.129564326787631e-09,
+                -1.3696517665842736e-09
+              ],
+              [
+                3.129564326787631e-09,
+                1.5389207127680805e-09,
+                -1.787466453213316e-09
+              ],
+              [
+                -1.3696517665842736e-09,
+                -1.787466453213316e-09,
+                -7.374520912152485e-10
+              ]
+            ],
+            "imag": [
+              [
+                2.3676004597445533e-09,
+                -4.718595234082604e-10,
+                -3.7203799276979916e-11
+              ],
+              [
+                -4.718595234082604e-10,
+                -1.5898310230546517e-08,
+                2.198602207777906e-09
+              ],
+              [
+                -3.7203799276979916e-11,
+                2.198602207777906e-09,
+                1.3207529062015895e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/general_observable/physical_normalisation/parallel_C_BC_20261103_132200/native/C_-3_native_action.json": "5ab68f9a25280d27580c6d4d2a570b39a235cf9d6bd00acffee6240031381887",
+        "eft1_after_F_scalar_quartic_seed.json": "0b45ab70e346a29752efd659810e3892c5f9a3e2a549389deaa40781ef58b6bd",
+        "eft1_after_F_one_loop_inputform.txt": "473b7854dd0cfa22014354bbf801163503b6c67bf5c6dad5a3724ab14d258794",
+        "eft1_after_F_wilson_seed.json": "2dc3e729aa543138a8067005b95f3a4da30d097d95784781d9f7a1b50363cfe0"
+      }
+    },
+    "C_-1": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 1.4181750460276057e-16,
+        "baseline_native/lambda12Inv2": 1.9020733215692834e-16,
+        "baseline_native/lambda12Inv1": 2.2794583873718594e-16,
+        "baseline_native/lambdaS2Inv1": 1.7276360839024485e-16,
+        "lambdaT3ExtraQ000112I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 3.6044128051152306e-16,
+        "lambdaT3ExtraQ000112I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 5.869366158431564e-16,
+        "lambdaT3ExtraQ000112I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 3.5552405254426354e-16,
+        "lambdaT3ExtraQ000112I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 6.608403839268364e-16,
+        "lambdaT3ExtraQ000202I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 4.3392050707765735e-16,
+        "lambdaT3ExtraQ000202I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 7.78014028771947e-16,
+        "lambdaT3ExtraQ000202I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 4.3392050707765735e-16,
+        "lambdaT3ExtraQ000202I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 7.78014028771947e-16,
+        "lambdaT3ExtraQ001201I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 3.4465780374106217e-16,
+        "lambdaT3ExtraQ001201I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 5.456430785363358e-16,
+        "lambdaT3ExtraQ001201I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 3.41043359678408e-16,
+        "lambdaT3ExtraQ001201I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 6.021999172823028e-16,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 3.698669709862157e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 5.958382839997914e-16,
+        "quartic_superposition": 2.305526347211765e-16,
+        "full_quartic_LLSS_Ward": 1.7009600503828152e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ110101I1": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ110101I2": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ000112I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 3.415378979453202e-10
+        },
+        "lambdaT3ExtraQ000202I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 4.968189385855601e-10
+        },
+        "lambdaT3ExtraQ001201I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 3.478265848182533e-10
+        },
+        "lambdaT3ExtraQ020020I1": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ020200I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.00040557898409474284,
+      "extra_quartic_hard_LLSS_over_tree": 0.00036586772872738044,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 6.036130712324164e-16,
+              "tree_Ward_identity": 2.876320280516645e-16,
+              "transported_native_constant_vs_beta": 1.8526370742268512e-16,
+              "transported_native_pole_vs_beta": 6.036130712324164e-16,
+              "transported_native_log_vs_beta": 6.036130712324164e-16,
+              "finite_scale_variation_vs_gauge_beta": 2.2735743192709626e-16
+            },
+            "baseline_native_terms": 24,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0015327088003742706
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.5015478382642668e-16,
+              "tree_Ward_identity": 0.0,
+              "transported_native_constant_vs_beta": 5.913243739794292e-17,
+              "transported_native_pole_vs_beta": 1.5015478382642668e-16,
+              "transported_native_log_vs_beta": 1.5015478382642668e-16,
+              "finite_scale_variation_vs_gauge_beta": 6.306019379230576e-17
+            },
+            "baseline_native_terms": 24,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.000941626580646034
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0006717559714655044
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 3.316175136748849e-16,
+          "scalar_background_quartic_Ward": 1.7446186135248288e-16,
+          "scalar_background_mass_Ward": 2.137567906514803e-18,
+          "Wilson_superposition": 2.5828503496086625e-16,
+          "Wilson_solver_convergence": 5.634941859489026e-16,
+          "scalar_threshold_superposition": 7.722294695367109e-16,
+          "SMEFT_superposition": 8.010152194130716e-16
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.00035874359107745154,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.04176483035643611,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -1.8615222534685194e-09,
+                3.6682397121184392e-09,
+                -1.1582158022842353e-09
+              ],
+              [
+                3.6682397121184392e-09,
+                4.558662577813511e-09,
+                -7.317524077641433e-10
+              ],
+              [
+                -1.1582158022842353e-09,
+                -7.317524077641433e-10,
+                -2.1618190930311225e-09
+              ]
+            ],
+            "imag": [
+              [
+                2.937650351085075e-09,
+                4.275511563463329e-10,
+                1.1323444748697563e-09
+              ],
+              [
+                4.275511563463329e-10,
+                -1.4932617353745413e-08,
+                1.9115466065366275e-09
+              ],
+              [
+                1.1323444748697563e-09,
+                1.9115466065366275e-09,
+                1.961503712082129e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                1.6736637036888727e-13,
+                1.465604068646004e-12,
+                -1.4243296401311452e-12
+              ],
+              [
+                1.465604068646004e-12,
+                -2.766733862455572e-12,
+                7.972727896356185e-13
+              ],
+              [
+                -1.4243296401311452e-12,
+                7.972727896356185e-13,
+                -5.136955736343094e-13
+              ]
+            ],
+            "imag": [
+              [
+                1.5855403794708245e-12,
+                9.149524969364093e-13,
+                7.909584230212111e-13
+              ],
+              [
+                9.149524969364093e-13,
+                5.296952814729344e-13,
+                2.782511053123152e-12
+              ],
+              [
+                7.909584230212111e-13,
+                2.782511053123152e-12,
+                -7.161678375219225e-13
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -1.6311578648013159e-09,
+                3.2142930852669288e-09,
+                -1.0148883711848649e-09
+              ],
+              [
+                3.2142930852669288e-09,
+                3.994525679008087e-09,
+                -6.411991738423196e-10
+              ],
+              [
+                -1.0148883711848649e-09,
+                -6.411991738423196e-10,
+                -1.894301776966505e-09
+              ]
+            ],
+            "imag": [
+              [
+                2.5741145265818875e-09,
+                3.7464147201226443e-10,
+                9.922185809020109e-10
+              ],
+              [
+                3.7464147201226443e-10,
+                -1.3084698078914927e-08,
+                1.674995656819806e-09
+              ],
+              [
+                9.922185809020109e-10,
+                1.674995656819806e-09,
+                1.7187747019635009e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                1.4665469124625598e-13,
+                1.2842347810654268e-12,
+                -1.2480710292953475e-12
+              ],
+              [
+                1.2842347810654268e-12,
+                -2.4243490874599497e-12,
+                6.986115093263792e-13
+              ],
+              [
+                -1.2480710292953475e-12,
+                6.986115093263792e-13,
+                -4.501275990633002e-13
+              ]
+            ],
+            "imag": [
+              [
+                1.3893288974198313e-12,
+                8.017266359487729e-13,
+                6.930785299525284e-13
+              ],
+              [
+                8.017266359487729e-13,
+                4.641452109640238e-13,
+                2.4381795939983424e-12
+              ],
+              [
+                6.930785299525284e-13,
+                2.4381795939983424e-12,
+                -6.275446505201658e-13
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.0008031458956009069,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                7.335850162592131e-13,
+                4.52905651467028e-12,
+                -2.0741736630292634e-12
+              ],
+              [
+                4.52905651467028e-12,
+                -2.5099969945244876e-13,
+                4.166686207565563e-12
+              ],
+              [
+                -2.0741736630292634e-12,
+                4.166686207565563e-12,
+                -2.9535986484641787e-12
+              ]
+            ],
+            "imag": [
+              [
+                3.9383955250047346e-12,
+                -1.7737609169588436e-12,
+                2.440850555037856e-12
+              ],
+              [
+                -1.7737609169588436e-12,
+                -7.361149896581861e-12,
+                1.6192240062383594e-12
+              ],
+              [
+                2.440850555037856e-12,
+                1.6192240062383594e-12,
+                -3.2099197407928464e-12
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                6.428034725569573e-13,
+                3.9685833479733566e-12,
+                -1.8174978499470653e-12
+              ],
+              [
+                3.9685833479733566e-12,
+                -2.1993835423700318e-13,
+                3.651065204027803e-12
+              ],
+              [
+                -1.8174978499470653e-12,
+                3.651065204027803e-12,
+                -2.58810146800337e-12
+              ]
+            ],
+            "imag": [
+              [
+                3.4510169423652387e-12,
+                -1.5542570545382757e-12,
+                2.1387990383333764e-12
+              ],
+              [
+                -1.5542570545382757e-12,
+                -6.4502037137013226e-12,
+                1.4188475282753454e-12
+              ],
+              [
+                2.1387990383333764e-12,
+                1.4188475282753454e-12,
+                -2.8127037495899354e-12
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                -1.6305150613287604e-09,
+                3.2182616686149074e-09,
+                -1.0167058690348116e-09
+              ],
+              [
+                3.2182616686149074e-09,
+                3.994305740653843e-09,
+                -6.375481086382936e-10
+              ],
+              [
+                -1.0167058690348116e-09,
+                -6.375481086382936e-10,
+                -1.896889878434505e-09
+              ]
+            ],
+            "imag": [
+              [
+                2.5775655435242537e-09,
+                3.7308721495772735e-10,
+                9.943573799403447e-10
+              ],
+              [
+                3.7308721495772735e-10,
+                -1.3091148282628624e-08,
+                1.6764145043480815e-09
+              ],
+              [
+                9.943573799403447e-10,
+                1.6764145043480815e-09,
+                1.7159619982139119e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/general_observable/physical_normalisation/parallel_C_BC_20261103_132200/native/C_-3_native_action.json": "5ab68f9a25280d27580c6d4d2a570b39a235cf9d6bd00acffee6240031381887",
+        "eft1_after_F_scalar_quartic_seed.json": "0b45ab70e346a29752efd659810e3892c5f9a3e2a549389deaa40781ef58b6bd",
+        "eft1_after_F_one_loop_inputform.txt": "1a409baa126f976ad83e1b01be59c4716a749676e48a0c5faa9db51d01c5e110",
+        "eft1_after_F_wilson_seed.json": "f4561951f3163358996f7609d4f01f78acb35130968b60e843774928b5108284"
+      }
+    },
+    "C_+1": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 4.592032428994615e-18,
+        "baseline_native/lambda12Inv2": 3.6338722271171137e-16,
+        "baseline_native/lambda12Inv1": 3.5720685759004504e-16,
+        "baseline_native/lambdaS2Inv1": 4.337680563999815e-18,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 2.5253327039200923e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 1.9274611407187106e-16,
+        "quartic_superposition": 5.931345672257132e-17,
+        "full_quartic_LLSS_Ward": 1.1426070753833233e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ022000I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.00027522694388969443,
+      "extra_quartic_hard_LLSS_over_tree": 0.0,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 8.112132138092614e-16,
+              "tree_Ward_identity": 3.2856393119972396e-16,
+              "transported_native_constant_vs_beta": 2.5971742840221995e-16,
+              "transported_native_pole_vs_beta": 8.112132138092614e-16,
+              "transported_native_log_vs_beta": 8.112132138092614e-16,
+              "finite_scale_variation_vs_gauge_beta": 2.6181912729165867e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0018199911295939297
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.0857825553770864e-15,
+              "tree_Ward_identity": 3.2856393119972396e-16,
+              "transported_native_constant_vs_beta": 3.429881070710767e-16,
+              "transported_native_pole_vs_beta": 1.0857825553770864e-15,
+              "transported_native_log_vs_beta": 1.0857825553770864e-15,
+              "finite_scale_variation_vs_gauge_beta": 3.7716110406228587e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.00265220964303968
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0009318672891602143
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 2.2931145134015453e-16,
+          "scalar_background_quartic_Ward": 1.2013412714537213e-16,
+          "scalar_background_mass_Ward": 2.0761427974215566e-17,
+          "Wilson_superposition": 2.698883564710344e-16,
+          "Wilson_solver_convergence": 3.8378204900366604e-16,
+          "scalar_threshold_superposition": 5.844232922714978e-16,
+          "SMEFT_superposition": 6.613346599871409e-16
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.0,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.022666505544876148,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -2.0883450696983904e-09,
+                3.5669921338319283e-09,
+                -1.5610888929462009e-09
+              ],
+              [
+                3.5669921338319283e-09,
+                1.7543048172893903e-09,
+                -2.0379333735850687e-09
+              ],
+              [
+                -1.5610888929462009e-09,
+                -2.0379333735850687e-09,
+                -8.403293330004073e-10
+              ]
+            ],
+            "imag": [
+              [
+                2.6985141543533053e-09,
+                -5.377057563561008e-10,
+                -4.260799211423952e-11
+              ],
+              [
+                -5.377057563561008e-10,
+                -1.8122013395465997e-08,
+                2.5060938108560862e-09
+              ],
+              [
+                -4.260799211423952e-11,
+                2.5060938108560862e-09,
+                1.5059297033288222e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -1.829901728441984e-09,
+                3.125558712191725e-09,
+                -1.3678994275097907e-09
+              ],
+              [
+                3.125558712191725e-09,
+                1.537200685203647e-09,
+                -1.785732978679793e-09
+              ],
+              [
+                -1.3678994275097907e-09,
+                -1.785732978679793e-09,
+                -7.363377829567853e-10
+              ]
+            ],
+            "imag": [
+              [
+                2.364559280420762e-09,
+                -4.711619337295798e-10,
+                -3.7335124401796966e-11
+              ],
+              [
+                -4.711619337295798e-10,
+                -1.5879322187476316e-08,
+                2.1959571513559226e-09
+              ],
+              [
+                -3.7335124401796966e-11,
+                2.1959571513559226e-09,
+                1.3195694776935477e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 4.5162789810339775e-05,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                2.9717953916288183e-14,
+                2.9053630528955433e-13,
+                -1.2668311988995152e-13
+              ],
+              [
+                2.9053630528955433e-13,
+                -2.1781123687065978e-14,
+                1.9961766655622614e-13
+              ],
+              [
+                -1.2668311988995152e-13,
+                1.9961766655622614e-13,
+                -1.8084760212007995e-13
+              ]
+            ],
+            "imag": [
+              [
+                2.2693574146424865e-13,
+                -1.0555809109648051e-13,
+                1.1454822628160977e-13
+              ],
+              [
+                -1.0555809109648051e-13,
+                -5.786768135827488e-13,
+                9.267114423433832e-14
+              ],
+              [
+                1.1454822628160977e-13,
+                9.267114423433832e-14,
+                -2.1174315479074293e-13
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                2.6040205723773863e-14,
+                2.5458095956893085e-13,
+                -1.1100570118436604e-13
+              ],
+              [
+                2.5458095956893085e-13,
+                -1.9085598994134208e-14,
+                1.7491437890802052e-13
+              ],
+              [
+                -1.1100570118436604e-13,
+                1.7491437890802052e-13,
+                -1.5846754024720676e-13
+              ]
+            ],
+            "imag": [
+              [
+                1.9885128735485612e-13,
+                -9.24947403555104e-14,
+                1.0037253731090114e-13
+              ],
+              [
+                -9.24947403555104e-14,
+                -5.070626185278981e-13,
+                8.120281093396687e-14
+              ],
+              [
+                1.0037253731090114e-13,
+                8.120281093396687e-14,
+                -1.8553973904278248e-13
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                -1.8298756882362594e-09,
+                3.125813293151294e-09,
+                -1.368010433210976e-09
+              ],
+              [
+                3.125813293151294e-09,
+                1.5371815996046515e-09,
+                -1.785558064300887e-09
+              ],
+              [
+                -1.368010433210976e-09,
+                -1.785558064300887e-09,
+                -7.364962504970326e-10
+              ]
+            ],
+            "imag": [
+              [
+                2.3647581317081132e-09,
+                -4.712544284699368e-10,
+                -3.7234751864484674e-11
+              ],
+              [
+                -4.712544284699368e-10,
+                -1.5879829250094835e-08,
+                2.1960383541668567e-09
+              ],
+              [
+                -3.7234751864484674e-11,
+                2.1960383541668567e-09,
+                1.3193839379545033e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/general_observable/physical_normalisation/parallel_C_BC_20261103_132200/native/C_-3_native_action.json": "5ab68f9a25280d27580c6d4d2a570b39a235cf9d6bd00acffee6240031381887",
+        "eft1_after_F_scalar_quartic_seed.json": "0b45ab70e346a29752efd659810e3892c5f9a3e2a549389deaa40781ef58b6bd",
+        "eft1_after_F_one_loop_inputform.txt": "473b7854dd0cfa22014354bbf801163503b6c67bf5c6dad5a3724ab14d258794",
+        "eft1_after_F_wilson_seed.json": "2dc3e729aa543138a8067005b95f3a4da30d097d95784781d9f7a1b50363cfe0"
+      }
+    },
+    "D_-2": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 1.4152199708503686e-18,
+        "baseline_native/lambdaS1Inv2": 2.7794368463292933e-18,
+        "baseline_native/lambda12Inv1": 1.6879022878290485e-16,
+        "lambdaT3ExtraQ000004I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 3.678760042009333e-32,
+        "lambdaT3ExtraQ000004I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 7.53573428484386e-32,
+        "lambdaT3ExtraQ000004I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 3.678760042009333e-32,
+        "lambdaT3ExtraQ000004I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 7.53573428484386e-32,
+        "lambdaT3ExtraQ000013I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 2.807501421451095e-32,
+        "lambdaT3ExtraQ000013I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 5.163879897181409e-32,
+        "lambdaT3ExtraQ000013I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 2.866169650428392e-32,
+        "lambdaT3ExtraQ000013I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 5.937148613502451e-32,
+        "lambdaT3ExtraQ001102I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 1.9901904557855236e-16,
+        "lambdaT3ExtraQ001102I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 2.712611683140235e-16,
+        "lambdaT3ExtraQ001102I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 1.9901904557855236e-16,
+        "lambdaT3ExtraQ001102I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 2.712611683140235e-16,
+        "native_split_tree": 2.5813441773987333e-16,
+        "native_extra_quartic_pole": 5.990156460427325e-16,
+        "native_extra_quartic_hard": 8.214887964245253e-16,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 2.1917896901560102e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 2.068219834346896e-16,
+        "quartic_superposition": 1.888114432536006e-16,
+        "full_quartic_LLSS_Ward": 3.1485931482679363e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ000004I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 1.0056655045599825e-25
+        },
+        "lambdaT3ExtraQ000013I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 4.748470432841016e-26
+        },
+        "lambdaT3ExtraQ001102I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 6.661154434888102e-10
+        },
+        "lambdaT3ExtraQ020101I1": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ110002I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.00044387576928548534,
+      "extra_quartic_hard_LLSS_over_tree": 0.0003928444255054999,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 4.507870658308669e-16,
+              "tree_Ward_identity": 3.157469962938347e-16,
+              "pure_conjugate_tree_reflection": 1.1317925021844114e-16,
+              "reflection_commutes_with_gauge_generators": 0.0,
+              "transported_native_constant_vs_beta": 1.6841136879489492e-16,
+              "transported_native_pole_vs_beta": 5.052341063846847e-16,
+              "transported_native_log_vs_beta": 5.052341063846847e-16,
+              "finite_scale_variation_vs_gauge_beta": 1.7859382713765798e-16
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.1325072599865842e-16,
+              "tree_Ward_identity": 1.7668792220477294e-16,
+              "pure_conjugate_tree_reflection": 1.1317925021844114e-16,
+              "reflection_commutes_with_gauge_generators": 0.0,
+              "transported_native_constant_vs_beta": 2.3377828028011157e-17,
+              "transported_native_pole_vs_beta": 7.013348408403359e-17,
+              "transported_native_log_vs_beta": 7.013348408403359e-17,
+              "finite_scale_variation_vs_gauge_beta": 2.5211954800377617e-17
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 3.1406638288077557e-16,
+          "scalar_background_quartic_Ward": 4.332768718434119e-16,
+          "scalar_background_mass_Ward": 1.861143315435927e-19,
+          "Wilson_superposition": 2.216509915168901e-16,
+          "Wilson_solver_convergence": 6.33851687514712e-16,
+          "scalar_threshold_superposition": 2.7109905288986865e-16,
+          "SMEFT_superposition": 5.966618660929334e-16
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.00017900907549201967,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.017598541335368457,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.3673520425956836e-09,
+                -6.750029646677824e-09,
+                2.6445951284336042e-09
+              ],
+              [
+                -6.750029646677824e-09,
+                -2.1215760714046926e-09,
+                3.7106401085524296e-09
+              ],
+              [
+                2.6445951284336042e-09,
+                3.7106401085524296e-09,
+                1.4708599911205402e-09
+              ]
+            ],
+            "imag": [
+              [
+                -5.4905872646253135e-09,
+                7.04217526743613e-10,
+                7.85582454256304e-10
+              ],
+              [
+                7.04217526743613e-10,
+                3.167961145651571e-08,
+                -3.6172278141939268e-09
+              ],
+              [
+                7.85582454256304e-10,
+                -3.6172278141939268e-09,
+                -2.0453887873730356e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                2.856552355465412e-14,
+                1.1720913640161527e-12,
+                8.359797956526534e-13
+              ],
+              [
+                1.1720913640161527e-12,
+                -2.2067878197316973e-12,
+                6.347817102232779e-13
+              ],
+              [
+                8.359797956526534e-13,
+                6.347817102232779e-13,
+                7.25632093162867e-13
+              ]
+            ],
+            "imag": [
+              [
+                2.2067036868404604e-12,
+                7.896676133343697e-13,
+                -1.266231183620548e-12
+              ],
+              [
+                7.896676133343697e-13,
+                -3.5187955184445708e-12,
+                -1.5611422323148218e-12
+              ],
+              [
+                -1.266231183620548e-12,
+                -1.5611422323148218e-12,
+                -1.4408606266604214e-12
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                2.950104205656189e-09,
+                -5.9136350362892054e-09,
+                2.316909421672831e-09
+              ],
+              [
+                -5.9136350362892054e-09,
+                -1.858692087533354e-09,
+                3.2508632450956365e-09
+              ],
+              [
+                2.316909421672831e-09,
+                3.2508632450956365e-09,
+                1.288612158201051e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.810249827163174e-09,
+                6.169580960832675e-10,
+                6.882427371199753e-10
+              ],
+              [
+                6.169580960832675e-10,
+                2.7754198373556593e-08,
+                -3.169025452831655e-09
+              ],
+              [
+                6.882427371199753e-10,
+                -3.169025452831655e-09,
+                -1.7919536023609165e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                2.502597593282718e-14,
+                1.0268577945267732e-12,
+                7.32395459725051e-13
+              ],
+              [
+                1.0268577945267732e-12,
+                -1.933345268493969e-12,
+                5.561273715733203e-13
+              ],
+              [
+                7.32395459725051e-13,
+                5.561273715733203e-13,
+                6.357221919662084e-13
+              ]
+            ],
+            "imag": [
+              [
+                1.9332715275492547e-12,
+                6.918200822325799e-13,
+                -1.1093353866548358e-12
+              ],
+              [
+                6.918200822325799e-13,
+                -3.0827824068784794e-12,
+                -1.367704696475847e-12
+              ],
+              [
+                -1.1093353866548358e-12,
+                -1.367704696475847e-12,
+                -1.2623298838751557e-12
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.0,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                2.950104205656189e-09,
+                -5.913635036289207e-09,
+                2.3169094216728313e-09
+              ],
+              [
+                -5.913635036289207e-09,
+                -1.858692087533357e-09,
+                3.2508632450956344e-09
+              ],
+              [
+                2.3169094216728313e-09,
+                3.2508632450956344e-09,
+                1.2886121582010497e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.810249827163169e-09,
+                6.169580960832687e-10,
+                6.882427371199742e-10
+              ],
+              [
+                6.169580960832687e-10,
+                2.775419837355661e-08,
+                -3.169025452831656e-09
+              ],
+              [
+                6.882427371199742e-10,
+                -3.169025452831656e-09,
+                -1.791953602360915e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+        "eft1_after_F_scalar_quartic_seed.json": "ade583a5ea0fc1ed253282c40d7f71718fa16f9d92f4f34fc9245284bb8293ce",
+        "eft1_after_F_one_loop_inputform.txt": "b00dacbc4b8315c240b51a1484c8f69d67325d64e6b65f502869a69d4a5c3fe8",
+        "eft1_after_F_wilson_seed.json": "56b4589024d2251439f336640f4a87a04e7b795b93960db7dea3ee514eef0f3f",
+        "D2_general_native_tree": "01f10b133984838338a51ef9d8018bf5fdaecf88df85ed40aa8e6d24b717f29e",
+        "D2_general_native_loop": "0b26f829bf10b27e5692b0e1be043c6de00d89e7ea75d7780c7c3e4da9e2ed67",
+        "D2_general_native_ledger": "d80fc34403d0d85927cc12268b49d5dfe23daab71b965d1f354ce278f716958d",
+        "D2_general_native_seed": "6c303e9f4dc544a8f322e329f97baba35ce14e0a2d4841d4797de878a0b983f4"
+      }
+    },
+    "D_+0": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 1.4152199708503686e-18,
+        "baseline_native/lambdaS1Inv2": 2.7794368463292933e-18,
+        "baseline_native/lambda12Inv1": 1.6879022878290485e-16,
+        "lambdaT3ExtraQ000211I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 2.7705268481999865e-16,
+        "lambdaT3ExtraQ000211I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 2.9724050680531467e-16,
+        "lambdaT3ExtraQ000211I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 2.7705268481999865e-16,
+        "lambdaT3ExtraQ000211I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 2.9724050680531467e-16,
+        "lambdaT3ExtraQ000400I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 1.1588515045136413e-32,
+        "lambdaT3ExtraQ000400I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 1.9351593329548246e-32,
+        "lambdaT3ExtraQ000400I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 1.1588515045136413e-32,
+        "lambdaT3ExtraQ000400I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 1.9351593329548246e-32,
+        "lambdaT3ExtraQ001300I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 8.460825029475898e-33,
+        "lambdaT3ExtraQ001300I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 1.3222307357057697e-32,
+        "lambdaT3ExtraQ001300I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 1.435043138655598e-32,
+        "lambdaT3ExtraQ001300I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 1.9951395498405648e-32,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 4.280424369338562e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 3.5939322741648164e-16,
+        "quartic_superposition": 1.7167930277390088e-16,
+        "full_quartic_LLSS_Ward": 2.3004890523677247e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ000211I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 6.684764530181395e-10
+        },
+        "lambdaT3ExtraQ000400I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 9.573157453326703e-26
+        },
+        "lambdaT3ExtraQ001300I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 3.178201698514363e-26
+        },
+        "lambdaT3ExtraQ021010I1": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ110200I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.0004740976001888927,
+      "extra_quartic_hard_LLSS_over_tree": 0.0004004448520207375,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 4.507870658308669e-16,
+              "tree_Ward_identity": 2.0738818982651345e-16,
+              "pure_conjugate_tree_reflection": 1.6883409024241087e-16,
+              "reflection_commutes_with_gauge_generators": 4.4742286341514776e-17,
+              "transported_native_constant_vs_beta": 1.7178712174322426e-16,
+              "transported_native_pole_vs_beta": 5.153613652296716e-16,
+              "transported_native_log_vs_beta": 5.153613652296716e-16,
+              "finite_scale_variation_vs_gauge_beta": 1.671111767110969e-16
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.1066055616953798e-16,
+              "tree_Ward_identity": 1.4741645159676453e-16,
+              "pure_conjugate_tree_reflection": 1.6883409024241087e-16,
+              "reflection_commutes_with_gauge_generators": 0.0,
+              "transported_native_constant_vs_beta": 2.2849581069387368e-17,
+              "transported_native_pole_vs_beta": 6.854874320816212e-17,
+              "transported_native_log_vs_beta": 6.854874320816212e-17,
+              "finite_scale_variation_vs_gauge_beta": 2.4014657974529602e-17
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 2.894518397631242e-16,
+          "scalar_background_quartic_Ward": 3.478643699114913e-16,
+          "scalar_background_mass_Ward": 1.9491314140567521e-16,
+          "Wilson_superposition": 3.340518757361264e-16,
+          "Wilson_solver_convergence": 4.2675285944358797e-16,
+          "scalar_threshold_superposition": 5.70051103653772e-16,
+          "SMEFT_superposition": 6.608006248430706e-16
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.00016295461085213302,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.01824004856874587,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.6702324465226034e-09,
+                -5.8041889496349016e-09,
+                2.762522220158939e-09
+              ],
+              [
+                -5.8041889496349016e-09,
+                -2.5241053222561075e-09,
+                3.4444830670747174e-09
+              ],
+              [
+                2.762522220158939e-09,
+                3.4444830670747174e-09,
+                9.135762179019529e-10
+              ]
+            ],
+            "imag": [
+              [
+                -4.985151875539607e-09,
+                1.3398605192574387e-09,
+                -1.7138931439897624e-10
+              ],
+              [
+                1.3398605192574387e-09,
+                3.1470263031416966e-08,
+                -5.138730147519478e-09
+              ],
+              [
+                -1.7138931439897624e-10,
+                -5.138730147519478e-09,
+                -1.9119993872359003e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                -2.028051547333392e-13,
+                9.128597235146167e-13,
+                -3.530150374507549e-13
+              ],
+              [
+                9.128597235146167e-13,
+                -1.8015076989017602e-12,
+                -2.3673681353544255e-12
+              ],
+              [
+                -3.530150374507549e-13,
+                -2.3673681353544255e-12,
+                1.895067495741909e-12
+              ]
+            ],
+            "imag": [
+              [
+                -2.2746673217961724e-13,
+                -1.4750128897780589e-12,
+                -2.562210503693529e-14
+              ],
+              [
+                -1.4750128897780589e-12,
+                -2.0060828043387532e-12,
+                2.784902612413514e-13
+              ],
+              [
+                -2.562210503693529e-14,
+                2.784902612413514e-13,
+                1.8295148534714976e-12
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.215489140624486e-09,
+                -5.085047600834456e-09,
+                2.4202503116954036e-09
+              ],
+              [
+                -5.085047600834456e-09,
+                -2.2113676749539307e-09,
+                3.017717369623308e-09
+              ],
+              [
+                2.4202503116954036e-09,
+                3.017717369623308e-09,
+                8.003875382297029e-10
+              ]
+            ],
+            "imag": [
+              [
+                -4.367489512918695e-09,
+                1.173851261222538e-09,
+                -1.501544633988567e-10
+              ],
+              [
+                1.173851261222538e-09,
+                2.7571085000434862e-08,
+                -4.5020500673113324e-09
+              ],
+              [
+                -1.501544633988567e-10,
+                -4.5020500673113324e-09,
+                -1.6751098076533798e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                -1.7767751285768724e-13,
+                7.997560360691559e-13,
+                -3.0927706144358094e-13
+              ],
+              [
+                7.997560360691559e-13,
+                -1.5783001828034558e-12,
+                -2.07405517845062e-12
+              ],
+              [
+                -3.0927706144358094e-13,
+                -2.07405517845062e-12,
+                1.6602757142467332e-12
+              ]
+            ],
+            "imag": [
+              [
+                -1.9928351074054866e-13,
+                -1.2922581985959673e-12,
+                -2.244756883742538e-14
+              ],
+              [
+                -1.2922581985959673e-12,
+                -1.7575283518005005e-12,
+                2.4398578313601243e-13
+              ],
+              [
+                -2.244756883742538e-14,
+                2.4398578313601243e-13,
+                1.6028447994055397e-12
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.0,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                3.2154891406244853e-09,
+                -5.085047600834462e-09,
+                2.420250311695405e-09
+              ],
+              [
+                -5.085047600834462e-09,
+                -2.2113676749539344e-09,
+                3.01771736962331e-09
+              ],
+              [
+                2.420250311695405e-09,
+                3.01771736962331e-09,
+                8.003875382297031e-10
+              ]
+            ],
+            "imag": [
+              [
+                -4.3674895129186934e-09,
+                1.1738512612225385e-09,
+                -1.5015446339885694e-10
+              ],
+              [
+                1.1738512612225385e-09,
+                2.757108500043485e-08,
+                -4.502050067311325e-09
+              ],
+              [
+                -1.5015446339885694e-10,
+                -4.502050067311325e-09,
+                -1.6751098076533798e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+        "eft1_after_F_scalar_quartic_seed.json": "ade583a5ea0fc1ed253282c40d7f71718fa16f9d92f4f34fc9245284bb8293ce",
+        "eft1_after_F_one_loop_inputform.txt": "b00dacbc4b8315c240b51a1484c8f69d67325d64e6b65f502869a69d4a5c3fe8",
+        "eft1_after_F_wilson_seed.json": "56b4589024d2251439f336640f4a87a04e7b795b93960db7dea3ee514eef0f3f"
+      }
+    },
+    "D_+2": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 1.4152199708503686e-18,
+        "baseline_native/lambdaS1Inv2": 2.7794368463292933e-18,
+        "baseline_native/lambda12Inv1": 1.6879022878290485e-16,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 3.2211778168304125e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 1.8473375732285106e-16,
+        "quartic_superposition": 4.496895562949552e-33,
+        "full_quartic_LLSS_Ward": 2.1659386485036556e-16
+      },
+      "native_extra_quartic_directions": {},
+      "full_quartic_hard_LLSS_over_tree": 0.00016611122734824262,
+      "extra_quartic_hard_LLSS_over_tree": 0.0,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 4.507870658308669e-16,
+              "tree_Ward_identity": 2.141545761698928e-16,
+              "transported_native_constant_vs_beta": 1.5026235527695617e-16,
+              "transported_native_pole_vs_beta": 4.507870658308669e-16,
+              "transported_native_log_vs_beta": 4.507870658308669e-16,
+              "finite_scale_variation_vs_gauge_beta": 1.4180614381181086e-16
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.5044602101473136e-15,
+              "tree_Ward_identity": 2.1226173441313936e-16,
+              "transported_native_constant_vs_beta": 4.897047329301429e-16,
+              "transported_native_pole_vs_beta": 1.5044602101473136e-15,
+              "transported_native_log_vs_beta": 1.5044602101473136e-15,
+              "finite_scale_variation_vs_gauge_beta": 5.879820127937634e-16
+            },
+            "baseline_native_terms": 6,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.009778543435459643
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0012672992292355712
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 2.631409786668263e-16,
+          "scalar_background_quartic_Ward": 3.41595325680538e-16,
+          "scalar_background_mass_Ward": 1.8243449524941802e-19,
+          "Wilson_superposition": 2.2932403104282024e-16,
+          "Wilson_solver_convergence": 4.790674151607509e-16,
+          "scalar_threshold_superposition": 9.619889909180671e-16,
+          "SMEFT_superposition": 6.287138605293994e-16
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.0,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.022409279077979582,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.780057594017792e-09,
+                -6.4739353700137266e-09,
+                2.833284331587384e-09
+              ],
+              [
+                -6.4739353700137266e-09,
+                -3.1755827228103346e-09,
+                3.6801010755102406e-09
+              ],
+              [
+                2.833284331587384e-09,
+                3.6801010755102406e-09,
+                1.5308976003339806e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.898049961362238e-09,
+                9.790645510863412e-10,
+                7.130847866463489e-11
+              ],
+              [
+                9.790645510863412e-10,
+                3.284486642983934e-08,
+                -4.5427629262701696e-09
+              ],
+              [
+                7.130847866463489e-11,
+                -4.5427629262701696e-09,
+                -2.7161301820441033e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                3.311690515436385e-09,
+                -5.6717840963506794e-09,
+                2.4822328273656105e-09
+              ],
+              [
+                -5.6717840963506794e-09,
+                -2.7821129974082506e-09,
+                3.224126739989182e-09
+              ],
+              [
+                2.4822328273656105e-09,
+                3.224126739989182e-09,
+                1.3412184678018631e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.2911583217270215e-09,
+                8.577538132173928e-10,
+                6.24731674959315e-11
+              ],
+              [
+                8.577538132173928e-10,
+                2.8775232065668227e-08,
+                -3.9799024873218866e-09
+              ],
+              [
+                6.24731674959315e-11,
+                -3.9799024873218866e-09,
+                -2.3796000204826558e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.001384045775526954,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                1.6506170418797133e-12,
+                1.6137186903745122e-11,
+                -7.036329315861117e-12
+              ],
+              [
+                1.6137186903745122e-11,
+                -1.2097836224756812e-12,
+                1.1087314870537991e-11
+              ],
+              [
+                -7.036329315861117e-12,
+                1.1087314870537991e-11,
+                -1.0044773506600581e-11
+              ]
+            ],
+            "imag": [
+              [
+                1.2604636353083367e-11,
+                -5.862987221265823e-12,
+                6.3623239099681065e-12
+              ],
+              [
+                -5.862987221265823e-12,
+                -3.214130463776432e-11,
+                5.1472105313372635e-12
+              ],
+              [
+                6.3623239099681065e-12,
+                5.1472105313372635e-12,
+                -1.1760797525166207e-11
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                1.4460977554578974e-12,
+                1.413771296890565e-11,
+                -6.164509300130859e-12
+              ],
+              [
+                1.413771296890565e-11,
+                -1.0598857072640182e-12,
+                9.713566995935018e-12
+              ],
+              [
+                -6.164509300130859e-12,
+                9.713566995935018e-12,
+                -8.800220033658998e-12
+              ]
+            ],
+            "imag": [
+              [
+                1.1042862078898362e-11,
+                -5.136535318642244e-12,
+                5.574014966160441e-12
+              ],
+              [
+                -5.136535318642244e-12,
+                -2.8158844908705884e-11,
+                4.509457422480574e-12
+              ],
+              [
+                5.574014966160441e-12,
+                4.509457422480574e-12,
+                -1.030362764523908e-11
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                3.313136613191839e-09,
+                -5.6576463833817685e-09,
+                2.4760683180654835e-09
+              ],
+              [
+                -5.6576463833817685e-09,
+                -2.783172883115513e-09,
+                3.233840306985117e-09
+              ],
+              [
+                2.4760683180654835e-09,
+                3.233840306985117e-09,
+                1.3324182477682025e-09
+              ]
+            ],
+            "imag": [
+              [
+                -4.280115459648122e-09,
+                8.526172778987489e-10,
+                6.804718246209175e-11
+              ],
+              [
+                8.526172778987489e-10,
+                2.8747073220759536e-08,
+                -3.975393029899408e-09
+              ],
+              [
+                6.804718246209175e-11,
+                -3.975393029899408e-09,
+                -2.3899036481278927e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+        "eft1_after_F_scalar_quartic_seed.json": "ade583a5ea0fc1ed253282c40d7f71718fa16f9d92f4f34fc9245284bb8293ce",
+        "eft1_after_F_one_loop_inputform.txt": "f743152443e56e019ff62eaf360b607789e6d753f46a797699c2759899307016",
+        "eft1_after_F_wilson_seed.json": "56b4589024d2251439f336640f4a87a04e7b795b93960db7dea3ee514eef0f3f"
+      }
+    },
+    "E_-4": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 1.1859594725061502e-18,
+        "baseline_native/lambdaS1Inv2": 2.3291781659611453e-18,
+        "baseline_native/lambda12Inv2": 3.9250755590799062e-16,
+        "baseline_native/lambda12Inv1": 4.0762300184649043e-16,
+        "baseline_native/lambda12Inv3": 1.6660526626993207e-16,
+        "baseline_native/lambdaS2Inv1": 1.137112799907927e-18,
+        "baseline_native/lambdaS2Inv2": 2.2332452054062512e-18,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 2.502027032617795e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 4.555689491999745e-16,
+        "quartic_superposition": 1.3265029743504168e-16,
+        "full_quartic_LLSS_Ward": 9.729249413000511e-17
+      },
+      "native_extra_quartic_directions": {},
+      "full_quartic_hard_LLSS_over_tree": 0.00033106144440313686,
+      "extra_quartic_hard_LLSS_over_tree": 0.0,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.9687848217346057e-15,
+              "tree_Ward_identity": 2.6022284364151925e-16,
+              "transported_native_constant_vs_beta": 7.543467673877946e-16,
+              "transported_native_pole_vs_beta": 1.9687848217346057e-15,
+              "transported_native_log_vs_beta": 1.9687848217346057e-15,
+              "finite_scale_variation_vs_gauge_beta": 7.895550779553688e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.005038380249049066
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 2.1436035017297985e-15,
+              "tree_Ward_identity": 1.4370992860417143e-16,
+              "transported_native_constant_vs_beta": 9.489797292343485e-16,
+              "transported_native_pole_vs_beta": 2.1436035017297985e-15,
+              "transported_native_log_vs_beta": 2.1436035017297985e-15,
+              "finite_scale_variation_vs_gauge_beta": 9.617104228749213e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.008819666499901695
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0032451182332783775
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 2.2186902639300522e-16,
+          "scalar_background_quartic_Ward": 1.0103861264680583e-15,
+          "scalar_background_mass_Ward": 8.539354748730996e-17,
+          "Wilson_superposition": 2.4282776841075663e-16,
+          "Wilson_solver_convergence": 3.02076916673431e-15,
+          "scalar_threshold_superposition": 1.5556057482474891e-15,
+          "SMEFT_superposition": 1.3464534565189276e-15
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.0,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.08869066053195532,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -5.723851133859388e-09,
+                9.841640204048028e-09,
+                -4.307089807211475e-09
+              ],
+              [
+                9.841640204048028e-09,
+                4.808901778283039e-09,
+                -5.5531696082645464e-09
+              ],
+              [
+                -4.307089807211475e-09,
+                -5.5531696082645464e-09,
+                -2.3399587717464892e-09
+              ]
+            ],
+            "imag": [
+              [
+                7.446794374784933e-09,
+                -1.4953449617436555e-09,
+                -9.507136214117418e-11
+              ],
+              [
+                -1.4953449617436555e-09,
+                -4.982921318552442e-08,
+                6.8932927912435206e-09
+              ],
+              [
+                -9.507136214117418e-11,
+                6.8932927912435206e-09,
+                4.091271462190805e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -5.014204113702471e-09,
+                8.621466921932361e-09,
+                -3.773102754235244e-09
+              ],
+              [
+                8.621466921932361e-09,
+                4.212690883378293e-09,
+                -4.864695341826692e-09
+              ],
+              [
+                -3.773102754235244e-09,
+                -4.864695341826692e-09,
+                -2.049858756331614e-09
+              ]
+            ],
+            "imag": [
+              [
+                6.523535660642904e-09,
+                -1.3099510708843452e-09,
+                -8.328454580704496e-11
+              ],
+              [
+                -1.3099510708843452e-09,
+                -4.3651353633494216e-08,
+                6.038671911173574e-09
+              ],
+              [
+                -8.328454580704496e-11,
+                6.038671911173574e-09,
+                3.5840497416294076e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.003619082012297158,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                -6.548282084265119e-12,
+                -6.401899968143826e-11,
+                2.7914329210471727e-11
+              ],
+              [
+                -6.401899968143826e-11,
+                4.799419985256351e-12,
+                -4.3985285995330114e-11
+              ],
+              [
+                2.7914329210471727e-11,
+                -4.3985285995330114e-11,
+                3.984934354731388e-11
+              ]
+            ],
+            "imag": [
+              [
+                -5.000476325845869e-11,
+                2.3259480062375912e-11,
+                -2.5240433782166012e-11
+              ],
+              [
+                2.3259480062375912e-11,
+                1.2751009103183362e-10,
+                -2.0419869909228865e-11
+              ],
+              [
+                -2.5240433782166012e-11,
+                -2.0419869909228865e-11,
+                4.665710587329644e-11
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                -5.7364215449934804e-12,
+                -5.608188032536462e-11,
+                2.4453549180774924e-11
+              ],
+              [
+                -5.608188032536462e-11,
+                4.20438464946393e-12,
+                -3.8532051240060683e-11
+              ],
+              [
+                2.4453549180774924e-11,
+                -3.8532051240060683e-11,
+                3.4908959418784954e-11
+              ]
+            ],
+            "imag": [
+              [
+                -4.380513814415379e-11,
+                2.037575381963645e-11,
+                -2.211115961922335e-11
+              ],
+              [
+                2.037575381963645e-11,
+                1.1170130370604666e-10,
+                -1.7888242757846707e-11
+              ],
+              [
+                -2.211115961922335e-11,
+                -1.7888242757846707e-11,
+                4.0872718859095175e-11
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                -5.019940535247466e-09,
+                8.565385041607006e-09,
+                -3.748649205054466e-09
+              ],
+              [
+                8.565385041607006e-09,
+                4.216895268027762e-09,
+                -4.903227393066745e-09
+              ],
+              [
+                -3.748649205054466e-09,
+                -4.903227393066745e-09,
+                -2.0149497969128274e-09
+              ]
+            ],
+            "imag": [
+              [
+                6.479730522498746e-09,
+                -1.2895753170647104e-09,
+                -1.0539570542626857e-10
+              ],
+              [
+                -1.2895753170647104e-09,
+                -4.353965232978811e-08,
+                6.020783668415739e-09
+              ],
+              [
+                -1.0539570542626857e-10,
+                6.020783668415739e-09,
+                3.6249224604884987e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+        "eft1_after_F_scalar_quartic_seed.json": "37b73acbae75710b579333739ceb8c764c4c5894c440e708505cc491262988db",
+        "eft1_after_F_one_loop_inputform.txt": "ef1cea78e5a70fd40e1dc17650c1a340f627504cdf83190d30b4f4c57f17862b",
+        "eft1_after_F_wilson_seed.json": "d6a77dc113e3428356a9a91addeac0c65892fdb70e68d9c696b713644c574520"
+      }
+    },
+    "E_-2": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 1.1859594725061502e-18,
+        "baseline_native/lambdaS1Inv2": 2.3291781659611453e-18,
+        "baseline_native/lambda12Inv2": 3.9250755590799062e-16,
+        "baseline_native/lambda12Inv1": 4.0762300184649043e-16,
+        "baseline_native/lambda12Inv3": 1.6660526626993207e-16,
+        "baseline_native/lambdaS2Inv1": 1.137112799907927e-18,
+        "baseline_native/lambdaS2Inv2": 2.2332452054062512e-18,
+        "lambdaT3ExtraQ000004I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 1.804858524301745e-32,
+        "lambdaT3ExtraQ000004I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 3.007493058456399e-32,
+        "lambdaT3ExtraQ000004I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 1.804858524301745e-32,
+        "lambdaT3ExtraQ000004I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 3.007493058456399e-32,
+        "lambdaT3ExtraQ000013I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 1.26599417045214e-32,
+        "lambdaT3ExtraQ000013I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 2.0140052894466045e-32,
+        "lambdaT3ExtraQ000013I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 1.6590855842195128e-32,
+        "lambdaT3ExtraQ000013I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 2.8232193878899526e-32,
+        "lambdaT3ExtraQ001102I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 2.7284069675347424e-16,
+        "lambdaT3ExtraQ001102I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 3.9249408465031403e-16,
+        "lambdaT3ExtraQ001102I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 2.728406967534742e-16,
+        "lambdaT3ExtraQ001102I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 3.9249408465031393e-16,
+        "lambdaT3ExtraQ001102I2/real/hard_plus_soft_vs_UV_at_100000_GeV": 2.0307534068062538e-16,
+        "lambdaT3ExtraQ001102I2/real/hard_plus_soft_vs_UV_at_129000_GeV": 2.0480688353863785e-16,
+        "lambdaT3ExtraQ001102I2/imag/hard_plus_soft_vs_UV_at_100000_GeV": 2.0307534068062538e-16,
+        "lambdaT3ExtraQ001102I2/imag/hard_plus_soft_vs_UV_at_129000_GeV": 2.0480688353863785e-16,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 2.2137923296210552e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 2.550319144999501e-16,
+        "quartic_superposition": 2.5593041160892153e-16,
+        "full_quartic_LLSS_Ward": 4.985847666544358e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ000004I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 1.5210185799836612e-25
+        },
+        "lambdaT3ExtraQ000013I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 7.097773049497357e-26
+        },
+        "lambdaT3ExtraQ001102I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 8.901607252355497e-10
+        },
+        "lambdaT3ExtraQ001102I2": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 9.345197416304851e-10
+        },
+        "lambdaT3ExtraQ020101I1": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ110002I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.0005642877841306782,
+      "extra_quartic_hard_LLSS_over_tree": 0.0004666633384194822,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.9687848217346057e-15,
+              "tree_Ward_identity": 2.5465127194497687e-16,
+              "pure_conjugate_tree_reflection": 1.5538908012882997e-16,
+              "reflection_commutes_with_gauge_generators": 3.1637574077875343e-17,
+              "transported_native_constant_vs_beta": 8.329722990834276e-16,
+              "transported_native_pole_vs_beta": 2.1343454525531563e-15,
+              "transported_native_log_vs_beta": 2.1343454525531563e-15,
+              "finite_scale_variation_vs_gauge_beta": 7.746803509333702e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.004857808328501876
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 9.102719385284339e-17,
+              "tree_Ward_identity": 2.2830699037999805e-16,
+              "pure_conjugate_tree_reflection": 1.5538908012882997e-16,
+              "reflection_commutes_with_gauge_generators": 0.0,
+              "transported_native_constant_vs_beta": 2.5208719605387897e-17,
+              "transported_native_pole_vs_beta": 7.562615881616378e-17,
+              "transported_native_log_vs_beta": 7.562615881616378e-17,
+              "finite_scale_variation_vs_gauge_beta": 2.268593885064369e-17
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0020524240187920345
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 1.9322796957180803e-16,
+          "scalar_background_quartic_Ward": 3.8784744132628965e-16,
+          "scalar_background_mass_Ward": 1.887940276992838e-16,
+          "Wilson_superposition": 2.3012934980505105e-16,
+          "Wilson_solver_convergence": 3.3245708385000347e-16,
+          "scalar_threshold_superposition": 1.5269046636642078e-15,
+          "SMEFT_superposition": 1.316146272163049e-15
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.00014313022613372675,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.0492510608076376,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -5.084929759158404e-09,
+                1.0227318400968809e-08,
+                -4.015145981985011e-09
+              ],
+              [
+                1.0227318400968809e-08,
+                3.219004308991539e-09,
+                -5.5885218732871205e-09
+              ],
+              [
+                -4.015145981985011e-09,
+                -5.5885218732871205e-09,
+                -2.2455449979373458e-09
+              ]
+            ],
+            "imag": [
+              [
+                8.309946803300978e-09,
+                -1.0803911953769014e-09,
+                -1.166883781536403e-09
+              ],
+              [
+                -1.0803911953769014e-09,
+                -4.793393367748701e-08,
+                5.486117958417739e-09
+              ],
+              [
+                -1.166883781536403e-09,
+                5.486117958417739e-09,
+                3.0737288601328193e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                -3.549214957447369e-14,
+                -1.4147767118761215e-12,
+                -1.015849631920621e-12
+              ],
+              [
+                -1.4147767118761215e-12,
+                2.672762947857581e-12,
+                -7.692533542097232e-13
+              ],
+              [
+                -1.015849631920621e-12,
+                -7.692533542097232e-13,
+                -8.821160696677076e-13
+              ]
+            ],
+            "imag": [
+              [
+                -2.669810550196853e-12,
+                -9.595115348828416e-13,
+                1.5359956495654572e-12
+              ],
+              [
+                -9.595115348828416e-13,
+                4.242579128612268e-12,
+                1.8953501576064727e-12
+              ],
+              [
+                1.5359956495654572e-12,
+                1.8953501576064727e-12,
+                1.74620270569634e-12
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -4.454442614973462e-09,
+                8.959219786268428e-09,
+                -3.517311056879046e-09
+              ],
+              [
+                8.959219786268428e-09,
+                2.8198757691949832e-09,
+                -4.8956052985540084e-09
+              ],
+              [
+                -3.517311056879046e-09,
+                -4.8956052985540084e-09,
+                -1.96712621770386e-09
+              ]
+            ],
+            "imag": [
+              [
+                7.2795855443464065e-09,
+                -9.464320748647097e-10,
+                -1.0222027406489814e-09
+              ],
+              [
+                -9.464320748647097e-10,
+                -4.1990542765595376e-08,
+                4.805898367169602e-09
+              ],
+              [
+                -1.0222027406489814e-09,
+                4.805898367169602e-09,
+                2.6926259025912313e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                -3.109143116024366e-14,
+                -1.2393566928542714e-12,
+                -8.898952014478086e-13
+              ],
+              [
+                -1.2393566928542714e-12,
+                2.341363586377715e-12,
+                -6.738742161501925e-13
+              ],
+              [
+                -8.898952014478086e-13,
+                -6.738742161501925e-13,
+                -7.727449903231236e-13
+              ]
+            ],
+            "imag": [
+              [
+                -2.338777220527608e-12,
+                -8.405404419266756e-13,
+                1.3455487062674036e-12
+              ],
+              [
+                -8.405404419266756e-13,
+                3.716536212843432e-12,
+                1.6603471337467736e-12
+              ],
+              [
+                1.3455487062674036e-12,
+                1.6603471337467736e-12,
+                1.52969596554775e-12
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.00226534792271048,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                -4.964682972811666e-12,
+                -3.858376616519642e-11,
+                1.6654907845014673e-11
+              ],
+              [
+                -3.858376616519642e-11,
+                3.0722389760592137e-12,
+                -2.578067949902263e-11
+              ],
+              [
+                1.6654907845014673e-11,
+                -2.578067949902263e-11,
+                2.3434237377278263e-11
+              ]
+            ],
+            "imag": [
+              [
+                -2.942412251228957e-11,
+                1.3292577457800869e-11,
+                -1.4016693638147797e-11
+              ],
+              [
+                1.3292577457800869e-11,
+                7.807857360968947e-11,
+                -1.1140598990503128e-11
+              ],
+              [
+                -1.4016693638147797e-11,
+                -1.1140598990503128e-11,
+                2.9980747527767753e-11
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                -4.349105386184452e-12,
+                -3.3799714422036245e-11,
+                1.45898783699044e-11
+              ],
+              [
+                -3.3799714422036245e-11,
+                2.69130806118115e-12,
+                -2.2584152664593766e-11
+              ],
+              [
+                1.45898783699044e-11,
+                -2.2584152664593766e-11,
+                2.052869249072426e-11
+              ]
+            ],
+            "imag": [
+              [
+                -2.5775786772841377e-11,
+                1.1644413354643777e-11,
+                -1.2278774354791934e-11
+              ],
+              [
+                1.1644413354643777e-11,
+                6.839750950325583e-11,
+                -9.75928459861115e-12
+              ],
+              [
+                -1.2278774354791934e-11,
+                -9.75928459861115e-12,
+                2.6263519342700634e-11
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                -4.458791720359652e-09,
+                8.925420071846412e-09,
+                -3.502721178509142e-09
+              ],
+              [
+                8.925420071846412e-09,
+                2.8225670772561674e-09,
+                -4.918189451218602e-09
+              ],
+              [
+                -3.502721178509142e-09,
+                -4.918189451218602e-09,
+                -1.9465975252131362e-09
+              ]
+            ],
+            "imag": [
+              [
+                7.2538097575735694e-09,
+                -9.347876615100637e-10,
+                -1.0344815150037721e-09
+              ],
+              [
+                -9.347876615100637e-10,
+                -4.1922145256092067e-08,
+                4.796139082570994e-09
+              ],
+              [
+                -1.0344815150037721e-09,
+                4.796139082570994e-09,
+                2.7188894219339295e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+        "eft1_after_F_scalar_quartic_seed.json": "37b73acbae75710b579333739ceb8c764c4c5894c440e708505cc491262988db",
+        "eft1_after_F_one_loop_inputform.txt": "2b8834cda4c695b807ac87c1e8d84f37048b8d1639c22a417b65263acd8bf26f",
+        "eft1_after_F_wilson_seed.json": "d6a77dc113e3428356a9a91addeac0c65892fdb70e68d9c696b713644c574520"
+      }
+    },
+    "E_+0": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 1.1859594725061502e-18,
+        "baseline_native/lambdaS1Inv2": 2.3291781659611453e-18,
+        "baseline_native/lambda12Inv2": 3.9250755590799062e-16,
+        "baseline_native/lambda12Inv1": 4.0762300184649043e-16,
+        "baseline_native/lambda12Inv3": 1.6660526626993207e-16,
+        "baseline_native/lambdaS2Inv1": 1.137112799907927e-18,
+        "baseline_native/lambdaS2Inv2": 2.2332452054062512e-18,
+        "lambdaT3ExtraQ000211I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 4.026391729350841e-16,
+        "lambdaT3ExtraQ000211I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 2.8777636448954564e-16,
+        "lambdaT3ExtraQ000211I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 4.0263917293508413e-16,
+        "lambdaT3ExtraQ000211I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 2.877763644895457e-16,
+        "lambdaT3ExtraQ000211I2/real/hard_plus_soft_vs_UV_at_100000_GeV": 3.6792117893656196e-16,
+        "lambdaT3ExtraQ000211I2/real/hard_plus_soft_vs_UV_at_129000_GeV": 3.493141800702069e-16,
+        "lambdaT3ExtraQ000211I2/imag/hard_plus_soft_vs_UV_at_100000_GeV": 3.6792117893656186e-16,
+        "lambdaT3ExtraQ000211I2/imag/hard_plus_soft_vs_UV_at_129000_GeV": 3.493141800702068e-16,
+        "lambdaT3ExtraQ000400I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 9.700883687782273e-33,
+        "lambdaT3ExtraQ000400I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 1.619944879322552e-32,
+        "lambdaT3ExtraQ000400I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 9.700883687782273e-33,
+        "lambdaT3ExtraQ000400I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 1.619944879322552e-32,
+        "lambdaT3ExtraQ001300I1/real/hard_plus_soft_vs_UV_at_100000_GeV": 7.082657199299218e-33,
+        "lambdaT3ExtraQ001300I1/real/hard_plus_soft_vs_UV_at_129000_GeV": 1.1068550651686597e-32,
+        "lambdaT3ExtraQ001300I1/imag/hard_plus_soft_vs_UV_at_100000_GeV": 1.2012916685896313e-32,
+        "lambdaT3ExtraQ001300I1/imag/hard_plus_soft_vs_UV_at_129000_GeV": 1.6701550318149305e-32,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 3.3269810058386476e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 3.452391324699093e-16,
+        "quartic_superposition": 2.554961642053939e-16,
+        "full_quartic_LLSS_Ward": 3.008565308544276e-16
+      },
+      "native_extra_quartic_directions": {
+        "lambdaT3ExtraQ000211I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 8.697083615538658e-10
+        },
+        "lambdaT3ExtraQ000211I2": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 9.378320954227606e-10
+        },
+        "lambdaT3ExtraQ000400I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 9.573157453326703e-26
+        },
+        "lambdaT3ExtraQ001300I1": {
+          "heavy_scalar_quartic": true,
+          "hard_LLSS_GeVinv_norm_at_probe": 3.178201698514363e-26
+        },
+        "lambdaT3ExtraQ021010I1": {
+          "heavy_scalar_quartic": false
+        },
+        "lambdaT3ExtraQ110200I1": {
+          "heavy_scalar_quartic": false
+        }
+      },
+      "full_quartic_hard_LLSS_over_tree": 0.0005055994909110572,
+      "extra_quartic_hard_LLSS_over_tree": 0.00046856184928209256,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.9687848217346057e-15,
+              "tree_Ward_identity": 2.5822406577385785e-16,
+              "pure_conjugate_tree_reflection": 1.523572619758913e-16,
+              "reflection_commutes_with_gauge_generators": 3.1637574077875343e-17,
+              "transported_native_constant_vs_beta": 7.512422412756187e-16,
+              "transported_native_pole_vs_beta": 1.9278560448939393e-15,
+              "transported_native_log_vs_beta": 1.9278560448939393e-15,
+              "finite_scale_variation_vs_gauge_beta": 7.50370137251582e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.005090344906125857
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 9.07125071198231e-17,
+              "tree_Ward_identity": 1.9401096102817073e-16,
+              "pure_conjugate_tree_reflection": 1.523572619758913e-16,
+              "reflection_commutes_with_gauge_generators": 0.0,
+              "transported_native_constant_vs_beta": 3.112415964484802e-17,
+              "transported_native_pole_vs_beta": 9.337247893454412e-17,
+              "transported_native_log_vs_beta": 9.337247893454412e-17,
+              "finite_scale_variation_vs_gauge_beta": 3.272209196854228e-17
+            },
+            "baseline_native_terms": 0,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0021506707228381777
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 7.085632601164985e-16,
+          "scalar_background_quartic_Ward": 4.2113925502588283e-16,
+          "scalar_background_mass_Ward": 8.805981818242148e-17,
+          "Wilson_superposition": 2.11002256795896e-16,
+          "Wilson_solver_convergence": 4.589198639095238e-16,
+          "scalar_threshold_superposition": 2.0371657887008706e-15,
+          "SMEFT_superposition": 2.0346883872716423e-15
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.00013028195239260363,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.04816707522884011,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -5.540450794793673e-09,
+                8.796052804521156e-09,
+                -4.184336896333239e-09
+              ],
+              [
+                8.796052804521156e-09,
+                3.8240425152369005e-09,
+                -5.168837335532496e-09
+              ],
+              [
+                -4.184336896333239e-09,
+                -5.168837335532496e-09,
+                -1.415926276331455e-09
+              ]
+            ],
+            "imag": [
+              [
+                7.558297970939469e-09,
+                -2.025648380458292e-09,
+                2.7095329229520726e-10
+              ],
+              [
+                -2.025648380458292e-09,
+                -4.761437589362589e-08,
+                7.774933271674266e-09
+              ],
+              [
+                2.7095329229520726e-10,
+                7.774933271674266e-09,
+                2.854104116112633e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                2.4420601664975223e-13,
+                -1.0991737091012825e-12,
+                4.2453933287537117e-13
+              ],
+              [
+                -1.0991737091012825e-12,
+                2.181227681879662e-12,
+                2.8699473315598326e-12
+              ],
+              [
+                4.2453933287537117e-13,
+                2.8699473315598326e-12,
+                -2.2997760851053306e-12
+              ]
+            ],
+            "imag": [
+              [
+                2.8223867828382944e-13,
+                1.78464436571815e-12,
+                3.2926396587224855e-14
+              ],
+              [
+                1.78464436571815e-12,
+                2.4018488017943987e-12,
+                -3.3246043481762875e-13
+              ],
+              [
+                3.2926396587224855e-14,
+                -3.3246043481762875e-13,
+                -2.218409463408357e-12
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -4.853469741162611e-09,
+                7.705397642370733e-09,
+                -3.665514106028231e-09
+              ],
+              [
+                7.705397642370733e-09,
+                3.349885350500593e-09,
+                -4.527944760630366e-09
+              ],
+              [
+                -3.665514106028231e-09,
+                -4.527944760630366e-09,
+                -1.240366189898305e-09
+              ]
+            ],
+            "imag": [
+              [
+                6.621116558081731e-09,
+                -1.7744807360675141e-09,
+                2.3735734946514587e-10
+              ],
+              [
+                -1.7744807360675141e-09,
+                -4.171049344868611e-08,
+                6.810906609445741e-09
+              ],
+              [
+                2.3735734946514587e-10,
+                6.810906609445741e-09,
+                2.5002249815208486e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                2.139260064421462e-13,
+                -9.628830902778997e-13,
+                3.719000051315553e-13
+              ],
+              [
+                -9.628830902778997e-13,
+                1.9107692000078048e-12,
+                2.514097879205691e-12
+              ],
+              [
+                3.719000051315553e-13,
+                2.514097879205691e-12,
+                -2.0146278432603794e-12
+              ]
+            ],
+            "imag": [
+              [
+                2.4724285722806564e-13,
+                1.5633597016387463e-12,
+                2.884379870485951e-14
+              ],
+              [
+                1.5633597016387463e-12,
+                2.104034691871099e-12,
+                -2.9123812304963777e-13
+              ],
+              [
+                2.884379870485951e-14,
+                -2.9123812304963777e-13,
+                -1.943349833786144e-12
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.002275732787588205,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                -3.269381394105215e-12,
+                -3.75135114155867e-11,
+                1.6941497629938594e-11
+              ],
+              [
+                -3.75135114155867e-11,
+                6.448056299586879e-12,
+                -2.7170708784757417e-11
+              ],
+              [
+                1.6941497629938594e-11,
+                -2.7170708784757417e-11,
+                2.285118684668906e-11
+              ]
+            ],
+            "imag": [
+              [
+                -2.966553617692374e-11,
+                1.4306498732679942e-11,
+                -1.4785092833890936e-11
+              ],
+              [
+                1.4306498732679942e-11,
+                7.59822490924356e-11,
+                -1.5148688509938872e-11
+              ],
+              [
+                -1.4785092833890936e-11,
+                -1.5148688509938872e-11,
+                2.924058383330764e-11
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                -2.8639986629825516e-12,
+                -3.2862072209268104e-11,
+                1.484089357006645e-11
+              ],
+              [
+                -3.2862072209268104e-11,
+                5.648537967641033e-12,
+                -2.3801768269784686e-11
+              ],
+              [
+                1.484089357006645e-11,
+                -2.3801768269784686e-11,
+                2.0017878075628673e-11
+              ]
+            ],
+            "imag": [
+              [
+                -2.598719626304813e-11,
+                1.2532582972752297e-11,
+                -1.2951864939234585e-11
+              ],
+              [
+                1.2532582972752297e-11,
+                6.656092920480218e-11,
+                -1.3270377904421463e-11
+              ],
+              [
+                -1.2951864939234585e-11,
+                -1.3270377904421463e-11,
+                2.5615056494107702e-11
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                -4.856333739825597e-09,
+                7.672535570161459e-09,
+                -3.6506732124581626e-09
+              ],
+              [
+                7.672535570161459e-09,
+                3.355533888468235e-09,
+                -4.55174652890015e-09
+              ],
+              [
+                -3.6506732124581626e-09,
+                -4.55174652890015e-09,
+                -1.2203483118226771e-09
+              ]
+            ],
+            "imag": [
+              [
+                6.595129361818684e-09,
+                -1.7619481530947612e-09,
+                2.2440548452591146e-10
+              ],
+              [
+                -1.7619481530947612e-09,
+                -4.164393251948122e-08,
+                6.797636231541321e-09
+              ],
+              [
+                2.2440548452591146e-10,
+                6.797636231541321e-09,
+                2.5258400380149537e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+        "eft1_after_F_scalar_quartic_seed.json": "37b73acbae75710b579333739ceb8c764c4c5894c440e708505cc491262988db",
+        "eft1_after_F_one_loop_inputform.txt": "2b8834cda4c695b807ac87c1e8d84f37048b8d1639c22a417b65263acd8bf26f",
+        "eft1_after_F_wilson_seed.json": "d6a77dc113e3428356a9a91addeac0c65892fdb70e68d9c696b713644c574520"
+      }
+    },
+    "E_+2": {
+      "checks": {
+        "baseline_native/lambdaS1Inv1": 1.1859594725061502e-18,
+        "baseline_native/lambdaS1Inv2": 2.3291781659611453e-18,
+        "baseline_native/lambda12Inv2": 3.9250755590799062e-16,
+        "baseline_native/lambda12Inv1": 4.0762300184649043e-16,
+        "baseline_native/lambda12Inv3": 1.6660526626993207e-16,
+        "baseline_native/lambdaS2Inv1": 1.137112799907927e-18,
+        "baseline_native/lambdaS2Inv2": 2.2332452054062512e-18,
+        "hard_plus_soft_vs_UV_at_100000_GeV": 2.502027032617795e-16,
+        "hard_plus_soft_vs_UV_at_129000_GeV": 4.555689491999745e-16,
+        "quartic_superposition": 1.3265029743504168e-16,
+        "full_quartic_LLSS_Ward": 9.729249413000511e-17
+      },
+      "native_extra_quartic_directions": {},
+      "full_quartic_hard_LLSS_over_tree": 0.00033106144440313686,
+      "extra_quartic_hard_LLSS_over_tree": 0.0,
+      "gauge": {
+        "channels": {
+          "g2": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 1.9687848217346057e-15,
+              "tree_Ward_identity": 2.6022284364151925e-16,
+              "transported_native_constant_vs_beta": 7.543467673877946e-16,
+              "transported_native_pole_vs_beta": 1.9687848217346057e-15,
+              "transported_native_log_vs_beta": 1.9687848217346057e-15,
+              "finite_scale_variation_vs_gauge_beta": 7.895550779553688e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.005038380249049066
+          },
+          "gY": {
+            "checks": {
+              "baseline_native_pole_vs_beta": 2.142762920867455e-15,
+              "tree_Ward_identity": 1.4370992860417143e-16,
+              "transported_native_constant_vs_beta": 9.487687753021726e-16,
+              "transported_native_pole_vs_beta": 2.142762920867455e-15,
+              "transported_native_log_vs_beta": 2.142762920867455e-15,
+              "finite_scale_variation_vs_gauge_beta": 9.627514650490013e-16
+            },
+            "baseline_native_terms": 12,
+            "hard_LLSS_over_tree_per_unit_gauge_squared": 0.008819666499901695
+          }
+        },
+        "total_gauge_hard_LLSS_over_tree": 0.0032451182332783775
+      },
+      "running": {
+        "checks": {
+          "strict_ADM_and_scalar_bubble_vs_radial": 2.2186902639300522e-16,
+          "scalar_background_quartic_Ward": 7.281848393990433e-16,
+          "scalar_background_mass_Ward": 8.19797794895667e-17,
+          "Wilson_superposition": 2.8525236465480425e-16,
+          "Wilson_solver_convergence": 3.0096699954239728e-15,
+          "scalar_threshold_superposition": 1.0446967016527163e-15,
+          "SMEFT_superposition": 7.024601552475062e-16
+        },
+        "low_scale_GeV": 91.1876,
+        "low_scale_relative_extra_quartic_boundary_shift": 0.0,
+        "all_quartic_boundary_running_C5_vs_strict_at_muS": 0.0865787112452056,
+        "C5_muS_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -5.71096502711067e-09,
+                9.81826709497376e-09,
+                -4.29686249704617e-09
+              ],
+              [
+                9.81826709497376e-09,
+                4.798064149705377e-09,
+                -5.541275986372626e-09
+              ],
+              [
+                -4.29686249704617e-09,
+                -5.541275986372626e-09,
+                -2.3340035463137386e-09
+              ]
+            ],
+            "imag": [
+              [
+                7.429083555770396e-09,
+                -1.4915749304296334e-09,
+                -9.526349931268227e-11
+              ],
+              [
+                -1.4915749304296334e-09,
+                -4.9714050574079466e-08,
+                6.877316480440093e-09
+              ],
+              [
+                -9.526349931268227e-11,
+                6.877316480440093e-09,
+                4.082739236203277e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "C5_low_GeVinv": {
+          "with_extras": {
+            "real": [
+              [
+                -5.002915635375911e-09,
+                8.600991626903425e-09,
+                -3.764143411876389e-09
+              ],
+              [
+                8.600991626903425e-09,
+                4.203196911321564e-09,
+                -4.854276274681872e-09
+              ],
+              [
+                -3.764143411876389e-09,
+                -4.854276274681872e-09,
+                -2.0446418392018547e-09
+              ]
+            ],
+            "imag": [
+              [
+                6.508020641212294e-09,
+                -1.3066484506305459e-09,
+                -8.345286207706891e-11
+              ],
+              [
+                -1.3066484506305459e-09,
+                -4.3550468960504796e-08,
+                6.024676321226283e-09
+              ],
+              [
+                -8.345286207706891e-11,
+                6.024676321226283e-09,
+                3.576575311582724e-09
+              ]
+            ]
+          },
+          "extra_boundary_only": {
+            "real": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "imag": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "gauge_boundary": {
+          "low_scale_relative_shift": 0.003619742638324398,
+          "delta_C5_muS_GeVinv": {
+            "real": [
+              [
+                -6.534332591639223e-12,
+                -6.388262306465622e-11,
+                2.7854864788258442e-11
+              ],
+              [
+                -6.388262306465622e-11,
+                4.789196010220755e-12,
+                -4.389158646289077e-11
+              ],
+              [
+                2.7854864788258442e-11,
+                -4.389158646289077e-11,
+                3.976445479429581e-11
+              ]
+            ],
+            "imag": [
+              [
+                -4.989824049915223e-11,
+                2.3209931503123162e-11,
+                -2.518666541825681e-11
+              ],
+              [
+                2.3209931503123162e-11,
+                1.2723846237847602e-10,
+                -2.0376370538480882e-11
+              ],
+              [
+                -2.518666541825681e-11,
+                -2.0376370538480882e-11,
+                4.6557714937726494e-11
+              ]
+            ]
+          },
+          "delta_C5_low_GeVinv": {
+            "real": [
+              [
+                -5.724201520105852e-12,
+                -5.59624117747842e-11,
+                2.440145707560073e-11
+              ],
+              [
+                -5.59624117747842e-11,
+                4.19542824976809e-12,
+                -3.8449968445702906e-11
+              ],
+              [
+                2.440145707560073e-11,
+                -3.8449968445702906e-11,
+                3.483459488049083e-11
+              ]
+            ],
+            "imag": [
+              [
+                -4.371182215017941e-11,
+                2.0332348324640674e-11,
+                -2.2064057382902008e-11
+              ],
+              [
+                2.0332348324640674e-11,
+                1.1146335175684455e-10,
+                -1.785013637875553e-11
+              ],
+              [
+                -2.2064057382902008e-11,
+                -1.785013637875553e-11,
+                4.07856500688079e-11
+              ]
+            ]
+          },
+          "combined_C5_low_GeVinv": {
+            "real": [
+              [
+                -5.00863983689601e-09,
+                8.54502921512865e-09,
+                -3.739741954800791e-09
+              ],
+              [
+                8.54502921512865e-09,
+                4.207392339571332e-09,
+                -4.892726243127578e-09
+              ],
+              [
+                -3.739741954800791e-09,
+                -4.892726243127578e-09,
+                -2.009807244321362e-09
+              ]
+            ],
+            "imag": [
+              [
+                6.464308819062115e-09,
+                -1.2863161023059063e-09,
+                -1.0551691945997121e-10
+              ],
+              [
+                -1.2863161023059063e-09,
+                -4.343900560874792e-08,
+                6.006826184847537e-09
+              ],
+              [
+                -1.0551691945997121e-10,
+                6.006826184847537e-09,
+                3.6173609616515324e-09
+              ]
+            ]
+          }
+        }
+      },
+      "source_sha256": {
+        "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+        "eft1_after_F_scalar_quartic_seed.json": "37b73acbae75710b579333739ceb8c764c4c5894c440e708505cc491262988db",
+        "eft1_after_F_one_loop_inputform.txt": "ef1cea78e5a70fd40e1dc17650c1a340f627504cdf83190d30b4f4c57f17862b",
+        "eft1_after_F_wilson_seed.json": "d6a77dc113e3428356a9a91addeac0c65892fdb70e68d9c696b713644c574520"
+      }
+    }
+  },
+  "scope": "Scalar-quartic sector of the one-loop LLSS boundary. The UV radial check uses the same component vertices. The optional coupled flow uses tree-continuous renormalisable boundaries. The finite one-loop LLSS insertions contribute to C5 starting at two-loop order. Four-Yukawa LLSS and other two-loop C5 terms are outside this calculation.",
+  "gauge_source": "Baseline native Laurent terms, transported to the additional Yukawa channel by neutral scalar conjugation. The matching logarithm is also checked against the UV\u2013EFT1 beta difference.",
+  "scales_GeV": {
+    "mu_F": 100000.0,
+    "mu_S": 1400.0,
+    "F_masses": [
+      101000.0,
+      112000.0,
+      130000.0
+    ]
+  },
+  "probe": {
+    "yukawa_seed": 42,
+    "baseline_yukawa_scale": 0.15,
+    "extra_yukawa_scale": 0.07,
+    "lambdaT3": {
+      "real": 0.21,
+      "imag": 0.13
+    },
+    "ordinary_heavy_scalar_quartic": 0.03,
+    "extra_quartic": {
+      "real": 0.03,
+      "imag": 0.02
+    },
+    "scalar_masses_before_bilinear_GeV": [
+      930.0,
+      1250.0
+    ],
+    "bilinear_over_lightest_baseline_scalar_mass_squared": {
+      "real": 0.04,
+      "imag": 0.03
+    }
+  },
+  "source_sha256": {
+    "output/parallel_t3/wilson/matchete_native_tensors.json": "72e3af99beced8497a419c03f1f543dd80f071e950ca72cc65892d69f16eba0f",
+    "docs/general_scalar_trial_operator_manifest.json": "25e07dec41a681d38b461272d136d41e2becd378b5bac4ded86832ea02d70582"
+  }
+}

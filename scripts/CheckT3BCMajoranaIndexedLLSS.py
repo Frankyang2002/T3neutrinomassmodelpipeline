@@ -60,7 +60,8 @@ def read_operator(row):
     return source, "".join(chunks)
 
 
-def parse_term(row, registry, model, source_index, *, indexed, tree, group_projector=unit_operator):
+def parse_term(row, registry, model, source_index, *, indexed, tree, group_projector=unit_operator,
+               yukawa_names=YUKAWAS):
     markers = [name for name, marker in CHIRAL.items() if marker in row]
     insist(len(markers) == 1, "Unsupported LLSS spinor structure")
     chirality = markers[0]
@@ -73,7 +74,7 @@ def parse_term(row, registry, model, source_index, *, indexed, tree, group_proje
         barred, name, labels = match.groups()
         indices = tuple((int(i), kind) for i, kind in INDEX.findall(labels))
         signature = tuple(kind for _, kind in indices)
-        if name in YUKAWAS:
+        if name in yukawa_names:
             insist(signature == ("Flavor", "NFlavor"), f"Invalid Yukawa indices for {name}")
         else:
             insist(name == "MF" and not barred and signature == (("NFlavor",) if indexed else ()),

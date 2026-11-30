@@ -39,7 +39,7 @@ AppendTo[T3GeneralQuarticAddedSymbols, lambdaT3GeneralQ001102I2];
 
 AddQuartic[lambdaT3GeneralQ020101I1,
   {Bar @ H, Bar @ H, Bar @ S1, Bar @ S2},
-  GroupInvariant -> ((delS2[SU2L, a, #1, #2] * T3RGBetaS2TripleInvariant[a, #3, #4]) &),
+  GroupInvariant -> (Module[{a}, delS2[SU2L, a, #1, #2] * T3RGBetaS2TripleInvariant[a, #3, #4]] &),
   SelfConjugate -> False
 ];
 AppendTo[T3GeneralQuarticAddedSymbols, lambdaT3GeneralQ020101I1];

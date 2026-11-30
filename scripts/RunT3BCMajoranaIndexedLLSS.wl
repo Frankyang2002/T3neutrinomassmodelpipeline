@@ -5,11 +5,13 @@ ClearAll["Global`*"];
 auditArgs = Rest[$ScriptCommandLine];
 auditCatalogue = <|"A" -> {-4, -2, 0}, "B" -> {-3, -1, 1}, "C" -> {-3, -1, 1},
   "D" -> {-2, 0, 2}, "E" -> {-4, -2, 0, 2}|>;
-If[Length[auditArgs] =!= 2,
-  Print["Usage: wolframscript -file scripts/RunT3BCMajoranaIndexedLLSS.wl MODEL OUT_DIR"];
+If[!MemberQ[{2, 3}, Length[auditArgs]] ||
+   (Length[auditArgs] === 3 && Last[auditArgs] =!= "general-yukawas"),
+  Print["Usage: wolframscript -file scripts/RunT3BCMajoranaIndexedLLSS.wl MODEL OUT_DIR [general-yukawas]"];
   Exit[2]
 ];
-{auditModel, auditOutDir} = auditArgs;
+{auditModel, auditOutDir} = Take[auditArgs, 2];
+auditGeneral = Length[auditArgs] === 3;
 auditParts = StringCases[auditModel,
   RegularExpression["^([A-E])_([+-][0-9]+)$"] :> {"$1", "$2"}];
 If[Length[auditParts] =!= 1,
@@ -18,6 +20,10 @@ auditClass = auditParts[[1, 1]];
 auditAlpha = ToExpression[auditParts[[1, 2]]];
 If[!MemberQ[auditCatalogue[auditClass], auditAlpha],
   Print["Model outside the 16-model catalogue: ", auditModel]; Exit[2]];
+If[auditGeneral && !(MemberQ[{"A", "D", "E"}, auditClass] && MemberQ[{-2, 0}, auditAlpha]),
+  Print["This model has no additional neutral-scalar Yukawa"]; Exit[2]];
+auditExtra = If[auditGeneral, If[auditAlpha === -2, "y2Conj", "y1Conj"], Null];
+auditYukawas = If[auditGeneral, {"y1", "y2", auditExtra}, {"y1", "y2"}];
 auditOutDir = ExpandFileName[auditOutDir];
 auditRoot = DirectoryName[DirectoryName[ExpandFileName[$InputFileName]]];
 auditReport = FileNameJoin[{auditOutDir, "indexed_llss.json"}];
@@ -32,7 +38,7 @@ auditFail[reason_String] := (
   Exit[5]
 );
 SetEnvironment[{
-  "T3_EXPERIMENTAL_GENERAL_FERMIONS" -> "0",
+  "T3_EXPERIMENTAL_GENERAL_FERMIONS" -> If[auditGeneral, "1", "0"],
   "T3_EXPERIMENTAL_GENERAL_QUADRATICS" -> "0",
   "T3_EXPERIMENTAL_GENERAL_QUARTICS" -> "0",
   "T3_EXPERIMENTAL_FLAVOR_MASSES" -> "1"
@@ -52,6 +58,8 @@ auditUV = CheckAbort[UsingFrontEnd[BuildT3Lagrangian[auditSpec]], $Aborted];
 If[!AssociationQ[auditUV] || auditUV["Status"] =!= "Success" ||
    !TrueQ[auditUV["FullValidation"]],
   auditFail["Matchete did not accept the indexed-mass UV action"]];
+If[auditUV["AdditionalYukawasIncluded"] =!= Boole[auditGeneral],
+  auditFail["Unexpected extra-Yukawa inventory in the UV action"]];
 auditMassIndices[term_] := Cases[term,
    HoldPattern[Coupling[MF, ix_List, ___]] :> ix, {0, Infinity}];
 auditMasses = DeleteDuplicates[auditMassIndices[auditUV["LFree"]]];
@@ -73,11 +81,17 @@ auditLLSS[expr_] := Select[auditTerms[expr], Function[term,
 ]];
 auditTree = auditLLSS[auditStage["TreeLagrangian"]];
 auditLoop = auditLLSS[auditStage["OneLoopCorrection"]];
+auditYukawaNames[term_] := Select[
+  Cases[term, HoldPattern[Coupling[name_Symbol, ___]] :> SymbolName[name], Infinity],
+  MemberQ[auditYukawas, #] &];
 auditFour = Select[auditLoop, Function[term,
-  Length[Cases[term, HoldPattern[Coupling[y1 | y2, ___]], Infinity]] == 4
+  Length[auditYukawaNames[term]] == 4
 ]];
 If[auditTree === {} || auditFour === {},
   auditFail["Missing tree or four-Yukawa LLSS operators"]];
+If[auditGeneral && (!MemberQ[Flatten[auditYukawaNames /@ auditTree], auditExtra] ||
+    !MemberQ[Flatten[auditYukawaNames /@ auditFour], auditExtra]),
+  auditFail["Missing conjugate Yukawa in the tree or four-Yukawa operators"]];
 auditCGs = DeleteDuplicates@Cases[Join[auditTree, auditLoop],
   CG[name_, ___] :> Replace[name, Bar[x_] :> x], Infinity];
 auditRegistry = Table[With[{
@@ -93,6 +107,7 @@ auditOK = auditUnindexed === 0 && Lookup[auditCounts, 2, 0] > 0;
 Export[auditReport, <|
   "status" -> If[auditOK, "TwoDistinctNativeMassLabelsExported", "TwoMassSourceIncomplete"],
   "model" -> auditModel, "scalar_mixed_bilinear" -> 0,
+  "conjugate_yukawa" -> auditExtra,
   "majorana_fermion" -> auditMajorana,
   "integrated_fields" -> {"F"}, "active_heavy_fields" -> {"S1", "S2"},
   "tree_llss_count" -> Length[auditTree], "one_loop_llss_count" -> Length[auditLoop],

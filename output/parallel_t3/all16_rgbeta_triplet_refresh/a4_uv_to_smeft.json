@@ -1,0 +1,2573 @@
+{
+  "input_endpoint_format": "t3-native-fermion-threshold-endpoint-v1",
+  "model": "A_-4",
+  "status": "Passed",
+  "mu_UV_GeV": 10000000.0,
+  "mu_F_GeV": 100000.0,
+  "higgs_mass_squared_UV_GeV2": -4000.0,
+  "higgs_mass_squared_muF_GeV2": -25173.928757234266,
+  "UV_yukawa_factor": 0.2,
+  "UV_solver_evaluations": [
+    74,
+    86
+  ],
+  "UV_beta_source": {
+    "file": "output/parallel_t3/all16_rgbeta_triplet_refresh/A_m4/uv_rgbeta.json",
+    "sha256": "d97c06d8ec591b54b4e5ee2a089674ccd74f41bcd542de072866129a1bc530a9",
+    "source_sha256": {
+      "Lagrangian/RunFullGeneralScalarBuild.wl": "ed4f1f72ae9f49162e00604854b9988fafa37f1fcab54e7922274f56bc49a285",
+      "Lagrangian/model/LagrangianBuilder.wl": "dbe102874c84c0ae8013eeceb78571e0ae3d44f35e95cf9c8d1e0ba952f32e8b",
+      "Lagrangian/model/T3ModelCatalog.wl": "3ea4006b38617d1c603c564b209a0e0cedb324da127214fe434e18fd9953febc",
+      "Lagrangian/model/T3Fields.wl": "2f27f080ab02d1225aab7e5928aba19f238ec6d5dcdd41b72ee2d2c7298e24ab",
+      "Lagrangian/interactions/T3Topology.wl": "e6e24c4a673bddff980885f8354b388ceaa19e53c8b2faa79ba3289a87de1511",
+      "Lagrangian/interactions/ScalarPotential.wl": "320dda9d07f1e581b838bfe01f241a2ba8a6881c76ca29b7aeb9c7099c4264dd",
+      "Lagrangian/interactions/GeneralScalarOperators.wl": "45d0bdf6fc1565b5601abd74b0f68649ffa78a8eeda6328e0c2f94cbcdb8b470",
+      "Lagrangian/interactions/GeneralScalarVerifiedQuartics.wl": "ca9f0a88cb29a22abcca4b7079b69923a6a6a2ab4a5d9429d9c2ccbfb78e3d3a",
+      "Lagrangian/model/SU2Invariants.wl": "78e83bd1730555d15a47f8f2b3343635734b3f3387afb243623b89410faa6c1a",
+      "Lagrangian/RunGeneralQuadraticMatcheteAudit.wl": "4f5afbcca8e7a38ae7c28b77698b23cd43183095e55e65f928509b23fa00f687",
+      "RGE/running/rgbeta/T3RGBetaModel.wl": "c6602f4f62f19c21ca5d167e60baf923b53443c6ea5ab359a5f3d62492418c0a",
+      "RGE/running/rgbeta/T3RGBetaRunnerCommon.wl": "9cedfbe5563a9185ce46a03c1bf9ec02288565b037733fd9c5907d45abb20b34",
+      "RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl": "15cb837f83850a76a3397d61a5e7ab97ee5a59901d0facc583d7e69e73ee1d57",
+      "RGE/general/generated/general_rgbeta_quartic_registry.json": "86a096410384641efa8f751b2aa98e8fee4bb6d3cccb4cfd116c559b71182eea",
+      "docs/general_scalar_trial_operator_manifest.json": "25e07dec41a681d38b461272d136d41e2becd378b5bac4ded86832ea02d70582",
+      "scripts/RunT3CompleteGeneralScalarSymbolic.py": "e339687f38d08ca35d3144e9f4b806f899f25670cf6f7593252898b0c3320f48",
+      "scripts/RunGeneralT3QuadraticMatcheteAudit.py": "57bf8d66333fe3d7bb15de2f8842e3a2f3cef31e987dccfa9a526f9dc2408ece",
+      "RGE/general/generated/A_+0_extra_quartics.wl": "629216465a4f27d64645ad9a66db1425199dd155f350ac63100f49076ab1af7e",
+      "RGE/general/generated/A_-2_extra_quartics.wl": "5fe6f8609a5f7ea776e6da19d75805f82e7d8b18a7f40e808fcbc251ca5c7faa",
+      "RGE/general/generated/A_-4_extra_quartics.wl": "c413f91e7ba192d59490c94e5063870954159c20104660fee8c963c12f2aabd3",
+      "RGE/general/generated/B_+1_extra_quartics.wl": "bec6692e18e63b3095cddf4609e0843129823a20111067ca90e781925837901e",
+      "RGE/general/generated/B_-1_extra_quartics.wl": "46c95e65a8084e3decacc12c0f8b0394d1b27f9e742da89257acfd72a7d59412",
+      "RGE/general/generated/B_-3_extra_quartics.wl": "b2fd5a9bc80d416c9ee28af0b1546011b013167dab84512e3fe7fbdbc6d7a74b",
+      "RGE/general/generated/C_+1_extra_quartics.wl": "54b099dbda431c09f3307195b077768c9903733d8a27bbb5eaaf87a244798c70",
+      "RGE/general/generated/C_-1_extra_quartics.wl": "0df24a20a8a55c38ed75df125c13b6c185936751df09a5fe606694e55c5c4966",
+      "RGE/general/generated/C_-3_extra_quartics.wl": "60fd15271de41a99e3872509c013dd539057c27637eafd550f8f2762a8305c34",
+      "RGE/general/generated/D_+0_extra_quartics.wl": "233b2fd12648b5e0ea3af5b0fe86dad5ed246d204ccc9e919aeda02eef0b1322",
+      "RGE/general/generated/D_+2_extra_quartics.wl": "7192d27fede57489ae0b02e957fdd088dcd0c87672f0beb9582178ac05372365",
+      "RGE/general/generated/D_-2_extra_quartics.wl": "c7b4a6aa96d685eeb35529c9fe6656102e0f3941869f8025fc75d694320e5a4d",
+      "RGE/general/generated/E_+0_extra_quartics.wl": "2e33158a0c16a21895171b46ab82bddf755657b8da978ba24e287e701344d8ce",
+      "RGE/general/generated/E_+2_extra_quartics.wl": "9a23c51b742997999321bf8912f7db031bf3897469d33f5893e9d23488552bc1",
+      "RGE/general/generated/E_-2_extra_quartics.wl": "2d85b7c3b382c3a8ca7a1e607ee9cf3859bc6a537ee35f11d52f05e6f4240cd8",
+      "RGE/general/generated/E_-4_extra_quartics.wl": "045f7a1341500b91eeda2fddd26390bc25a334bcaf42bca397eaa3e2b0a093c0"
+    },
+    "coupling_count": 20,
+    "additional_quartics": 0,
+    "additional_Yukawa": null,
+    "bilinear": null
+  },
+  "source_sha256": {
+    "tree": "fe10030394d7b03062bfd7cbe0aa9914966e1c0191104ee9b609a29785996e41",
+    "wilson_seed": "3edcec0d51a502bd5796534965894bd740e6859d931cd9549c8b2368683986b9",
+    "scalar_seed": "ac4c7f2c87cadb98415b85bbcbbfc6e1039bc0a687177e5f28f83f4e0e9fe456",
+    "UV_CG_registry": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+    "spinor_action": "fa212134b9215adba8620742850bb8a93d90008edcd9f703528c0cc83a4e9d73",
+    "EFT1_RGBeta": "3660378861ac3a753e748018a2ce1c02d752f2cd11e7bb6b9d0b7a67c4d86bfb"
+  },
+  "UV_gauge_input": {
+    "gY": 0.4038451698291526,
+    "g2": 0.646032241328329,
+    "g3": 0.8776413138545157
+  },
+  "target_gauge_at_muF": {
+    "gY": 0.36,
+    "g2": 0.65,
+    "g3": 1.06
+  },
+  "UV_checks": {
+    "solver_convergence": 1.0207916487311326e-10,
+    "gauge": {
+      "beta_coefficients": {
+        "gY": 27.166666666666668,
+        "g2": -0.5,
+        "g3": -7.0
+      },
+      "export_vs_Dynkin_indices": 3.165455556486599e-17,
+      "endpoint_vs_analytic_gauge_running": 1.294099667107581e-11,
+      "endpoint_vs_requested_gauges": 1.294099658247597e-11
+    },
+    "initial_component_checks": {
+      "signed_scalar_potential_reconstruction": 2.974689790833726e-16,
+      "RGBeta_EFT1_quartic_beta_vs_native_component_RHS": 5.57612249832559e-16,
+      "augmented_UV_scalar_mass_beta_vs_native_component_RHS": 2.477267423300315e-16
+    },
+    "muF_component_checks": {
+      "signed_scalar_potential_reconstruction": 5.10718478867824e-16,
+      "RGBeta_EFT1_quartic_beta_vs_native_component_RHS": 3.356260749598987e-16,
+      "augmented_UV_scalar_mass_beta_vs_native_component_RHS": 9.555964176588683e-17
+    }
+  },
+  "coordinate_checks": {
+    "scalar_gauge_intertwiner": 3.527956696174437e-16,
+    "Yukawa_vertex": 2.3860245597607616e-16,
+    "native_scalar_dictionary": {
+      "real_sector_maps": {
+        "H4": {
+          "reference_names": [
+            "lambdaH"
+          ],
+          "native_names": [
+            "\u03bb"
+          ],
+          "reference_rank": 1,
+          "native_rank": 1,
+          "native_in_reference_span": true,
+          "reference_in_native_span": true,
+          "unique_bijective_coordinate_map": true,
+          "native_to_reference_coefficients": [
+            [
+              1.0
+            ]
+          ],
+          "reference_to_native_coefficients": [
+            [
+              1.0
+            ]
+          ],
+          "native_direction_fit_relative": 0.0,
+          "native_direction_individual_fit_relative": {
+            "\u03bb": 0.0
+          },
+          "reference_direction_fit_relative": 0.0,
+          "reference_direction_individual_fit_relative": {
+            "lambdaH": 0.0
+          },
+          "archived_native_columns_missing": 0,
+          "reference_coordinate_provenance": "Aminus4EFT1Couplings RGBeta candidate V4 basis",
+          "absolute_matchete_to_rgbeta_generator_normalization_certified": false
+        },
+        "S1_4": {
+          "reference_names": [
+            "lambdaS1"
+          ],
+          "native_names": [
+            "lambdaS1Inv1"
+          ],
+          "reference_rank": 1,
+          "native_rank": 1,
+          "native_in_reference_span": true,
+          "reference_in_native_span": true,
+          "unique_bijective_coordinate_map": true,
+          "native_to_reference_coefficients": [
+            [
+              -1.0000000000000002
+            ]
+          ],
+          "reference_to_native_coefficients": [
+            [
+              -1.0000000000000002
+            ]
+          ],
+          "native_direction_fit_relative": 2.7940000073818173e-16,
+          "native_direction_individual_fit_relative": {
+            "lambdaS1Inv1": 2.7940000073818173e-16
+          },
+          "reference_direction_fit_relative": 2.7940000073818173e-16,
+          "reference_direction_individual_fit_relative": {
+            "lambdaS1": 2.7940000073818173e-16
+          },
+          "archived_native_columns_missing": 0,
+          "reference_coordinate_provenance": "Aminus4EFT1Couplings RGBeta candidate V4 basis",
+          "absolute_matchete_to_rgbeta_generator_normalization_certified": false
+        },
+        "S2_4": {
+          "reference_names": [
+            "lambdaS2",
+            "lambdaS2Adj"
+          ],
+          "native_names": [
+            "lambdaS2Inv1",
+            "lambdaS2Inv2"
+          ],
+          "reference_rank": 2,
+          "native_rank": 2,
+          "native_in_reference_span": true,
+          "reference_in_native_span": true,
+          "unique_bijective_coordinate_map": true,
+          "native_to_reference_coefficients": [
+            [
+              -1.0,
+              -0.5222329678670935
+            ],
+            [
+              1.0,
+              -0.5222329678670937
+            ]
+          ],
+          "reference_to_native_coefficients": [
+            [
+              -0.49999999999999994,
+              0.5000000000000002
+            ],
+            [
+              -0.9574271077563387,
+              -0.9574271077563385
+            ]
+          ],
+          "native_direction_fit_relative": 4.449939339144004e-16,
+          "native_direction_individual_fit_relative": {
+            "lambdaS2Inv1": 3.8540752367058487e-16,
+            "lambdaS2Inv2": 4.734166122717364e-16
+          },
+          "reference_direction_fit_relative": 3.4804759895004664e-16,
+          "reference_direction_individual_fit_relative": {
+            "lambdaS2": 4.626596474925414e-16,
+            "lambdaS2Adj": 1.22140711226702e-16
+          },
+          "archived_native_columns_missing": 0,
+          "reference_coordinate_provenance": "Aminus4EFT1Couplings RGBeta candidate V4 basis",
+          "absolute_matchete_to_rgbeta_generator_normalization_certified": false
+        },
+        "H2S1_2": {
+          "reference_names": [
+            "lambdaH1"
+          ],
+          "native_names": [
+            "lambdaH1Inv1"
+          ],
+          "reference_rank": 1,
+          "native_rank": 1,
+          "native_in_reference_span": true,
+          "reference_in_native_span": true,
+          "unique_bijective_coordinate_map": true,
+          "native_to_reference_coefficients": [
+            [
+              -1.0000000000000002
+            ]
+          ],
+          "reference_to_native_coefficients": [
+            [
+              -1.0000000000000002
+            ]
+          ],
+          "native_direction_fit_relative": 2.220446049250313e-16,
+          "native_direction_individual_fit_relative": {
+            "lambdaH1Inv1": 2.220446049250313e-16
+          },
+          "reference_direction_fit_relative": 2.220446049250313e-16,
+          "reference_direction_individual_fit_relative": {
+            "lambdaH1": 2.220446049250313e-16
+          },
+          "archived_native_columns_missing": 0,
+          "reference_coordinate_provenance": "Aminus4EFT1Couplings RGBeta candidate V4 basis",
+          "absolute_matchete_to_rgbeta_generator_normalization_certified": false
+        },
+        "H2S2_2": {
+          "reference_names": [
+            "lambdaH2",
+            "lambdaH2Adj"
+          ],
+          "native_names": [
+            "lambdaH2Inv1",
+            "lambdaH2Inv2"
+          ],
+          "reference_rank": 2,
+          "native_rank": 2,
+          "native_in_reference_span": true,
+          "reference_in_native_span": true,
+          "unique_bijective_coordinate_map": true,
+          "native_to_reference_coefficients": [
+            [
+              -2.3129646346357427e-18,
+              -1.0
+            ],
+            [
+              1.4142135623730951,
+              -7.263136660087706e-34
+            ]
+          ],
+          "reference_to_native_coefficients": [
+            [
+              -2.3129646346357427e-18,
+              0.7071067811865472
+            ],
+            [
+              -1.0,
+              -5.135813185032629e-34
+            ]
+          ],
+          "native_direction_fit_relative": 1.9594736300243704e-16,
+          "native_direction_individual_fit_relative": {
+            "lambdaH2Inv1": 2.0877712610939406e-16,
+            "lambdaH2Inv2": 1.8221649142906866e-16
+          },
+          "reference_direction_fit_relative": 3.0689969083640065e-16,
+          "reference_direction_individual_fit_relative": {
+            "lambdaH2": 1.8222627770344729e-16,
+            "lambdaH2Adj": 4.649187328287893e-16
+          },
+          "archived_native_columns_missing": 0,
+          "reference_coordinate_provenance": "Aminus4EFT1Couplings RGBeta candidate V4 basis",
+          "absolute_matchete_to_rgbeta_generator_normalization_certified": false
+        },
+        "S1_2S2_2": {
+          "reference_names": [
+            "lambda12"
+          ],
+          "native_names": [
+            "lambda12Inv1"
+          ],
+          "reference_rank": 1,
+          "native_rank": 1,
+          "native_in_reference_span": true,
+          "reference_in_native_span": true,
+          "unique_bijective_coordinate_map": true,
+          "native_to_reference_coefficients": [
+            [
+              -1.0
+            ]
+          ],
+          "reference_to_native_coefficients": [
+            [
+              -1.0
+            ]
+          ],
+          "native_direction_fit_relative": 1.822164914290687e-16,
+          "native_direction_individual_fit_relative": {
+            "lambda12Inv1": 1.822164914290687e-16
+          },
+          "reference_direction_fit_relative": 1.8221649142906866e-16,
+          "reference_direction_individual_fit_relative": {
+            "lambda12": 1.8221649142906866e-16
+          },
+          "archived_native_columns_missing": 0,
+          "reference_coordinate_provenance": "Aminus4EFT1Couplings RGBeta candidate V4 basis",
+          "absolute_matchete_to_rgbeta_generator_normalization_certified": false
+        }
+      },
+      "real_quartic_rank": 8,
+      "complex_topology_portal_rank": 2,
+      "triplet_frame": {
+        "cg_triplet_spherical_intertwining_residual_max": 4.789216308611659e-16,
+        "native_source_triplet_generator_type": "Cartesian-like Matchete T3BSMd3",
+        "target_triplet_generator_type": "SU2 highest-weight spin-1 m=+1,0,-1",
+        "source_CG_intertwiner_unique_up_to_global_complex_phase": true,
+        "native_to_RGBeta_quartic_normalization_certified": false
+      },
+      "scope": "Native source action versus declared RGBeta reference tensors"
+    },
+    "topology_portal": {
+      "lambda_reference_over_lambda_native": 1.074569931823542,
+      "unit_real_and_imaginary_action_residuals": [
+        2.392486060460709e-16,
+        2.392486060460709e-16
+      ],
+      "convention": "Native topology action in the declared RGBeta reference triplet frame"
+    }
+  },
+  "strict_vs_signed_UV_channel": 5.702167959783558e-16,
+  "exact_UV_power_correction_relative": 0.005956880116906838,
+  "models": {
+    "A_-4": {
+      "status": "Passed",
+      "input_endpoint": {
+        "scalar_basis": "MatcheteRealInterleavedHiggsS1S2",
+        "fermion_basis": "PositiveDiagonal",
+        "mu_F_GeV": 100000.0,
+        "fermion_masses_GeV": [
+          112973.87711541186,
+          125281.57208083788,
+          145423.55110867516
+        ],
+        "yukawas": {
+          "y1": [
+            [
+              {
+                "real": -0.00999695925327718,
+                "imag": 0.027893777995168505
+              },
+              {
+                "real": -0.04424074723664198,
+                "imag": 0.004779118079762718
+              },
+              {
+                "real": -0.026891321832062068,
+                "imag": -0.02291975895708202
+              }
+            ],
+            [
+              {
+                "real": -0.03082304977969054,
+                "imag": -0.0021588575797848214
+              },
+              {
+                "real": -0.07344788487622834,
+                "imag": -0.005136405541014238
+              },
+              {
+                "real": 0.04084874955314875,
+                "imag": -0.019306219394231407
+              }
+            ],
+            [
+              {
+                "real": -0.00419812490219539,
+                "imag": 0.028089655988135454
+              },
+              {
+                "real": -0.015309866308352727,
+                "imag": 0.004167436988950494
+              },
+              {
+                "real": 0.0035708981108398554,
+                "imag": 0.03115441527426766
+              }
+            ]
+          ],
+          "y2": [
+            [
+              {
+                "real": -0.02672542530601596,
+                "imag": -0.011105495547322675
+              },
+              {
+                "real": 0.0058001633039471414,
+                "imag": 0.01128230621790748
+              },
+              {
+                "real": 0.006857864104090115,
+                "imag": -0.012505302144121096
+              }
+            ],
+            [
+              {
+                "real": 0.020741817923681825,
+                "imag": -0.06519496663195094
+              },
+              {
+                "real": 0.02388701420997234,
+                "imag": -0.031001547468204244
+              },
+              {
+                "real": 0.0031921349684899654,
+                "imag": 0.015938803580512605
+              }
+            ],
+            [
+              {
+                "real": 0.013038272579516792,
+                "imag": 0.02478812117396248
+              },
+              {
+                "real": 0.0016020882912258705,
+                "imag": 0.02151611155869676
+              },
+              {
+                "real": -0.012803409916902953,
+                "imag": -0.03575026695750348
+              }
+            ]
+          ]
+        },
+        "sm": {
+          "gY": 0.36000000000003457,
+          "g2": 0.6500000000000001,
+          "g3": 1.0599999999832481,
+          "lambdaH": 0.26806915127754716,
+          "ye": [
+            [
+              {
+                "real": 2.935911914122001e-06,
+                "imag": -6.172448766116087e-19
+              },
+              {
+                "real": -1.9202580594622974e-08,
+                "imag": 4.577702548520967e-08
+              },
+              {
+                "real": -9.068933356808574e-08,
+                "imag": -3.208611373975687e-07
+              }
+            ],
+            [
+              {
+                "real": -9.601290150734185e-11,
+                "imag": -2.2888512644436702e-10
+              },
+              {
+                "real": 0.0005870764743155478,
+                "imag": 1.0547187004200987e-16
+              },
+              {
+                "real": 4.936177005639753e-07,
+                "imag": 4.6941519931639347e-07
+              }
+            ],
+            [
+              {
+                "real": -2.7206805746069007e-11,
+                "imag": 9.625835532123546e-11
+              },
+              {
+                "real": 2.961706609419135e-08,
+                "imag": -2.8164915984595833e-08
+              },
+              {
+                "real": 0.009786263395513754,
+                "imag": 2.9961864115391987e-16
+              }
+            ]
+          ],
+          "yu": [
+            [
+              {
+                "real": 1.202464740273131e-05,
+                "imag": 3.739668860608307e-36
+              },
+              {
+                "real": 0.0,
+                "imag": 0.0
+              },
+              {
+                "real": 0.0,
+                "imag": 0.0
+              }
+            ],
+            [
+              {
+                "real": 0.0,
+                "imag": 0.0
+              },
+              {
+                "real": 0.006012315908465485,
+                "imag": 1.869832006239534e-33
+              },
+              {
+                "real": 0.0,
+                "imag": 0.0
+              }
+            ],
+            [
+              {
+                "real": 0.0,
+                "imag": 0.0
+              },
+              {
+                "real": 0.0,
+                "imag": 0.0
+              },
+              {
+                "real": 0.9312861940725591,
+                "imag": 2.8962300117339e-31
+              }
+            ]
+          ],
+          "yd": [
+            [
+              {
+                "real": 2.3947770095045414e-05,
+                "imag": 7.447493170557608e-36
+              },
+              {
+                "real": 0.0,
+                "imag": 0.0
+              },
+              {
+                "real": 0.0,
+                "imag": 0.0
+              }
+            ],
+            [
+              {
+                "real": 0.0,
+                "imag": 0.0
+              },
+              {
+                "real": 0.0005986950283773655,
+                "imag": 1.8618757061103684e-34
+              },
+              {
+                "real": 0.0,
+                "imag": 0.0
+              }
+            ],
+            [
+              {
+                "real": 0.0,
+                "imag": 0.0
+              },
+              {
+                "real": 0.0,
+                "imag": 0.0
+              },
+              {
+                "real": 0.024736841869435002,
+                "imag": 7.693328802755206e-33
+              }
+            ]
+          ]
+        },
+        "heavy_scalar_mass_squared_GeV2": [
+          [
+            53245505.64503713,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            53245505.64503713,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            24147717.466289707,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            24147717.466289707,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            24147717.466289707,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            24147717.466289707,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            24147717.466289707,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            24147717.466289707
+          ]
+        ],
+        "higgs_mass_squared_GeV2": -25173.928757234266,
+        "quartic_tensor_symmetric_entries": [
+          0.8042074538326415,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.26806915127754716,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.26806915127754716,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.26806915127754716,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.012611026742286304,
+          0.0,
+          -0.007431253101591822,
+          -0.0014862506203183643,
+          0.0,
+          0.0,
+          0.0014862506203183643,
+          -0.007431253101591822,
+          0.012611026742286304,
+          0.0014862506203183643,
+          -0.007431253101591822,
+          0.0,
+          0.0,
+          0.007431253101591822,
+          0.0014862506203183643,
+          -0.012390991573870231,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.022083494838709992,
+          -0.012390991573870231,
+          0.0,
+          0.0,
+          -0.022083494838709992,
+          0.0,
+          -0.01239099157387023,
+          0.0,
+          0.0,
+          0.0,
+          -0.01239099157387023,
+          0.0,
+          0.0,
+          -0.012390991573870231,
+          0.0,
+          -0.012390991573870231,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0014862506203183643,
+          -0.007431253101591822,
+          0.0,
+          0.0,
+          0.007431253101591822,
+          0.0014862506203183643,
+          0.0,
+          0.007431253101591822,
+          0.0014862506203183643,
+          0.0,
+          0.0,
+          -0.0014862506203183643,
+          0.007431253101591822,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0074312531015918205,
+          0.0014862506203183639,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0014862506203183639,
+          0.0074312531015918205,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.2645377217638006e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.2645377217638006e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.022083494838709996,
+          0.0,
+          0.022083494838709996,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0014862506203183639,
+          0.0074312531015918205,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0074312531015918205,
+          -0.0014862506203183639,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.022083494838709996,
+          0.0,
+          0.0,
+          0.0,
+          0.022083494838709996,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -4.920922185402111e-19,
+          0.0,
+          0.0,
+          0.0,
+          -4.920922185402111e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8042074538326415,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.26806915127754716,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.26806915127754716,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.012611026742286304,
+          0.0,
+          0.007431253101591822,
+          0.0014862506203183643,
+          0.0,
+          0.0,
+          -0.0014862506203183643,
+          0.007431253101591822,
+          0.012611026742286304,
+          -0.0014862506203183643,
+          0.007431253101591822,
+          0.0,
+          0.0,
+          -0.007431253101591822,
+          -0.0014862506203183643,
+          -0.012390991573870231,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.022083494838709992,
+          -0.012390991573870231,
+          0.0,
+          0.0,
+          -0.022083494838709992,
+          0.0,
+          -0.01239099157387023,
+          0.0,
+          0.0,
+          0.0,
+          -0.01239099157387023,
+          0.0,
+          0.0,
+          -0.012390991573870231,
+          0.0,
+          -0.012390991573870231,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0014862506203183639,
+          0.0074312531015918205,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0074312531015918205,
+          -0.0014862506203183639,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.022083494838709996,
+          0.0,
+          0.0,
+          0.0,
+          -0.022083494838709996,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4.920922185402111e-19,
+          0.0,
+          0.0,
+          0.0,
+          4.920922185402111e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0074312531015918205,
+          -0.0014862506203183639,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0014862506203183639,
+          -0.0074312531015918205,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.2645377217638006e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.2645377217638006e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.022083494838709996,
+          0.0,
+          0.022083494838709996,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8042074538326415,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.26806915127754716,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.012611026742286304,
+          0.0,
+          0.007431253101591822,
+          0.0014862506203183643,
+          0.0,
+          0.0,
+          0.0014862506203183643,
+          -0.007431253101591822,
+          0.012611026742286304,
+          -0.0014862506203183643,
+          0.007431253101591822,
+          0.0,
+          0.0,
+          0.007431253101591822,
+          0.0014862506203183643,
+          -0.012390991573870233,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.022083494838709992,
+          -0.012390991573870233,
+          0.0,
+          0.0,
+          0.022083494838709992,
+          0.0,
+          -0.01239099157387023,
+          0.0,
+          0.0,
+          0.0,
+          -0.01239099157387023,
+          0.0,
+          0.0,
+          -0.012390991573870233,
+          0.0,
+          -0.012390991573870233,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0014862506203183643,
+          0.007431253101591822,
+          0.0,
+          0.0,
+          0.007431253101591822,
+          0.0014862506203183643,
+          0.0,
+          -0.007431253101591822,
+          -0.0014862506203183643,
+          0.0,
+          0.0,
+          -0.0014862506203183643,
+          0.007431253101591822,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8042074538326415,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.012611026742286304,
+          0.0,
+          -0.007431253101591822,
+          -0.0014862506203183643,
+          0.0,
+          0.0,
+          -0.0014862506203183643,
+          0.007431253101591822,
+          0.012611026742286304,
+          0.0014862506203183643,
+          -0.007431253101591822,
+          0.0,
+          0.0,
+          -0.007431253101591822,
+          -0.0014862506203183643,
+          -0.012390991573870233,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.022083494838709992,
+          -0.012390991573870233,
+          0.0,
+          0.0,
+          0.022083494838709992,
+          0.0,
+          -0.01239099157387023,
+          0.0,
+          0.0,
+          0.0,
+          -0.01239099157387023,
+          0.0,
+          0.0,
+          -0.012390991573870233,
+          0.0,
+          -0.012390991573870233,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.32449109867803705,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.10816369955934568,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.008095708892965268,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.7754347336701513e-19,
+          -0.008095708892965268,
+          0.0,
+          0.0,
+          -3.7754347336701513e-19,
+          0.0,
+          -0.008095708892965266,
+          0.0,
+          0.0,
+          0.0,
+          -0.008095708892965266,
+          0.0,
+          0.0,
+          -0.008095708892965268,
+          0.0,
+          -0.008095708892965268,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.32449109867803705,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.008095708892965268,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.7754347336701513e-19,
+          -0.008095708892965268,
+          0.0,
+          0.0,
+          -3.7754347336701513e-19,
+          0.0,
+          -0.008095708892965266,
+          0.0,
+          0.0,
+          0.0,
+          -0.008095708892965266,
+          0.0,
+          0.0,
+          -0.008095708892965268,
+          0.0,
+          -0.008095708892965268,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.38882568535893547,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.6933374508615e-18,
+          -0.1296085617863118,
+          0.0,
+          0.0,
+          -3.6075857776477424e-18,
+          0.0,
+          -0.12960856178631178,
+          0.0,
+          0.0,
+          0.0,
+          -0.10158021673729038,
+          0.0,
+          0.0,
+          -0.1296085617863118,
+          0.0,
+          -0.10158021673729042,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.6075857776477424e-18,
+          0.0,
+          -0.01401417252451069,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.014014172524510694,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -6.205492089125851e-18,
+          0.0,
+          -3.0294717164529723e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.2270571803328433e-17,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.6075857776477424e-18,
+          0.0,
+          -2.7977419826605227e-18,
+          -0.38882568535893547,
+          0.0,
+          0.0,
+          -2.6933374508615e-18,
+          0.0,
+          -0.10158021673729038,
+          0.0,
+          0.0,
+          0.0,
+          -0.12960856178631178,
+          0.0,
+          0.0,
+          -0.10158021673729042,
+          0.0,
+          -0.1296085617863118,
+          0.0,
+          0.0,
+          -1.2270571803328433e-17,
+          0.0,
+          0.0,
+          0.0,
+          3.0294717164529723e-19,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          6.205492089125851e-18,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.7977419826605227e-18,
+          0.0,
+          -9.23687561701402e-19,
+          0.0,
+          -0.38882568535893514,
+          0.0,
+          0.0,
+          0.0,
+          -0.12960856178631175,
+          0.0,
+          0.0,
+          -0.12960856178631178,
+          0.0,
+          -0.1015802167372904,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.01401417252451069,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.38882568535893514,
+          0.0,
+          0.0,
+          -0.1015802167372904,
+          0.0,
+          -0.12960856178631178,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.38882568535893547,
+          0.0,
+          -0.1296085617863118,
+          0.0,
+          -0.38882568535893547
+        ]
+      },
+      "checks": {
+        "fermion_gauge_RGBeta_scale_slope": 0.0,
+        "fermion_gauge_Matchete_log": 0.0,
+        "fermion_Ye_Matchete_vs_kinetic_integral": 1.1584467155291353e-15,
+        "scalar_determinant_mH_squared": 1.750432814141078e-16,
+        "scalar_determinant_lambdaH": 1.2722157758796842e-15,
+        "scalar_threshold_mH_isotropy": 9.450654237619766e-17,
+        "scalar_threshold_lambdaH_invariant": 4.592170439109967e-16,
+        "scalar_mH_squared_scale_slope": 5.148872220226181e-16,
+        "scalar_lambdaH_scale_slope": 1.1229172276446288e-13,
+        "scalar_gauge_scale_slope": 6.589228112379783e-16,
+        "scalar_Yukawa_beta_continuity": 0.0,
+        "scalar_mH_squared_basis_covariance": 1.5202719668216016e-16,
+        "scalar_lambdaH_basis_covariance": 6.467149666222613e-16,
+        "scalar_gauge_basis_covariance": 2.90005615313718e-16,
+        "equal_mass_scalar_mH_constant": 7.892615066094452e-38,
+        "equal_mass_scalar_lambdaH_zero": 0.0,
+        "equal_mass_scalar_gauge_zero": 0.0,
+        "scalar_geometric_mean": 2.398081733190338e-13,
+        "scalar_scale_solver_convergence": 1.6938045833448943e-15,
+        "background_mass_solver_convergence": 5.6181989682122714e-15,
+        "background_quartic_solver_convergence": 7.171501105265723e-13,
+        "background_SM_solver_convergence": 9.981274016469106e-13,
+        "strict_one_loop_vs_same_point_radial_UV": 1.6198044020130472e-16,
+        "wilson_solver_convergence": 3.011357545341578e-16,
+        "wilson_superposition": 1.911935827622936e-16,
+        "endpoint_Wilson_Ward": 2.1123754174373015e-16,
+        "endpoint_scalar_mass_Ward": 2.86290228740302e-18,
+        "endpoint_scalar_quartic_Ward": 6.164261161561776e-16,
+        "scalar_threshold_superposition": 6.154254405971872e-17,
+        "scalar_threshold_joint_basis_covariance": 1.3018581655125053e-17,
+        "SMEFT_superposition": 4.190392137997767e-16
+      },
+      "mu_S_GeV": 5906.491113482291,
+      "scalars_at_muS_GeV": [
+        5396.412184035196,
+        5396.412184035198,
+        5396.412184035198,
+        5396.412184035198,
+        5396.412184035198,
+        5396.412184035198,
+        7744.669283647289,
+        7744.669283647291
+      ],
+      "fermion_threshold": {
+        "gauge_shift_below_minus_above": {
+          "gY": 0.001279653007244973,
+          "g2": 0.0008369167883957992,
+          "g3": 0.0
+        },
+        "Ye_shift_below_minus_above": {
+          "real": [
+            [
+              -3.019556456002965e-11,
+              -2.748042881884245e-09,
+              -1.1291814491385604e-08
+            ],
+            [
+              -1.374040464160687e-11,
+              -2.0195492527637593e-08,
+              6.137788421788096e-08
+            ],
+            [
+              -3.3873595502437844e-12,
+              3.6827903702930176e-09,
+              -9.983352954718223e-08
+            ]
+          ],
+          "imag": [
+            [
+              7.723462450213561e-17,
+              6.018425298094874e-09,
+              -3.639488585397769e-08
+            ],
+            [
+              -3.009197605785177e-11,
+              -2.4653400730384522e-14,
+              5.59797021310437e-08
+            ],
+            [
+              1.0918568581536573e-11,
+              -3.358873691281033e-09,
+              1.534412386606089e-13
+            ]
+          ]
+        },
+        "scalars_above_GeV": [
+          4914.032709118826,
+          4914.032709118826,
+          4914.032709118826,
+          4914.032709118826,
+          4914.032709118826,
+          4914.032709118826,
+          7296.951805037302,
+          7296.951805037302
+        ],
+        "scalars_below_GeV": [
+          5045.515420048784,
+          5045.515420048787,
+          5045.515420048787,
+          5045.515420048787,
+          5045.515420048787,
+          5045.515420048787,
+          7492.414307709982,
+          7492.414307709982
+        ],
+        "quartic_tensor_shift_norm": 2.755287421606468e-05,
+        "scalar_checks": {
+          "fermion_scalar_cubic_tree_LLSS": 1.3407133894444424e-16,
+          "fermion_scalar_cubic_Ye_wave_function": 4.966797434296741e-16,
+          "fermion_scalar_kinetic_integral": 4.5865895375566054e-15,
+          "fermion_scalar_mass_original_determinant": 6.064484831407065e-11,
+          "fermion_scalar_quartic_original_determinant": 1.4362378305969517e-06,
+          "fermion_scalar_mixed_Higgs_original_determinant": 1.9670697587007613e-06,
+          "fermion_scalar_matching_rotation_orthogonal": 0.0,
+          "fermion_scalar_mass_Ward": 3.5553652107987005e-18,
+          "fermion_scalar_quartic_Ward": 3.105693609807854e-16
+        },
+        "checks": {
+          "fermion_gauge_RGBeta_scale_slope": 0.0,
+          "fermion_gauge_Matchete_log": 0.0,
+          "fermion_Ye_Matchete_vs_kinetic_integral": 1.1584467155291353e-15
+        },
+        "source_sha256": {
+          "eft1_after_F_tree_inputform.txt": "330d14287ad8adebf139f1f4741ecd36c14c3d515b2918de4712cf2cfdf665d8",
+          "eft1_after_F_one_loop_inputform.txt": "b04945ad6f29e53b99bccc17e421c27752002dc227dc21522cb56dc09af4c81a",
+          "uv_rgbeta_rge.json": "9b58620c7f61baf33c081b1e0dc3922759b16edb62073ff7873c5d5b94d89cc0",
+          "eft1_rgbeta_rge.json": "3a426ffacde1c821ad91b48b8c288da3b36531f60078a58e5bc186a3227740fa",
+          "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893"
+        }
+      },
+      "scalar_threshold": {
+        "finite_shift_below_minus_above": {
+          "mH_squared_GeV2": 20783.31014879218,
+          "lambdaH": -5.326347704931506e-06,
+          "gY": 7.59729224625726e-05,
+          "g2": -0.000111398059343375,
+          "g3": 0.0
+        },
+        "mH_squared_above_GeV2": 21697.5589561512,
+        "mH_squared_below_GeV2": 42480.869104943384
+      },
+      "SMEFT": {
+        "status": "GeneralT3ThresholdBenchmark",
+        "boundary": "T3 general simultaneous scalar matching",
+        "renormalisable_boundary": "Finite Higgs potential and gauge matching at the simultaneous scalar threshold",
+        "sm_yukawa_convention": "Archived SM Yukawas used as Dirac matrices with doublet-row indices",
+        "muS_GeV": 5906.491113482291,
+        "mu_low_GeV": 91.1876,
+        "vev_GeV": 246.22,
+        "solver_evaluations": 110,
+        "C5_low_GeVinv": [
+          [
+            {
+              "real": 1.4052663632524165e-12,
+              "imag": -4.18037272723704e-12
+            },
+            {
+              "real": -4.020314155481475e-12,
+              "imag": 2.188284717490729e-12
+            },
+            {
+              "real": 1.9030142946941364e-12,
+              "imag": -5.757147887445388e-13
+            }
+          ],
+          [
+            {
+              "real": -4.020314155481475e-12,
+              "imag": 2.188284717490729e-12
+            },
+            {
+              "real": 6.054420017845193e-12,
+              "imag": 2.290318952912806e-11
+            },
+            {
+              "real": 1.497564360829044e-12,
+              "imag": -4.029247103143513e-12
+            }
+          ],
+          [
+            {
+              "real": 1.9030142946941364e-12,
+              "imag": -5.757147887445388e-13
+            },
+            {
+              "real": 1.497564360829044e-12,
+              "imag": -4.029247103143513e-12
+            },
+            {
+              "real": 1.9751792399146313e-13,
+              "imag": -2.3343139810641255e-12
+            }
+          ]
+        ],
+        "m_nu_low_GeV": [
+          [
+            {
+              "real": -4.259663664231683e-08,
+              "imag": 1.2671606091775643e-07
+            },
+            {
+              "real": 1.218643424102557e-07,
+              "imag": -6.633160190723524e-08
+            },
+            {
+              "real": -5.7684443715429956e-08,
+              "imag": 1.7451149694496997e-08
+            }
+          ],
+          [
+            {
+              "real": 1.218643424102557e-07,
+              "imag": -6.633160190723524e-08
+            },
+            {
+              "real": -1.8352245262829007e-07,
+              "imag": -6.942447836468598e-07
+            },
+            {
+              "real": -4.5394386854230815e-08,
+              "imag": 1.2213511920791843e-07
+            }
+          ],
+          [
+            {
+              "real": -5.7684443715429956e-08,
+              "imag": 1.7451149694496997e-08
+            },
+            {
+              "real": -4.5394386854230815e-08,
+              "imag": 1.2213511920791843e-07
+            },
+            {
+              "real": -5.98719179411387e-09,
+              "imag": 7.075806200209184e-08
+            }
+          ]
+        ],
+        "masses_eV": [
+          68.50323679531913,
+          141.2504986232735,
+          770.484812473428
+        ],
+        "delta_m21_sq_eV2": 15259.009909887827,
+        "delta_m31_sq_eV2": 588954.1528007779,
+        "delta_m32_sq_eV2": 573695.1428908901,
+        "ordering": "NO",
+        "PMNS_abs": [
+          [
+            0.5120373663556075,
+            0.8333933761260924,
+            0.2080221528702336
+          ],
+          [
+            0.234001748702894,
+            0.1288145602165822,
+            0.9636648746738651
+          ],
+          [
+            0.8264749948181137,
+            0.5374591051469516,
+            0.1675613118683338
+          ]
+        ],
+        "takagi_relative_residual": 1.4516405368124657e-16
+      },
+      "strict_C5_at_muS_GeVinv": {
+        "real": [
+          [
+            1.8571391387854066e-12,
+            -5.284734676975127e-12,
+            2.5031665953708753e-12
+          ],
+          [
+            -5.284734676975127e-12,
+            7.965401844411729e-12,
+            1.9850841756690666e-12
+          ],
+          [
+            2.5031665953708753e-12,
+            1.9850841756690666e-12,
+            2.470188635592834e-13
+          ]
+        ],
+        "imag": [
+          [
+            -5.496993492452809e-12,
+            2.8726222847361945e-12,
+            -7.503448720478881e-13
+          ],
+          [
+            2.8726222847361945e-12,
+            3.014875482461078e-11,
+            -5.308160685945619e-12
+          ],
+          [
+            -7.503448720478881e-13,
+            -5.308160685945619e-12,
+            -3.0827390780754306e-12
+          ]
+        ]
+      },
+      "running_C5_at_muS_relative_shift_vs_strict": 0.0362806633854015,
+      "finite_LLSS_relative_low_scale_shift": 0.0009688460824644634,
+      "finite_LLSS_source_norms_over_total_low_C5": {
+        "finite_quartic_LLSS": 3.7706697755463164e-05,
+        "finite_gauge_LLSS": 0.0009730797906651746,
+        "finite_four_Yukawa_LLSS": 9.317933525046718e-05
+      },
+      "low_C5_part_GeVinv": {
+        "tree_and_hard_LLHH": {
+          "real": [
+            [
+              1.3993133432574803e-12,
+              -4.0254837442377e-12,
+              1.90407786060068e-12
+            ],
+            [
+              -4.0254837442377e-12,
+              6.05671937866193e-12,
+              1.487292342224237e-12
+            ],
+            [
+              1.90407786060068e-12,
+              1.487292342224237e-12,
+              2.0689943564238752e-13
+            ]
+          ],
+          "imag": [
+            [
+              -4.18371753667347e-12,
+              2.193967671629001e-12,
+              -5.810735549224546e-13
+            ],
+            [
+              2.193967671629001e-12,
+              2.2899730312103878e-11,
+              -4.025661386722415e-12
+            ],
+            [
+              -5.810735549224546e-13,
+              -4.025661386722415e-12,
+              -2.3262351431232813e-12
+            ]
+          ]
+        },
+        "finite_quartic_LLSS": {
+          "real": [
+            [
+              1.500597940721961e-17,
+              2.0727491593445755e-16,
+              -8.302748946176348e-17
+            ],
+            [
+              2.0727491593445755e-16,
+              -2.511151712465537e-16,
+              6.443308734595552e-17
+            ],
+            [
+              -8.302748946176348e-17,
+              6.443308734595552e-17,
+              -1.172498239635134e-16
+            ]
+          ],
+          "imag": [
+            [
+              1.958111811977161e-16,
+              -1.4616591751411803e-16,
+              8.406830214013074e-17
+            ],
+            [
+              -1.4616591751411803e-16,
+              -8.085142978986584e-16,
+              1.0670190701269363e-16
+            ],
+            [
+              8.406830214013074e-17,
+              1.0670190701269363e-16,
+              -5.166696611804125e-18
+            ]
+          ]
+        },
+        "finite_gauge_LLSS": {
+          "real": [
+            [
+              5.8713681823372625e-15,
+              4.433668072870893e-15,
+              -8.187068543963258e-16
+            ],
+            [
+              4.433668072870893e-15,
+              -1.4983206307981453e-15,
+              1.0368686885810539e-14
+            ],
+            [
+              -8.187068543963258e-16,
+              1.0368686885810539e-14,
+              -9.304094184302933e-15
+            ]
+          ],
+          "imag": [
+            [
+              2.9381303609438427e-15,
+              -5.2430169777310975e-15,
+              5.250494413968862e-15
+            ],
+            [
+              -5.2430169777310975e-15,
+              6.333927235079403e-15,
+              -4.130268439974203e-15
+            ],
+            [
+              5.250494413968862e-15,
+              -4.130268439974203e-15,
+              -8.076500910393368e-15
+            ]
+          ]
+        },
+        "finite_four_Yukawa_LLSS": {
+          "real": [
+            [
+              6.664583319104841e-17,
+              5.286457674186502e-16,
+              -1.618315626844914e-16
+            ],
+            [
+              5.286457674186502e-16,
+              -5.49925014688595e-16,
+              -1.611013683502468e-16
+            ],
+            [
+              -1.618315626844914e-16,
+              -1.611013683502468e-16,
+              3.983235734262782e-17
+            ]
+          ],
+          "imag": [
+            [
+              2.108678942884069e-16,
+              -2.9377124302629907e-16,
+              2.4203461806607312e-17
+            ],
+            [
+              -2.9377124302629907e-16,
+              -2.0661959129882334e-15,
+              4.3785011186281775e-16
+            ],
+            [
+              2.4203461806607312e-17,
+              4.3785011186281775e-16,
+              2.829666160456719e-18
+            ]
+          ]
+        }
+      },
+      "solver_evaluations": {
+        "fine_background_and_Wilson": [
+          137,
+          62
+        ],
+        "coarse_background_and_Wilson": [
+          122,
+          62
+        ]
+      },
+      "quartic_and_gauge_matching": {
+        "checks": {
+          "input_scalar_mass_Ward": 0.0,
+          "input_scalar_quartic_Ward": 2.752800827943832e-16,
+          "input_Higgs_quartic_and_Z2": 0.0,
+          "input_finite_quartic_LLSS_Ward": 2.948548247001669e-15
+        },
+        "gauge": {
+          "channels": {
+            "g2": {
+              "checks": {
+                "baseline_native_pole_vs_beta": 5.350039031964669e-16,
+                "tree_Ward_identity": 2.8011870520562595e-16,
+                "transported_native_constant_vs_beta": 1.7833463439882213e-16,
+                "transported_native_pole_vs_beta": 5.350039031964669e-16,
+                "transported_native_log_vs_beta": 5.350039031964669e-16,
+                "finite_scale_variation_vs_gauge_beta": 1.8022927188465265e-16
+              },
+              "baseline_native_terms": 0,
+              "hard_LLSS_over_tree_per_unit_gauge_squared": 0.0
+            },
+            "gY": {
+              "checks": {
+                "baseline_native_pole_vs_beta": 1.2511844539103379e-15,
+                "tree_Ward_identity": 4.105636354011584e-16,
+                "transported_native_constant_vs_beta": 4.772874412191367e-16,
+                "transported_native_pole_vs_beta": 1.2511844539103379e-15,
+                "transported_native_log_vs_beta": 1.2511844539103379e-15,
+                "finite_scale_variation_vs_gauge_beta": 3.644936480454319e-16
+              },
+              "baseline_native_terms": 6,
+              "hard_LLSS_over_tree_per_unit_gauge_squared": 0.006702726931050571
+            }
+          }
+        },
+        "source_sha256": {
+          "output/parallel_t3/a4_live_native/uv_cg_registry.json": "ab8b9bbe6a336223247386f364a46ea9702df41df6cd050cda3c45455a6e7893",
+          "eft1_after_F_one_loop_inputform.txt": "b04945ad6f29e53b99bccc17e421c27752002dc227dc21522cb56dc09af4c81a",
+          "eft1_after_F_wilson_seed.json": "e6b8f10e59b9a7aa2a0e6272c517cf1a161e9e099cc628b7feb1421219825afb",
+          "eft1_after_F_scalar_quartic_seed.json": "2f607d804c8b250ce6e2776c7be6fe71addabad1280dc6b6b0f1448d3eda3781"
+        }
+      },
+      "indexed_LLSS": {
+        "checks": {
+          "native_tree_vs_component_tree": 1.6522789555019189e-16,
+          "native_four_Yukawa_chirality": 1.891334983757816e-16,
+          "native_four_Yukawa_Ward": 1.7075199688970984e-16
+        },
+        "conjugate_yukawa": null,
+        "distinct_heavy_mass_labels": {
+          "1": 24,
+          "2": 12
+        },
+        "source_sha256": "62b3cc3bb4e311ede921055e830d041ef0b4ed5127783f062e3c26e800d97995"
+      }
+    }
+  },
+  "scope": "A(-4) in the declared signed RGBeta/Matchete reference and Weyl frame with explicit UV Higgs mass, finite heavy-fermion and scalar thresholds, and SMEFT running. The high-scale inputs are a benchmark. The independent strict check is leading power at one loop."
+}

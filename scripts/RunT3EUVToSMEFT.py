@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import numpy as np
 
@@ -19,6 +19,7 @@ from scripts.RunT3A4UVToSMEFT import checked_beta_pair, coordinates, parse_args
 from scripts.RunT3ADNeutralUVToSMEFT import (
     QUARTIC_COUNTS, complex_quartic_direction, map_native_quartic_directions, run_batch, run_model,
 )
+from scripts.RunT3All16CoupledLLSS import indexed_checksum_matches
 from scripts.RunT3All16GeneralFixedOrder import TENSORS, field_maps
 from scripts.RunT3All16GeneralUV import MANIFEST, QUARTIC_REGISTRY, ROOT
 from scripts.RunT3GeneralRGBetaRefresh import validate_stage
@@ -99,14 +100,20 @@ def component_beta_pair(model, beta_root):
     if (beta_root/model_dir).is_dir():
         return checked_beta_pair(model, beta_root)
     refresh = read_json(beta_root/"rgbeta_refresh.json")
-    insist(refresh.get("source_sha256") == fingerprint(), f"{model}: refresh report has stale source fingerprints")
+    saved_hashes = refresh.get("source_sha256", {})
+    insist(saved_hashes.keys() == fingerprint().keys() and
+           all(indexed_checksum_matches(ROOT/path, digest) for path, digest in saved_hashes.items()),
+           f"{model}: refresh report has stale source fingerprints")
     row = refresh["models"][model]
     marker = "\nExport diagnostics: "
     failure, separator, staged = row.get("error", "").partition(marker)
     insist(row["action"] == "FAILED" and separator and "triplet quartic gauge projection failed (S1S2/" in failure,
            f"{model}: no staged exports rejected solely for the cross-quartic gauge projection")
-    folder = Path(staged).resolve()
-    insist(folder.parent == beta_root and folder.name.startswith(model_dir+".staging."),
+    # Refresh reports record the original absolute Windows path. Use its
+    # directory name within the selected export root after relocating a checkout.
+    name = PureWindowsPath(staged.strip()).name
+    folder = (beta_root/name).resolve()
+    insist(folder.parent == beta_root and name.startswith(model_dir+".staging."),
            f"{model}: invalid staged export directory")
     paths = [folder/f"{name}_rgbeta.json" for name in ("uv", "eft1")]
     uv, eft1 = (read_json(path) for path in paths)

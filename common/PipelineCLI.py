@@ -124,7 +124,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
             "ordered threshold group; ordinary mode uses F,S1,S2 and "
             "shared-scalar mode uses F,S. Repeat the option for successive "
             "thresholds. Fields in one group are integrated out together. "
-            "If omitted, F S1 S2 are integrated out together."
+            "Default is F first, then all scalars together."
         ),
     )
     parser.add_argument(
@@ -190,7 +190,7 @@ def resolve_pipeline_plan(
 
     try:
         plan = PipelinePlan.from_threshold_configuration(
-            args.threshold,
+            args.threshold or [["F"], ["S"] if shared_scalar_mode else ["S1", "S2"]],
             args.threshold_scale,
             shared_scalar=shared_scalar_mode,
         )

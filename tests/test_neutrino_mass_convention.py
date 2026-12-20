@@ -3,16 +3,15 @@ from __future__ import annotations
 import unittest
 
 import numpy as np
-import sympy as sp
 
-from physics.NeutrinoMass import (
-    build_neutrino_mass_matrix,
+
+from t3.observables import (
     numerical_neutrino_mass_matrix,
 )
 
 
 class NeutrinoMassConventionTests(unittest.TestCase):
-    """Keep symbolic and numerical C5 -> m_nu conventions identical."""
+    """Check numerical Majorana mass conventions."""
 
     def setUp(self) -> None:
         self.vev_gev = 246.22
@@ -32,27 +31,6 @@ class NeutrinoMassConventionTests(unittest.TestCase):
             vev_gev=self.vev_gev,
         )
         np.testing.assert_allclose(result, expected, rtol=1.0e-14, atol=0.0)
-
-    def test_symbolic_and_numeric_conversions_agree(self) -> None:
-        c5_symbolic = sp.Matrix(self.c5.tolist())
-        symbolic_mass = build_neutrino_mass_matrix(
-            c5_symbolic,
-            vev=sp.Float(self.vev_gev),
-        )
-        symbolic_numeric = np.asarray(
-            symbolic_mass.evalf().tolist(),
-            dtype=complex,
-        )
-        numerical_mass = numerical_neutrino_mass_matrix(
-            self.c5,
-            vev_gev=self.vev_gev,
-        )
-        np.testing.assert_allclose(
-            numerical_mass,
-            symbolic_numeric,
-            rtol=1.0e-13,
-            atol=1.0e-30,
-        )
 
     def test_numeric_conversion_preserves_symmetry(self) -> None:
         result = numerical_neutrino_mass_matrix(

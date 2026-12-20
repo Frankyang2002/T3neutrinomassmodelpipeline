@@ -5,6 +5,25 @@
 # is retained explicitly; it is not falsely labelled general matching.
 from __future__ import annotations
 
+import sys
+
+if __name__ == "__main__" and len(sys.argv) > 1:
+    import runpy
+    routes = {
+        "solve": "solve",
+        "symbolic": "scripts.RunT3GeneralSymbolicStudy",
+        "inventory": "scripts.RunT3CompleteGeneralScalarSymbolic",
+        "fit": "Numerical.fitting.OscillationOptimizer",
+        "scan": "Numerical.fitting.ScanCLI",
+    }
+    if sys.argv[1] in routes:
+        module = routes[sys.argv.pop(1)]
+        runpy.run_module(module, run_name="__main__", alter_sys=True)
+        raise SystemExit(0)
+    if sys.argv[1] in ("--help", "-h"):
+        print("Subcommands (append --help for options):", ", ".join(routes))
+        print("Original production options follow.")
+
 import argparse
 from pathlib import Path
 

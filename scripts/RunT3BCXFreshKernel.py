@@ -20,8 +20,8 @@ import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 ROOT_MAT=ROOT/'output/general_t3_mass_eigen_matchete'
-ORIGINAL_WL=ROOT/'Lagrangian/RunT3BCXYNativeFollowup.experimental.wl'
-FRESH_WL=ROOT/'Lagrangian/RunT3BCXFromSavedY.experimental.wl'
+ORIGINAL_WL=ROOT/'Lagrangian/MixedScalarThresholdDiagnostics.wl'
+FRESH_WL=ROOT/'Lagrangian/MixedScalarThresholdDiagnostics.wl'
 V2_DIR=ROOT_MAT/'eft1_scalar_xy_native_followup_v2'
 OUT=ROOT_MAT/'eft1_scalar_xy_fresh_kernel_v3'
 F_TREE=ROOT_MAT/'eft1_fermion_first_tree'
@@ -149,7 +149,7 @@ def run_one(model:str,*,mode:str,out:Path=OUT,wolframscript:str='wolframscript',
     env['T3_BC_X_FOLLOWUP_MATCH']='1' if mode=='match' else '0'
     env['T3_BC_X_FRESH_EOM_TREE']=str(paths['prior_y_tree'].resolve())
     env['T3_BC_X_FRESH_EOM_FULL']=str(paths['prior_y_full'].resolve())
-    cmd=[wolframscript,'-file',str(paths['fresh_wl']),str(paths['parameters']),
+    cmd=[wolframscript,'-file',str(paths['fresh_wl']),"fresh-x",str(paths['parameters']),
          str(paths['fermion_eom']),str(target)]
     try:
         proc=subprocess.run(cmd,cwd=ROOT,env=env,timeout=timeout,

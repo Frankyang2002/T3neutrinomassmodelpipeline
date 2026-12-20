@@ -76,7 +76,6 @@ wOutput = CheckAbort[Catch[Module[
  Get[FileNameJoin[{wRoot,"model","T3ModelCatalog.wl"}]];
  Get[FileNameJoin[{wRoot,"model","LagrangianBuilder.wl"}]];
  Get[FileNameJoin[{wRoot,"RunMatching.wl"}]];
- Get[FileNameJoin[{wRoot,"RunT3EFT1WilsonStageLauncher.wl"}]];
  model=T3ModelFromClass[wClass,wAlpha[wModel],3];
  If[!AssociationQ[model],WStop["Model construction failed"]];
  WCheckpoint["build-UV-with-F-heavy"];
@@ -216,9 +215,9 @@ wOutput = CheckAbort[Catch[Module[
     but is NOT incorrectly treated as though it had already been
     projected into an EFT1 Wilson basis. *)
  softLoop=If[wMode==="soft",1,0];
- stage2=CheckAbort[RunT3EFT1WilsonFreshThresholdStage[
+ stage2=CheckAbort[RunFreshThresholdStage[
    treeContracted,0,treeContracted,treeContracted,
-   model,{"S1","S2"},{"S1","S2"},2,5,softLoop,wOut],$Aborted];
+   model,{"S1","S2"},{"S1","S2"},2,5,softLoop,wOut,True],$Aborted];
  If[!AssociationQ[stage2] || Lookup[stage2,"Status",""] =!= "Success",
    WStop["Fresh scalar stage failed; inspect debug/fresh_kernel_stage_2/stdout.log"]];
  WCheckpoint["extract-scalar-threshold-Weinberg-sector"];

@@ -215,7 +215,7 @@ def verify_uv_code(root):
            'Lagrangian/model/LagrangianBuilder.wl',
            'Lagrangian/interactions/T3Topology.wl',
            'Lagrangian/interactions/GeneralScalarOperators.wl',
-           'Lagrangian/RunGeneralT3FermionFirstEFT1OneLoop.wl']
+           'Lagrangian/MixedMassBasis.wl']
     content={p:read_text(root,Path(p)) for p in paths}
     checks={
         paths[0]:['"Scalar1" -> alpha/2','"Scalar2" -> (alpha + 2)/2',

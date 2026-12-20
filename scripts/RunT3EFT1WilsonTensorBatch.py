@@ -26,8 +26,9 @@ EXTRAS = {key: ("y1Conj" if key.endswith("p0") else "y2Conj") for key in MODELS}
 OUT = ROOT / "Reports/output/workstream_a/eft1_wilson_tensor"
 NATIVE = ROOT / "Lagrangian/RunT3EFT1WilsonHierarchyNative.wl"
 EXPECTED_SOURCES = {
-    "Lagrangian/RunMatching.wl": "2a3d7415695213b501e53023b19e8a4a7ee54275daa918ba2ce10064d0d87567",
-    "Lagrangian/RunThresholdStage.wl": "9c81fc99982421c656f80050cd78dbdabf0e85d81c7062baf96f8cdd91af3d4c",
+    "Lagrangian/RunMatching.wl": "30e8a2e2f3eb1bd45d878ad992056bfe278303ae72ffdf01213ef4261c12ebe6",
+    "Lagrangian/RunThresholdStage.wl": "c199d929fc70b304c412be4ddf12b1e9255e3a7a945844a9b3ed214855bbd27f",
+    "Lagrangian/RunT3EFT1WilsonHierarchyNative.wl": "601d348dfe444a904ee9a557ca0e4c667dd66bfb6c69c225fb45cf57cb658b4a",
 }
 
 class Blocked(RuntimeError):
@@ -57,19 +58,12 @@ def preflight(root: Path = ROOT, *, verify_real: bool = True) -> dict[str, Any]:
         require(path.is_file(), "Missing production source: " + rel)
         actual = sha(path)
         require(actual == checksum,
-                "Production Matchete source differs from uploaded reference: " + rel
-                + "; do not use experimental copied stage until it is reviewed")
+                "Reviewed unified Matchete source differs from refactored reference: " + rel
+                + "; review the updated source before running the contracted-Wilson stage")
         hashes[rel] = actual
-    paths = (
-        "Lagrangian/RunT3EFT1WilsonHierarchyNative.wl",
-        "Lagrangian/RunT3EFT1WilsonStageLauncher.wl",
-        "Lagrangian/RunThresholdStageEFT1Wilson.wl",
-    )
-    for rel in paths:
-        require((root / rel).is_file(), "Missing experimental source: " + rel)
-    driver = (root / paths[0]).read_text(encoding="utf-8-sig")
-    launcher = (root / paths[1]).read_text(encoding="utf-8-sig")
-    child = (root / paths[2]).read_text(encoding="utf-8-sig")
+    driver = (root / "Lagrangian/RunT3EFT1WilsonHierarchyNative.wl").read_text(encoding="utf-8-sig")
+    launcher = (root / "Lagrangian/RunMatching.wl").read_text(encoding="utf-8-sig")
+    child = (root / "Lagrangian/RunThresholdStage.wl").read_text(encoding="utf-8-sig")
     checks = [
         ('Matchete loaded before function body', driver.index('Needs["Matchete`"]') < driver.index('wOutput =')),
         ('Three flavours explicit', 'T3ModelFromClass[wClass,wAlpha[wModel],3]' in driver),
@@ -79,7 +73,13 @@ def preflight(root: Path = ROOT, *, verify_real: bool = True) -> dict[str, Any]:
         ('Hard one-loop withheld', 'stage1_hard_one_loop_omitted_from_stage2.wxf' in driver),
         ('No fake EFT1 running', '"eft1_wilson_running_included"->False' in driver),
         ('No physical certification', '"renormalized_hierarchical_c5_certified"->False' in driver),
-        ('Isolated fresh child', '"RunThresholdStageEFT1Wilson.wl"' in launcher),
+        ('Isolated fresh child', '"RunThresholdStage.wl"' in launcher
+             and 'RunFreshThresholdStage[' in driver
+             and 'softLoop,wOut,True]' in driver),
+        ('Opt-in only', 'contractedWilsonMode_: False' in launcher
+             and 'command = Join[command, {"", "results", "contracted_wilsons"}]' in launcher
+             and 'Length[args] >= 17 && args[[17]] === "contracted_wilsons"' in child
+             and 'If[contractedWilsonMode,' in child),
         ('Wilson metadata in child', 'DefineCoupling[T3EFT1W12, Indices -> {Flavor, Flavor}' in child
              and 'DefineCoupling[T3EFT1WExtra, Indices -> {Flavor, Flavor}' in child),
         ('Preserved original stage2 tree matching', 'RunT3Matching[transitionTree, eftOrder, 0]' in child),
@@ -87,25 +87,9 @@ def preflight(root: Path = ROOT, *, verify_real: bool = True) -> dict[str, Any]:
     ]
     for desc, ok in checks:
         require(ok, "Experimental source contract failed: " + desc)
-    # The experimental child must be a FULL copy of the uploaded production
-    # threshold source apart from ONE inserted, local-only registration block.
-    production = (root / "Lagrangian/RunThresholdStage.wl").read_text(encoding="utf-8-sig")
-    before, after = child.split("(* Experimental contracted EFT1 Wilson tensors.", 1)
-    require("Print[\"[fresh kernel] Restored contracted EFT1 Wilson tensor flavour indices.\"];" in after,
-            "Missing experimental child registration end")
-    after = after.split('Print["[fresh kernel] Restored contracted EFT1 Wilson tensor flavour indices."];', 1)[1]
-    require(before + after.lstrip("\n") == production,
-            "Experimental scalar stage differs from production outside Wilson registration")
-    # And the launcher must match the original public fresh-stage function
-    # exactly, apart from its function name and stage filename.
-    matching = (root / "Lagrangian/RunMatching.wl").read_text(encoding="utf-8-sig")
-    start = matching.index('RunFreshThresholdStage[\n')
-    end = matching.index('RunSequentialT3Matching[\n', start)
-    expected_launcher = matching[start:end].replace(
-        'RunFreshThresholdStage[', 'RunT3EFT1WilsonFreshThresholdStage[', 1
-    ).replace('"RunThresholdStage.wl"', '"RunThresholdStageEFT1Wilson.wl"')
-    require(expected_launcher.strip() in launcher,
-            "Experimental fresh-stage launcher no longer matches production source")
+    # The new unified source has a single registry and launcher. The reviewed
+    # whole-source hashes above must match; archived pre-refactor certificates
+    # are not re-labelled as evidence from the merged source.
     native = {}
     if verify_real:
         d = root / "Reports/output/workstream_a/extended_c5_native/native"

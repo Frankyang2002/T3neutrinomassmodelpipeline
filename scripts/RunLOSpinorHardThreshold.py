@@ -150,7 +150,7 @@ def main(argv=None) -> int:
             phase_env = phase_environment(os.environ)
             try:
                 phase_proc = subprocess.run(
-                    [args.wolframscript, '-file', str(phase_driver), str(phase_output)],
+                    [args.wolframscript, '-file', str(phase_driver), "spinor", str(phase_output)],
                     cwd=root, env=phase_env, stdout=subprocess.PIPE,
                     stderr=subprocess.STDOUT, encoding='utf-8',
                     errors='replace', check=False)

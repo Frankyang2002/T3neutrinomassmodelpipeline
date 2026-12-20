@@ -1,47 +1,24 @@
-(* Workstream C complete EFT1 residual exporter, derived only from archived
-   RunT3BCXFromSavedY.experimental.wl (Git blob 7647eea9d05f05d70377bf11c237c358257bec14).
-   Experimental standalone FORK; no changes to production source, no Match executed
-   when T3_BC_FULL_RESIDUAL_ONLY=1.  A passing check is not a physical C5 certificate. *)
-(* V3 independent fresh-kernel X-only attempt from the exact Y-only EOMEFT artifact.
-   The F-first EOMEFT equivalence and physical one-loop matching remain UNPROVEN.
-   Original Y source and all scalar quartics are retained in the independent canonical reassembly.
-   Y matching is NOT performed in this invocation. Do not use for physical C5. *)
-(* Generated from the exact user-uploaded RunT3BCYOnlyMatching.experimental.wl.
-   Do not use as a source of physical Wilson matching certificates.
-   Independent candidate is accepted only following full Matchete checks,
-   and algebraic equivalence to saved EOMEFT is NOT established. *)
-(* GENERATED EXPERIMENTAL Y-ONLY MATCHING FROM INSTALLED NATIVE PROBE.
-   This source is NOT a certified finite threshold coefficient.
-   Source fidelity and exact edits are checked by the Python builder. *)
-(* Experimental second scalar-threshold matching from saved canonical tree EOMEFT (B_-1/C_-1).
-   Fork of the independently live-validated mass-eigenfield Lagrangian builder.
-   In a fresh kernel F is removed and X,Y are registered HEAVY.
-   Match at EFTOrder -> 5, LoopOrder -> 0 then 1 on the *saved canonical tree EOMEFT*.
-   Subtract Matchete-matched EFTs to isolate scalar-loop LLHH candidates.
-   No inherited hard one-loop piece, EFT1 running, counterterm certification,
-   complete scalar threshold C5 or final neutrino mass is claimed.
-
-   wolframscript -file Lagrangian/RunGeneralT3EFT1ScalarThresholdProbe.wl \
-     output/general_t3_mass_eigen_matchete/B_m1_final_parameters.json \
-     output/general_t3_mass_eigen_matchete/eft1_fermion_first_oneloop/B_m1_final_eft1_fermion_first_oneloop_eft1_tree.inputform.txt \
-     output/general_t3_mass_eigen_matchete/eft1_scalar_threshold_probe/B_m1_final_eft1_scalar_threshold_probe.json
-
-   The numerical mass mixing is diagonalised upstream in Python. Matchete
-   is rebuilt with F HEAVY and TWO HEAVY Y=-1/2 eigen-doublets X,Y.  The
-   scalar kinetic/mass terms are diagonal, and all native SU(2) interaction
-   tensors are the independently checked mass-basis tensors. Both scalars are integrated out, while F has already been removed
-   by the first-threshold tree-level EFT1 calculation. The EOMEFT
-   continuation is deliberately NOT the ReplaceEffectiveCouplings-expanded MatchedEFT.
+(* Experimental B/C mixed-scalar threshold diagnostics.
+   Usage: MODE INPUT.json EFT1_TREE.inputform.txt OUTPUT.json
+   canonical: independent Y-only reconstruction/check.
+   xy: Y-only calculation followed by a diagnostic X check/match.
+   fresh-x: use saved Y tree/full EOMEFT from the environment; do NOT rematch Y.
+   residual: export complete saved-minus-reconstructed EFT1 residual without matching.
+   native-cg: residual plus exact native cross-quartic CG condition check.
+   These are non-production diagnostics, not a certified two-threshold C5.
+   The production sequence removes both scalar multiplets together.
 *)
 ClearAll["Global`*"];
 args = Rest[$ScriptCommandLine];
-If[Length[args] =!= 3,
-  Print["Usage: RunGeneralT3EFT1ScalarThresholdProbe.wl INPUT.json EFT1_TREE.inputform.txt OUTPUT.json"];
+If[Length[args] =!= 4 ||
+   !MemberQ[{"canonical","xy","fresh-x","residual","native-cg"}, args[[1]]],
+  Print["Usage: MixedScalarThresholdDiagnostics.wl MODE INPUT.json EFT1_TREE.inputform.txt OUTPUT.json"];
   Exit[2]
 ];
-inPath = ExpandFileName[args[[1]]];
-treePath = ExpandFileName[args[[2]]];
-outPath = ExpandFileName[args[[3]]];
+diagnosticMode = args[[1]];
+inPath = ExpandFileName[args[[2]]];
+treePath = ExpandFileName[args[[3]]];
+outPath = ExpandFileName[args[[4]]];
 scriptDir = DirectoryName @ ExpandFileName[$InputFileName];
 (* Opt-in leading Weinberg-sector projection.  This does NOT fix Hermiticity
    of the FULL EFT and cannot be represented as complete scalar EFT matching.
@@ -59,7 +36,7 @@ $T3MEIndependentCheckOnly =
 (* Workstream C: independent, no-Match residual export.  This fork is based
    on the verified archived native source.  Never replace the production
    Y-only or X-only scripts with this diagnostic. *)
-$T3BCFullResidualOnly = (Environment["T3_BC_FULL_RESIDUAL_ONLY"] === "1");
+$T3BCFullResidualOnly = MemberQ[{"residual","native-cg"}, diagnosticMode];
 If[TrueQ[$T3BCFullResidualOnly],
   If[TrueQ[$T3MELeadingC5Only],
     Print["Full EFT1 residual requires T3_EFT1_LEADING_C5_ONLY unset."];Exit[2]];
@@ -625,7 +602,7 @@ T3MEBuildNativeS2ScalarQuartics[] := Module[
       InputForm[{crossRank,crossNewRank,crossUnionRank,selfRank,selfNewRank,
         selfUnionRank}]];
     Return[$Failed]];
-  If[TrueQ[$T3BCFullResidualOnly],
+  If[diagnosticMode === "native-cg",
     $T3BCNativeCrossProjected=crossProjected];
   crossCG={T3MENativeCrossCGInv1,T3MENativeCrossCGInv2};
   selfCG=T3MENativeS2SelfCGInv1;
@@ -1701,9 +1678,9 @@ T3BCXFollowup[yTree_Association,yLoop_Association,dest_String]:= Module[
 
  If[!AssociationQ[xTree]||Lookup[xTree,"Status",""]=!="Success"||
    !KeyExistsQ[xTree,"MatchedEFT"],
-   AssociateTo[report,"status"->"XFollowupTreeMatchingFailed",
+   report=Join[report,<|"status"->"XFollowupTreeMatchingFailed",
      "matchete_tree_stage_status"->If[AssociationQ[xTree],
-       Lookup[xTree,"Status","NoStatus"],ToString[Head[xTree],InputForm]]];
+       Lookup[xTree,"Status","NoStatus"],ToString[Head[xTree],InputForm]]|>];
    Export[stem<>".json",report,"RawJSON"];Return[report]];
  report=Join[report,<|"status"->"XFollowupOneLoopMatchingInProgress",
    "x_tree_matching_completed"->True|>];
@@ -1714,9 +1691,9 @@ T3BCXFollowup[yTree_Association,yLoop_Association,dest_String]:= Module[
 
  If[!AssociationQ[xLoop]||Lookup[xLoop,"Status",""]=!="Success"||
    !KeyExistsQ[xLoop,"MatchedEFT"],
-   AssociateTo[report,"status"->"XFollowupOneLoopMatchingFailed",
+   report=Join[report,<|"status"->"XFollowupOneLoopMatchingFailed",
      "matchete_one_loop_stage_status"->If[AssociationQ[xLoop],
-       Lookup[xLoop,"Status","NoStatus"],ToString[Head[xLoop],InputForm]]];
+       Lookup[xLoop,"Status","NoStatus"],ToString[Head[xLoop],InputForm]]|>];
    Export[stem<>".json",report,"RawJSON"];Return[report]];
  T3MECheckpoint["x-followup-operator-export-started"];
  matchedText=ToString[InputForm[xTree["MatchedEFT"]]];
@@ -2151,10 +2128,11 @@ T3MEScalarThresholdPerform[] := Module[
       If[!AssociationQ[$T3BCFullResidualReport] ||
          Lookup[$T3BCFullResidualReport,"model",""]=!=modelName,
          T3MEFail["FullEFT1ResidualReportMissing"]];
-      With[{cgcheck=T3BCNativeCrossTensorCheck[
-           $T3BCNativeCrossProjected,outPath]},
-         If[!AssociationQ[cgcheck],
-           T3MEFail["NativeCrossCGComponentCheckFailed"]]];
+      If[diagnosticMode === "native-cg",
+        With[{cgcheck=T3BCNativeCrossTensorCheck[
+             $T3BCNativeCrossProjected,outPath]},
+           If[!AssociationQ[cgcheck],
+             T3MEFail["NativeCrossCGComponentCheckFailed"]]]];
       Return[<|
         "status"->"EFT1FullResidualExportedBeforeMatching",
         "model"->modelName,
@@ -2295,7 +2273,7 @@ T3MEScalarThresholdPerform[] := Module[
     artifacts are immutable and separately source-hash-verified by the Python
     launcher. This is an experimental raw-operator check only; the saved
     F-first EOMEFT is NOT proved equivalent to the independent reconstruction. *)
- If[Environment["T3_BC_X_FRESH_EOM_TREE"] =!= "",
+ If[diagnosticMode === "fresh-x",
    Return[Module[{pathTree,pathFull,txtTree,txtFull,parsedTree,parsedFull,
            unsupported,xfresh,decision},
      pathTree=Environment["T3_BC_X_FRESH_EOM_TREE"];
@@ -2340,6 +2318,9 @@ T3MEScalarThresholdPerform[] := Module[
    ]]
  ];
 
+ (* Residual modes and fresh-X mode must never fall through to Y matching. *)
+ If[MemberQ[{"residual","native-cg","fresh-x"}, diagnosticMode],
+   T3MEFail["DiagnosticModeUnexpectedlyReachedYMatching"]];
  T3MECheckpoint["scalar-threshold-tree-Match-started"];
  treeResult=CheckAbort[RunT3Matching[scalarEFT,5,0],$Aborted];
  T3MECheckpoint["scalar-threshold-tree-Match-returned"];
@@ -2466,8 +2447,11 @@ T3MEScalarThresholdPerform[] := Module[
 
  (* Experimental third threshold: only Y-tree EOMEFT is used, so any X
     one-loop result omits inherited Y-loop hard matching by construction. *)
- $T3BCXFollowupReport=T3BCXFollowup[treeResult,loopResult,outPath];
- Print["Native X followup status: ",Lookup[$T3BCXFollowupReport,"status","Unknown"]];
+ $T3BCXFollowupReport=<||>;
+ If[diagnosticMode === "xy",
+   $T3BCXFollowupReport=T3BCXFollowup[treeResult,loopResult,outPath];
+   Print["Native X followup status: ",Lookup[$T3BCXFollowupReport,"status","Unknown"]]
+ ];
 
  <|
    "format"->"t3-bc-y-only-matchete-eigenfield-probe-v1",
@@ -2532,9 +2516,9 @@ If[run === $Aborted || run === $Failed || !AssociationQ[run],
       "physical_matching_performed"->False|>]];
   Exit[5]];
 T3MEOutput[run];
-If[!MemberQ[{
-     "IndependentCanonicalFullEFTCheckPassedEOMEquivalenceUnproved",
-     "YOnlyIndependentCanonicalRawEFT2NotCertified",
-     "SavedYTreeEOMConsumedForFreshXNoYRematch",
-     "EFT1FullResidualExportedBeforeMatching"},
-     run["status"]],Exit[5]];
+expectedStatuses=Switch[diagnosticMode,
+  "canonical" | "xy", {"IndependentCanonicalFullEFTCheckPassedEOMEquivalenceUnproved",
+      "YOnlyIndependentCanonicalRawEFT2NotCertified"},
+  "fresh-x", {"SavedYTreeEOMConsumedForFreshXNoYRematch"},
+  "residual" | "native-cg", {"EFT1FullResidualExportedBeforeMatching"}];
+If[!MemberQ[expectedStatuses,run["status"]],Exit[5]];

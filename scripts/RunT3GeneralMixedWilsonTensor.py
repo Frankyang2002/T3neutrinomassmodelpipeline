@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SYNC = Path('output/general_observable/mixed_f_synchronised_v1')
 PRIOR = Path('output/general_observable/ordered_wilson_tensor_v2')
 OUTPUT = Path('output/general_observable/ordered_wilson_tensor_v3')
-WOLFRAM_SOURCE = Path('Lagrangian/RunGeneralT3FermionFirstEFT1Tree.wl')
+WOLFRAM_SOURCE = Path('Lagrangian/MixedMassBasis.wl')
 EXPECTED = {"B_-1":20, "C_-1":24}
 CG_FORMAT = 't3-mixed-matchete-native-cg-registry-v1'
 CG_STAGE_ANCHOR = ' T3MECheckpoint["fermion-first-LLSS-sector-extracted"];'
@@ -160,7 +160,7 @@ def run_native_registry(model: str, status: Mapping, workdir: Path, *,
         import os
         with os.fdopen(fd,'w',encoding='utf-8') as f:
             f.write(content)
-        cmd = [executable, '-file', temp_name, str(param), str(target)]
+        cmd = [executable, '-file', temp_name, "fermion-tree", str(param), str(target)]
         proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True,
                               encoding='utf-8', errors='replace', timeout=timeout, check=False)
         (workdir/'mixed_matchete_cg_export.log').write_text(

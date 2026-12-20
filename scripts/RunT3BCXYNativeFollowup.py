@@ -19,7 +19,7 @@ from pathlib import Path
 import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-WL=ROOT/'Lagrangian/RunT3BCXYNativeFollowup.experimental.wl'
+WL=ROOT/'Lagrangian/MixedScalarThresholdDiagnostics.wl'
 PARAM=ROOT/'output/general_t3_mass_eigen_matchete'
 TREE=PARAM/'eft1_fermion_first_tree'
 OUT=PARAM/'eft1_scalar_xy_native_followup_v2'
@@ -131,7 +131,7 @@ def run_model(model:str, *, mode:str, output_dir:Path=OUT,
     env['T3_BC_Y_INDEPENDENT_CANONICAL']='1'
     env['T3_BC_Y_INDEPENDENT_CHECK_ONLY']='0'
     env['T3_BC_X_FOLLOWUP_MATCH']='1' if mode=='match' else '0'
-    command=[wolframscript,'-file',str(WL),str(paths['parameters']),
+    command=[wolframscript,'-file',str(WL),"xy",str(paths['parameters']),
              str(paths['first_fermion_eomeft']),str(target)]
     try:
         proc=subprocess.run(command,env=env,cwd=ROOT,encoding='utf-8',

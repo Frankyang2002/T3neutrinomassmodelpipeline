@@ -1,5 +1,7 @@
 # T3 research pipeline
 
+For the current two-phase source consolidation (105 → 65 Lagrangian source files), see [Lagrangian refactor](docs/LAGRANGIAN_REFACTOR.md). Apply the replacement bundle to the existing local Git checkout. The older distribution notes below describe the historical first cleanup.
+
 This distribution is based on main 423ed2f4ebb3bfde2d7c0efff262f9afeacbc198. Extract to a new directory. An overlay leaves the retired copies in place. Keep the original Git checkout for historical data. The original numerical solver and the research pipeline are separate calculation routes. See audit/README.md for scope, command changes, data recovery and verification.
 
 ## Start here

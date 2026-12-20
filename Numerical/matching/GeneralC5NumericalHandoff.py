@@ -95,7 +95,7 @@ def run(args):
         inp = folder / "input.json"
         out = folder / "kernels.json"
         # Matchete hbar is a loop counter: the numerical convention is user-set.
-        inp.write_text(json.dumps({"points":point_data,"hbar_value":args.hbar_value}),encoding="utf-8")
+        inp.write_text(json.dumps({"points":point_data,"hbar_value":args.hbar_value,"evaluation_mode":"selected"}),encoding="utf-8")
         command = [args.wolframscript,"-file",str(args.evaluator_wl),
                    str(args.coefficient),str(inp),str(out)]
         completed = subprocess.run(command, text=True, capture_output=True)
@@ -195,7 +195,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--running-json",type=Path,default=Path("output/general_A_m2_running.json"))
     p.add_argument("--coefficient",type=Path,default=Path("output/general_physical_matching/A_m2/c5_coefficient.txt"))
-    p.add_argument("--evaluator-wl",type=Path,default=Path("Lagrangian/EvaluateGeneralC5Numerically.wl"))
+    p.add_argument("--evaluator-wl",type=Path,default=Path("Lagrangian/EvaluateC5.wl"))
     p.add_argument("--output-json",type=Path,default=Path("output/general_A_m2_neutrino_provisional.json"))
     p.add_argument("--wolframscript",default="wolframscript")
     p.add_argument("--kappa-real",type=float,default=2e4)

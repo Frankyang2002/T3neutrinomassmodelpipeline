@@ -1,30 +1,22 @@
-(* Experimental one-loop F-first matching at the initial EFT1 boundary (B_-1/C_-1).
-   Fork of the independently live-validated mass-eigenfield Lagrangian builder.
-   At the F threshold only F is HEAVY; X and Y are LIGHT and remain explicit.
-   Match at EFTOrder -> 5, LoopOrder -> 0 and then -> 1 on the same
-   UV tree Lagrangian. Subtract Matchete-matched EFTs to isolate the
-   one-loop correction, and export a RAW hard LLHH candidate sector.
-   No pole subtraction, scheme-normalized C5, EFT1 RGEs, or scalar
-   threshold is claimed. This is not a final neutrino-mass prediction.
-
-   wolframscript -file Lagrangian/RunGeneralT3FermionFirstEFT1OneLoop.wl \
-     output/general_t3_mass_eigen_matchete/B_m1_final_parameters.json \
-     output/general_t3_mass_eigen_matchete/eft1_fermion_first_oneloop/B_m1_final_eft1_fermion_first_oneloop.json
-
-   The numerical mass mixing is diagonalised upstream in Python. Matchete
-   is rebuilt with F HEAVY and TWO LIGHT Y=-1/2 eigen-doublets X,Y.  The
-   scalar kinetic/mass terms are diagonal, and all native SU(2) interaction
-   tensors are the independently checked mass-basis tensors. No scalar is
-   integrated out. This is a one-loop FIRST-THRESHOLD matching probe.
+(* Mixed B(-1)/C(-1) mass-eigenbasis and native matching.
+   Usage: MODE INPUT.json OUTPUT.json
+   Modes: basis, direct, fermion-tree, fermion-loop.
+   basis/direct register both scalars Heavy (direct is a reference only).
+   fermion-tree/fermion-loop remove F alone, with both scalars Light.
+   The loop mode exports the raw hard sector; it is not an MSbar C5.
+   The subsequent production scalar threshold removes BOTH scalars.
 *)
 ClearAll["Global`*"];
 args = Rest[$ScriptCommandLine];
-If[Length[args] =!= 2,
-  Print["Usage: RunGeneralT3FermionFirstEFT1OneLoop.wl INPUT.json OUTPUT.json"];
+If[Length[args] =!= 3 ||
+   !MemberQ[{"basis","direct","fermion-tree","fermion-loop"}, args[[1]]],
+  Print["Usage: MixedMassBasis.wl basis|direct|fermion-tree|fermion-loop INPUT.json OUTPUT.json"];
   Exit[2]
 ];
-inPath = ExpandFileName[args[[1]]];
-outPath = ExpandFileName[args[[2]]];
+matchingMode = args[[1]];
+fermionFirst = MemberQ[{"fermion-tree","fermion-loop"}, matchingMode];
+inPath = ExpandFileName[args[[2]]];
+outPath = ExpandFileName[args[[3]]];
 scriptDir = DirectoryName @ ExpandFileName[$InputFileName];
 
 (* Durable last-completed stage. This file is intentionally distinct from
@@ -1078,20 +1070,17 @@ T3MEIsolateNonInvariantSource[built_Association, free_, extra_List, nativeTopolo
 ];
 
 T3MEPerform[] := Module[
- {built, sourceInt, extraQ, originals, oldPresent, status,
-  b1,b2,removeA,removeB,xstatus,ystatus,free,rotated,lag,check,
-  detailed,heavy,fullCount,baselineNames,oldYukawas,results,
-  extraSymbols,extrasPresent,missingExtra,spurionStatus,missingSpurions,
-  failureDetail, topoParts, nativeTopology, nonTopologyRotated, topoInventory,
-  portalParts, nativeH2, otherRotated, portalsRotated,
-  scalarParts, nativeS2, scalarRotated, yukawaParts, nativeY2,
-  y1Parts, nativeY1, extraParts, nativeExtra, extraRotated,
-  matchingSource, matchingResult, matchedEFT, eftPath,
-  terms, llssTerms, llss, llssPath, xPresent, yPresent, fAbsent,
-  xLLSS, yLLSS, oneLoopMatchingResult, oneLoopMatchedEFT,
-  loopDifference, loopTerms, hardCandidates, hardRaw, hardPath,
-  oneLoopEFTPath, oneLoopCorrectionPath, loopText, hardText,
-  hasLoopHbar, fLoopAbsent, xLoopPresent, yLoopPresent, hardFAbsent},
+ {built, sourceInt, extraQ, originals, oldPresent, status, b1, b2,
+  removeA, removeB, xstatus, ystatus, free, rotated, lag, check,
+  detailed, heavy, fullCount, baselineNames, oldYukawas, results, extraSymbols, extrasPresent,
+  missingExtra, spurionStatus, missingSpurions, failureDetail, topoParts, nativeTopology, nonTopologyRotated, topoInventory,
+  portalParts, nativeH2, otherRotated, portalsRotated, scalarParts, nativeS2, scalarRotated, yukawaParts,
+  nativeY2, y1Parts, nativeY1, extraParts, nativeExtra, extraRotated, matchingSource, matchingResult,
+  extraction, matchedEFT, symbolicPath, eftPath, extractionStatus, rawCoefficient, transitionEOM, transitionPath,
+  terms, llssTerms, llss, llssPath, xPresent, yPresent, fAbsent, xLLSS,
+  yLLSS, oneLoopMatchingResult, oneLoopMatchedEFT, loopDifference, loopTerms, hardCandidates, hardRaw, hardPath,
+  oneLoopEFTPath, oneLoopCorrectionPath, loopText, hardText, hasLoopHbar, fLoopAbsent, xLoopPresent, yLoopPresent,
+  hardFAbsent},
  If[!MatchQ[$FrontEnd,_FrontEndObject],
    T3MEFail["FrontEndUnavailable"]];
  If[Environment["T3_EXPERIMENTAL_GENERAL_QUARTICS"] === "1",
@@ -1147,8 +1136,7 @@ T3MEPerform[] := Module[
  If[!AssociationQ[b1] || !AssociationQ[b2],
    T3MEFail["NativeSU2PseudorealBridgeFailed"]];
 
- (* Retain F as Heavy; replace S1/S2 by Light mass eigen-doublets. Their
-    kinetic/mass terms are diagonal under FreeLag; only F is integrated out. *)
+ (* F remains Heavy; select the eigen-doublet designation for the requested boundary. *)
  T3MECheckpoint["remove-old-scalar-1-started"];
  removeA=Quiet@Check[RemoveField[NewScalar1];True,$Failed];
  T3MECheckpoint["remove-old-scalar-2-started"];
@@ -1159,6 +1147,7 @@ T3MEPerform[] := Module[
  spurionStatus = T3MEDefineMixingSpurions[];
  If[spurionStatus =!= True,
    T3MEFail["SymbolicMixingSpurionRegistrationFailed"]];
+ If[fermionFirst,
  T3MECheckpoint["register-light-X-for-fermion-first-started"];
  xstatus=Check[
    DefineField[NewScalarX,Scalar,SelfConjugate->False,
@@ -1171,7 +1160,21 @@ T3MEPerform[] := Module[
    $Failed];
  If[xstatus =!= True || ystatus =!= True,
    T3MEFail["LightMassEigenfieldRegistrationFailed"]];
- T3MECheckpoint["fermion-heavy-two-scalars-light-FreeLag-started"];
+ T3MECheckpoint["fermion-heavy-two-scalars-light-FreeLag-started"]; Null,
+ T3MECheckpoint["register-heavy-X-started"];
+ xstatus=Check[
+   DefineField[NewScalarX,Scalar,SelfConjugate->False,
+     Indices->{T3BSMd2},Charges->{U1Y[-1/2]},Mass->{Heavy,MSX}];True,
+   $Failed];
+ T3MECheckpoint["register-heavy-Y-started"];
+ ystatus=Check[
+   DefineField[NewScalarY,Scalar,SelfConjugate->False,
+     Indices->{T3BSMd2},Charges->{U1Y[-1/2]},Mass->{Heavy,MSY}];True,
+   $Failed];
+ If[xstatus =!= True || ystatus =!= True,
+   T3MEFail["HeavyMassEigenfieldRegistrationFailed"]];
+ T3MECheckpoint["diagonal-FreeLag-started"]; Null
+ ];
  free=Quiet@Check[FreeLag[NewFermion,NewScalarX,NewScalarY],$Failed];
  If[free === $Failed,T3MEFail["DiagonalFreeLagFailed"]];
  T3MECheckpoint["native-topology-basis-started"];
@@ -1271,6 +1274,7 @@ T3MEPerform[] := Module[
       f : HoldPattern[Field[NewScalarX | NewScalarY, ___]] :>
         ToString[f, InputForm], {0, Infinity}], UpTo[4]], InputForm]];
 
+ If[fermionFirst,
  T3MECheckpoint["fermion-first-ordinary-CheckLagrangian-started"];
  check=CheckAbort[CheckLagrangian[lag],$Aborted];
  T3MECheckpoint["fermion-first-detailed-CheckLagrangian-started"];
@@ -1298,7 +1302,8 @@ T3MEPerform[] := Module[
  T3MECheckpoint["fermion-first-tree-Match-returned"];
  If[!AssociationQ[matchingResult] ||
     Lookup[matchingResult,"Status",""] =!= "Success" ||
-    !KeyExistsQ[matchingResult,"MatchedEFT"],
+    !KeyExistsQ[matchingResult,"MatchedEFT"] ||
+    (matchingMode === "fermion-tree" && !KeyExistsQ[matchingResult,"EOMEFT"]),
    Print["F-first matching status: ",
      ToString[If[AssociationQ[matchingResult],
        KeyDrop[matchingResult,{"RawEFT","GreenEFT","EOMEFT","LoopEFT","MatchedEFT"}],
@@ -1307,6 +1312,25 @@ T3MEPerform[] := Module[
      ToString[If[AssociationQ[matchingResult],
        Lookup[matchingResult,"Status","Unknown"],matchingResult],InputForm]]];
  matchedEFT=matchingResult["MatchedEFT"];
+ If[matchingMode === "fermion-tree",
+ (* The production sequential-matching handoff is EOMEFT, NOT MatchedEFT.
+    MatchedEFT expands effective couplings after the EOM field redefinitions;
+    reusing it at a later threshold can spoil canonical mass/kinetic terms.
+    Keep MatchedEFT exports unchanged for existing numerical diagnostics. *)
+ transitionEOM=matchingResult["EOMEFT"];
+ If[transitionEOM === $Failed || transitionEOM === $Aborted ||
+    FreeQ[transitionEOM,Verbatim[NewScalarX],{0,Infinity}] ||
+    FreeQ[transitionEOM,Verbatim[NewScalarY],{0,Infinity}] ||
+    !FreeQ[transitionEOM,Verbatim[NewFermion],{0,Infinity}] ||
+    FreeQ[transitionEOM,GammaCC],
+   T3MEFail["FermionFirstEOMTransitionInvalid"]];
+ transitionPath=FileNameJoin[{DirectoryName[outPath],
+   FileBaseName[outPath]<>"_eft1_transition_eom.inputform.txt"}];
+ If[Quiet@Check[Export[transitionPath,
+     ToString[InputForm[transitionEOM]],"Text"],$Failed]===$Failed,
+   T3MEFail["EFT1EOMTransitionExportFailed"]];
+ T3MECheckpoint["fermion-first-canonical-EOMEFT-handoff-exported"]; Null
+ ];
  eftPath=FileNameJoin[{DirectoryName[outPath],
    FileBaseName[outPath]<>"_eft1_tree.inputform.txt"}];
  If[Quiet@Check[Export[eftPath,ToString[InputForm[matchedEFT]],"Text"],$Failed]===$Failed,
@@ -1349,6 +1373,39 @@ T3MEPerform[] := Module[
      "x_scalar_present"->xPresent,"y_scalar_present"->yPresent,
      "physical_C5_computed"->False,"sequential_EFT1_completed"->False|>]];
  T3MECheckpoint["fermion-first-LLSS-tree-success"];
+ If[matchingMode === "fermion-tree",
+   Return[
+ <|
+   "format"->"t3-mass-eigen-fermion-first-eft1-tree-v1",
+   "status"->"FermionFirstTreeLLSSExtractedNotSequentialEFT1",
+   "model"->modelName,
+   "matching_approach"->"FermionFirstTreeOnlyScalarsRemainLight",
+   "matching_EFT_order"->5,"matching_loop_order"->0,
+   "mass_basis_ordinary_check_passed"->True,
+   "fermion_heavy_mass_basis_detailed_check_passed"->True,
+   "source_quartic_count"->17,"source_yukawa_count"->2,
+   "scalar_light_fields"->{"NewScalarX","NewScalarY"},
+   "integrated_heavy_fields"->{"NewFermion"},
+   "tree_matching_completed"->True,
+   "fermion_field_absent"->fAbsent,
+   "x_scalar_present"->xPresent,"y_scalar_present"->yPresent,
+   "llss_contains_x"->xLLSS,"llss_contains_y"->yLLSS,
+   "llss_term_count"->Length[llssTerms],
+   "matched_eft_file"->FileNameTake[eftPath],
+   "transition_eom_eft1_file"->FileNameTake[transitionPath],
+   "transition_representation"->"EOMEFT",
+   "llss_inputform_file"->FileNameTake[llssPath],
+   "numerical_U_parameters"->T3MEMixingSpurionNumericalMap[],
+   "eft1_rge_performed"->False,
+   "scalar_threshold_matching_performed"->False,
+   "one_loop_hard_fermion_matching_performed"->False,
+   "physical_C5_computed"->False,
+   "sequential_EFT1_completed"->False,
+   "physical_matching_performed"->False,
+   "matchete_rgbeta_quartic_normalization_certified"->False
+ |>
+   ]
+ ];
 
  (* Both calls act on the SAME original tree-level UV Lagrangian. Their
     subtraction removes the O(hbar^0) matched EFT without introducing
@@ -1452,8 +1509,143 @@ T3MEPerform[] := Module[
    "sequential_EFT1_completed"->False,
    "physical_matching_performed"->False,
    "matchete_rgbeta_quartic_normalization_certified"->False
- |>
-
+ |>,
+ T3MECheckpoint["ordinary-CheckLagrangian-started"];
+ check=CheckAbort[CheckLagrangian[lag],$Aborted];
+ T3MECheckpoint["detailed-CheckLagrangian-started"];
+ detailed=CheckAbort[CheckLagrangian[lag,DetailedOutput->True],$Aborted];
+ heavy=AssociationQ[detailed] &&
+   TrueQ[Lookup[detailed,"HeavyMassBasis",False]];
+ fullCount=Length[extraQ]+Length[baselineNames];
+ results=<|
+  "format"->"t3-matchete-native-heavy-mass-eigenbasis-v1",
+  "model"->modelName,
+  "mass_basis_ordinary_check_passed"->TrueQ[check],
+  "heavy_mass_basis_detailed_check_passed"->heavy,
+  "all_old_scalar_fields_removed"->True,
+  "all_17_quartics_present"->True,
+  "both_yukawa_interactions_present"->True,
+  "source_baseline_interactions"->Length[baselineNames],
+  "source_extra_quartics"->Length[extraQ],
+  "source_new_interaction_count"->fullCount,
+  "matchete_rotation_uses_exact_symbolic_spurions"->True,
+  "rotation_spurion_values_from_numerical_U"->T3MEMixingSpurionNumericalMap[],
+  "source_interactions"->originals,
+  "diagonal_heavy_fields"->{"NewScalarX","NewScalarY"},
+  "epsilon_bridge_BB"->b1,
+  "epsilon_bridge_UU"->b2,
+  "native_topology_epsilon_tensor"->KeyDrop[nativeTopology,{"Expression"}],
+  "native_H2_portal_epsilon_tensors"->KeyDrop[nativeH2,{"Expressions"}],
+  "native_cross_scalar_epsilon_tensors"->nativeS2["CrossScalar"],
+  "native_S2_self_epsilon_tensor"->nativeS2["S2Self"],
+  "native_yukawa2_epsilon_tensor"->KeyDrop[nativeY2,{"Expression"}],
+  "native_yukawa1_tensor"->KeyDrop[nativeY1,{"Expression"}],
+  "native_additional_quartic_tensors"->KeyDrop[nativeExtra,{"Expressions"}],
+  "input_unitarity_error"->unitarityError,
+  "input_diagonalization_error_gev2"->massError,
+  "matching_to_two_scalar_thresholds_performed"->False,
+  "physical_matching_performed"->False,
+  "component_basis_map_certified"->False,
+  "matchete_rgbeta_quartic_normalization_certified"->False
+ |>;
+ T3MECheckpoint["both-Matchete-checks-returned"];
+ If[!TrueQ[check] || !heavy,
+   Print["Native mass eigenbasis CheckLagrangian failed: ",InputForm[check]];
+   Print["Native detailed diagnostics: ",ToString[detailed,InputForm]];
+   failureDetail = T3MEIsolateNonInvariantSource[
+     built, free, extraQ, nativeTopology["Expression"], nativeH2,
+     nativeS2,nativeY2,nativeY1,nativeExtra];
+   Return[Join[results,<|"status"->"NativeHeavyMassBasisCheckFailed",
+       "diagnostic"->ToString[detailed,InputForm],
+       "isolated_source_failure"->failureDetail|>]]];
+ T3MECheckpoint["complete-valid-eigenbasis"];
+ If[matchingMode === "basis",
+   Return[Join[results,<|"status"->
+      "MatcheteMassEigenHeavyBasisPassedPhysicalMatchingNotPerformed"|>]]];
+ (* This is a single-scale, simultaneous matching probe. The pre-existing
+    fermion-first EFT1 threshold series is deliberately NOT bypassed in
+    production. We only reuse the project's established Wolfram Match and
+    Weinberg-extraction functions as a symbolic first physics check. *)
+ T3MECheckpoint["one-loop-matching-functions-load-started"];
+ matchingSource=FileNameJoin[{scriptDir,"RunMatching.wl"}];
+ If[!FileExistsQ[matchingSource],
+   T3MEFail["ProductionMatchingFunctionsMissing",matchingSource]];
+ Get[matchingSource];
+ If[!TrueQ[Length[DownValues[RunT3Matching]]>0] ||
+    !TrueQ[Length[DownValues[ExtractWeinbergCoefficient]]>0],
+   T3MEFail["ProductionMatchingFunctionsUnavailable"]];
+ T3MECheckpoint["one-loop-match-started"];
+ matchingResult=CheckAbort[RunT3Matching[lag,5,1],$Aborted];
+ T3MECheckpoint["one-loop-match-returned"];
+ If[!AssociationQ[matchingResult] ||
+    Lookup[matchingResult,"Status",""]=!="Success" ||
+    !KeyExistsQ[matchingResult,"MatchedEFT"],
+   Print["Matchete matching status: ",
+     ToString[If[AssociationQ[matchingResult],
+       KeyDrop[matchingResult, {"RawEFT","GreenEFT","EOMEFT","LoopEFT","MatchedEFT"}],
+       matchingResult],InputForm]];
+   T3MEFail["DirectOneLoopMatchFailed",
+     ToString[If[AssociationQ[matchingResult],
+       Lookup[matchingResult,"Status","Unknown"],matchingResult],InputForm]]];
+ matchedEFT=matchingResult["MatchedEFT"];
+ eftPath=FileNameJoin[{DirectoryName[outPath],
+   FileBaseName[outPath]<>"_matched_eft.inputform.txt"}];
+ If[Quiet@Check[Export[eftPath,ToString[InputForm[matchedEFT]],"Text"],$Failed]===$Failed,
+   T3MEFail["MatchingEFTExportFailed"]];
+ T3MECheckpoint["one-loop-Weinberg-extraction-started"];
+ extraction=CheckAbort[ExtractWeinbergCoefficient[matchedEFT],$Aborted];
+ T3MECheckpoint["one-loop-Weinberg-extraction-returned"];
+ If[!AssociationQ[extraction],
+   T3MEFail["WeinbergExtractionFailed",ToString[extraction,InputForm]]];
+ extractionStatus=Lookup[extraction,"Status","Unknown"];
+ If[extractionStatus =!= "Success" ||
+    !TrueQ[Lookup[extraction,"Present",False]] ||
+    !IntegerQ[Lookup[extraction,"HolomorphicTermCount",Missing["Absent"]]] ||
+    extraction["HolomorphicTermCount"] <= 0 ||
+    !KeyExistsQ[extraction,"Coefficient"] ||
+    MatchQ[extraction["Coefficient"],_Missing] ||
+    TrueQ[extraction["Coefficient"]===0],
+   Print["Weinberg extraction diagnostic: status=",extractionStatus,
+     ", terms=",Lookup[extraction,"TermCount",0],
+     ", holomorphic=",Lookup[extraction,"HolomorphicTermCount",0]];
+   Return[Join[results,<|
+     "status"->"OneLoopMatchObtainedButWeinbergExtractionIncomplete",
+     "one_loop_match_stage_completed"->True,
+     "matching_approach"->"SimultaneousAllHeavyOneScaleExploratory",
+     "weinberg_extraction_status"->extractionStatus,
+     "weinberg_term_count"->Lookup[extraction,"TermCount",0],
+     "matched_eft_inputform_file"->FileNameTake[eftPath],
+     "physical_matching_performed"->False,
+     "numerical_c5_computed"->False|>]]];
+ (* Always store the RAW matched coefficient. RunMatching.wl's optional
+    CanonicalCoefficient display attempts to identify a loop function with
+    MS1/MS2 mass labels. Those are not the eigenfield labels MSX/MSY. *)
+ rawCoefficient=extraction["Coefficient"];
+ symbolicPath=FileNameJoin[{DirectoryName[outPath],
+   FileBaseName[outPath]<>"_weinberg_ordered_coefficient.inputform.txt"}];
+ If[Quiet@Check[Export[symbolicPath,
+      ToString[InputForm[rawCoefficient]],"Text"],$Failed]===$Failed,
+   T3MEFail["WeinbergCoefficientExportFailed"]];
+ T3MECheckpoint["one-loop-symbolic-coefficient-exported"];
+ Join[results,<|
+   "status"->"OneLoopDirectSymbolicWeinbergProbePassedNumericalC5Pending",
+   "one_loop_match_stage_completed"->True,
+   "matching_approach"->"SimultaneousAllHeavyOneScaleExploratory",
+   "matching_EFT_order"->5,
+   "matching_loop_order"->1,
+   "weinberg_extraction_status"->extractionStatus,
+   "weinberg_term_count"->extraction["TermCount"],
+   "weinberg_holomorphic_term_count"->extraction["HolomorphicTermCount"],
+   "weinberg_conjugate_term_count"->Lookup[extraction,"ConjugateTermCount",0],
+   "weinberg_operator_convention"->Lookup[extraction,"OperatorConvention",""],
+   "ordered_coefficient_is_canonical_flavour_symmetric_c5"->False,
+   "production_sequential_matching_performed"->False,
+   "numerical_c5_computed"->False,
+   "physical_matching_performed"->False,
+   "matched_eft_inputform_file"->FileNameTake[eftPath],
+   "weinberg_ordered_coefficient_inputform_file"->FileNameTake[symbolicPath],
+   "matchete_rgbeta_quartic_normalization_certified"->False|>]
+ ]
 ];
 
 run = CheckAbort[
@@ -1470,7 +1662,12 @@ If[run === $Aborted || run === $Failed || !AssociationQ[run],
   Exit[5]
 ];
 T3MEOutput[run];
-If[run["status"] =!= "FermionFirstOneLoopRawSectorsExtractedNotRenormalized",
+expectedStatus = Switch[matchingMode,
+  "basis", "MatcheteMassEigenHeavyBasisPassedPhysicalMatchingNotPerformed",
+  "direct", "OneLoopDirectSymbolicWeinbergProbePassedNumericalC5Pending",
+  "fermion-tree", "FermionFirstTreeLLSSExtractedNotSequentialEFT1",
+  "fermion-loop", "FermionFirstOneLoopRawSectorsExtractedNotRenormalized"];
+If[run["status"] =!= expectedStatus,
   Exit[5]
 ];
 Exit[0];

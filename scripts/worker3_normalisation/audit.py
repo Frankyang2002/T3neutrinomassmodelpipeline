@@ -19,7 +19,7 @@ SOURCES = {
  'polynomial': 'Numerical/running/GeneralT3WilsonNormalizationAudit.py',
  'b1': 'Numerical/lo_certification/physical_normalisation/B1_MATCHETE_WEYL_DERIVATION.md',
  'b1py': 'Numerical/lo_certification/physical_normalisation/b1_matchete_weyl.py',
- 'tree': 'Lagrangian/RunGeneralT3FermionFirstEFT1Tree.wl',
+ 'tree': 'Lagrangian/MixedMassBasis.wl',
  'hierarchy': 'Lagrangian/RunT3EFT1WilsonHierarchyNative.wl',
  'coupled': 'Numerical/orchestration/T3BIntegratedCoupledPipeline.py',
 }

@@ -1,6 +1,6 @@
 """Validate complete B/C EFT1 residual manifests; NEVER certify physical C5.
 
-Run after Lagrangian/RunT3BCFullEFT1Residual.experimental.wl on both models.
+Run after Lagrangian/MixedScalarThresholdDiagnostics.wl in residual mode on both models.
 This checks source/candidate/residual files, coupling partition counts,
 no-Match status and certification flags. It does not implement SU(2) tensor
 reduction, and MUST NOT be used as an equivalence proof.

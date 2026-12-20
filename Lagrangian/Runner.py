@@ -1,46 +1,514 @@
-"""Public Python boundary for T3 model construction and matching.
+"""Python boundary for T3 matching: validate model requests, execute
+wolframscript, interpret matching reports, and build RunRecords.
 
-The historical entry points in this module are retained as compatibility API:
-
-- ``run_model``;
-- ``validate_dimensions``;
-- ``validate_shared_dimensions``;
-- ``obtain_class_dimensions``.
-
-Detailed responsibilities are delegated to:
-
-- ``Lagrangian.ModelValidation`` for representation checks and model naming;
-- ``Lagrangian.WolframRunner`` for external ``wolframscript`` execution;
-- ``Lagrangian.MatchingResults`` for summary ingestion and ``RunRecord``
-  construction.
-
-No matching formula is implemented in Python here.
+The physics implementation remains in Wolfram/Matchete. The four former
+small helper modules have been consolidated here without changing algorithms.
 """
-
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
+import json
+import shutil
+import subprocess
 
 from common.RunRecords import RunRecord
-from common.Thresholds import ThresholdPlan
-from Lagrangian.MatchingResults import (
-    build_run_record,
-    physicalize_shared_scalar_summary as _physicalize_shared_scalar_summary,
+from common.Thresholds import (
+    ThresholdPlan, default_threshold_plan, threshold_plan_for_wolfram,
 )
-from Lagrangian.ModelValidation import (
-    dimensions_for_class,
-    ordinary_run_specification,
-    shared_run_specification,
-)
-from Lagrangian.WolframRunner import (
-    EFT_ORDER,
-    LOOP_ORDER,
-    OUTPUT_DIR,
-    PROJECT_ROOT,
-    RUN_MODEL_SCRIPT,
-    run_wolfram_model,
+from common.T3Model import (
+    T3_CLASSES,
+    encode_alpha,
+    identify_t3_class,
+    shared_scalar_formal_dimensions,
+    t3_has_neutral_bsm_component,
+    valid_shared_scalar_dimensions,
+    valid_shared_scalar_topology_dimensions,
+    valid_t3_dimensions,
+    valid_t3_topology_dimensions,
 )
 
+# ---- Model validation and request specifications ----
+
+@dataclass(frozen=True, slots=True)
+class ModelRunSpecification:
+    """Validated Python-side description of one Wolfram model run."""
+
+    name: str
+    alpha: int
+    d_s1: int
+    d_s2: int
+    d_f: int
+    output_dir: Path
+    model_args: tuple[str, ...]
+    shared_scalar: bool = False
+
+
+def ordinary_run_specification(
+    d_s1: int,
+    d_s2: int,
+    d_f: int,
+    alpha: int,
+    *,
+    output_root: Path,
+    force: bool = False,
+) -> ModelRunSpecification:
+    """Validate and name one ordinary T3 model point."""
+
+    # ``--force`` bypasses only production-scope and neutrality restrictions.
+    # It never bypasses the representation-theory conditions that define T3.
+    topology_ok = valid_t3_topology_dimensions(d_s1, d_s2, d_f)
+    if not topology_ok:
+        raise ValueError(
+            f"({d_s1}, {d_s2}, {d_f}) does not form the required T3 topology. "
+            "Dimensions must be positive, each scalar must satisfy dS=dF±1, "
+            "and S1⊗S2 must contain the triplet."
+        )
+
+    if not force and not valid_t3_dimensions(d_s1, d_s2, d_f):
+        raise ValueError(
+            f"({d_s1}, {d_s2}, {d_f}) is outside the current production support. "
+            "Normal mode supports only SU(2) dimensions 1, 2, and 3. "
+            "Use --force to attempt a larger representation that still satisfies "
+            "the T3 topology conditions."
+        )
+
+    if not force and not t3_has_neutral_bsm_component(d_s1, d_s2, d_f, alpha):
+        raise ValueError(
+            f"({d_s1}, {d_s2}, {d_f}), alpha={alpha} has no electrically neutral "
+            "BSM component. Normal mode requires at least one neutral state. "
+            "Use --force to run this charged-only point explicitly."
+        )
+
+    model_class = identify_t3_class(d_s1, d_s2, d_f)
+
+    if model_class is not None:
+        name = f"T3-{model_class}"
+        output_dir = output_root / (
+            f"T3_{model_class}_alpha_{encode_alpha(alpha)}"
+        )
+    else:
+        name = f"T3-d{d_s1}-d{d_s2}-F{d_f}"
+        output_dir = output_root / (
+            f"T3_d{d_s1}_d{d_s2}_F{d_f}_alpha_{encode_alpha(alpha)}"
+        )
+
+    model_args = (
+        "DIMS",
+        str(d_s1),
+        str(d_s2),
+        str(d_f),
+        encode_alpha(alpha),
+    )
+
+    return ModelRunSpecification(
+        name=name,
+        alpha=alpha,
+        d_s1=d_s1,
+        d_s2=d_s2,
+        d_f=d_f,
+        output_dir=output_dir,
+        model_args=model_args,
+        shared_scalar=False,
+    )
+
+
+def shared_run_specification(
+    d_s: int,
+    d_f: int,
+    *,
+    output_root: Path,
+    force: bool = False,
+) -> ModelRunSpecification:
+    """Validate and name one physical shared-scalar T3 model point."""
+
+    if not valid_shared_scalar_topology_dimensions(d_s, d_f):
+        raise ValueError(
+            f"({d_s}, {d_f}) does not form the shared-scalar T3 topology. "
+            "Dimensions must be positive, dS=dF±1, and S⊗S must contain the triplet."
+        )
+
+    if not force and not valid_shared_scalar_dimensions(d_s, d_f):
+        raise ValueError(
+            f"({d_s}, {d_f}) is outside supported shared-scalar mode. "
+            "Current production support is dS=2 with dF=1 or 3. "
+            "Use --force to attempt a larger topology-compatible representation."
+        )
+
+    d_s1, d_s2, d_f_formal = shared_scalar_formal_dimensions(
+        d_s,
+        d_f,
+        force=force,
+    )
+    alpha = -1
+    fermion_label = "N" if d_f == 1 else f"F{d_f}"
+    name = f"Scotogenic-dS{d_s}-{fermion_label}"
+    output_dir = output_root / f"Scotogenic_dS{d_s}_F{d_f}"
+    model_args = (
+        "DIMS",
+        str(d_s1),
+        str(d_s2),
+        str(d_f_formal),
+        encode_alpha(alpha),
+    )
+
+    return ModelRunSpecification(
+        name=name,
+        alpha=alpha,
+        d_s1=d_s1,
+        d_s2=d_s2,
+        d_f=d_f_formal,
+        output_dir=output_dir,
+        model_args=model_args,
+        shared_scalar=True,
+    )
+
+
+def dimensions_for_class(model_class: str) -> tuple[int, int, int]:
+    """Return the formal dimensions of one known T3-A...E model."""
+
+    if model_class not in T3_CLASSES:
+        raise ValueError(f"Unknown T3 model class: {model_class}")
+
+    return T3_CLASSES[model_class]
+
+# ---- Wolfram process boundary ----
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+OUTPUT_DIR = PROJECT_ROOT / "output"
+RUN_MODEL_SCRIPT = PROJECT_ROOT / "Lagrangian" / "RunModel.wl"
+
+EFT_ORDER = 5
+LOOP_ORDER = 1
+
+
+@dataclass(frozen=True, slots=True)
+class WolframProcessResult:
+    """Captured result of one streamed ``wolframscript`` process."""
+
+    returncode: int
+    stdout: str
+    stderr: str = ""
+
+
+def _prepare_output_directory(output_dir: Path) -> None:
+    """Remove stale model outputs and create a fresh run directory."""
+
+    shutil.rmtree(output_dir, ignore_errors=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+
+def _wolfram_command(
+    output_dir: Path,
+    model_args: list[str] | tuple[str, ...],
+    *,
+    threshold_plan: ThresholdPlan,
+    shared_scalar: bool,
+    debug_reports: bool,
+    export_rge_tensors: bool,
+) -> list[str]:
+    """Build the existing ``RunModel.wl`` command line."""
+
+    wolfram_threshold_plan = threshold_plan_for_wolfram(
+        threshold_plan,
+        shared_scalar=shared_scalar,
+    )
+    threshold_token = "THRESHOLDS=" + ";".join(
+        ",".join(group) for group in wolfram_threshold_plan
+    )
+
+    return [
+        "wolframscript",
+        "-file",
+        str(RUN_MODEL_SCRIPT),
+        str(output_dir),
+        str(EFT_ORDER),
+        str(LOOP_ORDER),
+        *model_args,
+        threshold_token,
+        *(["DEBUG"] if debug_reports else []),
+        *(["RGETENSORS"] if export_rge_tensors else []),
+    ]
+
+
+def _stream_process(command: list[str]) -> WolframProcessResult:
+    """Run Wolfram, stream merged output, and make Ctrl+C terminate it."""
+
+    process_handle = subprocess.Popen(
+        command,
+        cwd=PROJECT_ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+    )
+
+    output_lines: list[str] = []
+
+    assert process_handle.stdout is not None
+
+    try:
+        for line in process_handle.stdout:
+            output_lines.append(line)
+            print(line, end="", flush=True)
+    except KeyboardInterrupt:
+        process_handle.terminate()
+        try:
+            process_handle.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process_handle.kill()
+            process_handle.wait()
+        raise
+    finally:
+        process_handle.stdout.close()
+
+    return_code = process_handle.wait()
+
+    return WolframProcessResult(
+        returncode=return_code,
+        stdout="".join(output_lines),
+        stderr="",
+    )
+
+
+def _write_process_logs(
+    output_dir: Path,
+    process: WolframProcessResult,
+    *,
+    debug_reports: bool,
+) -> None:
+    """Preserve the existing Wolfram debug/error logging contract."""
+
+    if debug_reports:
+        debug_dir = output_dir / "debug"
+        debug_dir.mkdir(parents=True, exist_ok=True)
+        (debug_dir / "wolfram_stdout.log").write_text(
+            process.stdout,
+            encoding="utf-8",
+        )
+        (debug_dir / "wolfram_stderr.log").write_text(
+            process.stderr,
+            encoding="utf-8",
+        )
+    elif process.returncode != 0:
+        (output_dir / "run_error.log").write_text(
+            process.stdout + "\n" + process.stderr,
+            encoding="utf-8",
+        )
+
+
+def run_wolfram_model(
+    output_dir: Path,
+    model_args: list[str] | tuple[str, ...],
+    *,
+    debug_reports: bool = False,
+    export_rge_tensors: bool = False,
+    threshold_plan: ThresholdPlan | None = None,
+    shared_scalar: bool = False,
+) -> tuple[WolframProcessResult, ThresholdPlan]:
+    """Execute ``RunModel.wl`` and return its process result and resolved plan."""
+
+    _prepare_output_directory(output_dir)
+
+    resolved_plan = threshold_plan or default_threshold_plan(
+        shared_scalar=shared_scalar
+    )
+    command = _wolfram_command(
+        output_dir,
+        model_args,
+        threshold_plan=resolved_plan,
+        shared_scalar=shared_scalar,
+        debug_reports=debug_reports,
+        export_rge_tensors=export_rge_tensors,
+    )
+
+    process = _stream_process(command)
+    _write_process_logs(
+        output_dir,
+        process,
+        debug_reports=debug_reports,
+    )
+
+    return process, resolved_plan
+
+# ---- Matching result ingestion ----
+
+def physicalize_shared_scalar_summary(
+    summary: dict,
+    *,
+    d_s: int,
+    d_f: int,
+) -> dict:
+    """Return a shared-scalar summary expressed in physical field language.
+
+    Wolfram matching always works with the formal T3 roles S1 and S2. For the
+    shared-scalar branch those two roles represent one physical scalar S, so
+    Python-facing metadata must collapse simultaneous S1/S2 occurrences back
+    to S.
+
+    Only summary metadata is rewritten here. Matching expressions and files
+    produced by Wolfram are untouched.
+    """
+
+    physical_summary = dict(summary)
+    physical_summary["SharedScalar"] = True
+    physical_summary["PhysicalScalarField"] = "S"
+    physical_summary["FormalScalarIdentification"] = "S1=C*S*, S2=S"
+    physical_summary["PhysicalDimensions"] = {"dS": d_s, "dF": d_f}
+
+    physical_stages: list[dict] = []
+
+    for raw_stage in summary.get("EFTStages", []):
+        stage = dict(raw_stage)
+        integrated = list(stage.get("IntegratedFields", []))
+        active = list(stage.get("ActiveHeavyFields", []))
+
+        if "S1" in integrated and "S2" in integrated:
+            integrated = [
+                field
+                for field in integrated
+                if field not in {"S1", "S2"}
+            ] + ["S"]
+
+        if "S1" in active and "S2" in active:
+            active = [
+                field
+                for field in active
+                if field not in {"S1", "S2"}
+            ] + ["S"]
+
+        stage["IntegratedFields"] = integrated
+        stage["ActiveHeavyFields"] = active
+
+        for key in ("Label", "label"):
+            if key in stage:
+                stage[key] = str(stage[key]).replace("S1_S2", "S")
+
+        physical_stages.append(stage)
+
+    if "EFTStages" in summary:
+        physical_summary["EFTStages"] = physical_stages
+
+    return physical_summary
+
+
+def load_matching_summary(
+    output_dir: Path,
+    *,
+    shared_scalar: bool,
+    d_s: int,
+    d_f: int,
+) -> dict:
+    """Load the Wolfram comparison summary or the established failure fallback."""
+
+    summary_path = output_dir / "comparison_summary.json"
+
+    summary = (
+        json.loads(summary_path.read_text(encoding="utf-8"))
+        if summary_path.exists()
+        else {
+            "BuildStatus": "ProcessFailed",
+            "MatchingStatus": "NotRun",
+        }
+    )
+
+    if shared_scalar:
+        summary = physicalize_shared_scalar_summary(
+            summary,
+            d_s=d_s,
+            d_f=d_f,
+        )
+
+    return summary
+
+
+def validate_sequential_stage_export(
+    name: str,
+    output_dir: Path,
+    summary: dict,
+    process: WolframProcessResult,
+    threshold_plan: ThresholdPlan,
+) -> dict:
+    """Check that Wolfram exported every requested sequential threshold stage."""
+
+    requested_stage_count = len(threshold_plan)
+    wolfram_stages = summary.get("EFTStages", [])
+    sequential_status = summary.get("SequentialMatchingStatus", "Missing")
+
+    print(
+        f"  {name}: sequential matching={sequential_status}; "
+        f"EFT stages={len(wolfram_stages)}/{requested_stage_count}",
+        flush=True,
+    )
+
+    if requested_stage_count > 1 and len(wolfram_stages) != requested_stage_count:
+        debug_dir = output_dir / "debug"
+        debug_dir.mkdir(parents=True, exist_ok=True)
+
+        (debug_dir / "wolfram_stdout.log").write_text(
+            process.stdout,
+            encoding="utf-8",
+        )
+        (debug_dir / "wolfram_stderr.log").write_text(
+            process.stderr,
+            encoding="utf-8",
+        )
+
+        print(
+            f"ERROR: {name} requested {requested_stage_count} threshold stages "
+            f"but Wolfram exported {len(wolfram_stages)}. "
+            f"See {debug_dir / 'wolfram_stdout.log'}",
+            flush=True,
+        )
+
+        summary["MatchingStatus"] = "SequentialStageExportFailed"
+
+    return summary
+
+
+def build_run_record(
+    *,
+    name: str,
+    alpha: int,
+    d_s1: int,
+    d_s2: int,
+    d_f: int,
+    output_dir: Path,
+    shared_scalar: bool,
+    process: WolframProcessResult,
+    threshold_plan: ThresholdPlan,
+) -> RunRecord:
+    """Load, validate, and package one completed Wolfram model run."""
+
+    summary = load_matching_summary(
+        output_dir,
+        shared_scalar=shared_scalar,
+        d_s=d_s1,
+        d_f=d_f,
+    )
+    summary = validate_sequential_stage_export(
+        name,
+        output_dir,
+        summary,
+        process,
+        threshold_plan,
+    )
+
+    return RunRecord(
+        name=name,
+        alpha=alpha,
+        d_s1=d_s1,
+        d_s2=d_s2,
+        d_f=d_f,
+        return_code=process.returncode,
+        summary=summary,
+        output_dir=output_dir,
+        shared_scalar=shared_scalar,
+    )
+
+_physicalize_shared_scalar_summary = physicalize_shared_scalar_summary
+
+# ---- Public orchestration ----
 
 def run_model(
     name: str,

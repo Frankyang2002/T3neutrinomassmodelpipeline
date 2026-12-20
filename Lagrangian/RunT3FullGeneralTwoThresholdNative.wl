@@ -106,7 +106,7 @@ t3Save["A_full_F_hard_one_loop_preserved.wxf", t3hard];
 
 (* IMPORTANT FIX: DO NOT invoke DefineCoupling here. This parent kernel
    has no reconstructed EFT1 Matchete field/coupling registry. The fresh
-   scalar kernel RunThresholdStageEFT1Wilson.wl performs ResetAll[],
+   scalar kernel RunThresholdStage.wl performs ResetAll[],
    LoadModel["SM"], DefineT3FieldObjects[], DefineT3Couplings[], then
    registers T3EFT1W12/T3EFT1WExtra. A symbolic Coupling[...] is valid
    for WXF transport without parent-kernel registration. *)

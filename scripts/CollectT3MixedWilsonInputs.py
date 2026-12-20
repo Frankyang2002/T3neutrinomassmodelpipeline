@@ -31,7 +31,7 @@ SOURCE_FILES = (
     "scripts/RunT3GeneralWilsonBoundary.py",
     "Numerical/experimental/GeneralT3MixedScalarMassBasis.py",
     "scripts/RunGeneralT3MassEigenMatchete.py",
-    "Lagrangian/RunGeneralT3FermionFirstEFT1Tree.wl",
+    "Lagrangian/MixedMassBasis.wl",
     "Lagrangian/RunMatching.wl",
     "RGE/running/intermediate/ScalarOnlyTensorAdapters.py",
     "RGE/running/intermediate/IntermediateMatcheteParsing.py",

@@ -4,7 +4,7 @@
 Run from the repository root, with the existing prepared mass-eigenstate
 parameter JSON for each model. The original Wolfram builder is NEVER edited.
 
-This runner makes a disposable copy of RunGeneralT3MassEigenMatchete.wl in an
+This runner makes a disposable copy of MixedMassBasis.wl in an
 OS temporary directory, inserts a strictly observational audit at the point
 where that script has constructed its final `lag`, and runs the temporary copy.
 The scriptDir assignment in the disposable copy points back at the repository
@@ -146,7 +146,7 @@ def write_json_exclusive(path: Path, data: dict[str, Any], overwrite: bool) -> N
 
 def run(args: argparse.Namespace) -> int:
     script_dir = Path(__file__).resolve().parent
-    builder = script_dir / 'RunGeneralT3MassEigenMatchete.wl'
+    builder = script_dir / 'MixedMassBasis.wl'
     parameters = Path(args.input).resolve(strict=True)
     output = Path(args.output).resolve()
     log_path = output.with_suffix('.log')
@@ -190,7 +190,7 @@ def run(args: argparse.Namespace) -> int:
         mf_result_path = tmp / 'mf_observation.json'
         builder_result_path = tmp / 'builder_result.json'
         probe.write_text(build_probe(source, script_dir, mf_result_path), encoding='utf-8')
-        cmd = [wolframscript, '-file', str(probe), str(parameters), str(builder_result_path)]
+        cmd = [wolframscript, '-file', str(probe), "basis", str(parameters), str(builder_result_path)]
         with (tmp / 'matchete.log').open('w', encoding='utf-8') as log_file:
             completed = subprocess.run(cmd, stdout=log_file, stderr=subprocess.STDOUT, check=False)
 

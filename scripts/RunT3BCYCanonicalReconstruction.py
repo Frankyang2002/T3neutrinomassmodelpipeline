@@ -18,7 +18,7 @@ from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / 'Lagrangian/RunT3BCYOnlyCanonicalReconstruction.experimental.wl'
+SCRIPT = ROOT / 'Lagrangian/MixedScalarThresholdDiagnostics.wl'
 PARAM = ROOT / 'output/general_t3_mass_eigen_matchete'
 TREE = PARAM / 'eft1_fermion_first_tree'
 DEFAULT_OUT = PARAM / 'eft1_scalar_Y_only_canonical_probe'
@@ -75,7 +75,7 @@ def run_one(model:str, *, mode:str, outdir:Path, wolframscript:str,
         prior=json.loads(cert_path.read_text(encoding='utf-8'))
         if prior.get('source_sha256')!=upstream or prior.get('status')!=CHECK_STATUS:
             raise RuntimeError(f'{model}: source files changed since successful check-only run')
-    cmd=[wolframscript,'-file',str(SCRIPT),
+    cmd=[wolframscript,'-file',str(SCRIPT),"canonical",
          str(source_paths(model)['parameters']),
          str(source_paths(model)['tree']),str(report_path)]
     env=os.environ.copy()

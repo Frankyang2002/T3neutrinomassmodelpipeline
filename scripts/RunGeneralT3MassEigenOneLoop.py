@@ -25,7 +25,7 @@ from scripts.RunGeneralT3MassEigenMatchete import (
     validate_wolfram_output,
 )
 
-WOLFRAM = ROOT / 'Lagrangian/RunGeneralT3MassEigenOneLoop.wl'
+WOLFRAM = ROOT / 'Lagrangian/MixedMassBasis.wl'
 MATCHING_SOURCE = ROOT / 'Lagrangian/RunMatching.wl'
 STATUS = 'OneLoopDirectSymbolicWeinbergProbePassedNumericalC5Pending'
 FORMAT = 't3-mass-eigen-one-loop-matching-probe-v1'
@@ -115,7 +115,7 @@ def run_model(model: str, *, which: str = 'final', folder: Path = INPUT,
             path.unlink()
     env = dict(os.environ)
     env.pop('T3_EXPERIMENTAL_GENERAL_QUARTICS', None)
-    command = [wolframscript, '-file', str(WOLFRAM), str(prepared['parameters']), str(target)]
+    command = [wolframscript, '-file', str(WOLFRAM), 'direct', str(prepared['parameters']), str(target)]
     try:
         proc = subprocess.run(command, cwd=ROOT, env=env, capture_output=True,
                               text=True, timeout=timeout_sec, check=False)

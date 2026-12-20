@@ -29,7 +29,7 @@ from Numerical.experimental.GeneralT3MixedScalarMassBasis import (
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / 'output/general_t3_mass_basis'
 OUTPUT = ROOT / 'output/general_t3_mass_eigen_matchete'
-WOLFRAM = ROOT / 'Lagrangian/RunGeneralT3MassEigenMatchete.wl'
+WOLFRAM = ROOT / 'Lagrangian/MixedMassBasis.wl'
 FORMAT = 't3-experimental-mass-eigen-matchete-parameters-v1'
 STATUS_PREPARED = 'NumericMassEigenstateBoundaryPreparedMatcheteNotRun'
 STATUS_PASSED = 'MatcheteMassEigenHeavyBasisPassedPhysicalMatchingNotPerformed'
@@ -359,7 +359,7 @@ def run_model(model: str, *, which: str='final', folder:Path=INPUT,
     # explicitly registered seven source quartics in the fresh builder.
     env=dict(os.environ)
     env.pop('T3_EXPERIMENTAL_GENERAL_QUARTICS', None)
-    command=[wolframscript,'-file',str(WOLFRAM),str(result['parameters']),str(target)]
+    command=[wolframscript,'-file',str(WOLFRAM), 'basis',str(result['parameters']),str(target)]
     proc=subprocess.run(command,cwd=ROOT,env=env,capture_output=True,text=True,
                         timeout=timeout_sec,check=False)
     log.write_text('command: '+' '.join(command)+'\nreturncode: '+str(proc.returncode)

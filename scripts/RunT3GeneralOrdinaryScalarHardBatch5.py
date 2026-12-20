@@ -26,7 +26,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT / "output/general_observable/fermion_first_all16_v1"
 OUTPUT_ROOT = ROOT / "output/general_sequential_pilot/ordinary_scalar_hard_batch5"
-WL = ROOT / "Lagrangian/RunT3GeneralOrdinaryScalarHardBatch5.wl"
+WL = ROOT / "Lagrangian/RunT3GeneralOrdinaryScalarHard.wl"
 SUPPORTED = ("B_-3", "B_+1", "C_-3", "C_+1", "E_-4", "E_+2")
 EXPECTED_WILSON_TERMS = {"B": 2, "C": 4, "E": 4}
 EXPECTED_EXTRA_QUARTICS = {"B": 1, "C": 1, "E": 0}
@@ -210,7 +210,7 @@ def run(args: argparse.Namespace) -> int:
         cmd = [args.wolframscript, "-file", str(args.wolfram_script),
                model.split("_")[0], alpha_argument(model),
                str(args.source_root / slug(model) / "data"), str(target),
-               str(args.timeout_seconds)]
+               str(args.timeout_seconds), "extended"]
         env = os.environ.copy()
         env["T3_EXPERIMENTAL_GENERAL_QUADRATICS"] = "1"
         env["T3_EXPERIMENTAL_GENERAL_FERMIONS"] = "1"

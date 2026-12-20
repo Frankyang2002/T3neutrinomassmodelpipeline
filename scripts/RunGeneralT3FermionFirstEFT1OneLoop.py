@@ -27,7 +27,7 @@ from scripts.RunGeneralT3FermionFirstEFT1Tree import (
     validate_tree_report,
 )
 
-WOLFRAM = ROOT / 'Lagrangian/RunGeneralT3FermionFirstEFT1OneLoop.wl'
+WOLFRAM = ROOT / 'Lagrangian/MixedMassBasis.wl'
 MATCHING_SOURCE = ROOT / 'Lagrangian/RunMatching.wl'
 OUTDIR = OUTPUT / 'eft1_fermion_first_oneloop'
 FORMAT = 't3-mass-eigen-fermion-first-eft1-oneloop-v1'
@@ -153,7 +153,7 @@ def run_model(model: str, *, which: str = 'final', folder: Path = INPUT,
         path = outdir / (stem + suffix)
         if path.exists():
             path.unlink()
-    command = [wolframscript, '-file', str(WOLFRAM),
+    command = [wolframscript, '-file', str(WOLFRAM), 'fermion-loop',
                str(prepared['parameters']), str(target)]
     env = dict(os.environ)
     env.pop('T3_EXPERIMENTAL_GENERAL_QUARTICS', None)

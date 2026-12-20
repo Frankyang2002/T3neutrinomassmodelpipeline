@@ -12,10 +12,14 @@
 *)
 ClearAll["Global`*"];
 args = Rest[$ScriptCommandLine];
-If[Length[args] =!= 5,
-  Print["Usage: MODEL_CLASS ALPHA F_BOUNDARY_DIR OUTPUT_DIR TIMEOUT_SECONDS"];
+If[!MemberQ[{5, 6}, Length[args]],
+  Print["Usage: MODEL_CLASS ALPHA F_BOUNDARY_DIR OUTPUT_DIR TIMEOUT_SECONDS [baseline|extended]"];
   Exit[2]
 ];
+inventoryMode = If[Length[args] == 6, args[[6]], "baseline"];
+If[!MemberQ[{"baseline","extended"}, inventoryMode],
+  Print["Invalid inventory mode"]; Exit[2]];
+extendedInventory = inventoryMode === "extended";
 modelClass = args[[1]];
 (* Avoid a leading '-' argv token, which wolframscript treats as an option.
    Python passes m4/p2, not -4/+2. Parse digits only. *)
@@ -103,8 +107,13 @@ If[!AssociationQ[built] || Lookup[built, "Status", ""] =!= "Success" ||
    !TrueQ[Lookup[built, "AllScalarExtensionsRequested", False]] ||
    Lookup[built, "AdditionalQuadraticsIncluded", -1] =!= 0 ||
    Lookup[built, "AdditionalYukawasIncluded", -1] =!= 0 ||
-   Lookup[built, "AdditionalQuarticsIncluded", -1] =!= 0,
-  T3Fail[9, "This source-reuse backend requires full-general ordinary inventory with no extra mass/quartic/Yukawa operators"]
+   If[extendedInventory,
+      Lookup[built, "AdditionalQuarticsIncluded", -1] =!=
+        Lookup[built, "AdditionalQuarticsExpected", -2] ||
+      Lookup[built, "AdditionalQuarticsIncluded", -1] =!=
+        If[MemberQ[{"B", "C"}, modelClass], 1, 0],
+      Lookup[built, "AdditionalQuarticsIncluded", -1] =!= 0],
+  T3Fail[9, "Ordinary inventory incomplete or unexpected for the selected baseline/extended mode"]
 ];
 (* Use source-derived actual first-threshold EFT1, not a new symbolic estimate. *)
 treeString = Import[sourceFiles[[1]], "Text"];
@@ -179,11 +188,12 @@ sourceCounts = (Count[tree, Matchete`Coupling[#, {}, 1], Infinity] & /@
 indexedMFPattern = HoldPattern[Matchete`Coupling[MF, {_}, 0]];
 indexedMF = Cases[tree, indexedMFPattern, Infinity];
 indexedMFCount = Length[indexedMF];
+expectedWilsonTerms = If[extendedInventory && !MemberQ[{"B"}, modelClass], 4, 2];
 indexedMFNFlavor = AllTrue[indexedMF,
    StringContainsQ[T3Text[#], "NFlavor"] &];
 If[indexedMFCount =!= seeds[[1]]["TreeWilsonTermCount"] ||
-   !indexedMFNFlavor || indexedMFCount =!= 2,
-  T3Fail[17, "Unexpected diagonal NFlavor mass pattern: cannot construct a one-eigenvalue template"]
+   !indexedMFNFlavor || indexedMFCount =!= expectedWilsonTerms,
+  T3Fail[17, "Unexpected diagonal NFlavor mass pattern or operator count: cannot construct a one-eigenvalue template"]
 ];
 Print["[ordinary-hard] Source: ", indexedMFCount,
   " indexed MF[r] factors; constructing one-heavy-eigenvalue matching template"];
@@ -229,10 +239,12 @@ audit = <|
   "InputSource" -> sourceFiles[[1]],
   "TreeSourceBytes" -> StringLength[treeString],
   "FullGeneralOrdinaryInventoryVerified" -> True,
+  "AdditionalQuarticsRetained" -> Lookup[built, "AdditionalQuarticsIncluded", -1],
   "HeavyScalarNames" -> {"NewScalar1", "NewScalar2"},
   "IntegratedFermionStillRegistered" -> KeyExistsQ[fields, NewFermion],
   "RestoredNativeCGCount" -> restored,
   "TreeWilsonTermCount" -> seeds[[1]]["TreeWilsonTermCount"],
+  "ModelSpecificExpectedTreeWilsonTermCount" -> expectedWilsonTerms,
   "OriginalLightMassCounts" -> sourceCounts,
   "IndexedFermionMassFactorsInOriginalTree" -> indexedMFCount,
   "DiagonalNFlavorMassIndexEliminatedForTemplate" -> True,
@@ -302,6 +314,8 @@ T3Save[reportPath, <|
   "HardOneLoopMatched" -> True,
   "HardHbarSectorExtracted" -> True,
   "PerHeavyMassEigenvalueTemplate" -> True,
+  "ModelSpecificExpectedTreeWilsonTermCount" -> expectedWilsonTerms,
+  "AdditionalQuarticsRetained" -> Lookup[built, "AdditionalQuarticsIncluded", -1],
   "ThreeHeavyMassNumericalSumImplemented" -> False,
   "OriginalFermionFirstTreeModified" -> False,
   "ScalarMassPromotionOnly" -> True,

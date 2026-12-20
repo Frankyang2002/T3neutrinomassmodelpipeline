@@ -23,7 +23,7 @@ from scripts.RunGeneralT3MassEigenMatchete import (
     validate_wolfram_output,
 )
 
-WOLFRAM = ROOT / 'Lagrangian/RunGeneralT3FermionFirstEFT1Tree.wl'
+WOLFRAM = ROOT / 'Lagrangian/MixedMassBasis.wl'
 MATCHING_SOURCE = ROOT / 'Lagrangian/RunMatching.wl'
 OUTDIR = OUTPUT / 'eft1_fermion_first_tree'
 FORMAT = 't3-mass-eigen-fermion-first-eft1-tree-v1'
@@ -135,7 +135,7 @@ def run_model(model: str, *, which: str = 'final', folder: Path = INPUT,
             item.unlink()
     env = dict(os.environ)
     env.pop('T3_EXPERIMENTAL_GENERAL_QUARTICS', None)
-    command = [wolframscript, '-file', str(WOLFRAM), str(prepared['parameters']), str(target)]
+    command = [wolframscript, '-file', str(WOLFRAM), 'fermion-tree', str(prepared['parameters']), str(target)]
     try:
         proc = subprocess.run(command, cwd=ROOT, env=env, capture_output=True,
                               text=True, timeout=timeout_sec, check=False)

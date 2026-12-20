@@ -52,7 +52,7 @@ def collect(models:tuple[str,...],destination:Path=DEFAULT)->dict:
                 except (ValueError,OSError):summary[path.name]={'unreadable':True}
             else:missing.append(str(path.relative_to(ROOT)).replace('\\','/'))
         status[model]=summary
-    for p in [ROOT/'Lagrangian/RunT3BCXFromSavedY.experimental.wl',
+    for p in [ROOT/'Lagrangian/MixedScalarThresholdDiagnostics.wl',
               ROOT/'scripts/RunT3BCXFreshKernel.py']:
         if p.is_file():paths.append(p)
     included=sorted(set(p for p in paths if p.is_file()),key=lambda x:str(x))

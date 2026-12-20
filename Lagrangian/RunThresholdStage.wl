@@ -6,7 +6,7 @@
      result.wxf EFTOrder LoopOrder dS1 dS2 dF alpha
      active-fields-csv heavy-fields-csv input-tree.wxf input-loop.wxf
      transition-tree.wxf transition-full.wxf cg-registry.wxf
-     [eft1-running-insertion.wl] [validation-mode]
+     [eft1-running-insertion.wl] [validation-mode] [contracted_wilsons]
 
    The optional 15th argument is the full-flavor EFT1 leading-log insertion
    produced by EFT1WilsonFlavorMatcheteExporter.py.  It is consumed ONLY by
@@ -65,6 +65,8 @@ runningInsertionPath = If[
   ExpandFileName @ args[[15]],
   None
 ];
+
+contractedWilsonMode = Length[args] >= 17 && args[[17]] === "contracted_wilsons";
 
 validationMode = If[
   Length[args] >= 16,
@@ -130,6 +132,21 @@ If[DefineT3FieldObjects[model, True, activeFields] === $Failed,
 If[Check[DefineT3Couplings[], $Failed] === $Failed,
   Print["ERROR: T3 coupling definition failed."];
   Exit[8]
+];
+
+(* Register independent Wilson tensors only when explicitly requested.
+   The default threshold path retains its original registry. *)
+If[contractedWilsonMode,
+(* Experimental contracted EFT1 Wilson tensors. Their exact heavy-mass
+   dependence is saved as a separate UV-to-EFT1 definition. They are not
+   physical RGBeta couplings or certified threshold-running variables. *)
+If[Quiet @ Check[
+   DefineCoupling[T3EFT1W12, Indices -> {Flavor, Flavor},
+     SelfConjugate -> False];
+   DefineCoupling[T3EFT1WExtra, Indices -> {Flavor, Flavor},
+     SelfConjugate -> False]; True, False] =!= True,
+  Print["ERROR: EFT1 flavour Wilson tensor registry failed."]; Exit[81]];
+Print["[fresh kernel] Restored contracted EFT1 Wilson tensor flavour indices."];
 ];
 
 cgStatus = DefineT3InvariantCGs[model];

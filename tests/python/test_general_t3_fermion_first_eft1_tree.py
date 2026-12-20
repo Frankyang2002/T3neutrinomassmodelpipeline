@@ -98,13 +98,16 @@ def test_reject_invalid_artifact(tmp_path):
 
 
 def test_wolfram_source_f_first_and_native_invariants():
-    s=(Path(__file__).resolve().parents[2]/'Lagrangian/RunGeneralT3FermionFirstEFT1Tree.wl').read_text()
+    s=(Path(__file__).resolve().parents[2]/'Lagrangian/MixedMassBasis.wl').read_text()
     assert 'Mass->{Light,MSX}' in s and 'Mass->{Light,MSY}' in s
-    assert 'Mass->{Heavy,MSX}' not in s and 'Mass->{Heavy,MSY}' not in s
+    assert 'If[fermionFirst,' in s
+    assert 'fermionFirst = MemberQ[{"fermion-tree","fermion-loop"}, matchingMode];' in s
     assert 'RunT3Matching[lag,5,0]' in s
     assert 'matchingResult["EOMEFT"]' in s
     assert 'transition_eom_eft1_file' in s
-    assert 'RunT3Matching[lag,5,1]' not in s
+    assert 'If[matchingMode === "fermion-tree",' in s
+    # The tree mode returns before the loop matching call.
+    assert s.index('Return[\n <|\n   "format"->"t3-mass-eigen-fermion-first-eft1-tree-v1"') < s.index('RunT3Matching[lag,5,1]')
     assert 'T3MECheckpoint["fermion-first-LLSS-sector-extracted"]' in s
     for f in ('T3MEBuildNativeTopology','T3MEBuildNativeH2Portals',
               'T3MEBuildNativeS2ScalarQuartics','T3MEBuildNativeYukawa1',
@@ -124,7 +127,7 @@ def test_python_runner_mock_subprocess(tmp_path,monkeypatch):
     root=tmp_path/'project'
     (root/'Lagrangian').mkdir(parents=True)
     (root/'output').mkdir()
-    wl=root/'Lagrangian/RunGeneralT3FermionFirstEFT1Tree.wl';wl.write_text('WL contents')
+    wl=root/'Lagrangian/MixedMassBasis.wl';wl.write_text('WL contents')
     matching=root/'Lagrangian/RunMatching.wl';matching.write_text('Match[]')
     parms=root/'output/parameters.json';parms.write_text('{}')
     prior=root/'output/prior.json';prior.write_text('CERTIFIED')
@@ -136,6 +139,7 @@ def test_python_runner_mock_subprocess(tmp_path,monkeypatch):
     monkeypatch.setattr(task.shutil,'which',lambda _: 'wolframscript')
     def pretend(command,**kwargs):
         assert 'T3_EXPERIMENTAL_GENERAL_QUARTICS' not in kwargs['env']
+        assert command[3] == 'fermion-tree'
         target=Path(command[-1]);target.write_text(json.dumps(certified(stem=target.stem)))
         write_artifacts(target.parent,target.stem)
         return SimpleNamespace(returncode=0,stdout='tree EFT1 passed',stderr='')
@@ -149,7 +153,7 @@ def test_python_runner_mock_subprocess(tmp_path,monkeypatch):
 
 def test_nonzero_process_error_refused(monkeypatch,tmp_path):
     root=tmp_path/'project';(root/'Lagrangian').mkdir(parents=True);(root/'output').mkdir()
-    wl=root/'Lagrangian/RunGeneralT3FermionFirstEFT1Tree.wl';wl.write_text('wl')
+    wl=root/'Lagrangian/MixedMassBasis.wl';wl.write_text('wl')
     mt=root/'Lagrangian/RunMatching.wl';mt.write_text('matching')
     parms=root/'output/input.json';parms.write_text('{}')
     prior=root/'output/prior.json';prior.write_text('check')

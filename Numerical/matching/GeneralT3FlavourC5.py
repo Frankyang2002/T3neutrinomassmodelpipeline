@@ -1,6 +1,6 @@
 """Exploratory full-general Matchete C5 flavour assembly for NON-mixed T3 models.
 
-Uses the existing Lagrangian/EvaluateGeneralC5Channels.wl to evaluate every
+Uses the existing Lagrangian/EvaluateC5.wl to evaluate every
 quadratic Yukawa monomial of the *full-general* one-generation Matchete C5.
 It does not infer missing matching terms or substitute restricted C5 kernels.
 The UV Yukawa matrices are transformed into the existing heavy-fermion mass
@@ -26,7 +26,7 @@ from Numerical.matching.GeneralT3MultiModelNeutrinos import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-EVALUATOR_WL = ROOT / 'Lagrangian' / 'EvaluateGeneralC5Channels.wl'
+EVALUATOR_WL = ROOT / 'Lagrangian' / 'EvaluateC5.wl'
 MIXED = frozenset(('B_-1', 'C_-1'))
 SELF = frozenset(('A_-2', 'A_+0', 'D_-2', 'D_+0', 'E_-2', 'E_+0'))
 MARKER = re.compile(r'^T3YUK(y1Conj|y2Conj|y1|y2)(Bar|Plain)$')
@@ -262,7 +262,7 @@ class GeneralT3FlavourC5:
         with tempfile.TemporaryDirectory(prefix='t3_general_c5_') as temp:
             inputs = Path(temp) / 'points.json'
             outputs = Path(temp) / 'channels.json'
-            inputs.write_text(json.dumps({'points': points,
+            inputs.write_text(json.dumps({'points': points, 'evaluation_mode': 'all',
                                           'hbar_value': self.hbar_value}),
                               encoding='utf-8')
             command = [self.wolframscript, '-file', str(EVALUATOR_WL),

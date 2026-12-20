@@ -128,7 +128,7 @@ def run(args):
         assumptions.extend(note)
     with tempfile.TemporaryDirectory() as td:
         inp,out = Path(td)/'points.json',Path(td)/'kernels.json'
-        inp.write_text(json.dumps({'points':points,'hbar_value':args.hbar_value}),encoding='utf-8')
+        inp.write_text(json.dumps({'points':points,'hbar_value':args.hbar_value,'evaluation_mode':'all'}),encoding='utf-8')
         command = [args.wolframscript,'-file',str(args.evaluator_wl),
                    str(args.coefficient),str(inp),str(out)]
         p = subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
@@ -192,7 +192,7 @@ def parser():
     p.add_argument('--running-json',type=Path,required=True)
     p.add_argument('--coefficient',type=Path,required=True)
     p.add_argument('--output-json',type=Path,required=True)
-    p.add_argument('--evaluator-wl',type=Path,default=Path('Lagrangian/EvaluateGeneralC5Channels.wl'))
+    p.add_argument('--evaluator-wl',type=Path,default=Path('Lagrangian/EvaluateC5.wl'))
     p.add_argument('--wolframscript',default='wolframscript')
     p.add_argument('--kappa-real',type=float)
     p.add_argument('--kappa-imag',type=float,default=0.)

@@ -332,7 +332,7 @@ def verify_evidence(root:Path, native:Path, audit:Path, connected_path:Path|None
     # Require separate stored numeric Matchete Cartan as an independent check.
     generator_path=root/SOURCE_GENERATORS
     generator=read(generator_path)
-    from Lagrangian.RunT3UVNativeBridge import exact_number
+    from Lagrangian.UVNativeValidation import exact_number
     trip=next((rec for rec in generator.get('representations',[])
                if rec.get('dimension')==3), None)
     require(isinstance(trip,dict) and len(trip.get('T3_in_original_matchete_basis',[]))==3,

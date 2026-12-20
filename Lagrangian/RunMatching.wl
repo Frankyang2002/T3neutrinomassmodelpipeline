@@ -1428,7 +1428,9 @@ RunFreshThresholdStage[
 
   loopOrder_Integer,
 
-  outputDirectory_String
+  outputDirectory_String,
+
+  contractedWilsonMode_: False
 
 ] := Module[
 
@@ -1681,6 +1683,10 @@ RunFreshThresholdStage[
   };
 
 
+
+  If[TrueQ[contractedWilsonMode],
+    command = Join[command, {"", "results", "contracted_wilsons"}]
+  ];
 
   Print[
 

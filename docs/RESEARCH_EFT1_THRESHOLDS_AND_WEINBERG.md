@@ -1358,10 +1358,10 @@ cd C:\thesistemp\T3neutrinomassmodelpipeline
 python -m scripts.RunGeneralT3FrozenScalarC5 --all
 
 # Project the already verified source operator (no Matchete run):
-python -m scripts.RunGeneralT3TwoThresholdNumericalC5 --all
+python -m scripts.matching.RunGeneralT3TwoThresholdNumericalC5 --all
 
 # Then numerically evaluate using the already computed, compatible frozen scenario:
-python -m scripts.RunGeneralT3TwoThresholdNumericalC5 --all --numeric
+python -m scripts.matching.RunGeneralT3TwoThresholdNumericalC5 --all --numeric
 
 # Focused checks:
 python -m pytest -q tests\python\test_general_t3_two_threshold_numerical_c5.py

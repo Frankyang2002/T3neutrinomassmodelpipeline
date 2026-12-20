@@ -326,7 +326,7 @@ def initial_preflight(out: Path) -> Path:
     # original tensor seeds and the direct-running insertion, but this time
     # verifies the new integrated scalar driver instead of the legacy driver.
     from scripts.RunGeneralDMinus2ScalarThreshold import preflight
-    scalar_wl = ROOT / "Lagrangian/RunGeneralDMinus2SequentialScalarThreshold.wl"
+    scalar_wl = ROOT / "Lagrangian/dminus2/RunGeneralDMinus2SequentialScalarThreshold.wl"
     return Path(preflight(out, script=scalar_wl)["insertion_file"])
 
 
@@ -336,15 +336,15 @@ def validate_sources(config: Path) -> None:
         "scripts/RunGeneralDMinus2RealEFT1RGE.py",
         "scripts/RunGeneralDMinus2FullFlavorRunning.py",
         "scripts/RunGeneralDMinus2ScalarThreshold.py",
-        "Lagrangian/RunGeneralDMinus2Stage1.wl",
-        "Lagrangian/RunGeneralDMinus2SequentialScalarThreshold.wl",
-        "Lagrangian/RunGeneralDMinus2FixedOrderComponents.wl",
-        "Lagrangian/RunGeneralDMinus2C5FlavourStructureAudit.wl",
-        "Lagrangian/RunGeneralDMinus2RunningSymmetryAudit.wl",
-        "Lagrangian/RunGeneralDMinus2C5FlavourAssemblyCandidate.wl",
-        "Lagrangian/RunGeneralDMinus2C5NormalizationReference.wl",
-        "Lagrangian/RunGeneralDMinus2C5RoughBenchmark.wl",
-        "Lagrangian/RunGeneralDMinus2C5PoleCancellationAudit.wl",
+        "Lagrangian/dminus2/RunGeneralDMinus2Stage1.wl",
+        "Lagrangian/dminus2/RunGeneralDMinus2SequentialScalarThreshold.wl",
+        "Lagrangian/dminus2/RunGeneralDMinus2FixedOrderComponents.wl",
+        "Lagrangian/dminus2/RunGeneralDMinus2C5FlavourStructureAudit.wl",
+        "Lagrangian/dminus2/RunGeneralDMinus2RunningSymmetryAudit.wl",
+        "Lagrangian/dminus2/RunGeneralDMinus2C5FlavourAssemblyCandidate.wl",
+        "Lagrangian/dminus2/RunGeneralDMinus2C5NormalizationReference.wl",
+        "Lagrangian/dminus2/RunGeneralDMinus2C5RoughBenchmark.wl",
+        "Lagrangian/dminus2/RunGeneralDMinus2C5PoleCancellationAudit.wl",
     ]
     missing = [p for p in needed if not (ROOT / p).is_file()]
     check(not missing, "Missing project source files: " + ", ".join(missing))
@@ -435,7 +435,7 @@ def run_pipeline(out: Path, config: Path, *, reuse_boundary: bool,
                     (profile / artifact_filename).unlink(missing_ok=True)
             if name == "candidate_assembly":
                 (profile / "profile_c5_flavour_candidate_total_provisional.wxf").unlink(missing_ok=True)
-            script_path = ROOT / "Lagrangian" / script_filename
+            script_path = ROOT / "Lagrangian" / "dminus2" / script_filename
             check(script_path.is_file() and script_path.suffix.lower() == ".wl",
                   f"{name}: missing Wolfram source: {script_path}")
             execute(name, [wolframscript, "-file", str(script_path), *args], seconds)

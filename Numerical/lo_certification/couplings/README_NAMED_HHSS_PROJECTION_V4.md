@@ -10,7 +10,7 @@ for the existing beta-function, EFT1 mixing or joint-scalar solvers.
 - `Numerical/lo_certification/couplings/named_hhss_projection.py`
 - `Numerical/lo_certification/couplings/named_hhss_batch.py`
 - `Numerical/lo_certification/couplings/README_NAMED_HHSS_PROJECTION_V4.md`
-- `scripts/RunLONamedHHSSProjection.py`
+- `scripts/studies/RunLONamedHHSSProjection.py`
 - `tests/test_lo_couplings_named_hhss.py`
 - `tests/test_lo_couplings_named_hhss_integration.py`
 - `output/general_observable/lo_certification_couplings/NAMED_HHSS_PROJECTION_SCHEMA_V4.json`
@@ -26,7 +26,7 @@ files are edited. Existing V1/V2/V3 results are read only.
 Set-Location 'C:\thesistemp\T3neutrinomassmodelpipeline'
 Expand-Archive -LiteralPath "$HOME\Downloads\T3_WS2_Named_HHSS_Projection_V4.zip" -DestinationPath . -Force
 python -m unittest discover -s tests -p 'test_lo_couplings_*.py' -v
-python -m scripts.RunLONamedHHSSProjection --repo-root . --run-name ws2_named_hhss_v1 --v3-run-name ws2_quartic_completion_v1
+python -m scripts.studies.RunLONamedHHSSProjection --repo-root . --run-name ws2_named_hhss_v1 --v3-run-name ws2_quartic_completion_v1
 $j = Get-Content 'output\general_observable\lo_certification_couplings\ws2_named_hhss_v1\summary.json' -Raw | ConvertFrom-Json
 $j | Select-Object all16_source_projections_passed,extra_HHSS_source_symbols_examined,valid_canonical_orientation_symbols,physical_named_maps_certified,physical_C5_calculated
 $j.models | Format-Table model,status,source_projection_count,valid_canonical_orientation_symbols,orientation_ambiguous_symbols -AutoSize

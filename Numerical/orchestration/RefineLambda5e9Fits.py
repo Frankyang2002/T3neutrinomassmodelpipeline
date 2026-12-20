@@ -93,7 +93,7 @@ def refine(row, args, mapping):
             return
 
     if not args.original_c5:
-        from Numerical.orchestration.FastLambda5e9C5 import install
+        from Numerical.orchestration.FastC5 import install
         install()
     seed_dict = dict(zip(names, original.tolist()))
     fit = evaluator(seed_dict)

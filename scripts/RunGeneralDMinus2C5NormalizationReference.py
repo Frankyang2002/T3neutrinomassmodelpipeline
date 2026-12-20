@@ -17,7 +17,7 @@ import time
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-WL = ROOT / "Lagrangian" / "RunGeneralDMinus2C5NormalizationReference.wl"
+WL = ROOT / "Lagrangian" / "dminus2" / "RunGeneralDMinus2C5NormalizationReference.wl"
 DEFAULT_OUTPUT = ROOT / "output/general_sequential_pilot/D_m2_stage1"
 PROFILE_REL = Path("data/general_d_m2_scalar_threshold/profile_tree")
 REPORT = "profile_c5_normalization_reference_result.json"

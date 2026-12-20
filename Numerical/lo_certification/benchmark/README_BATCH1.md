@@ -1,7 +1,7 @@
 # Restricted T3 Batch 1 — A_-4 benchmark and signed spinor audit
 
 **Ownership:** exclusively `Numerical/lo_certification/benchmark/`,
-`scripts/RunLOBenchmarkBatch1.py`, `tests/test_lo_benchmark_batch1.py`,
+`scripts/studies/RunLOBenchmarkBatch1.py`, `tests/test_lo_benchmark_batch1.py`,
 and `output/general_observable/lo_certification_benchmark/`.
 
 ## What is implemented
@@ -123,8 +123,8 @@ Expand-Archive -LiteralPath '.\T3_Batch1_A_m4.zip' -DestinationPath $repo -Force
 Set-Location $repo
 $env:PYTHONPATH = (Get-Location).Path
 python -X utf8 -m unittest discover -s tests -p 'test_lo_benchmark_*.py' -v
-python -X utf8 scripts\RunLOBenchmarkBatch1.py --check-only
-python -X utf8 scripts\RunLOBenchmarkBatch1.py --run-id source01
+python -X utf8 scripts\studies\RunLOBenchmarkBatch1.py --check-only
+python -X utf8 scripts\studies\RunLOBenchmarkBatch1.py --run-id source01
 ```
 
 The last command creates two files:

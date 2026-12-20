@@ -18,7 +18,7 @@ import time
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "Lagrangian/RunGeneralDMinus2C5RoughBenchmark.wl"
+SCRIPT = ROOT / "Lagrangian/dminus2/RunGeneralDMinus2C5RoughBenchmark.wl"
 DEFAULT_OUTPUT = ROOT / "output/general_sequential_pilot/D_m2_stage1"
 DEFAULT_CONFIG = ROOT / "benchmarks/general_d_m2_rough_benchmark.json"
 PROFILE_REL = Path("data/general_d_m2_scalar_threshold/profile_tree")

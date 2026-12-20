@@ -81,7 +81,7 @@ Expand-Archive -Path $zip -DestinationPath . -Force
 wolframscript -file scripts\RunT3ParallelAExportNativeFierz.wl `
   output\parallel_t3\wilson\rgbeta_fundamental_fierz_native_v6.json
 
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelAOrientPortals `
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelAOrientPortals `
   --matchete output\parallel_t3\wilson\matchete_portals_native_v5.json `
   --rgbeta output\parallel_t3\wilson\rgbeta_portals_native_v5.json `
   --v5 output\parallel_t3\wilson\portal_dictionary_conditional_v5.json `
@@ -106,5 +106,5 @@ witness and re-runs the v5 tensor audit before assigning signs.
 - `Numerical/parallel_t3/wilson/portal_orientation_v6.py`
 - `Numerical/parallel_t3/wilson/PORTAL_ORIENTATION_V6.md`
 - `scripts/RunT3ParallelAExportNativeFierz.wl`
-- `scripts/RunT3ParallelAOrientPortals.py`
+- `scripts/studies/RunT3ParallelAOrientPortals.py`
 - `tests/test_t3_parallel_a_portal_orientation_v6.py`

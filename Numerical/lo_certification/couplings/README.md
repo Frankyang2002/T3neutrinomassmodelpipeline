@@ -38,7 +38,7 @@ seven-term solver input is manufactured here.**
 - `Numerical/lo_certification/couplings/batch.py`
 - `Numerical/lo_certification/couplings/interfaces.py`
 - `Numerical/lo_certification/couplings/README.md`
-- `scripts/RunLOCouplingCertification.py`
+- `scripts/studies/RunLOCouplingCertification.py`
 - `tests/test_lo_couplings_basis.py`
 - `tests/test_lo_couplings_batch.py`
 - `tests/test_lo_couplings_integration.py`
@@ -51,7 +51,7 @@ seven-term solver input is manufactured here.**
 Set-Location 'C:\thesistemp\T3neutrinomassmodelpipeline'
 Expand-Archive -LiteralPath "$HOME\Downloads\T3_WS2_EFT1_Coupling_Batch.zip" -DestinationPath . -Force
 python -m unittest discover -s tests -p 'test_lo_couplings_*.py' -v
-python -m scripts.RunLOCouplingCertification --repo-root . --run-name ws2_all16_v1
+python -m scripts.studies.RunLOCouplingCertification --repo-root . --run-name ws2_all16_v1
 Get-Content 'output\general_observable\lo_certification_couplings\ws2_all16_v1\summary.json' -Raw
 ```
 
@@ -70,7 +70,7 @@ seven-term + simultaneous scalar solver can be checked using the original
 solver, without re-implementing its beta functions:
 
 ```powershell
-python -m scripts.RunLOCouplingCertification --repo-root . `
+python -m scripts.studies.RunLOCouplingCertification --repo-root . `
   --run-name ws2_existing_solver_interface_v1 `
   --existing-master-coupling-root 'output\general_observable\lo_eft1_mixing\my_explicit_inputs' `
   --existing-joint-background-root 'output\general_observable\lo_joint_scalar_matching\my_backgrounds'

@@ -24,7 +24,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "output/general_sequential_pilot/D_m2_stage1"
-WOLFRAM_SCRIPT = ROOT / "Lagrangian/RunGeneralDMinus2Stage1.wl"
+WOLFRAM_SCRIPT = ROOT / "Lagrangian/dminus2/RunGeneralDMinus2Stage1.wl"
 MODEL = "D_-2"
 EXTRA_Q_RE = re.compile(r"lambdaT3ExtraQ\d+I\d+")
 EXTRA_M = "lambdaT3ExtraM000002I1"

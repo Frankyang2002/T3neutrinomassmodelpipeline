@@ -6,8 +6,8 @@ This is a new report, not a modification of the old 64-case dashboard. It reads 
 
 ```powershell
 python -X utf8 -m pytest -q tests/test_rebuild_t3_frozen_full_scalar_refit_display.py
-python -m scripts.RebuildT3FrozenFullScalarRefitDisplay --refit-run-id frozen_full_scalar_refit_low_pathfix_v2 --plan
-python -u -m scripts.RebuildT3FrozenFullScalarRefitDisplay --refit-run-id frozen_full_scalar_refit_low_pathfix_v2 --display-id frozen_low_refitted_sensitivity_v1
+python -m scripts.studies.RebuildT3FrozenFullScalarRefitDisplay --refit-run-id frozen_full_scalar_refit_low_pathfix_v2 --plan
+python -u -m scripts.studies.RebuildT3FrozenFullScalarRefitDisplay --refit-run-id frozen_full_scalar_refit_low_pathfix_v2 --display-id frozen_low_refitted_sensitivity_v1
 Start-Process .\Reports\output\display_full_scalar_refitted\frozen_low_refitted_sensitivity_v1\index.html
 ```
 

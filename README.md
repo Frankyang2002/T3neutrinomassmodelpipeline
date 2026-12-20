@@ -1,6 +1,6 @@
 # T3 research pipeline
 
-Extract into an empty project root. SOURCE_MANIFEST.csv lists all paths, provenance and SHA-256 checksums except its own. Sources come from main d19048d10186567d332af54bfe0ef5ef18655c70 and streamlined 11d10c3b4e66fd37c221b965ec8c24f25e96cb14. Three tensor exporters now live at the path used by RunModel.wl. Old campaigns, caches and historical outputs are excluded.
+This distribution is based on main 423ed2f4ebb3bfde2d7c0efff262f9afeacbc198. Extract to a new directory. An overlay leaves the retired copies in place. Keep the original Git checkout for historical data. The original numerical solver and the research pipeline are separate calculation routes. See audit/README.md for scope, command changes, data recovery and verification.
 
 ## Start here
 

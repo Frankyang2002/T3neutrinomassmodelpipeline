@@ -163,7 +163,7 @@ class ReportContractTests(unittest.TestCase):
     def test_no_legacy_scalar_driver_overwrite(self):
         contents = SCRIPT.read_text(encoding="utf-8")
         self.assertIn("RunGeneralDMinus2SequentialScalarThreshold.wl", contents)
-        self.assertNotIn('"Lagrangian/RunGeneralDMinus2ScalarThreshold.wl",', contents)
+        self.assertNotIn('"Lagrangian/dminus2/RunGeneralDMinus2ScalarThreshold.wl",', contents)
 
     def test_order_hard_before_candidate_before_pole(self):
         source = SCRIPT.read_text(encoding="utf-8")
@@ -173,7 +173,7 @@ class ReportContractTests(unittest.TestCase):
                         source.index('wolfram("exact_pole"'))
 
     def test_strict_mass_order_promotion_in_consolidated_scalar_driver(self):
-        wl = SCRIPT.parents[1] / "Lagrangian/RunGeneralDMinus2SequentialScalarThreshold.wl"
+        wl = SCRIPT.parents[1] / "Lagrangian/dminus2/RunGeneralDMinus2SequentialScalarThreshold.wl"
         t = wl.read_text(encoding="utf-8")
         for symbol in ("MS1", "T3S2RMass", "T3S2IMass"):
             self.assertIn(f"Matchete`Coupling[{symbol}, {{}}, 1]", t)

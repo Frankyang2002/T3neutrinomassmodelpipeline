@@ -109,14 +109,14 @@ cd C:\thesistemp\T3neutrinomassmodelpipeline
 git status --short
 git rev-parse HEAD
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_t3_parallel_a*.py' -v
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelA --synthetic A_-4 --steps 3 --out output\parallel_t3\wilson\a_synthetic_v1
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelA --synthetic-all16 --steps 1 --out output\parallel_t3\wilson\all16_synthetic_v1
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelA --synthetic A_-4 --steps 3 --out output\parallel_t3\wilson\a_synthetic_v1
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelA --synthetic-all16 --steps 1 --out output\parallel_t3\wilson\all16_synthetic_v1
 ```
 
 Real B inputs (when available) should instead use:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelA --model A_-4 `
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelA --model A_-4 `
   --root . --adm-variant fonseca_eq22_six_term --solver DOP853 --steps 12 `
   --background-npz 'output\parallel_t3\background\A_m4\background.npz' `
   --background-json 'output\parallel_t3\background\A_m4\background_manifest.json' `
@@ -141,7 +141,7 @@ wolframscript -file scripts\RunT3ParallelAExportRGBetaComponents.wl `
 This exporter is a new native probe; its first execution may produce actionable `Blocked_...` statuses if RGBeta does not evaluate a CG tensor numerically. Never treat the older `ExportGeneralT3ScalarTensorRGBetaDeclarations.wl` as a numerical tensor exporter. For signed/native polynomial map, separately provide the `t3-parallel-a-full-native-polynomials-v1` normalized component JSONs and call:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelATensorDictionary `
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelATensorDictionary `
   --model A_-4 --matchete-components 'path\to\verified_matchete_polynomials.json' `
   --rgbeta-components 'path\to\verified_rgbeta_polynomials.json' `
   --output 'output\parallel_t3\wilson\A_m4_dictionary_diagnostic.json'

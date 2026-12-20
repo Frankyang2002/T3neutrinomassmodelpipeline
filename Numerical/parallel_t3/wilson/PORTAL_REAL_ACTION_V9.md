@@ -103,7 +103,7 @@ The ZIP contains full new files at these project-relative paths:
 
 - `Numerical/parallel_t3/wilson/portal_real_action_v9.py`
 - `Numerical/parallel_t3/wilson/PORTAL_REAL_ACTION_V9.md`
-- `scripts/RunT3ParallelAPortalRealActionV9.py`
+- `scripts/studies/RunT3ParallelAPortalRealActionV9.py`
 - `tests/test_t3_parallel_a_portal_real_action_v9.py`
 
 ```powershell
@@ -115,7 +115,7 @@ Expand-Archive -LiteralPath $zip -DestinationPath . -Force
   -s tests -p "test_t3_parallel_a_portal_real_action_v9.py" -v
 if ($LASTEXITCODE -ne 0) { throw 'v9 tests failed' }
 
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelAPortalRealActionV9 `
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelAPortalRealActionV9 `
   --project-root .
 if ($LASTEXITCODE -ne 0) { throw 'v9 real-action audit blocked' }
 ```

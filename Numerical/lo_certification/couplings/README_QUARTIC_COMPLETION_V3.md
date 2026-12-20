@@ -19,7 +19,7 @@ The previous source-derived audit identified **14 missing native baseline portal
 - `Numerical/lo_certification/couplings/extra_hhss_geometry.py`
 - `Numerical/lo_certification/couplings/quartic_completion_batch.py`
 - `Numerical/lo_certification/couplings/README_QUARTIC_COMPLETION_V3.md`
-- `scripts/RunLOQuarticCompletion.py`
+- `scripts/studies/RunLOQuarticCompletion.py`
 - `tests/test_lo_couplings_completion.py`
 - `tests/test_lo_couplings_completion_integration.py`
 - `output/general_observable/lo_certification_couplings/QUARTIC_COMPLETION_SCHEMA_V3.json`
@@ -33,7 +33,7 @@ From `C:\thesistemp\T3neutrinomassmodelpipeline`:
 ```powershell
 Expand-Archive -LiteralPath "$HOME\Downloads\T3_WS2_Quartic_Completion_V3.zip" -DestinationPath . -Force
 python -m unittest discover -s tests -p 'test_lo_couplings_*.py' -v
-python -m scripts.RunLOQuarticCompletion --repo-root . --run-name ws2_quartic_completion_v1
+python -m scripts.studies.RunLOQuarticCompletion --repo-root . --run-name ws2_quartic_completion_v1
 
 $j = Get-Content 'output\general_observable\lo_certification_couplings\ws2_quartic_completion_v1\summary.json' -Raw | ConvertFrom-Json
 $j | Select-Object models_processed, all16_model_audits_passed, baseline_portal_directions_completed, extra_HHSS_registry_entries, physical_C5_calculated

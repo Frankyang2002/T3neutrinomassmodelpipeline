@@ -14,8 +14,9 @@ catalogPath = FileNameJoin[{projectRoot, "Lagrangian", "model", "T3ModelCatalog.
 builderPath = FileNameJoin[{projectRoot, "Lagrangian", "model", "LagrangianBuilder.wl"}];
 exporterPath = FileNameJoin[{
     projectRoot,
-    "tests",
-    "reference",
+    "RGE",
+    "general",
+    "wolfram",
     "T3RGETensorExport.wl"
 }];
 

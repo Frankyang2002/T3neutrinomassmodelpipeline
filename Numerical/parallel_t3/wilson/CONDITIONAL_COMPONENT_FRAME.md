@@ -13,7 +13,7 @@ The new JSON output is **not** an input to `RunT3ParallelATensorDictionary.py` a
 ```powershell
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_t3_parallel_a*.py" -v
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelAReconstructRGBetaComponents `
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelAReconstructRGBetaComponents `
   --declarations output\general_t3_stage22\rgbeta_native_declarations.json `
   --registry RGE\general\generated\general_rgbeta_quartic_registry.json `
   --output output\parallel_t3\wilson\rgbeta_abstract_components_conditional_v2.json

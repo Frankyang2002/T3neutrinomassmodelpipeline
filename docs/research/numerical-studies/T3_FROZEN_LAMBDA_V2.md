@@ -13,7 +13,7 @@ This update preserves the original repository HTML/canvas generators (`Numerical
 ```powershell
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 python -X utf8 -m pytest -q tests\test_frozen_display_pipeline.py
-python -u -X utf8 -m scripts.GenerateT3FrozenRGEData --run-id rge_v1 --run-ids frozen_massnorm_a0_v1,frozen_massnorm_remaining_v1 --source-campaign overnight_six_v1_bulk48
+python -u -X utf8 -m scripts.running.GenerateT3FrozenRGEData --run-id rge_v1 --run-ids frozen_massnorm_a0_v1,frozen_massnorm_remaining_v1 --source-campaign overnight_six_v1_bulk48
 python -u -X utf8 -m scripts.GenerateT3FrozenSensitivityScans --run-id sensitivity_v1 --run-ids frozen_massnorm_a0_v1,frozen_massnorm_remaining_v1 --source-campaign overnight_six_v1_bulk48
 python -X utf8 -m scripts.BuildT3FrozenLambdaNative --run-ids frozen_massnorm_a0_v1,frozen_massnorm_remaining_v1 --output-dir frozen_lambda_native_v2
 Start-Process .\Reports\output\display_frozen_general_scalar\frozen_lambda_native_v2\index.html

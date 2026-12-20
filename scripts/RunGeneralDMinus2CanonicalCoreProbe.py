@@ -26,7 +26,7 @@ from typing import Any
 from scripts.RunGeneralDMinus2ScalarThreshold import preflight
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "Lagrangian" / "RunGeneralDMinus2CanonicalCoreProbe.wl"
+SCRIPT = ROOT / "Lagrangian" / "dminus2" / "RunGeneralDMinus2CanonicalCoreProbe.wl"
 DEFAULT_MATCHING = ROOT / "output/general_sequential_pilot/D_m2_stage1"
 PROFILE_REL = Path("data/general_d_m2_scalar_threshold/profile_tree")
 AUDIT_NAME = "profile_canonical_core_audit.json"

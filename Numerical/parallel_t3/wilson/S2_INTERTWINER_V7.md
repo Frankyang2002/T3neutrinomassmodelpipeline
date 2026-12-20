@@ -76,7 +76,7 @@ exists and all numerical residuals are tiny.
 
 - `Numerical/parallel_t3/wilson/s2_intertwiner_v7.py`
 - `Numerical/parallel_t3/wilson/S2_INTERTWINER_V7.md`
-- `scripts/RunT3ParallelAS2IntertwinerV7.py`
+- `scripts/studies/RunT3ParallelAS2IntertwinerV7.py`
 - `tests/test_t3_parallel_a_s2_intertwiner_v7.py`
 
 New output (refuses overwrite):
@@ -91,7 +91,7 @@ $zip = "$env:USERPROFILE\Downloads\t3_workstream_A_s2_intertwiner_v7_schemafix.z
 Expand-Archive -LiteralPath $zip -DestinationPath . -Force
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_t3_parallel_a_s2_intertwiner_v7.py' -v
 if ($LASTEXITCODE -ne 0) { throw 'Workstream A v7 tests failed' }
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelAS2IntertwinerV7 `
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelAS2IntertwinerV7 `
     --project-root . `
     --native-rgbeta-witness 'output\general_observable\physical_normalisation\b2_rgbeta_generator_native_02\orientation_witness.json' `
     --generator-candidate 'output\general_observable\lo_direct_one_loop\source_audits\generator_candidate_probe.json'

@@ -12,7 +12,7 @@ Run from project root:
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 python -X utf8 -m pytest -q tests\test_frozen_original_lambda.py
 python -u -X utf8 -m scripts.GenerateT3FrozenSensitivityScans --run-id sensitivity_v2 --run-ids frozen_massnorm_a0_v1,frozen_massnorm_remaining_v1 --source-campaign overnight_six_v1_bulk48
-python -X utf8 -m scripts.BuildT3FrozenLambdaOriginal --run-ids frozen_massnorm_a0_v1,frozen_massnorm_remaining_v1 --sensitivity-csv output/studies/general_scalar_extended/frozen_display/sensitivity_v2/frozen_gamma_points.csv --output-dir frozen_original_lambda_v1
+python -X utf8 -m scripts.studies.BuildT3FrozenLambdaOriginal --run-ids frozen_massnorm_a0_v1,frozen_massnorm_remaining_v1 --sensitivity-csv output/studies/general_scalar_extended/frozen_display/sensitivity_v2/frozen_gamma_points.csv --output-dir frozen_original_lambda_v1
 Start-Process .\Reports\output\display_frozen_general_scalar\frozen_original_lambda_v1\index.html
 ```
 

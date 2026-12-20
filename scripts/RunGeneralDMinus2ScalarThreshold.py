@@ -26,7 +26,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MATCHING = ROOT / "output/general_sequential_pilot/D_m2_stage1"
 STAGE_SUBDIR = Path("data/general_d_m2_scalar_threshold")
-SCRIPT = ROOT / "Lagrangian/RunGeneralDMinus2ScalarThreshold.wl"
+SCRIPT = ROOT / "Lagrangian/dminus2/RunGeneralDMinus2ScalarThreshold.wl"
 WXF_FILES = (
     "eft1_after_F_realbasis_tree.wxf",
     "eft1_after_F_realbasis_loop.wxf",

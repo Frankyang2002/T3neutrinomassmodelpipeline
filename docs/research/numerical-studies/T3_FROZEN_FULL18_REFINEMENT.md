@@ -1,11 +1,11 @@
 # Frozen-UV 18-parameter extended refinement
 
-Replace `scripts/RunT3FrozenEstablishedSobol.py` with the complete provided file. Preserve earlier output folders.
+Replace `scripts/studies/RunT3FrozenEstablishedSobol.py` with the complete provided file. Preserve earlier output folders.
 
 To refine the **A(+0) small-frozen** saved best fit (the script's first case in the model registry), starting from `frozen_escalating_v1` without repeating any Sobol points:
 
 ```powershell
-python -u -X utf8 -m scripts.RunT3FrozenEstablishedSobol `
+python -u -X utf8 -m scripts.studies.RunT3FrozenEstablishedSobol `
   --source-campaign overnight_six_v1_bulk48 `
   --resume-from-run frozen_escalating_v1 `
   --run-id frozen_full18_v1 `

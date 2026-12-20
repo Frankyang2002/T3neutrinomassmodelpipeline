@@ -26,7 +26,7 @@ Matchete tensor and term census is independently checked for all 16 models.
   Candidate orientation searches are **not** physical equivalences.
 - `named_dictionary_batch_v5.py`: all-16 source crosswalk and fail-closed
   provenance; checks previous V4 and preserves no-overwrite output policy.
-- `scripts/RunLOMatcheteRGBetaDictionary.py`: CLI.
+- `scripts/running/RunLOMatcheteRGBetaDictionary.py`: CLI.
 
 The exact tensor equation solved when both bases exist is
 
@@ -65,7 +65,7 @@ All new files are exclusively in:
 Set-Location 'C:\thesistemp\T3neutrinomassmodelpipeline'
 Expand-Archive -LiteralPath "$HOME\Downloads\T3_WS2_Matchete_RGBeta_Dictionary_V5.zip" -DestinationPath . -Force
 python -m unittest discover -s tests -p 'test_lo_couplings_*.py' -v
-python -m scripts.RunLOMatcheteRGBetaDictionary --repo-root . --run-name ws2_matchete_rgbeta_dictionary_v1 --v4-run-name ws2_named_hhss_v1
+python -m scripts.running.RunLOMatcheteRGBetaDictionary --repo-root . --run-name ws2_matchete_rgbeta_dictionary_v1 --v4-run-name ws2_named_hhss_v1
 Get-Content 'output\general_observable\lo_certification_couplings\ws2_matchete_rgbeta_dictionary_v1\summary.json' -Raw
 ```
 

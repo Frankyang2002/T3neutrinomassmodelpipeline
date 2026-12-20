@@ -60,17 +60,17 @@ Expand-Archive `
 
 python -m unittest discover -s tests -p "test_t3_bc_y_only_matchete_builder.py" -v
 
-python -u -X utf8 -m scripts.RunT3BCYOnlyMatchete `
+python -u -X utf8 -m scripts.mixed.RunT3BCYOnlyMatchete `
   --all --scope full --preflight-only
 
-python -u -X utf8 -m scripts.RunT3BCYOnlyMatchete `
+python -u -X utf8 -m scripts.mixed.RunT3BCYOnlyMatchete `
   --all --scope full
 ```
 
 If the **full** EFT fails the native hermiticity or matching gates, do not bypass the failure. To obtain a *restricted LLHH diagnostic*, use a separate output directory:
 
 ```powershell
-python -u -X utf8 -m scripts.RunT3BCYOnlyMatchete `
+python -u -X utf8 -m scripts.mixed.RunT3BCYOnlyMatchete `
   --all --scope leading-c5 `
   --output-dir "output\general_t3_mass_eigen_matchete\eft1_scalar_Y_only_probe_leading_c5"
 ```

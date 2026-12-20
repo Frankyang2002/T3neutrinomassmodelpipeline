@@ -116,7 +116,7 @@ wolframscript -file scripts\RunT3ParallelAExportPortalRGBeta.wl `
 Then audit:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelAPortalAudit `
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelAPortalAudit `
   --matchete output\parallel_t3\wilson\matchete_portals_native_v5.json `
   --rgbeta output\parallel_t3\wilson\rgbeta_portals_native_v5.json `
   --project-root . `

@@ -78,7 +78,7 @@ if ($LASTEXITCODE -ne 0) { throw "v21/v22 source-order resume failed" }
 Optional read-only per-model source-axis report:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelABCMassSubspaceOrderV23 --project-root .
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelABCMassSubspaceOrderV23 --project-root .
 ```
 
 No v18/v19/v20 JSON regeneration is needed. Existing saved outputs are

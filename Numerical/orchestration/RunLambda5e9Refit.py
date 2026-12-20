@@ -384,7 +384,7 @@ def main():
     if not np.isfinite(args.accept_chi2) or args.accept_chi2 <= 0:
         parser.error('--accept-chi2 must be finite and positive')
     if args.stage in ('fit','cross','all') and not args.original_c5:
-        from Numerical.orchestration.FastLambda5e9C5 import install
+        from Numerical.orchestration.FastC5 import install
         install()
         print('Fast numeric final-C5 evaluation active (5e-9 runner only).', flush=True)
     if args.stage in ('prepare','all'):

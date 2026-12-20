@@ -8,7 +8,7 @@ Run from repository root:
 
 ```powershell
 python -X utf8 -m pytest -q tests\test_t3_fulluv_mass_response.py
-python -u -X utf8 -m scripts.DiagnoseT3FullUVMassResponse --run-id fulluv_mass_response_v1 --source-campaign overnight_six_v1_bulk48 --factors 0.25,1,4 *> .\fulluv_mass_response_v1.log
+python -u -X utf8 -m scripts.validation.DiagnoseT3FullUVMassResponse --run-id fulluv_mass_response_v1 --source-campaign overnight_six_v1_bulk48 --factors 0.25,1,4 *> .\fulluv_mass_response_v1.log
 Get-Content .\fulluv_mass_response_v1.log -Tail 30
 ```
 

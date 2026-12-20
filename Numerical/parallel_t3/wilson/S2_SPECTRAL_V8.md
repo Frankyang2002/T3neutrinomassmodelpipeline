@@ -77,7 +77,7 @@ wolframscript -file scripts\RunT3ParallelAProbeNativeS2ReductionV8.wl `
   output\parallel_t3\wilson\rgbeta_s2_reduction_native_v8.json
 if ($LASTEXITCODE -ne 0) { throw "A v8 native witness failed" }
 
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelAS2SpectrumV8 `
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelAS2SpectrumV8 `
   --project-root .
 if ($LASTEXITCODE -ne 0) { throw "A v8 basis-invariant audit blocked" }
 ```
@@ -136,5 +136,5 @@ modified by this batch.
 - `Numerical/parallel_t3/wilson/s2_spectral_v8.py`
 - `Numerical/parallel_t3/wilson/S2_SPECTRAL_V8.md`
 - `scripts/RunT3ParallelAProbeNativeS2ReductionV8.wl`
-- `scripts/RunT3ParallelAS2SpectrumV8.py`
+- `scripts/studies/RunT3ParallelAS2SpectrumV8.py`
 - `tests/test_t3_parallel_a_s2_spectrum_v8.py`

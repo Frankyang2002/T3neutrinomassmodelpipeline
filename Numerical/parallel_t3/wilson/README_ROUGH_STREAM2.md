@@ -141,16 +141,16 @@ $python = if (Test-Path '.\.venv\Scripts\python.exe') { '.\.venv\Scripts\python.
 & $python -m pytest -q tests\test_t3_rough_stream2_wilson.py
 
 # Diagnose existing genuine but native-only saved B records, without fabrication.
-& $python -m scripts.RunT3RoughStream2 --all --probe-b-only
+& $python -m scripts.studies.RunT3RoughStream2 --all --probe-b-only
 
 # Run A(-4) on the NEW canonical Stream1 output first, with explicitly zero C5(MF)
 # only if that is the chosen boundary and no hard C5 was supplied:
-& $python -m scripts.RunT3RoughStream2 --model A_-4 `
+& $python -m scripts.studies.RunT3RoughStream2 --model A_-4 `
     --c5-boundary zero --adm fonseca_eq22_six_term `
     --rtol 1e-6 --atol 1e-21 --steps 6
 
 # Attempt A(-4) followed by the remaining 15, preserving each real outcome.
-& $python -m scripts.RunT3RoughStream2 --all `
+& $python -m scripts.studies.RunT3RoughStream2 --all `
     --c5-boundary zero --adm fonseca_eq22_six_term `
     --rtol 1e-6 --atol 1e-21 --steps 6 --overwrite
 ```

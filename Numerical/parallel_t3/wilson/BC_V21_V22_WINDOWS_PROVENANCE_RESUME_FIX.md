@@ -60,7 +60,7 @@ if ($LASTEXITCODE -ne 0) { throw 'v21/v22 batch failed' }
 To diagnose the provenance chain alone without redoing tensor actions:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelABCMassProvenanceV22 --project-root .
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelABCMassProvenanceV22 --project-root .
 ```
 
 Expected new outputs after the full audited run:

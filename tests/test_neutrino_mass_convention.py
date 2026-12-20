@@ -3,15 +3,17 @@ from __future__ import annotations
 import unittest
 
 import numpy as np
+import sympy as sp
+from t3.observables import numerical_neutrino_mass_matrix as solver_mass
 
-
-from t3.observables import (
+from physics.NeutrinoMass import (
+    build_neutrino_mass_matrix,
     numerical_neutrino_mass_matrix,
 )
 
 
 class NeutrinoMassConventionTests(unittest.TestCase):
-    """Check numerical Majorana mass conventions."""
+    """Keep symbolic and numerical C5 -> m_nu conventions identical."""
 
     def setUp(self) -> None:
         self.vev_gev = 246.22
@@ -32,6 +34,29 @@ class NeutrinoMassConventionTests(unittest.TestCase):
         )
         np.testing.assert_allclose(result, expected, rtol=1.0e-14, atol=0.0)
 
+    def test_symbolic_and_numeric_conversions_agree(self) -> None:
+        c5_symbolic = sp.Matrix(self.c5.tolist())
+        symbolic_mass = build_neutrino_mass_matrix(
+            c5_symbolic,
+            vev=sp.Float(self.vev_gev),
+        )
+        np.testing.assert_allclose(solver_mass(self.c5, vev_gev=self.vev_gev),
+                                   -0.5 * self.vev_gev**2 * self.c5, rtol=1e-14, atol=0)
+        symbolic_numeric = np.asarray(
+            symbolic_mass.evalf().tolist(),
+            dtype=complex,
+        )
+        numerical_mass = numerical_neutrino_mass_matrix(
+            self.c5,
+            vev_gev=self.vev_gev,
+        )
+        np.testing.assert_allclose(
+            numerical_mass,
+            symbolic_numeric,
+            rtol=1.0e-13,
+            atol=1.0e-30,
+        )
+
     def test_numeric_conversion_preserves_symmetry(self) -> None:
         result = numerical_neutrino_mass_matrix(
             self.c5,
@@ -43,6 +68,11 @@ class NeutrinoMassConventionTests(unittest.TestCase):
             rtol=1.0e-14,
             atol=0.0,
         )
+
+
+    def test_solver_preserves_symmetry(self):
+        mass = solver_mass(self.c5, vev_gev=self.vev_gev)
+        np.testing.assert_allclose(mass, mass.T, rtol=1e-14, atol=0)
 
 
 if __name__ == "__main__":

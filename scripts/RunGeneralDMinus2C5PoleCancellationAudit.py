@@ -16,7 +16,7 @@ import time
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "Lagrangian/RunGeneralDMinus2C5PoleCancellationAudit.wl"
+SCRIPT = ROOT / "Lagrangian/dminus2/RunGeneralDMinus2C5PoleCancellationAudit.wl"
 DEFAULT_OUTPUT = ROOT / "output/general_sequential_pilot/D_m2_stage1"
 PROFILE_REL = Path("data/general_d_m2_scalar_threshold/profile_tree")
 RESULT = "profile_c5_pole_cancellation_result.json"

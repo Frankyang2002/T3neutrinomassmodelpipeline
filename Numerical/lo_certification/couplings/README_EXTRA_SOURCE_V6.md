@@ -31,7 +31,7 @@ The optional ratio probe only proves possible CG polynomial proportionality in a
 - `Numerical/lo_certification/couplings/extra_quartic_source_v6.py`
 - `Numerical/lo_certification/couplings/extra_quartic_batch_v6.py`
 - `Numerical/lo_certification/couplings/README_EXTRA_SOURCE_V6.md`
-- `scripts/RunLOExtraQuarticSourceV6.py`
+- `scripts/studies/RunLOExtraQuarticSourceV6.py`
 - `scripts/RunLOExtraQuarticCGExport.wl`
 - `tests/test_lo_couplings_extra_quartic_v6.py`
 - `tests/test_lo_couplings_extra_quartic_v6_integration.py`
@@ -50,7 +50,7 @@ python -m unittest discover -s tests -p 'test_lo_couplings_*.py' -v
 **Stage 1 — always runnable: all-16 local source scan, no Wolfram required:**
 
 ```powershell
-python -m scripts.RunLOExtraQuarticSourceV6 --repo-root . --run-name ws2_extra_source_v1
+python -m scripts.studies.RunLOExtraQuarticSourceV6 --repo-root . --run-name ws2_extra_source_v1
 Get-Content 'output\general_observable\lo_certification_couplings\ws2_extra_source_v1\summary.json' -Raw
 ```
 
@@ -58,7 +58,7 @@ Get-Content 'output\general_observable\lo_certification_couplings\ws2_extra_sour
 
 ```powershell
 Get-Command wolframscript -ErrorAction SilentlyContinue
-python -m scripts.RunLOExtraQuarticSourceV6 --repo-root . --run-name ws2_extra_live_v1 --run-live
+python -m scripts.studies.RunLOExtraQuarticSourceV6 --repo-root . --run-name ws2_extra_live_v1 --run-live
 Get-Content 'output\general_observable\lo_certification_couplings\ws2_extra_live_v1\summary.json' -Raw
 ```
 

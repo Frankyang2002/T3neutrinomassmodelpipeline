@@ -6,7 +6,7 @@ This is an **additive** audit layered on the existing Workstream-2 v1/v2 batch; 
 
 - `Numerical/lo_certification/couplings/portal_normalization.py`: derives exact real-component HHSS portal tensors from source-declared RGBeta singlet/adjoint invariants, matches the full Matchete native component tensors by exact SymPy span solving, and converts numerical muF/muS portal couplings only when the map is square/full-rank and exact.
 - `Numerical/lo_certification/couplings/quartic_audit.py`: checks the full current 16-model Matchete/release/cache and RGBeta source, enumerates the generated 24 additional HHSS candidate invariant entries, builds portal-only numerical arrays at both scales, and records independent blocking dependencies.
-- `scripts/RunLOQuarticNormalization.py`: all-16 CLI runner.
+- `scripts/studies/RunLOQuarticNormalization.py`: all-16 CLI runner.
 - `tests/test_lo_couplings_normalization.py`, `tests/test_lo_couplings_normalization_integration.py`: analytic and full-repository regressions.
 - `Numerical/lo_certification/couplings/README_PORTAL_NORMALIZATION_V2.md`: this guide.
 - `output/general_observable/lo_certification_couplings/PORTAL_MAP_SCHEMA_V2.json`: machine-readable output contract (not a numerical input).
@@ -18,7 +18,7 @@ From `C:\thesistemp\T3neutrinomassmodelpipeline`:
 ```powershell
 Expand-Archive -LiteralPath "$HOME\Downloads\T3_WS2_Portal_Normalization_V2.zip" -DestinationPath . -Force
 python -m unittest discover -s tests -p 'test_lo_couplings_*.py' -v
-python -m scripts.RunLOQuarticNormalization --repo-root . --run-name ws2_portal_normalization_v1
+python -m scripts.studies.RunLOQuarticNormalization --repo-root . --run-name ws2_portal_normalization_v1
 Get-Content 'output\general_observable\lo_certification_couplings\ws2_portal_normalization_v1\summary.json' -Raw
 ```
 

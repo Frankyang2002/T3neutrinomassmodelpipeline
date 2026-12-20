@@ -82,7 +82,7 @@ Expand-Archive -Path $zip -DestinationPath . -Force
 Run on the two input files **already generated on the Windows machine**:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelAFromNativeEvidence `
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelAFromNativeEvidence `
   --matchete output\parallel_t3\wilson\matchete_native_tensors.json `
   --rgbeta output\parallel_t3\wilson\rgbeta_abstract_components_conditional_v2.json `
   --output output\parallel_t3\wilson\additional_quartic_dictionary_conditional_v3.json
@@ -91,7 +91,7 @@ Run on the two input files **already generated on the Windows machine**:
 Alternatively, use the uploaded archive directly if you retained it locally:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelAFromNativeEvidence `
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelAFromNativeEvidence `
   --archive output\parallel_t3\wilson\A_tensor_dictionary_inputs.zip `
   --output output\parallel_t3\wilson\additional_quartic_dictionary_conditional_v3.json
 ```

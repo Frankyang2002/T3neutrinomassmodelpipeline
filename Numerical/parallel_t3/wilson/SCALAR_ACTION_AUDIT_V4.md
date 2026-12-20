@@ -47,7 +47,7 @@ The ZIP contains **four full files**; install them in the named project-relative
 
 1. `Numerical/parallel_t3/wilson/scalar_action_audit.py`
 2. `Numerical/parallel_t3/wilson/SCALAR_ACTION_AUDIT_V4.md`
-3. `scripts/RunT3ParallelARealQuarticActionAudit.py`
+3. `scripts/validation/RunT3ParallelARealQuarticActionAudit.py`
 4. `tests/test_t3_parallel_a_scalar_action_v4.py`
 
 From `C:\thesistemp\T3neutrinomassmodelpipeline`:
@@ -57,7 +57,7 @@ $zip = "C:\path\to\t3_workstream_A_scalar_action_audit_v4.zip"
 Expand-Archive -Path $zip -DestinationPath . -Force
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_t3_parallel_a*.py" -v
 
-.\.venv\Scripts\python.exe -m scripts.RunT3ParallelARealQuarticActionAudit `
+.\.venv\Scripts\python.exe -m scripts.studies.RunT3ParallelARealQuarticActionAudit `
   --matchete output\parallel_t3\wilson\matchete_native_tensors.json `
   --rgbeta output\parallel_t3\wilson\rgbeta_abstract_components_conditional_v2.json `
   --output output\parallel_t3\wilson\real_quartic_action_conditional_v4.json

@@ -68,7 +68,7 @@ def verify(doc: dict[str, Any]) -> dict[str, Any]:
                      'physical_coupling_mapping_certified', 'physical_matching_certified'):
             require(rec.get(flag) is False, name + ': unexpected physical claim')
         require(rec.get('source_operator_uses_plus_hc') ==
-                'verified separately from GeneralScalarOperators.wl',
+                'verified separately from ScalarPotential.wl',
                 name + ': undocumented plus-h.c. source')
         terms = rec.get('selected_terms')
         require(isinstance(terms, list) and len(terms) == 2,
@@ -103,7 +103,7 @@ def main() -> int:
     ap.add_argument('--input', type=Path, required=True)
     ap.add_argument('--output', type=Path, required=True)
     ap.add_argument('--matchete-source', type=Path,
-                    default=Path('Lagrangian/interactions/GeneralScalarOperators.wl'))
+                    default=Path('Lagrangian/interactions/ScalarPotential.wl'))
     args = ap.parse_args()
     require(args.input.is_file(), 'missing probe output: ' + str(args.input))
     require(not args.output.exists(), 'refusing to overwrite ' + str(args.output))

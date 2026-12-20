@@ -81,7 +81,7 @@ try {
             $log = Join-Path $modelDir 'audit.log'
             if (Test-Path $log) { Remove-Item $log }
             Write-Host "`n=== Audit $name ===" -ForegroundColor Cyan
-            $rc = Invoke-WolframTrial -Arguments @('-file', (Join-Path $repo 'Lagrangian\RunGeneralScalarAudit.wl'), $auditJson, $point.Class, $point.Alpha) -LogFile $log
+            $rc = Invoke-WolframTrial -Arguments @('-file', (Join-Path $repo 'validation\lagrangian\UVBuildDiagnostics.wl'), 'quartic', $auditJson, $point.Class, $point.Alpha) -LogFile $log
             $status = 'NoJSON'
             $candidateCount = $null
             $accepted = $null
@@ -125,7 +125,7 @@ try {
                     [Environment]::SetEnvironmentVariable('T3_EXPERIMENTAL_GENERAL_QUARTICS', $null, 'Process')
                 }
                 Write-Host "`n=== Matching $name ($variant) ===" -ForegroundColor Cyan
-                $rc = Invoke-WolframTrial -Arguments @('-file', (Join-Path $repo 'Lagrangian\RunModel.wl'), $runDir, [string]$EFTOrder, [string]$LoopOrder, $point.Class, $point.Alpha, 'DEBUG') -LogFile $log
+                $rc = Invoke-WolframTrial -Arguments @('-file', (Join-Path $repo 'Lagrangian\matching\RunModel.wl'), $runDir, [string]$EFTOrder, [string]$LoopOrder, $point.Class, $point.Alpha, 'DEBUG') -LogFile $log
                 $results.Add([PSCustomObject]@{Model=$name; Phase="Matching-$variant"; ExitCode=$rc; Status=$(if ($rc -eq 0) {'Completed'} else {'Failed'}); Candidates=$null; Accepted=$null; File=$runDir})
             }
         }

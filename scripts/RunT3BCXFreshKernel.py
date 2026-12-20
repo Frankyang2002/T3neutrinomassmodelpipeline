@@ -20,8 +20,8 @@ import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 ROOT_MAT=ROOT/'output/general_t3_mass_eigen_matchete'
-ORIGINAL_WL=ROOT/'Lagrangian/MixedScalarThresholdDiagnostics.wl'
-FRESH_WL=ROOT/'Lagrangian/MixedScalarThresholdDiagnostics.wl'
+ORIGINAL_WL=ROOT/'Lagrangian/matching/Thresholds.wl'
+FRESH_WL=ROOT/'Lagrangian/matching/Thresholds.wl'
 V2_DIR=ROOT_MAT/'eft1_scalar_xy_native_followup_v2'
 OUT=ROOT_MAT/'eft1_scalar_xy_fresh_kernel_v3'
 F_TREE=ROOT_MAT/'eft1_fermion_first_tree'
@@ -89,7 +89,10 @@ def preflight(model:str)->dict:
             x.get('physical_matching_certified') is False,
             f'{model}: v2 rebase check not independently passed')
     old=v2.get('source_sha256')
-    actual={'script':sha(p['original_wl']), 'parameters':sha(p['parameters']),
+    actual={'script':sha(p['original_wl']),
+            'mass_basis':sha(ROOT/'Lagrangian/matching/MassBasis.wl'),
+            'diagnostics':sha(ROOT/'validation/lagrangian/MixedThresholdDiagnostics.wl'),
+            'parameters':sha(p['parameters']),
             'first_fermion_eomeft':sha(p['fermion_eom'])}
     require(old==actual,f'{model}: v2 source hashes changed; cannot reuse EOMEFT ({old} vs {actual})')
     tree=p['prior_y_tree'].read_text(encoding='utf-8')
@@ -98,7 +101,8 @@ def preflight(model:str)->dict:
         require(len(data)>500 and 'Field[NewScalarX' in data and
                 'Field[NewScalarY' not in data and 'Field[NewFermion' not in data,
                 f'{model}: saved Y {name} EOMEFT field inventory invalid')
-    source=p['fresh_wl'].read_text(encoding='utf-8')
+    diagnostic_source=ROOT/'validation/lagrangian/MixedThresholdDiagnostics.wl'
+    source=diagnostic_source.read_text(encoding='utf-8')
     for token in ('T3_BC_X_FRESH_EOM_TREE','XFollowupTreeMatchingInProgress',
                   'XFollowupOneLoopMatchingInProgress',
                   'SavedYTreeEOMConsumedForFreshXNoYRematch'):
@@ -107,6 +111,8 @@ def preflight(model:str)->dict:
             f'{model}: wrong prepared mass-basis model')
     return {'model':model, 'source_sha256':actual,
             'fresh_wl_sha256':sha(p['fresh_wl']),
+            'diagnostic_wl_sha256':sha(diagnostic_source),
+            'mass_basis_sha256':sha(ROOT/'Lagrangian/matching/MassBasis.wl'),
             'saved_y_tree_eomeft_sha256':sha(p['prior_y_tree']),
             'saved_y_full_eomeft_sha256':sha(p['prior_y_full']),
             'v2_validation_status':V2_CHECK,

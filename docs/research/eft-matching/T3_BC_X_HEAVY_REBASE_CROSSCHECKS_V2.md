@@ -13,8 +13,8 @@ The V1 Wolfram file actually makes its decision by `And@@(TrueQ/@Values[check])`
 Complete replacements, preserving the original numeric EFT2 output and all native operator sectors:
 
 - `Lagrangian/RunT3BCXYNativeFollowup.experimental.wl`: after heavy-X re-registration, check the unchanged **Y-tree EOMEFT** directly in the heavy-X registry, as well as the existing free-Lagrangian-rebased candidate. Export independent six-flag results, input-form differences, and exact free equality. Reuse all of the successful independent Y-only native matching code. No operator is deleted or symmetrized.
-- `scripts/RunT3BCXYNativeFollowup.py`: adds `--diagnose-x`, uses a **new v2 output directory** by default, source-hashes its inputs, and saves explicit pass/fail evidence. `--diagnose-x` runs both models even when an X check fails. A successful diagnostic can serve as the prerequisite for `--match-x` without rerunning `--check-x`.
-- `scripts/CollectT3BCXYNativeEvidence.py`: complete replacement; when X matching succeeds, read the v2 X output directory and create an evidence archive with updated v2 filename. Requires Y and X stage outputs and retains physical certification flags false.
+- `scripts/mixed/RunT3BCXYNativeFollowup.py`: adds `--diagnose-x`, uses a **new v2 output directory** by default, source-hashes its inputs, and saves explicit pass/fail evidence. `--diagnose-x` runs both models even when an X check fails. A successful diagnostic can serve as the prerequisite for `--match-x` without rerunning `--check-x`.
+- `scripts/mixed/CollectT3BCXYNativeEvidence.py`: complete replacement; when X matching succeeds, read the v2 X output directory and create an evidence archive with updated v2 filename. Requires Y and X stage outputs and retains physical certification flags false.
 - `tests/test_t3_bc_xy_native_followup.py`: updated V1 regression tests for the stronger acceptance gate.
 - `tests/test_t3_bc_xy_rebase_v2.py`: tests all six flags and negative controls, preserves Matchete and field provenance checks, checks source syntax/delimiters, and mocks a failing local Matchete result.
 
@@ -41,8 +41,8 @@ Set-Location C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\t3_bc_xy_rebase_crosscheck_v2.zip" -DestinationPath . -Force
 python -m unittest discover -s tests -p "test_t3_bc_xy_native_followup.py" -v
 python -m unittest discover -s tests -p "test_t3_bc_xy_rebase_v2.py" -v
-python -u -X utf8 -m scripts.RunT3BCXYNativeFollowup --all --preflight-only
-python -u -X utf8 -m scripts.RunT3BCXYNativeFollowup --all --diagnose-x
+python -u -X utf8 -m scripts.mixed.RunT3BCXYNativeFollowup --all --preflight-only
+python -u -X utf8 -m scripts.mixed.RunT3BCXYNativeFollowup --all --diagnose-x
 ```
 
 The v2 diagnostic is in:
@@ -54,8 +54,8 @@ and the equivalent `C_m1...` file. A compact overview for each model is printed 
 If **both** models report `XFollowupEFT2XHeavyCheckPassedOnly`, then perform native X matching:
 
 ```powershell
-python -u -X utf8 -m scripts.RunT3BCXYNativeFollowup --all --match-x
-python -u -X utf8 -m scripts.CollectT3BCXYNativeEvidence --all
+python -u -X utf8 -m scripts.mixed.RunT3BCXYNativeFollowup --all --match-x
+python -u -X utf8 -m scripts.mixed.CollectT3BCXYNativeEvidence --all
 ```
 
 The resulting evidence ZIP will be:

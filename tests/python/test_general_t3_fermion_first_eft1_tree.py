@@ -98,7 +98,10 @@ def test_reject_invalid_artifact(tmp_path):
 
 
 def test_wolfram_source_f_first_and_native_invariants():
-    s=(Path(__file__).resolve().parents[2]/'Lagrangian/MixedMassBasis.wl').read_text()
+    s=(Path(__file__).resolve().parents[2]/'Lagrangian/matching/Thresholds.wl').read_text()
+    s=s.split('(* BEGIN_T3ME_MASS_BODY *)',1)[1].split('(* END_T3ME_MASS_BODY *)',1)[0]
+    s += (Path(__file__).resolve().parents[2]/'Lagrangian/matching/MassBasis.wl').read_text()
+    s += (Path(__file__).resolve().parents[2]/'Lagrangian/matching/Thresholds.wl').read_text().split('(* BEGIN_T3ME_COMMON_HEAD *)',1)[0]
     assert 'Mass->{Light,MSX}' in s and 'Mass->{Light,MSY}' in s
     assert 'If[fermionFirst,' in s
     assert 'fermionFirst = MemberQ[{"fermion-tree","fermion-loop"}, matchingMode];' in s
@@ -125,10 +128,11 @@ def test_missing_valid_prior_certificate_fail_closed(monkeypatch,tmp_path):
 
 def test_python_runner_mock_subprocess(tmp_path,monkeypatch):
     root=tmp_path/'project'
-    (root/'Lagrangian').mkdir(parents=True)
+    (root/'Lagrangian'/'matching').mkdir(parents=True)
     (root/'output').mkdir()
-    wl=root/'Lagrangian/MixedMassBasis.wl';wl.write_text('WL contents')
-    matching=root/'Lagrangian/RunMatching.wl';matching.write_text('Match[]')
+    wl=root/'Lagrangian/matching/Thresholds.wl';wl.write_text('WL contents')
+    wl.with_name('MassBasis.wl').write_text('shared mass basis')
+    matching=root/'Lagrangian/matching/RunMatching.wl';matching.write_text('Match[]')
     parms=root/'output/parameters.json';parms.write_text('{}')
     prior=root/'output/prior.json';prior.write_text('CERTIFIED')
     monkeypatch.setattr(task,'ROOT',root)
@@ -152,9 +156,10 @@ def test_python_runner_mock_subprocess(tmp_path,monkeypatch):
 
 
 def test_nonzero_process_error_refused(monkeypatch,tmp_path):
-    root=tmp_path/'project';(root/'Lagrangian').mkdir(parents=True);(root/'output').mkdir()
-    wl=root/'Lagrangian/MixedMassBasis.wl';wl.write_text('wl')
-    mt=root/'Lagrangian/RunMatching.wl';mt.write_text('matching')
+    root=tmp_path/'project';(root/'Lagrangian'/'matching').mkdir(parents=True);(root/'output').mkdir()
+    wl=root/'Lagrangian/matching/Thresholds.wl';wl.write_text('wl')
+    wl.with_name('MassBasis.wl').write_text('shared mass basis')
+    mt=root/'Lagrangian/matching/RunMatching.wl';mt.write_text('matching')
     parms=root/'output/input.json';parms.write_text('{}')
     prior=root/'output/prior.json';prior.write_text('check')
     for field,value in [('ROOT',root),('WOLFRAM',wl),('MATCHING_SOURCE',mt)]:monkeypatch.setattr(task,field,value)

@@ -34,7 +34,7 @@ Optional: `--model E_-2`, `--check-only` (no writes) or `--require-all` (nonzero
 - Native HHSS channels: `output/general_observable/lo_joint_scalar_matching/source_quartic_v4/native_quartic_channels/<slug>.json` plus the source Matchete seeds in `output/full16_symbolic/`.
 - Existing illustrative 16-model scalar-only running: `output/general_observable/all16_v1/<slug>/running.json` at μF=100 TeV and μS=1 TeV. No claim these are synchronized to the fermion-first matching benchmark.
 - Original F-source split-real metadata: `output/general_observable/fermion_first_self_fix_v2/<slug>/self_mass_basis.json`.
-- Native Cartesian triplet rotation: `Lagrangian/RunSixSelfBilinearEigenMatchete.wl` function `T3SBRotate`. The separate `Numerical/experimental/T3SelfBilinearMassBasis.py` uses a **spherical-basis** intertwiner W and must **not** be silently inserted into this native Cartesian coordinate convention.
+- Native Cartesian triplet rotation: `validation/lagrangian/RunSixSelfBilinearEigenMatchete.wl` function `T3SBRotate`. The separate `Numerical/experimental/T3SelfBilinearMassBasis.py` uses a **spherical-basis** intertwiner W and must **not** be silently inserted into this native Cartesian coordinate convention.
 - The two original mixed-doublet source/mass handoffs B−1/C−1 and other eight preliminary one-channel numerical points are reused from `All16PreliminaryNumerics.py` unchanged.
 
 ## Split-real convention and checks

@@ -16,7 +16,7 @@ $project = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location -LiteralPath $project
 
 $runner = Join-Path $project 'scripts\RunT3ThesisFinalOneBatchSafe.py'
-$scalar = Join-Path $project 'Lagrangian\RunT3AMinus4FullGeneralPhysicalScalar.wl'
+$scalar = Join-Path $project 'Lagrangian\matching\Thresholds.wl'
 if (!(Test-Path -LiteralPath $runner -PathType Leaf) -or
     !(Test-Path -LiteralPath $scalar -PathType Leaf)) {
     throw 'The current local A(-4) Python runner or Wolfram source is missing.'

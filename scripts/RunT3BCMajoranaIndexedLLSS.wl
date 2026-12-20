@@ -47,7 +47,7 @@ If[CheckAbort[Check[UsingFrontEnd[Needs["Matchete`"]]; True, $Failed], $Aborted]
   auditFail["Matchete could not be loaded"]];
 Get[FileNameJoin[{auditRoot, "Lagrangian", "model", "T3ModelCatalog.wl"}]];
 Get[FileNameJoin[{auditRoot, "Lagrangian", "model", "LagrangianBuilder.wl"}]];
-Get[FileNameJoin[{auditRoot, "Lagrangian", "RunMatching.wl"}]];
+Get[FileNameJoin[{auditRoot, "Lagrangian", "matching", "RunMatching.wl"}]];
 If[SetT3HeavyFields[{"F"}] =!= True, auditFail["F threshold selection failed"]];
 auditSpec = T3ModelFromClass[auditClass, auditAlpha, 3];
 If[!AssociationQ[auditSpec], auditFail["Could not build the catalogue model"]];

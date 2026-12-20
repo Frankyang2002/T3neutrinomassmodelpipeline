@@ -178,7 +178,7 @@ def audit_model(model: str, ordered: Mapping[str,Any],
 def master_evidence(root: Path) -> dict:
     repo = Path(root)
     files={
-        'matchete_matching':'Lagrangian/RunMatching.wl',
+        'matchete_matching':'Lagrangian/matching/RunMatching.wl',
         'master_weinberg_adapter':'RGE/matching/WeinbergTensorAdapter.py',
         'master_wilson_rge':'RGE/general/WilsonTensorRGE.py',
     }

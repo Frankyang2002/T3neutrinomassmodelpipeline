@@ -162,8 +162,9 @@ class ReportContractTests(unittest.TestCase):
 
     def test_no_legacy_scalar_driver_overwrite(self):
         contents = SCRIPT.read_text(encoding="utf-8")
-        self.assertIn("RunGeneralDMinus2SequentialScalarThreshold.wl", contents)
-        self.assertNotIn('"Lagrangian/dminus2/RunGeneralDMinus2ScalarThreshold.wl",', contents)
+        self.assertIn('SCALAR_DRIVER = "Thresholds.wl"', contents)
+        self.assertIn('phase_resolved_singlet=True, driver=path', contents)
+        self.assertNotIn('scalar-real-singlet-profile', contents)
 
     def test_order_hard_before_candidate_before_pole(self):
         source = SCRIPT.read_text(encoding="utf-8")
@@ -173,7 +174,7 @@ class ReportContractTests(unittest.TestCase):
                         source.index('wolfram("exact_pole"'))
 
     def test_strict_mass_order_promotion_in_consolidated_scalar_driver(self):
-        wl = SCRIPT.parents[1] / "Lagrangian/dminus2/RunGeneralDMinus2SequentialScalarThreshold.wl"
+        wl = SCRIPT.parents[1] / "Lagrangian/matching/Thresholds.wl"
         t = wl.read_text(encoding="utf-8")
         for symbol in ("MS1", "T3S2RMass", "T3S2IMass"):
             self.assertIn(f"Matchete`Coupling[{symbol}, {{}}, 1]", t)
@@ -185,10 +186,11 @@ class ReportContractTests(unittest.TestCase):
 
     def test_scalar_launcher_does_not_overwrite_script_name_with_artifact_name(self):
         # Regression for an actual run: cleanup names must not shadow the
-        # "RunGeneralDMinus2SequentialScalarThreshold.wl" launch target.
+        # "Thresholds.wl" launch target.
         source = SCRIPT.read_text(encoding="utf-8")
         self.assertIn("for artifact_filename in (", source)
-        self.assertIn("/ script_filename", source)
+        self.assertIn("/ driver", source)
+        self.assertIn("native_stage_command(name, args, wolframscript)", source)
         self.assertNotIn("ROOT / \"Lagrangian\" / filename", source)
 
     def test_run_command_rejects_nonexistent_wolfram_source_before_launch(self):
@@ -310,14 +312,14 @@ class ReportContractTests(unittest.TestCase):
                 expected = reports()
                 commands: list[str] = []
                 expected_scripts = {
-                    "scalar_hard_one_loop": "RunGeneralDMinus2SequentialScalarThreshold.wl",
-                    "components": "RunGeneralDMinus2FixedOrderComponents.wl",
-                    "operator_structure": "RunGeneralDMinus2C5FlavourStructureAudit.wl",
-                    "running_symmetry": "RunGeneralDMinus2RunningSymmetryAudit.wl",
-                    "candidate_assembly": "RunGeneralDMinus2C5FlavourAssemblyCandidate.wl",
-                    "warsaw_reference": "RunGeneralDMinus2C5NormalizationReference.wl",
-                    "benchmark": "RunGeneralDMinus2C5RoughBenchmark.wl",
-                    "exact_pole": "RunGeneralDMinus2C5PoleCancellationAudit.wl",
+                    "scalar_hard_one_loop": "Thresholds.wl",
+                    "components": "C5Diagnostics.wl",
+                    "operator_structure": "C5Diagnostics.wl",
+                    "running_symmetry": "C5Diagnostics.wl",
+                    "candidate_assembly": "C5Diagnostics.wl",
+                    "warsaw_reference": "C5Diagnostics.wl",
+                    "benchmark": "C5Diagnostics.wl",
+                    "exact_pole": "C5Diagnostics.wl",
                 }
                 def fake_run(stage, cmd, **kwargs):
                     commands.append(stage)
@@ -325,6 +327,7 @@ class ReportContractTests(unittest.TestCase):
                         self.assertEqual(cmd[1], "-file")
                         self.assertEqual(Path(cmd[2]).name, expected_scripts[stage])
                         self.assertTrue(Path(cmd[2]).is_file())
+                        self.assertEqual(cmd[3], "scalar-real-singlet" if stage == "scalar_hard_one_loop" else stage)
                     if stage in expected:
                         (profile / m.STAGE_REPORTS[stage]).write_text(json.dumps(expected[stage]))
                         if stage == "scalar_hard_one_loop":
@@ -353,6 +356,41 @@ class ReportContractTests(unittest.TestCase):
                 self.assertEqual(commands[0], "scalar_hard_one_loop" if reuse else "fermion_threshold")
                 self.assertEqual(len(commands), 8 if reuse else 11)
                 self.assertTrue((out / m.REL_RUN / "sequential_matching_manifest.json").is_file())
+
+
+class ManualC5DiagnosticTests(unittest.TestCase):
+    def test_manual_pole_inspection_accepts_provisional_without_certifying(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            profile = out / m.REL_PROFILE
+            profile.mkdir(parents=True)
+            report = profile / m.STAGE_REPORTS["exact_pole"]
+            report.write_text(json.dumps({
+                "Status": "ExactNF1PoleCancellationNotEstablished",
+                "NF": 1, "NoNewMatchPerformed": True,
+                "RenormalizationCertified": False,
+            }))
+            with patch.object(m, "run_command") as run:
+                result = m.run_diagnostic("exact_pole", out, out / "unused.json",
+                                          executable="unused", seconds=60, inspect_only=True)
+                run.assert_not_called()
+            self.assertEqual(result["status"], "ExactNF1PoleCancellationNotEstablished")
+            self.assertFalse(result["physical_c5_normalization_certified"])
+            self.assertFalse(result["full_smeft_operator_basis_certified"])
+
+    def test_manual_pole_rejects_false_certification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            profile = out / m.REL_PROFILE
+            profile.mkdir(parents=True)
+            (profile / m.STAGE_REPORTS["exact_pole"]).write_text(json.dumps({
+                "Status": "ExactNF1PoleCancellationVerified",
+                "NF": 1, "NoNewMatchPerformed": True,
+                "RenormalizationCertified": True,
+            }))
+            with self.assertRaises(m.PipelineFailure):
+                m.run_diagnostic("exact_pole", out, out / "unused.json",
+                                 executable="unused", seconds=60, inspect_only=True)
 
 
 if __name__ == "__main__":

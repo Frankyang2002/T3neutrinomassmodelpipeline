@@ -35,8 +35,8 @@ SOURCES = (
     'Lagrangian/model/T3Fields.wl',
     'Lagrangian/interactions/T3Topology.wl',
     'Lagrangian/interactions/ScalarPotential.wl',
-    'Lagrangian/interactions/GeneralScalarOperators.wl',
-    'Lagrangian/interactions/GeneralScalarVerifiedQuartics.wl',
+
+    'validation/lagrangian/fixtures/GeneralScalarVerifiedQuartics.wl',
     EXPORT,
 )
 BC = ('B_-1', 'C_-1')

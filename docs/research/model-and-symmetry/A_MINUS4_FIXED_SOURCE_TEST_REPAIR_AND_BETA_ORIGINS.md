@@ -4,7 +4,7 @@ The 2026-11-08 production run regenerated 17/17 RGBeta EFT1 channels, matched al
 
 **Replacement**: `tests/test_a_minus4_fixed_source_batch.py` (whole file). It uses full-file round-trip reconstruction of the unchanged original from the new source by reversing exactly two anchored invariant-body regions, rather than expecting unmodified declarations in diff output. It inspects the parsed Python `ValueError` message for the physical Wilson guard, rather than looking for two adjacent source string literals as one contiguous text sequence.
 
-**New script**: `scripts/InspectAminus4FixedFullBetaDifferences.py`. It uses existing local JSON outputs, requires no Wolfram calls and no ODE rerun, and creates one diagnostic report. At three scale points and nine quartic beta channels, the script evaluates both the permanent-fix beta and earlier scalar-only-diagnostic beta on *identical numerical coupling inputs*. It uses four configurations (all gauge/Yukawa present; gauge only; Yukawa only; neither) to calculate
+**New script**: `scripts/aminus4/InspectAminus4FixedFullBetaDifferences.py`. It uses existing local JSON outputs, requires no Wolfram calls and no ODE rerun, and creates one diagnostic report. At three scale points and nine quartic beta channels, the script evaluates both the permanent-fix beta and earlier scalar-only-diagnostic beta on *identical numerical coupling inputs*. It uses four configurations (all gauge/Yukawa present; gauge only; Yukawa only; neither) to calculate
 
 - `scalar_only = Δβ(0,0)`;
 - `gauge_dependent = Δβ(g,0) - Δβ(0,0)`;

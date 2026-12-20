@@ -32,8 +32,8 @@ from scripts.RunGeneralT3FermionFirstEFT1Tree import OUTDIR as TREE_OUTDIR, _pri
 from scripts.RunGeneralT3FermionFirstEFT1OneLoop import OUTDIR as ONELOOP_OUTDIR
 
 MODELS=('B_-1','C_-1')
-NATIVE=ROOT/'Lagrangian'/BASE_NAME
-GENERATED=ROOT/'Lagrangian'/GENERATED_NAME
+NATIVE=ROOT/'Lagrangian'/'matching'/BASE_NAME
+GENERATED=ROOT/'Lagrangian'/'matching'/GENERATED_NAME
 OUT=OUTPUT/'eft1_scalar_Y_only_probe'
 STATUS='YOnlyOneLoopRawEFT2SectorsExtractedNotPhysicalMatching'
 FORMAT='t3-bc-y-only-matchete-eigenfield-probe-v1'

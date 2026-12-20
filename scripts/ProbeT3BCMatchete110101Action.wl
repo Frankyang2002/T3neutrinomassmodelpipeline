@@ -84,7 +84,7 @@ T3BCMOne[label_String,cls_String] := Module[
     "selected_110101_couplings_count"->2,"selected_terms"->individual,
     "combined_check_lagrangian_passed"->TrueQ[valid],
     "combined_check_lagrangian_return_inputform"->T3BCMText[valid,500],
-    "source_operator_uses_plus_hc"->"verified separately from GeneralScalarOperators.wl",
+    "source_operator_uses_plus_hc"->"verified separately from ScalarPotential.wl",
     "matchete_action_validated"->(status==="LiveMatchete110101ActionTermsValidated"),
     "cross_tool_action_equality_verified"->False,
     "physical_coupling_mapping_certified"->False,

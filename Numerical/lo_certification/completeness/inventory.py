@@ -31,7 +31,7 @@ SOURCES={
     'uv':'Lagrangian/interactions/T3Topology.wl',
     'uv_builder':'Lagrangian/model/LagrangianBuilder.wl',
     'uv_catalog':'Lagrangian/model/T3ModelCatalog.wl',
-    'quartic':'Lagrangian/interactions/GeneralScalarOperators.wl',
+    'quartic':'Lagrangian/interactions/ScalarPotential.wl',
 }
 # Git blob IDs fetched via the GitHub connector on 2026-11-02. Only paths
 # actually verified are pinned; no fabricated hash for the rest.

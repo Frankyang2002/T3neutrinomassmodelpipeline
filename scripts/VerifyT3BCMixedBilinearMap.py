@@ -59,7 +59,7 @@ def sha(path: Path) -> str:
 
 def check_source(root: Path) -> dict:
     paths = (
-        "Lagrangian/interactions/GeneralScalarOperators.wl",
+        "Lagrangian/interactions/ScalarPotential.wl",
         "RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl",
         "RGE/running/rgbeta/T3RGBetaModel.wl",
     )
@@ -226,7 +226,7 @@ def audit(mat_payload:dict, rgb_payload:dict, root:Path=ROOT) -> dict:
     provenance=check_source(root)
     for report,name in ((mat_payload,"Matchete"),(rgb_payload,"RGBeta")):
         actual = report.get("source_sha256")
-        expected_paths = (("Lagrangian/interactions/GeneralScalarOperators.wl",)
+        expected_paths = (("Lagrangian/interactions/ScalarPotential.wl",)
                           if name=="Matchete" else
                           ("RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl",
                            "RGE/running/rgbeta/T3RGBetaModel.wl"))

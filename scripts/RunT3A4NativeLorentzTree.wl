@@ -15,8 +15,8 @@ A4TreeSources = {
   "Lagrangian/model/SU2Invariants.wl",
   "Lagrangian/interactions/ScalarPotential.wl",
   "Lagrangian/interactions/T3Topology.wl",
-  "Lagrangian/interactions/GeneralScalarOperators.wl",
-  "Lagrangian/interactions/GeneralScalarVerifiedQuartics.wl"
+
+  "validation/lagrangian/fixtures/GeneralScalarVerifiedQuartics.wl"
 };
 Scan[Get[FileNameJoin[{A4TreeRoot, #}]] &, Take[A4TreeSources, 2]];
 A4TreeText[x_] := ToString[x, InputForm];

@@ -1,15 +1,24 @@
-"""Resume-safe native full-EFT1 scalar-only hard one-loop matching for ordinary T3.
+"""Native scalar-only hard one-loop matching for all eight ordinary mass-basis T3 models.
 
 This is the NEXT stage after the saved F-only Matchete threshold, not another
 fermion matching. It does not add the inherited one-loop EFT1 operator or
 EFT1 direct Weinberg running; it therefore DOES NOT output complete C5.
 
 Examples:
-  python -X utf8 -m scripts.RunT3GeneralOrdinaryScalarHard --preflight-only
-  python -X utf8 -m scripts.RunT3GeneralOrdinaryScalarHard --run-id ordinary_hard_01
-  python -X utf8 -m scripts.RunT3GeneralOrdinaryScalarHard --run-id ordinary_hard_01 --resume
+  python -X utf8 -m scripts.RunT3GeneralOrdinaryScalarHard --batch extended --preflight-only
+  python -X utf8 -m scripts.RunT3GeneralOrdinaryScalarHard --batch extended --run-id ordinary6_hard_01
+  python -X utf8 -m scripts.RunT3GeneralOrdinaryScalarHard --batch extended --run-id ordinary6_hard_01 --resume
 """
 from __future__ import annotations
+
+# Direct command-line invocation and python -m resolve the same package root.
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
+
+from Lagrangian.matching.Runner import native_threshold_command
 
 import argparse
 from datetime import datetime, timezone
@@ -26,8 +35,14 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = ROOT / "output/general_observable/fermion_first_all16_v1"
 OUTPUT_ROOT = ROOT / "output/general_sequential_pilot/ordinary_scalar_hard"
-WL = ROOT / "Lagrangian/RunT3GeneralOrdinaryScalarHard.wl"
-SUPPORTED = ("D_+2", "A_-4")
+EXTENDED_ROOT = ROOT / "output/general_sequential_pilot/ordinary_scalar_hard_batch5"
+ALL_ROOT = ROOT / "output/general_sequential_pilot/ordinary_scalar_hard_all8"
+WL = ROOT / "Lagrangian/matching/Thresholds.wl"
+BASELINE = ("D_+2", "A_-4")
+EXTENDED = ("B_-3", "B_+1", "C_-3", "C_+1", "E_-4", "E_+2")
+SUPPORTED = BASELINE + EXTENDED
+EXPECTED_WILSON_TERMS = {"A": 2, "B": 2, "C": 4, "D": 2, "E": 4}
+EXPECTED_EXTRA_QUARTICS = {"A": 0, "B": 1, "C": 1, "D": 0, "E": 0}
 SOURCES = (
     "data/eft1_after_F_tree_inputform.txt",
     "data/eft1_after_F_wilson_seed.json",
@@ -81,6 +96,9 @@ def source_fingerprints(model: str, source_root: Path = SOURCE_ROOT,
     base = source_root / slug(model)
     names = {str(n): base / n for n in SOURCES}
     names["matching_wl"] = wl
+    if wl.resolve() == WL.resolve():
+        names["mass_basis_wl"] = WL.with_name("MassBasis.wl")
+        names["matching_engine_wl"] = WL.with_name("RunMatching.wl")
     missing = [f"{k}: {v}" for k, v in names.items() if not v.is_file()]
     if missing:
         raise PreflightError("Missing first-stage source inputs:\n" + "\n".join(missing))
@@ -108,18 +126,21 @@ def preflight(model: str, source_root: Path = SOURCE_ROOT,
         raise PreflightError("F-only reference must use tree matching")
     if not native.get("operator_basis_is_full_general_requested"):
         raise PreflightError("F-only source did not request full general operators")
-    if any(native.get(key) != 0 for key in
-           ("full_general_extra_yukawa_count", "full_general_quartic_count",
-            "full_general_quadratic_count")):
-        raise PreflightError("Extra operators require a different backend")
+    family = model[0]
+    if (native.get("full_general_extra_yukawa_count") != 0 or
+        native.get("full_general_quadratic_count") != 0 or
+        native.get("full_general_quartic_count") != EXPECTED_EXTRA_QUARTICS[family]):
+        raise PreflightError("Full-general additional operator inventory differs from verified model class")
     if any(doc.get("IntegratedFields") != ["F"] or
            doc.get("ActiveHeavyFields") != ["S1", "S2"]
            for doc in (wilson, quartic, metadata)):
         raise PreflightError("Tree, seeds, and EFT1 exporter disagree on active fields")
-    if wilson.get("TreeWilsonTermCount", 0) < 2 or \
-       not {"PL", "PR"} <= {term.get("Chirality")
-                             for term in wilson.get("TreeWilsonTerms", [])}:
-        raise PreflightError("Expected both native LLSS chiral sectors")
+    expected_terms = EXPECTED_WILSON_TERMS[family]
+    if (wilson.get("TreeWilsonTermCount") != expected_terms or
+        len(wilson.get("TreeWilsonTerms", [])) != expected_terms or
+        not {"PL", "PR"} <= {term.get("Chirality")
+                             for term in wilson.get("TreeWilsonTerms", [])}):
+        raise PreflightError(f"Expected exactly {expected_terms} native LLSS terms with both chiralities")
     if quartic.get("ScalarQuarticTermCount", 0) <= 0:
         raise PreflightError("No native scalar quartics found")
     tree = (folder / "data/eft1_after_F_tree_inputform.txt").read_text(
@@ -132,17 +153,17 @@ def preflight(model: str, source_root: Path = SOURCE_ROOT,
     diagonal_masses = re.findall(
         r"Coupling\[MF,\s*\{Index\[[^]\n]+,\s*NFlavor\]\},\s*0\]", tree
     )
-    if len(diagonal_masses) != wilson["TreeWilsonTermCount"] or len(diagonal_masses) != 2:
+    if len(diagonal_masses) != expected_terms:
         raise PreflightError(
-            "Saved LLSS tree does not have exactly two indexed diagonal MF factors; "
-            "unsafe to derive a per-eigenvalue hard-matching template"
-        )
+            f"Saved LLSS tree has {len(diagonal_masses)} indexed MF factors, "
+            f"expected {expected_terms}; unsafe to derive one-eigenvalue hard template")
     model_name = native.get("model")
     if model_name != model or status.get("model") != model:
         raise PreflightError("Source model mismatch")
     return {"model": model, "status": "Ready", "source_fingerprints": hashes,
             "tree_bytes": len(tree.encode("utf-8")),
             "tree_wilson_terms": wilson["TreeWilsonTermCount"],
+            "additional_quartics_retained": EXPECTED_EXTRA_QUARTICS[family],
             "scalar_quartic_terms": quartic["ScalarQuarticTermCount"],
             "candidate_backend": "independent_native_hard_scalar_per_mass_eigenvalue_template",
             "indexed_fermion_mass_factors": len(diagonal_masses),
@@ -171,7 +192,7 @@ def run(args: argparse.Namespace) -> int:
         return 0 if all(x["status"] == "Ready" for x in preflights) else 2
     if not re.fullmatch(r"[A-Za-z0-9_-]+", args.run_id):
         raise PreflightError("--run-id must be a simple directory name")
-    out = OUTPUT_ROOT / args.run_id
+    out = batch_output_root(models) / args.run_id
     settings = {"models": models, "source_root": str(args.source_root.resolve()),
                 "wolfram_script": str(args.wolfram_script.resolve()),
                 "timeout_seconds": args.timeout_seconds}
@@ -202,13 +223,20 @@ def run(args: argparse.Namespace) -> int:
         target.mkdir(parents=True, exist_ok=True)
         write(previous_meta, dict(info, generated_utc=datetime.now(timezone.utc).isoformat(),
                                   complete_C5=False))
-        cmd = [args.wolframscript, "-file", str(args.wolfram_script),
-               model.split("_")[0], alpha_argument(model),
-               str(args.source_root / slug(model) / "data"), str(target),
-               str(args.timeout_seconds)]
+        native_args = [model.split("_")[0], alpha_argument(model),
+                       str(args.source_root / slug(model) / "data"), str(target),
+                       str(args.timeout_seconds)]
+        if model in EXTENDED:
+            native_args.append("extended")
+        cmd = (native_threshold_command(ROOT, model, "scalar", native_args,
+                executable=args.wolframscript, driver=args.wolfram_script)
+               if args.wolfram_script.name == "Thresholds.wl"
+               else [args.wolframscript, "-file", str(args.wolfram_script), *native_args])
         env = os.environ.copy()
         env["T3_EXPERIMENTAL_GENERAL_QUADRATICS"] = "1"
         env["T3_EXPERIMENTAL_GENERAL_FERMIONS"] = "1"
+        if model in EXTENDED:
+            env["T3_EXPERIMENTAL_GENERAL_QUARTICS"] = "1"
         try:
             with (target / "wolfram_stdout.log").open("w", encoding="utf-8") as stdout, \
                  (target / "wolfram_stderr.log").open("w", encoding="utf-8") as stderr:
@@ -243,10 +271,20 @@ def run(args: argparse.Namespace) -> int:
     return 0 if successes == len(models) else 2
 
 
+def batch_output_root(models: tuple[str, ...]) -> Path:
+    if set(models) <= set(BASELINE):
+        return OUTPUT_ROOT
+    if set(models) <= set(EXTENDED):
+        return EXTENDED_ROOT
+    return ALL_ROOT
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--models", default="D_+2,A_-4")
-    p.add_argument("--run-id", default="ordinary_hard_01")
+    p.add_argument("--batch", choices=("baseline", "extended", "all"), default="baseline",
+                   help="Preserve original baseline/Batch5 output layout, or run all eight")
+    p.add_argument("--models", help="Override batch with explicit comma-separated ordinary models")
+    p.add_argument("--run-id")
     p.add_argument("--source-root", type=Path, default=SOURCE_ROOT)
     p.add_argument("--wolfram-script", type=Path, default=WL)
     p.add_argument("--wolframscript", default="wolframscript")
@@ -254,6 +292,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--preflight-only", action="store_true")
     p.add_argument("--resume", action="store_true")
     a = p.parse_args(argv)
+    a.models = a.models or ",".join({"baseline": BASELINE, "extended": EXTENDED,
+                                      "all": SUPPORTED}[a.batch])
+    try:
+        selected = select_models(a.models)
+    except PreflightError as exc:
+        p.error(str(exc))
+    if a.run_id is None:
+        a.run_id = {OUTPUT_ROOT: "ordinary_hard_01", EXTENDED_ROOT: "ordinary6_hard_01",
+                    ALL_ROOT: "ordinary8_hard_01"}[batch_output_root(selected)]
     if not 30 <= a.timeout_seconds <= 7200:
         p.error("timeout must be in 30..7200 seconds")
     try:

@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SYNC = Path('output/general_observable/mixed_f_synchronised_v1')
 PRIOR = Path('output/general_observable/ordered_wilson_tensor_v2')
 OUTPUT = Path('output/general_observable/ordered_wilson_tensor_v3')
-WOLFRAM_SOURCE = Path('Lagrangian/MixedMassBasis.wl')
+WOLFRAM_SOURCE = Path('Lagrangian/matching/Thresholds.wl')
 EXPECTED = {"B_-1":20, "C_-1":24}
 CG_FORMAT = 't3-mixed-matchete-native-cg-registry-v1'
 CG_STAGE_ANCHOR = ' T3MECheckpoint["fermion-first-LLSS-sector-extracted"];'
@@ -185,6 +185,7 @@ def run_native_registry(model: str, status: Mapping, workdir: Path, *,
         'model': model,
         'native_parameters_sha256': sha(param),
         'native_wolfram_source_sha256': sha(source),
+        'mass_basis_wolfram_source_sha256': sha(source.with_name('MassBasis.wl')),
         'new_llss_sha256': sha(llss),
         'new_native_cg_sha256': sha(registry),
         'matching_report_sha256': sha(target),
@@ -198,6 +199,7 @@ def reuse_native_registry(model: str, status: Mapping, workdir: Path, source: Pa
     params = verify_native_parameters(model,status)
     expected = {'model':model, 'native_parameters_sha256':sha(params),
                 'native_wolfram_source_sha256':sha(source),
+                'mass_basis_wolfram_source_sha256':sha(source.with_name('MassBasis.wl')),
                 'new_llss_sha256':sha(llss), 'new_native_cg_sha256':sha(registry),
                 'matching_report_sha256':sha(target)}
     if cert != expected:

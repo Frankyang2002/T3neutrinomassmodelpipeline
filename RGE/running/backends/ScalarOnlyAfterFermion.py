@@ -52,7 +52,7 @@ from RGE.running.intermediate.ScalarThresholdMatching import (
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-RUN_THRESHOLD_STAGE_SCRIPT = PROJECT_ROOT / "Lagrangian" / "RunThresholdStage.wl"
+RUN_THRESHOLD_STAGE_SCRIPT = PROJECT_ROOT / "Lagrangian" / "matching" / "RunThresholdStage.wl"
 
 BACKEND_NAME = "scalar_only_after_fermion_d5"
 

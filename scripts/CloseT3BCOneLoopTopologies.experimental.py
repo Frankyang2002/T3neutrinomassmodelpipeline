@@ -25,7 +25,7 @@ SOURCE_MANIFEST=Path('output/scalar_relevance/operator_classification.json')
 SOURCE_UV=Path('Lagrangian/interactions/T3Topology.wl')
 SOURCE_MODEL=Path('Lagrangian/model/T3ModelCatalog.wl')
 SOURCE_BUILDER=Path('Lagrangian/model/LagrangianBuilder.wl')
-SOURCE_SCALAR=Path('Lagrangian/interactions/GeneralScalarOperators.wl')
+SOURCE_SCALAR=Path('Lagrangian/interactions/ScalarPotential.wl')
 V20=AUD/'t3_bc_one_loop_topology_completeness_v20/summary.json'
 V19=AUD/'t3_bc_hard_soft_subtraction_v19/summary.json'
 

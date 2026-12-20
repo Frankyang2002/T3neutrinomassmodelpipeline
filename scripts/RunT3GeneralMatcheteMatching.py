@@ -16,19 +16,22 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-STANDARD = ROOT / 'Lagrangian' / 'RunModel.wl'
-SELF_RUNNER = ROOT / 'Lagrangian' / 'RunT3GeneralSelfMassBasis.wl'
-MODELS = {
-    'A': (-4, -2, 0),
-    'B': (-3, -1, 1),
-    'C': (-3, -1, 1),
-    'D': (-2, 0, 2),
-    'E': (-4, -2, 0, 2),
-}
-MIXED = frozenset(('B_-1', 'C_-1'))
-SELF = frozenset(('A_-2', 'A_+0', 'D_-2', 'D_+0', 'E_-2', 'E_+0'))
+STANDARD = ROOT / 'Lagrangian' / 'matching' / 'RunModel.wl'
+SELF_RUNNER = ROOT / 'Lagrangian' / 'matching' / 'Thresholds.wl'
+# Derive the classification from the shared catalogue, not independent lists.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0,str(ROOT))
+from common.T3Model import neutral_t3_class_points
+from Lagrangian.matching.Runner import native_scalar_basis
+
+MODELS = {}
+for family, alpha in neutral_t3_class_points(range(-4,3)):
+    MODELS.setdefault(family, []).append(alpha)
+MODELS = {family: tuple(alphas) for family, alphas in MODELS.items()}
 ALL = tuple(f'{family}_{alpha:+d}' for family, alphas in MODELS.items()
             for alpha in alphas)
+MIXED = frozenset(model for model in ALL if native_scalar_basis(model) == 'mixed-complex')
+SELF = frozenset(model for model in ALL if native_scalar_basis(model) == 'self-bilinear')
 SCHEME_SELF = 'FullGeneralSelfBilinearRealMassEigenfieldsOneScaleCandidate'
 SCHEME_NORMAL = 'FullGeneralUnsplitMatcheteOneScaleCandidate'
 
@@ -72,7 +75,7 @@ def run_model(model: str, root: Path, executable: str, *, reuse: bool) -> dict:
     candidate = output / 'c5_coefficient.txt'
     candidate.unlink(missing_ok=True)  # never report stale C5 as newly generated
     if model in SELF:
-        command = [executable, '-file', str(runner), str(output), family, alpha_cli]
+        command = [executable, '-file', str(runner), 'direct-self', str(output), family, alpha_cli]
     else:
         command = [executable, '-file', str(runner), str(output),
                    '5', '1', family, alpha_cli]

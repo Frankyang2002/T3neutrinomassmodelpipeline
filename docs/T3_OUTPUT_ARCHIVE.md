@@ -91,8 +91,8 @@ python -X utf8 -m scripts.RunT3EFT1LLSSBothDonors `
 The following commands regenerate the standalone corrected reports at their original paths. Either restore the originals or use these commands to recreate the outputs. Restoration requires an empty destination for each folder being moved back.
 
 ```powershell
-python -X utf8 -m scripts.PlotT3CorrectedAll16ColumnSigma --run-id corrected_llss16_v4
-python -X utf8 -m scripts.PlotT3CorrectedAll16TwoHeatmaps --run-id corrected_llss16_v4
+python -X utf8 -m scripts.reporting.PlotT3CorrectedAll16ColumnSigma --run-id corrected_llss16_v4
+python -X utf8 -m scripts.reporting.PlotT3CorrectedAll16TwoHeatmaps --run-id corrected_llss16_v4
 ```
 
 ## Zee sensitivity figure exports
@@ -166,7 +166,7 @@ The batch selects three runs under `output/studies/general_scalar_extended/optim
 | `llss_off_optimised_both_v1` | Seven blocked D(−2) donor attempts | 2 | 9,561 |
 | Total | | 27 | 25,217,157 |
 
-The zero-conjugate result records a separate physics assumption. Restore the run before reproducing its own plots. The active three-stage heatmaps read `optimal_yukawa_thesis_heatmaps_3stage_v1`. The saved LLSS-off comparison uses `llss_off_optimised_both_v2` and `llss_off_comparison_both_v2`. The latter directory must be specified with `--output` when rendering the saved comparison with `scripts.RunT3OptimisedYukawaLLSSOff --plot-only`.
+The zero-conjugate result records a separate physics assumption. Restore the run before reproducing its own plots. The active three-stage heatmaps read `optimal_yukawa_thesis_heatmaps_3stage_v1`. The saved LLSS-off comparison uses `llss_off_optimised_both_v2` and `llss_off_comparison_both_v2`. The latter directory must be specified with `--output` when rendering the saved comparison with `scripts.fitting.RunT3OptimisedYukawaLLSSOff --plot-only`.
 
 On a disposable copy of commit `b6282c3`, the archive and restore round trip preserved all 27 files byte for byte. The two report commands regenerated 22 identical output files before and after moving the archive. The LLSS-off renderer checks the saved Windows donor hashes, which were matched in the test by restoring CRLF line endings to the six donor JSON files.
 
@@ -196,7 +196,7 @@ The batch selects three earlier runs beneath `output/studies/general_scalar_exte
 | `general_seq_03` | 15/16 | 18 | 8,210,692 |
 | Total | | 54 | 8,341,516 |
 
-`scripts.AnalyzeT3RepresentationRunning` reads the complete `general_seq_05` run and uses `general_seq_bc_normalized_01` for B(−1) and C(−1). The archive batch leaves those input directories in place and requires `general_seq_05` to have 16 computed models. On a copy of commit `b6282c3`, regenerating the all-16 report after archiving produced the same 12 files byte for byte, with 256 cases verified.
+`scripts.running.AnalyzeT3RepresentationRunning` reads the complete `general_seq_05` run and uses `general_seq_bc_normalized_01` for B(−1) and C(−1). The archive batch leaves those input directories in place and requires `general_seq_05` to have 16 computed models. On a copy of commit `b6282c3`, regenerating the all-16 report after archiving produced the same 12 files byte for byte, with 256 cases verified.
 
 The move reduces the checkout's working-tree size by the listed payload. The sibling archive still uses disk space, and tracked paths appear as deletions in `git status`. Git retains committed versions in its history.
 

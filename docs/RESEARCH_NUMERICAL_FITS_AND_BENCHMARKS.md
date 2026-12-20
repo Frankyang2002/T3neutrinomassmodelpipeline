@@ -726,7 +726,7 @@ No production RGE, Matchete coefficient, fitted input, or historical result is e
 
 ## Project paths (new files)
 
-- `scripts/ValidateT3BCGeneralScalarSixFits.py`
+- `scripts/mixed/ValidateT3BCGeneralScalarSixFits.py`
 - `tests/python/test_t3_bc_general_scalar_six_validation.py`
 - `docs/T3_BC_GENERAL_SCALAR_SIX_FIT_VALIDATION_BATCH18.md`
 
@@ -739,7 +739,7 @@ Expand-Archive -LiteralPath "C:\path\to\T3_BC_General_Scalar_Six_Fit_Validation_
 python -m pytest -q tests\python\test_t3_bc_general_scalar_six_validation.py
 
 # Full RG and C5 replay, 10 saved samples per running interval, new-only output:
-python -m scripts.ValidateT3BCGeneralScalarSixFits --run-id bc_six_validation_v1
+python -m scripts.mixed.ValidateT3BCGeneralScalarSixFits --run-id bc_six_validation_v1
 
 Get-Content -Encoding UTF8 output\studies\general_scalar_extended\validation\bc_six_validation_v1\summary.md
 ```
@@ -747,7 +747,7 @@ Get-Content -Encoding UTF8 output\studies\general_scalar_extended\validation\bc_
 For a fast *saved-file-only* source/fit check (not full trajectory validation), with a different output ID:
 
 ```powershell
-python -m scripts.ValidateT3BCGeneralScalarSixFits --run-id bc_six_saved_v1 --saved-only
+python -m scripts.mixed.ValidateT3BCGeneralScalarSixFits --run-id bc_six_saved_v1 --saved-only
 ```
 
 The outputs for the full run are:
@@ -1424,7 +1424,7 @@ according to `RGE/general/generated/general_rgbeta_quartic_registry.json`:
 
 The existing `Lagrangian/interactions/GeneralScalarOperators.wl` enables that
 quartic with environment variable `T3_EXPERIMENTAL_GENERAL_QUARTICS=1`, and
-`Lagrangian/RunModel.wl` exports an ordered C5 in `c5_coefficient.txt` when
+`Lagrangian/matching/RunModel.wl` exports an ordered C5 in `c5_coefficient.txt` when
 Matchete matching and operator extraction succeed.
 
 This batch executes the **same existing** Matchete driver twice at EFT order 5,
@@ -1765,7 +1765,7 @@ The target 0.5–5 TeV band, `rhoF <= 0.5` and Yukawa/quartic perturbativity are
 
 ## Full files in this package
 
-- `scripts/ProbeT3ReducedUVScalarBoundaries.py` — complete new pilot source
+- `scripts/validation/ProbeT3ReducedUVScalarBoundaries.py` — complete new pilot source
 - `tests/python/test_t3_reduced_uv_scalar_boundary_pilot.py` — offline tests for the affine reconstruction, numerical validation, signed roots and constrained mass-window feasibility
 - `docs/T3_REDUCED_UV_SCALAR_BOUNDARY_PILOT.md` — this procedure
 
@@ -1784,14 +1784,14 @@ python -m pytest -q tests\python\test_t3_reduced_uv_scalar_boundary_pilot.py
 Run the baseline A(-2) pilot:
 
 ```powershell
-python -u -m scripts.ProbeT3ReducedUVScalarBoundaries --run-id a_m2_historical_v1
+python -u -m scripts.validation.ProbeT3ReducedUVScalarBoundaries --run-id a_m2_historical_v1
 Get-Content -Encoding UTF8 output\studies\reduced_scalar_uv_boundary_pilot\a_m2_historical_v1\summary.md
 ```
 
 Optional independent Yukawa-boundary sensitivity check, using the A(-2) best fit from the **completed frozen-low overnight run**:
 
 ```powershell
-python -u -m scripts.ProbeT3ReducedUVScalarBoundaries --run-id a_m2_frozen_yukawas_v1 --yukawa-source frozen-newfit
+python -u -m scripts.validation.ProbeT3ReducedUVScalarBoundaries --run-id a_m2_frozen_yukawas_v1 --yukawa-source frozen-newfit
 Get-Content -Encoding UTF8 output\studies\reduced_scalar_uv_boundary_pilot\a_m2_frozen_yukawas_v1\summary.md
 ```
 

@@ -14,7 +14,7 @@ sourceFiles = {"Lagrangian/model/T3ModelCatalog.wl",
   "Lagrangian/model/T3Fields.wl",
   "Lagrangian/interactions/T3Topology.wl",
   "Lagrangian/interactions/ScalarPotential.wl",
-  "Lagrangian/interactions/GeneralScalarOperators.wl"};
+  "Lagrangian/interactions/ScalarPotential.wl"};
 If[!AllTrue[sourceFiles,FileExistsQ[FileNameJoin[{root,#}]]&],
   Print["Required Matchete native source missing"];Exit[2]];
 source = Import[FileNameJoin[{root,"Lagrangian","interactions","ScalarPotential.wl"}],"Text"];

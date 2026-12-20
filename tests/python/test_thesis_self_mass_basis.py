@@ -13,7 +13,7 @@ import pytest
 from scripts import RunT3GeneralMatcheteMatching as matching
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / 'Lagrangian' / 'RunT3GeneralSelfMassBasis.wl'
+SCRIPT = ROOT / 'Lagrangian' / 'matching' / 'Thresholds.wl'
 SELF = {'A_-2', 'A_+0', 'D_-2', 'D_+0', 'E_-2', 'E_+0'}
 
 
@@ -25,7 +25,7 @@ def test_dispatch_six_self_and_eight_other_plus_two_mixed():
     }
     for model in SELF:
         runner, name = matching.source_spec(model)
-        assert runner.name == 'RunT3GeneralSelfMassBasis.wl'
+        assert runner.name == 'Thresholds.wl'
         assert 'SelfBilinear' in name
     for model in matching.MIXED:
         with pytest.raises(ValueError, match='mixed-scalar'):
@@ -50,10 +50,15 @@ def test_wolfram_source_retains_yukawas_and_quartics_and_checks_matching():
     assert 'BuildT3Lagrangian[model]' in s
     assert 'AdditionalYukawasIncluded' in s
     assert 'AdditionalQuarticsIncluded' in s
-    assert 'RemoveField[NewScalar2]' in s
-    assert 'RemoveField[NewScalar1]' in s
-    assert 'SelfConjugate -> True' in s
-    assert 'Mass -> {Heavy, mass}' in s
+    basis = SCRIPT.with_name('MassBasis.wl').read_text(encoding='utf-8')
+    assert 'RemoveField[NewScalar2]' in basis
+    assert 'RemoveField[NewScalar1]' in basis
+    assert 'SelfConjugate->True' in basis
+    assert 'Mass->{kind,mass}' in basis
+    assert 'T3RegisterSelfBasis[selfSpec,Heavy]' in s
+    assert 'T3RegisterSelfBasis[selfSpec,Light]' in s
+    assert 'T3SelfBasisRotationRules[species,True]' in s
+    assert 'T3SelfBasisRotationRules[selfSpecies]' in s
     assert 'FreeLag[NewFermion, rest, a, b]' in s
     assert 'CheckLagrangian[newUV]' in s
     assert 'RunT3Matching[newUV,5,1]' in s
@@ -61,15 +66,15 @@ def test_wolfram_source_retains_yukawas_and_quartics_and_checks_matching():
     assert 'self_bilinear_nonzero_by_mass_splitting' in s
     assert 'complex_bilinear_phase_supported' in s
     assert 'c5_coefficient.txt' in s
-    assert s.count('[') == s.count(']')
+    assert 'BEGIN_BODY_direct-self' in s
 
 
 def test_matching_process_uses_new_wolfram_runner_with_all_flags(tmp_path, monkeypatch):
     monkeypatch.setattr(matching, 'ROOT', tmp_path)
     dest = tmp_path/'matching'
     def fake_run(command, **kwargs):
-        assert 'RunT3GeneralSelfMassBasis.wl' in command[2]
-        assert command[3:] == [str(dest/'A_m2'), 'A', 'm2']
+        assert 'Thresholds.wl' in command[2]
+        assert command[3:] == ['direct-self', str(dest/'A_m2'), 'A', 'm2']
         assert all(kwargs['env'][name] == '1' for name in (
             'T3_EXPERIMENTAL_GENERAL_FERMIONS',
             'T3_EXPERIMENTAL_GENERAL_QUARTICS',

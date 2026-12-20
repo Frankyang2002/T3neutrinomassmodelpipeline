@@ -207,7 +207,7 @@ def verify_quartic_source_contract(root: Path) -> dict:
             rows[0].get('matchete_basis_name')=='lambdaT3ExtraQ020101I#' and
             rows[0].get('mapping_status')=='NotNormalised',
             'RGBeta quartic field word/registry changed')
-    mat=root/'Lagrangian/interactions/GeneralScalarOperators.wl'
+    mat=root/'Lagrangian/interactions/ScalarPotential.wl'
     a=mat.read_text(encoding='utf-8')
     require('"Expression" -> PlusHc[contribution]' in a and
             'contribution = coupling[] product' in a,

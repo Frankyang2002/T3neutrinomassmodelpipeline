@@ -56,7 +56,7 @@ python -m unittest discover -s tests -p 'test_t3_bc_pole_log_consistency_v2.py' 
 python -u -X utf8 -m scripts.AuditT3BCPoleLogConsistency --all
 ```
 
-Requires the successful earlier `python -u -X utf8 -m scripts.ExtractT3BCFiniteScalarTerms --all` run and original saved Y/X raw Matchete inputs. If only **v1 split files** are archived, an explicit `--skip-original-source-validation` option can audit their reference hashes; it never promotes physical certification.
+Requires the successful earlier `python -u -X utf8 -m scripts.mixed.ExtractT3BCFiniteScalarTerms --all` run and original saved Y/X raw Matchete inputs. If only **v1 split files** are archived, an explicit `--skip-original-source-validation` option can audit their reference hashes; it never promotes physical certification.
 
 Outputs go under `output/audits/t3_bc_pole_log_consistency_v2/`:
 

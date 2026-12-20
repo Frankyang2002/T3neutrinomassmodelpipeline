@@ -185,11 +185,11 @@ def build_run_records(
     """Backward-compatible combined selection/build entry point.
 
     New pipeline code calls :func:`select_study_models` and
-    ``Lagrangian.T3ModelMatching.build_and_match_t3_models`` separately so the
+    ``Lagrangian.matching.Runner.build_and_match_t3_models`` separately so the
     central backbone visibly distinguishes model selection from matching.
     """
 
-    from Lagrangian.T3ModelMatching import build_and_match_t3_models
+    from Lagrangian.matching.Runner import build_and_match_t3_models
 
     requests = select_study_models(
         args,

@@ -16,7 +16,7 @@ T3A16Sources = {
   "Lagrangian/model/T3Fields.wl",
   "Lagrangian/interactions/T3Topology.wl",
   "Lagrangian/interactions/ScalarPotential.wl",
-  "Lagrangian/interactions/GeneralScalarOperators.wl",
+
   "scripts/RunT3ParallelAExportNonportalMatcheteV16.wl"
 };
 If[!AllTrue[T3A16Sources, FileExistsQ[FileNameJoin[{T3A16Root, #}]] &],

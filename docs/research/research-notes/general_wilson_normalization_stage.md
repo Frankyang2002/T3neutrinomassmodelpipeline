@@ -4,7 +4,7 @@
 
 Source inspection establishes a classification inconsistency:
 
-- `Lagrangian/RunMatching.wl` labels native `Proj[-1]` as `PL` and `Proj[1]` as `PR`.
+- `Lagrangian/matching/RunMatching.wl` labels native `Proj[-1]` as `PL` and `Proj[1]` as `PR`.
 - The original `Numerical/running/GeneralT3MixedWilsonTensor.py` had these labels reversed.
 - Actual synchronized B_-1 (20 terms) and C_-1 (24 terms) contain *both* projectors, with `Proj[-1]` acting on `Transp[Field[l]] ... Field[l]` and `Proj[1]` acting on barred lepton fields.
 

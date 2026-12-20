@@ -24,7 +24,7 @@ Each row uses `100 * (full_value - frozen_value) / frozen_value`.
 
 ## Required review before final thesis submission
 
-1. Run `python -X utf8 scripts/LockT3ThesisDataset.py --write-lock` in the repository root. This checks all 512 detailed rows, exact stage switches, percentages, heatmap matrices and a checkpoint. Then use `--check-lock` to detect accidental substitutions.
+1. Run `python -X utf8 scripts/studies/LockT3ThesisDataset.py --write-lock` in the repository root. This checks all 512 detailed rows, exact stage switches, percentages, heatmap matrices and a checkpoint. Then use `--check-lock` to detect accidental substitutions.
 2. Replot from the **canonical CSV** only, or keep the existing figures if already correctly linked. Use: `python -X utf8 scripts/PlotT3OscillationHeatmaps.py --input Reports/output/thesis_qualitative/representation_running/csv/frozen_stage_observable_changes.csv --plot-dir Reports/output/thesis_qualitative/representation_running/plots --csv-dir Reports/output/thesis_qualitative/representation_running/csv`.
 3. Inspect thesis `.tex` figure paths: they must point to `Reports/output/thesis_qualitative/representation_running/plots/...` or copied images verified against that folder. Do not relabel a newer plot as original.
 4. The **upstream numerical producer remains unidentified**. The audit verifies data consistency, not its full one-loop physics correctness or complete matching. Record this honestly.

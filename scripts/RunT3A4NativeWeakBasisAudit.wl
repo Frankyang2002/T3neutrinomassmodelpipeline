@@ -14,8 +14,8 @@ A4WeakSources = {
   "Lagrangian/model/SU2Invariants.wl",
   "Lagrangian/interactions/T3Topology.wl",
   "Lagrangian/interactions/ScalarPotential.wl",
-  "Lagrangian/interactions/GeneralScalarOperators.wl",
-  "Lagrangian/interactions/GeneralScalarVerifiedQuartics.wl",
+
+  "validation/lagrangian/fixtures/GeneralScalarVerifiedQuartics.wl",
   "RGE/running/rgbeta/T3RGBetaModel.wl"
 };
 Scan[Get[FileNameJoin[{A4WeakRoot, #}]] &, Take[A4WeakSources, 2]];

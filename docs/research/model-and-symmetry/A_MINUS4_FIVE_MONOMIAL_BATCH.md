@@ -34,7 +34,7 @@ Writes (into the chosen new output folder):
 - `native_global_projection_compatible.json`: native projected 17-beta baseline, only with the metadata needed by the existing ODE evaluator.
 - `scalar_only_reference_DIAGNOSTIC_beta.json`: a **separate nonphysical** alternative passed through 55 scalar-only reference tests and five random complex-point tests. Never substitute it silently as a physical result.
 
-### `scripts/RunAminus4ConditionalQuarticODE.py`
+### `scripts/aminus4/RunAminus4ConditionalQuarticODE.py`
 
 Uses the same archived initial state at `mu_F` and integrates the **existing** 17-coupling ODE with each beta source, with both `S1` and `S2` active down to `mu_S`. It saves full 45-Weyl/12-real-scalar running tensors for **both** and compares the ten quartic coordinates:
 
@@ -60,7 +60,7 @@ python -m unittest discover -s tests -p "test_a_minus4_quartic_five_monomial_bat
 python scripts\RunAminus4QuarticFiveMonomialBatch.py `
   --output-root "output\a_minus4_next_batch\quartic_five_monomial"
 
-python scripts\RunAminus4ConditionalQuarticODE.py `
+python scripts\aminus4\RunAminus4ConditionalQuarticODE.py `
   --input-root "output\a_minus4_next_batch\quartic_five_monomial" `
   --output-root "output\a_minus4_next_batch\conditional_quartic_ode"
 ```

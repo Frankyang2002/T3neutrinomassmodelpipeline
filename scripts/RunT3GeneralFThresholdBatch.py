@@ -1,7 +1,7 @@
 """All-16 source-backed *first* threshold: integrate F, retain scalar EFT1.
 
 For 14 models, invoke the existing universal RunSequentialT3Matching / tree
-Wilson seed exporter through Lagrangian/RunT3GeneralFThreshold.wl. For mixed
+Wilson seed exporter through Lagrangian/matching/Thresholds.wl (fermion mode). For mixed
 B_-1/C_-1, use the repository's separately validated scalar eigen-doublet
 Matchete tree matching. No inferred SU(2) Wilson tensors are used.
 
@@ -14,6 +14,16 @@ NOT a numerically evolved EFT1 Wilson coefficient and NOT final physical C5.
 """
 from __future__ import annotations
 
+# Direct command-line invocation and python -m resolve the same package root.
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
+
+from Lagrangian.matching.Runner import native_threshold_command, native_scalar_basis
+from common.T3Model import neutral_t3_class_points
+
 import argparse
 from hashlib import sha256
 import json
@@ -25,14 +35,12 @@ import sys
 import traceback
 
 ROOT = Path(__file__).resolve().parents[1]
-NATIVE = ROOT / "Lagrangian" / "RunT3GeneralFThreshold.wl"
-MATCHING = ROOT / "Lagrangian" / "RunMatching.wl"
+NATIVE = ROOT / "Lagrangian" / "matching" / "Thresholds.wl"
+MATCHING = ROOT / "Lagrangian" / "matching" / "RunMatching.wl"
 DEFAULT_OUT = Path("output/general_observable/fermion_first_all16_v1")
-ALPHAS = {"A": (-4, -2, 0), "B": (-3, -1, 1), "C": (-3, -1, 1),
-          "D": (-2, 0, 2), "E": (-4, -2, 0, 2)}
-MODELS = tuple(f"{c}_{a:+d}" for c, alphas in ALPHAS.items() for a in alphas)
-MIXED = frozenset(("B_-1", "C_-1"))
-SELF = frozenset(("A_-2", "A_+0", "D_-2", "D_+0", "E_-2", "E_+0"))
+MODELS = tuple(f"{c}_{a:+d}" for c, a in neutral_t3_class_points(range(-4, 3)))
+MIXED = frozenset(m for m in MODELS if native_scalar_basis(m) == "mixed-complex")
+SELF = frozenset(m for m in MODELS if native_scalar_basis(m) == "self-bilinear")
 FORMAT = "t3-general-first-fermion-threshold-source-matched-v1"
 
 
@@ -142,8 +150,9 @@ def verify_native_tree(folder: Path, model: str, loop_order: int) -> dict:
 
 def _run_general(model: str, folder: Path, args: argparse.Namespace) -> dict:
     folder.mkdir(parents=True, exist_ok=True)
-    cmd = [args.wolframscript, "-file", str(NATIVE), str(folder), model,
-           str(args.loop_order)]
+    cmd = native_threshold_command(ROOT, model, "fermion",
+        [folder, model, str(args.loop_order)], executable=args.wolframscript,
+        loop_order=args.loop_order, driver=NATIVE)
     env = dict(os.environ)
     for key in ("T3_EXPERIMENTAL_GENERAL_FERMIONS",
                 "T3_EXPERIMENTAL_GENERAL_QUARTICS",
@@ -215,7 +224,7 @@ def select_models(args: argparse.Namespace) -> tuple[str, ...]:
 
 def run(args: argparse.Namespace) -> dict:
     selected = select_models(args)
-    sources = [NATIVE, MATCHING,
+    sources = [NATIVE, MATCHING, NATIVE.with_name("MassBasis.wl"),
                ROOT / "Lagrangian/model/LagrangianBuilder.wl",
                ROOT / "Lagrangian/model/T3ModelCatalog.wl",
                ROOT / "Lagrangian/model/T3Fields.wl",

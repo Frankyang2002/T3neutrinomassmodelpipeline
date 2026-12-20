@@ -65,6 +65,8 @@ V6ExportOne[counts_List,idx_Integer,allowed_List] := Module[
     "source_interaction_normalization"->"PlusHc[coupling[] product CG] (source literal)",
     "physical_RGBeta_mapping_certified"->False|>,info]
 ];
+Get[FileNameJoin[{DirectoryName[DirectoryName[ExpandFileName[$InputFileName]]],
+  "validation","lagrangian","fixtures","GeneralScalarVerifiedQuartics.wl"}]];
 V6ExportAll[] := Module[{built,verified,expected,records},
  built=CheckAbort[Check[BuildT3Lagrangian[v6Model],$Failed],$Aborted];
  If[!AssociationQ[built] || Lookup[built,"Status",""]=!="Success" ||
@@ -72,7 +74,9 @@ V6ExportAll[] := Module[{built,verified,expected,records},
    V6Fail["Full Matchete Lagrangian build/validation was not successful"]];
  verified=T3ExtendedVerifiedEntries[v6Model];
  If[!ListQ[verified],V6Fail["Verified 16-model quartic table unavailable"]];
- expected=Total[verified[[All,2]]];
+ expected=Total[Last /@ verified];
+ If[Sort[verified]=!=Sort[T3ExtendedComputedQuarticEntries[v6Model]],
+   V6Fail["Independent scalar fixture mismatch"]];
  If[Lookup[built,"AdditionalQuarticsIncluded",-1]=!=expected ||
     Lookup[built,"AdditionalQuarticsExpected",-1]=!=expected,
    V6Fail["Generator and assembled extra quartic counts disagree"]];

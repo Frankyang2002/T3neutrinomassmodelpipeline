@@ -292,11 +292,11 @@ def known_bridge_evidence() -> list[dict]:
     """Describe *actual* pre-existing audit locations; never upgrade their scope."""
     return [
         {"evidence": "Yukawa SU(2)/U(1) component Ward checks",
-         "source": "Lagrangian/YukawaValidation.py",
+         "source": "validation/lagrangian/YukawaValidation.py",
          "saved_evidence": "Reports/output/workstream_a/yukawa_component_ward/yukawa_component_ward.json",
          "certifies_physical_dictionary": False},
         {"evidence": "Native Yukawa CG norms and internal RGBeta prefactors",
-         "source": "Lagrangian/YukawaValidation.py",
+         "source": "validation/lagrangian/YukawaValidation.py",
          "saved_evidence": "Reports/output/workstream_a/yukawa_normalization_bridge",
          "certifies_physical_dictionary": False},
         {"evidence": "B/C quartic invariant-tensor geometry",

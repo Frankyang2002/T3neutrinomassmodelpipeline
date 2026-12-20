@@ -9,6 +9,15 @@ python -m scripts.RunGeneralT3FermionFirstEFT1OneLoop --model C_-1
 """
 from __future__ import annotations
 
+# Direct command-line invocation and python -m resolve the same package root.
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
+
+from Lagrangian.matching.Runner import native_threshold_command
+
 import argparse
 from hashlib import sha256
 import json
@@ -27,8 +36,8 @@ from scripts.RunGeneralT3FermionFirstEFT1Tree import (
     validate_tree_report,
 )
 
-WOLFRAM = ROOT / 'Lagrangian/MixedMassBasis.wl'
-MATCHING_SOURCE = ROOT / 'Lagrangian/RunMatching.wl'
+WOLFRAM = ROOT / 'Lagrangian/matching/Thresholds.wl'
+MATCHING_SOURCE = ROOT / 'Lagrangian/matching/RunMatching.wl'
 OUTDIR = OUTPUT / 'eft1_fermion_first_oneloop'
 FORMAT = 't3-mass-eigen-fermion-first-eft1-oneloop-v1'
 STATUS = 'FermionFirstOneLoopRawSectorsExtractedNotRenormalized'
@@ -137,7 +146,7 @@ def run_model(model: str, *, which: str = 'final', folder: Path = INPUT,
     prior_mass = _prior_certificate(model, which, certificate_dir,
                                    prepared['payload']['unitary_U'])
     prior_tree = _certify_prior_tree(model, which, tree_dir)
-    if not WOLFRAM.is_file() or not MATCHING_SOURCE.is_file():
+    if not WOLFRAM.is_file() or not WOLFRAM.with_name('MassBasis.wl').is_file() or not MATCHING_SOURCE.is_file():
         fail(f'Missing Wolfram source {WOLFRAM} or {MATCHING_SOURCE}')
     if not shutil.which(wolframscript) and not Path(wolframscript).is_file():
         fail('wolframscript not found')
@@ -153,8 +162,8 @@ def run_model(model: str, *, which: str = 'final', folder: Path = INPUT,
         path = outdir / (stem + suffix)
         if path.exists():
             path.unlink()
-    command = [wolframscript, '-file', str(WOLFRAM), 'fermion-loop',
-               str(prepared['parameters']), str(target)]
+    command = native_threshold_command(ROOT, model, 'fermion',
+        [prepared['parameters'], target], executable=wolframscript, loop_order=1, driver=WOLFRAM)
     env = dict(os.environ)
     env.pop('T3_EXPERIMENTAL_GENERAL_QUARTICS', None)
     try:
@@ -186,6 +195,7 @@ def run_model(model: str, *, which: str = 'final', folder: Path = INPUT,
         'heavy_mass_basis_certificate': str(prior_mass.relative_to(ROOT)),
         'fermion_first_tree_certificate': str(prior_tree.relative_to(ROOT)),
         'wolfram_source_sha256': sha256(WOLFRAM.read_bytes()).hexdigest(),
+        'mass_basis_source_sha256': sha256(WOLFRAM.with_name('MassBasis.wl').read_bytes()).hexdigest(),
         'production_matching_source_sha256': sha256(MATCHING_SOURCE.read_bytes()).hexdigest(),
         'llss_tree_terms': report['llss_term_count'],
         'loop_difference_terms': report['loop_difference_term_count'],

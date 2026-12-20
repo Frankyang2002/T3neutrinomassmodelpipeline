@@ -29,7 +29,7 @@ from Numerical.experimental.GeneralT3MixedScalarMassBasis import (
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / 'output/general_t3_mass_basis'
 OUTPUT = ROOT / 'output/general_t3_mass_eigen_matchete'
-WOLFRAM = ROOT / 'Lagrangian/MixedMassBasis.wl'
+WOLFRAM = ROOT / 'Lagrangian/matching/Thresholds.wl'
 FORMAT = 't3-experimental-mass-eigen-matchete-parameters-v1'
 STATUS_PREPARED = 'NumericMassEigenstateBoundaryPreparedMatcheteNotRun'
 STATUS_PASSED = 'MatcheteMassEigenHeavyBasisPassedPhysicalMatchingNotPerformed'

@@ -79,7 +79,7 @@ def _split_complex_real(flat: np.ndarray) -> np.ndarray:
 def _self_rotation(dim: int) -> np.ndarray:
     """Exact Matchete split-field map, with unchanged native SU(2) indices.
 
-    RunT3GeneralSelfMassBasis.wl defines, component by component,
+    Lagrangian/matching/MassBasis.wl defines, component by component,
         S[k] = (T3ScalarMinus[k] + i*T3ScalarPlus[k])/sqrt(2).
     Its 'Minus' field is the Cartesian real part, 'Plus' the imaginary
     part.  In canonical real coordinates (Re, Im) interleaved in each

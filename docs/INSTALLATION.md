@@ -50,8 +50,8 @@ The following tools are **not installed by pip**:
 
 | Tool | Where the source uses it | Required for |
 | --- | --- | --- |
-| Wolfram Language / `wolframscript` | `Lagrangian/WolframRunner.py` launches `wolframscript -file Lagrangian/RunModel.wl` | New symbolic model and threshold calculations |
-| Matchete | `Lagrangian/RunModel.wl` evaluates ``Needs["Matchete`"]`` | Native invariant Lagrangian and matching |
+| Wolfram Language / `wolframscript` | `Lagrangian/WolframRunner.py` launches `wolframscript -file Lagrangian/matching/RunModel.wl` | New symbolic model and threshold calculations |
+| Matchete | `Lagrangian/matching/RunModel.wl` evaluates ``Needs["Matchete`"]`` | Native invariant Lagrangian and matching |
 | RGBeta | `RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl` evaluates ``Needs["RGBeta`"]`` | Fresh beta-function generation |
 | LaTeX engine, where relevant | `Reports/` produces LaTeX/PDF materials | PDF compilation only, not basic Python tests |
 

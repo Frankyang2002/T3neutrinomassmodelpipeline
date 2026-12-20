@@ -21,7 +21,7 @@ all other native portal invariants zero. It does not establish that hypothesis.
 
 ## Files added or replaced
 
-- `Lagrangian/ExportT3DirectUVHiggsPortalCG.wl` (new): export native registered
+- `validation/lagrangian/ExportT3DirectUVHiggsPortalCG.wl` (new): export native registered
   portal tensors for one model.
 - `scripts/AuditT3DirectUVPortalBasis.py` (new): project all 16 into the
   charge basis verified earlier, with source-contract guards and provenance.
@@ -63,7 +63,7 @@ foreach ($file in $configs) {
     New-Item -ItemType Directory -Force -Path $modelDir | Out-Null
     $dest = Join-Path $modelDir "native_higgs_portal_registry.json"
     $log = Join-Path $modelDir "export.log"
-    & wolframscript -file "Lagrangian/ExportT3DirectUVHiggsPortalCG.wl" `
+    & wolframscript -file "validation/lagrangian/ExportT3DirectUVHiggsPortalCG.wl" `
         "$([int]$r.d_s1)" "$([int]$r.d_s2)" "$([int]$r.d_f)" `
         "($([int]$r.alpha))" "$dest" *> "$log"
     if ($LASTEXITCODE -ne 0) {

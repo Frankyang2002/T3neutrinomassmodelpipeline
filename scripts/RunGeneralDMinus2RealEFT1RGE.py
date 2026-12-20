@@ -4,7 +4,7 @@ Required first-stage producer:
     python -X utf8 -m scripts.RunGeneralDMinus2Stage1
 
 This first-stage script must include the real-basis tensor-seed exporters in
-Lagrangian/dminus2/RunGeneralDMinus2Stage1.wl (both stage-1 matching and exports run
+Lagrangian/matching/Thresholds.wl (fermion-real-singlet mode) (both stage-1 matching and exports run
 in the same kernel; no restricted theory is ever substituted).
 
 Run from repository root:

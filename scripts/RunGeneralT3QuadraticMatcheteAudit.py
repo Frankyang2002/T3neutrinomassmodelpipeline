@@ -17,7 +17,7 @@ from typing import Any
 
 from scripts.AuditGeneralT3QuadraticBasis import audit, ROOT
 
-RUNNER = ROOT / 'Lagrangian/RunGeneralQuadraticMatcheteAudit.wl'
+RUNNER = ROOT / 'validation/lagrangian/UVBuildDiagnostics.wl'
 OUT = ROOT / 'output/general_t3_quadratic_eft1/matchete'
 MIXED_MODELS = frozenset({'B_-1', 'C_-1'})
 HEAVY_PASS = 'MatcheteFullDetailedChecksPassed'
@@ -153,7 +153,7 @@ def run(model: str, outdir: Path, executable: str) -> dict:
     path.unlink(missing_ok=True)
     cls, alpha = model.split('_')
     token = f'm{abs(int(alpha))}' if int(alpha) < 0 else str(int(alpha))
-    cmd = [executable, '-file', str(RUNNER), str(path), cls, token]
+    cmd = [executable, '-file', str(RUNNER), "quadratic", str(path), cls, token]
     try:
         proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, check=False)
     except OSError as exc:

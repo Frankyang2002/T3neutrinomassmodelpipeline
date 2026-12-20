@@ -32,7 +32,7 @@ from scripts.VerifyT3BCMatchete110101Action import (
 
 MAT_LIVE = ROOT / 'output/audits/t3_bc_matchete_action/matchete_110101_v2.json'
 RGB_LAM_LIVE = ROOT / 'output/audits/t3_bc_native_lam/native_lam_coeff_v4.json'
-MAT_SOURCE = ROOT / 'Lagrangian/interactions/GeneralScalarOperators.wl'
+MAT_SOURCE = ROOT / 'Lagrangian/interactions/ScalarPotential.wl'
 OUT = ROOT / 'output/audits/t3_bc_110101_live_action_bridge'
 EXPECTED_A = sp.Matrix([[sp.Rational(1, 2), 1], [-sp.sqrt(3)/2, 0]])
 

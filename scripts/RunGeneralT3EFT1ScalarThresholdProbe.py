@@ -10,6 +10,15 @@ MSbar counterterms or hard-plus-soft matching have been combined.
 """
 from __future__ import annotations
 
+# Direct command-line invocation and python -m resolve the same package root.
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
+
+from Lagrangian.matching.Runner import native_threshold_command
+
 import argparse
 from hashlib import sha256
 import json
@@ -28,8 +37,8 @@ from scripts.RunGeneralT3FermionFirstEFT1OneLoop import (
     OUTDIR as ONELOOP_OUTDIR, _stem as one_loop_stem, validate_one_loop_report,
 )
 
-WOLFRAM = ROOT / 'Lagrangian/RunGeneralT3EFT1ScalarThresholdProbe.wl'
-MATCHING_SOURCE = ROOT / 'Lagrangian/RunMatching.wl'
+WOLFRAM = ROOT / 'Lagrangian/matching/Thresholds.wl'
+MATCHING_SOURCE = ROOT / 'Lagrangian/matching/RunMatching.wl'
 OUTDIR = OUTPUT / 'eft1_scalar_threshold_probe'
 FORMAT = 't3-mass-eigen-eft1-scalar-threshold-probe-v1'
 STATUS = 'ScalarThresholdOneLoopRawSectorsExtractedNoEFT1Running'
@@ -209,7 +218,7 @@ def run_model(model: str, *, which: str = 'final', folder: Path = INPUT,
     mass_basis_certificate = _prior_certificate(model, which, certificate_dir,
                                                 prepared['payload']['unitary_U'])
     tree, tree_cert, loop_cert = _verified_tree_input(model, which, tree_dir, one_loop_dir)
-    if not WOLFRAM.is_file() or not MATCHING_SOURCE.is_file():
+    if not WOLFRAM.is_file() or not WOLFRAM.with_name('MassBasis.wl').is_file() or not MATCHING_SOURCE.is_file():
         fail('Wolfram runner or production RunMatching.wl not found')
     if not shutil.which(wolframscript) and not Path(wolframscript).is_file():
         fail('wolframscript not found')
@@ -225,8 +234,8 @@ def run_model(model: str, *, which: str = 'final', folder: Path = INPUT,
         p = outdir / (stem + suffix)
         if p.is_file():
             p.unlink()
-    cmd = [wolframscript, '-file', str(WOLFRAM),
-           str(prepared['parameters']), str(tree), str(target)]
+    cmd = native_threshold_command(ROOT, model, "scalar",
+        [prepared["parameters"], tree, target], executable=wolframscript, driver=WOLFRAM)
     env = dict(os.environ)
     env.pop('T3_EXPERIMENTAL_GENERAL_QUARTICS', None)
     env.pop('T3_EFT1_LEADING_C5_ONLY', None)
@@ -285,6 +294,7 @@ def run_model(model: str, *, which: str = 'final', folder: Path = INPUT,
         'fermion_one_loop_certificate': str(loop_cert.relative_to(ROOT)),
         'tree_eft1_sha256': sha256(tree.read_bytes()).hexdigest(),
         'wolfram_runner_sha256': sha256(WOLFRAM.read_bytes()).hexdigest(),
+        'mass_basis_source_sha256': sha256(WOLFRAM.with_name('MassBasis.wl').read_bytes()).hexdigest(),
         'raw_scalar_llhh_term_count': report['raw_scalar_llhh_term_count'],
         'scalar_loop_difference_term_count': report['scalar_loop_difference_term_count'],
         'exports': {k: str(p.relative_to(ROOT)) for k, p in exports.items()},

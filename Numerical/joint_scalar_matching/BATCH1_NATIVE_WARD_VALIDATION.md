@@ -7,7 +7,7 @@ latest read-only GitHub repository. No GitHub write was made.
 
 ## Evidence
 
-- Matchete source: `Lagrangian/RunT3GeneralSelfMassBasis.wl` defines
+- Matchete source: `Lagrangian/matching/Thresholds.wl` defines
   `NewScalar[k] = (T3ScalarMinus[k] + i T3ScalarPlus[k])/sqrt(2)` with unchanged
   native SU(2) index `k` (no spherical intertwiner).
 - Replacement source:

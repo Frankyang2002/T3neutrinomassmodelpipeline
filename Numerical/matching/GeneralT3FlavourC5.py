@@ -1,6 +1,6 @@
 """Exploratory full-general Matchete C5 flavour assembly for NON-mixed T3 models.
 
-Uses the existing Lagrangian/EvaluateC5.wl to evaluate every
+Uses the existing Numerical/matching/EvaluateC5.wl to evaluate every
 quadratic Yukawa monomial of the *full-general* one-generation Matchete C5.
 It does not infer missing matching terms or substitute restricted C5 kernels.
 The UV Yukawa matrices are transformed into the existing heavy-fermion mass
@@ -26,7 +26,7 @@ from Numerical.matching.GeneralT3MultiModelNeutrinos import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-EVALUATOR_WL = ROOT / 'Lagrangian' / 'EvaluateC5.wl'
+EVALUATOR_WL = ROOT / 'Numerical' / 'matching' / 'EvaluateC5.wl'
 MIXED = frozenset(('B_-1', 'C_-1'))
 SELF = frozenset(('A_-2', 'A_+0', 'D_-2', 'D_+0', 'E_-2', 'E_+0'))
 MARKER = re.compile(r'^T3YUK(y1Conj|y2Conj|y1|y2)(Bar|Plain)$')
@@ -182,7 +182,7 @@ def signed_real_mass_basis_parameters(model: str, parameters: dict,
     """Map |mu2|-ordered mass parameters to the FIXED real-field convention.
 
     GeneralT3MultiModelNeutrinos.mass_params() returns masses ordered by
-    absolute kappa, while RunT3GeneralSelfMassBasis.wl fixes the *fields*, not
+    absolute kappa, while Lagrangian/matching/MassBasis.wl fixes the *fields*, not
     mass ordering. For negative real kappa, exchange the numerical masses of
     the + and - labelled Matchete fields. Yukawas and quartics are untouched.
     """

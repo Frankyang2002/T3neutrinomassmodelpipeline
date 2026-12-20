@@ -329,7 +329,7 @@ This is a *conditional exploratory* fit, not physical general-potential matching
 
 ## Files (all new, full files)
 
-- `scripts/RunT3GeneralScalarNumericalCampaign.py` — read-only full inventory plus optional candidate B/C fitting campaign.
+- `scripts/studies/RunT3GeneralScalarNumericalCampaign.py` — read-only full inventory plus optional candidate B/C fitting campaign.
 - `tests/python/test_t3_general_scalar_numerical_campaign.py` — 22 offline tests for inventory, continuation, provenance and nonoverwrite policy.
 - `docs/T3_GENERAL_SCALAR_NUMERICAL_CAMPAIGN.md` — this document.
 
@@ -343,14 +343,14 @@ Expand-Archive -LiteralPath "C:\path\to\T3_General_Scalar_Numerical_Campaign_Bat
 python -m pytest -q tests\python\test_t3_general_scalar_numerical_campaign.py
 
 # Inspect 48 cells and detect accepted prior general-scalar B/C fits; WRITE NOTHING.
-python -m scripts.RunT3GeneralScalarNumericalCampaign --plan
+python -m scripts.studies.RunT3GeneralScalarNumericalCampaign --plan
 
 # Reuse any accepted and source-hash-matched B/C fits; refit only the missing/poor ones.
-python -m scripts.RunT3GeneralScalarNumericalCampaign --run --campaign general_v1
+python -m scripts.studies.RunT3GeneralScalarNumericalCampaign --run --campaign general_v1
 
 # Optional: genuinely rerun all SIX supported B/C cells as NEW fit directories;
 # computationally more expensive, never overwrites the results from general_v1.
-python -m scripts.RunT3GeneralScalarNumericalCampaign --run --campaign general_fresh_v1 --fresh
+python -m scripts.studies.RunT3GeneralScalarNumericalCampaign --run --campaign general_fresh_v1 --fresh
 ```
 
 The campaign uses existing Batch 11 fitter and Batch 12 18-parameter continuation when needed. If a first fit has chi-square above 5.86, continuation starts from the first fit's saved best Yukawas. A continuation result still above 5.86 is correctly recorded as a **poor exploratory fit**; there is no guarantee of acceptance.

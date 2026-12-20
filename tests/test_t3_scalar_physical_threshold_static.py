@@ -7,21 +7,22 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PARENT = ROOT / 'Lagrangian/RunT3FullGeneralTwoThresholdNative.wl'
-A_SCRIPT = ROOT / 'Lagrangian/RunT3AMinus4FullGeneralPhysicalScalar.wl'
-D_SCRIPT = ROOT / 'Lagrangian/RunT3DMinus2FullGeneralPhysicalScalar.wl'
+PARENT = ROOT / 'Lagrangian/matching/Thresholds.wl'
+A_SCRIPT = ROOT / 'Lagrangian/matching/Thresholds.wl'
+D_SCRIPT = A_SCRIPT
 
 
 class TestPhysicalScalarContinuation(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.parent = PARENT.read_text(encoding='utf-8')
-        cls.a = A_SCRIPT.read_text(encoding='utf-8')
-        cls.d = D_SCRIPT.read_text(encoding='utf-8')
+        cls.parent = PARENT.read_text(encoding='utf-8').split('(* BEGIN_NATIVE_SOFT_DRIVER *)',1)[1].split('(* END_NATIVE_SOFT_DRIVER *)',1)[0]
+        cls.a = A_SCRIPT.read_text(encoding='utf-8').split('(* BEGIN_A_SCALAR_BODY *)', 1)[1].split('(* END_A_SCALAR_BODY *)', 1)[0]
+        cls.d = D_SCRIPT.read_text(encoding='utf-8').split('(* BEGIN_D_SCALAR_BODY *)', 1)[1].split('(* END_D_SCALAR_BODY *)', 1)[0]
 
     def test_parent_does_not_repeat_d_fermion_matching(self):
-        self.assertIn('Get[t3DFile]', self.parent)
-        self.assertIn('Get[t3AFile]', self.parent)
+        self.assertIn('(* BEGIN_D_SCALAR_BODY *)', self.parent)
+        self.assertNotIn('RunSequentialT3Matching[', self.d)
+        self.assertIn('(* BEGIN_A_SCALAR_BODY *)', self.parent)
         self.assertNotIn('RunT3EFT1WilsonFreshThresholdStage[', self.parent)
 
     def test_a_fermion_flavour_tensor_preserved(self):
@@ -33,15 +34,10 @@ class TestPhysicalScalarContinuation(unittest.TestCase):
         self.assertNotIn('RunSequentialT3Matching[', self.a)
 
     def test_a_mass_promotion_both_scalars_only(self):
-        for mass in ('MS1', 'MS2'):
-            self.assertIn(
-                f'Coupling[{mass}, {{}}, 1]] :> Coupling[{mass}, {{}}, 0]',
-                self.a,
-            )
-            self.assertIn(
-                f'Coupling[{mass}, {{}}, 0]] :> Coupling[{mass}, {{}}, 1]',
-                self.a,
-            )
+        self.assertIn('t3AMassSymbols = t3AScalarSpec["masses"]', self.a)
+        self.assertIn('T3ScalarMassOrder[t3ATree,t3AMassSymbols,1,0]', self.a)
+        self.assertIn('T3ScalarMassOrder[t3AMatchInput,t3AMassSymbols,0,1]', self.a)
+        self.assertIn('T3ScalarMassOrder[t3DContracted,t3DPhysicalMassNames,1,0]', self.d)
         self.assertIn('t3ADemoted === t3ATree', self.a)
         self.assertIn('t3AOriginalMassCounts === t3APromotedMassCounts', self.a)
         # This stage now uses a checked wrapper and preserves the selected input.
@@ -50,7 +46,7 @@ class TestPhysicalScalarContinuation(unittest.TestCase):
 
     def test_a_single_scalar_threshold_and_postprocess(self):
         self.assertIn(
-            'ReclassifyT3Fields[t3model, {"S1", "S2"}, {"S1", "S2"}]',
+            'T3RestoreScalarThresholdRegistry[t3model,"ordinary"',
             self.a,
         )
         # The Match call is wrapped by t3AMatchAttempt and accepts a local expr.

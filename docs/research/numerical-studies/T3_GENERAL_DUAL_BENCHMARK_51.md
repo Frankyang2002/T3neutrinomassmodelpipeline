@@ -51,16 +51,16 @@ Expand-Archive `
   -LiteralPath "$env:USERPROFILE\Downloads\T3_general_Dm2_Am4_dual_benchmark.zip" `
   -DestinationPath . -Force
 
-python -X utf8 -m scripts.RunT3GeneralDualBenchmarks --self-test
+python -X utf8 -m scripts.studies.RunT3GeneralDualBenchmarks --self-test
 
-python -X utf8 -m scripts.RunT3GeneralDualBenchmarks `
+python -X utf8 -m scripts.studies.RunT3GeneralDualBenchmarks `
   --run-id thesis51_Dm2_Am4_v1 --preflight
 
-python -u -X utf8 -m scripts.RunT3GeneralDualBenchmarks `
+python -u -X utf8 -m scripts.studies.RunT3GeneralDualBenchmarks `
   --run-id thesis51_Dm2_Am4_v1
 
 # Resume after input fixes, preserving successful model results:
-python -u -X utf8 -m scripts.RunT3GeneralDualBenchmarks `
+python -u -X utf8 -m scripts.studies.RunT3GeneralDualBenchmarks `
   --run-id thesis51_Dm2_Am4_v1 --resume
 ```
 
@@ -78,7 +78,7 @@ Import-Csv "$folder\same_model_texture_comparison.csv" | Format-Table -AutoSize
 ## Output destinations
 
 Installed source file:
-- `scripts/RunT3GeneralDualBenchmarks.py` (**full source file**, does not overwrite existing production scripts).
+- `scripts/studies/RunT3GeneralDualBenchmarks.py` (**full source file**, does not overwrite existing production scripts).
 
 Generated numerical files (new run only):
 - `output/studies/general_scalar_extended/shared_general_dual/thesis51_Dm2_Am4_v1/settings.json`

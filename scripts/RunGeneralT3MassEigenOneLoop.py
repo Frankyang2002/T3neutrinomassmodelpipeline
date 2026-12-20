@@ -25,8 +25,8 @@ from scripts.RunGeneralT3MassEigenMatchete import (
     validate_wolfram_output,
 )
 
-WOLFRAM = ROOT / 'Lagrangian/MixedMassBasis.wl'
-MATCHING_SOURCE = ROOT / 'Lagrangian/RunMatching.wl'
+WOLFRAM = ROOT / 'Lagrangian/matching/Thresholds.wl'
+MATCHING_SOURCE = ROOT / 'Lagrangian/matching/RunMatching.wl'
 STATUS = 'OneLoopDirectSymbolicWeinbergProbePassedNumericalC5Pending'
 FORMAT = 't3-mass-eigen-one-loop-matching-probe-v1'
 
@@ -99,7 +99,7 @@ def run_model(model: str, *, which: str = 'final', folder: Path = INPUT,
     prepared = prepare_model(model, which=which, folder=folder, outdir=certificate_dir)
     original_check = _prior_certificate(model, which=which,
          certificate_dir=certificate_dir, unitary=prepared['payload']['unitary_U'])
-    if not WOLFRAM.is_file() or not MATCHING_SOURCE.is_file():
+    if not WOLFRAM.is_file() or not WOLFRAM.with_name('MassBasis.wl').is_file() or not MATCHING_SOURCE.is_file():
         fail(f'Missing matching source {WOLFRAM} or {MATCHING_SOURCE}')
     if not shutil.which(wolframscript) and not Path(wolframscript).is_file():
         fail('wolframscript unavailable')
@@ -146,6 +146,7 @@ def run_model(model: str, *, which: str = 'final', folder: Path = INPUT,
         'model': model, 'which': which, 'status': STATUS,
         'heavy_basis_certificate': str(original_check.relative_to(ROOT)),
         'probe_script_sha256': sha256(WOLFRAM.read_bytes()).hexdigest(),
+        'mass_basis_source_sha256': sha256(WOLFRAM.with_name('MassBasis.wl').read_bytes()).hexdigest(),
         'matching_source_sha256': sha256(MATCHING_SOURCE.read_bytes()).hexdigest(),
         'matched_eft_file': str(matched.relative_to(ROOT)),
         'weinberg_ordered_coefficient_file': str(coefficient.relative_to(ROOT)),

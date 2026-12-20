@@ -15,7 +15,7 @@ The campaign is *conditional general-quartic*, **not** a complete general-scalar
 ## Included files
 
 - `scripts/BuildGeneralScalar48FinalReports.py`: new full standalone benchmark reporting script. No modifications to existing physics scripts.
-- `scripts/BuildBCSixSavedRunning.py`: optional additional presentation-only export from the *already saved* six-fit B(-1)/C(-1) Batch18 validation trajectory CSV. No re-integration.
+- `scripts/mixed/BuildBCSixSavedRunning.py`: optional additional presentation-only export from the *already saved* six-fit B(-1)/C(-1) Batch18 validation trajectory CSV. No re-integration.
 - `docs/GENERAL_SCALAR_48_FINAL_REPORTING.md`: this instruction and source-accounting document.
 - `Reports/output/general_scalar_48_final/index.html`: offline interactive 16x3 status matrix, case filters, exact stored observables, and endpoint scatter.
 - `Reports/output/general_scalar_48_final/models/*.html`: 16 model-specific reports, each linking the existing UV/EFT1/EFT2 Lagrangians, RGEs, group-factor TeX and new candidate extra-quartic symbolic sources.
@@ -38,7 +38,7 @@ python -m scripts.BuildGeneralScalar48FinalReports --verify-only
 python -m scripts.BuildGeneralScalar48FinalReports
 # Optional: reuse the six existing validated B(-1)/C(-1) scalar RGE trajectory samples;
 # also export source-verified imported B/C and B(+1) accepted Yukawas.
-python -m scripts.BuildBCSixSavedRunning
+python -m scripts.mixed.BuildBCSixSavedRunning
 Start-Process .\Reports\output\general_scalar_48_final\index.html
 Start-Process .\Reports\output\general_scalar_48_final\benchmark_atlas.pdf
 Start-Process .\Reports\output\general_scalar_48_final\bc6_saved_running.html

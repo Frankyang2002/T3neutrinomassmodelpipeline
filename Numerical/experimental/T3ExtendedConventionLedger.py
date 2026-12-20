@@ -16,7 +16,7 @@ from Numerical.experimental import T3ExtendedC5ExpressionReduction as C5
 
 ROOT=Path(__file__).resolve().parents[2]
 BASE=Path('Lagrangian/interactions/T3Topology.wl')
-SCALAR=Path('Lagrangian/interactions/GeneralScalarOperators.wl')
+SCALAR=Path('Lagrangian/interactions/ScalarPotential.wl')
 RG=Path('RGE/running/rgbeta/T3RGBetaModel.wl')
 
 

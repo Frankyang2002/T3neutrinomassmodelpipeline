@@ -19,7 +19,7 @@ B and C each show:
 
 `Lagrangian/RunT3BCXFromSavedY.experimental.wl`: full replacement of the exact uploaded 119,547-byte v3 source. The three incorrect multi-rule `AssociateTo` calls (tree-failure branch, loop-failure branch, success branch) are corrected to `report=Join[report,<|...|>]`. The final status export now fails closed. All mass-basis construction, quartics, SU(2) CGs, EFT2 field assignments and calls to Matchete are unchanged.
 
-`scripts/RecoverT3BCXRawMatching.py`: NEW read-only evidence recovery. It validates the original v3 source hash, old report, heavy X check, running log, ordered stage checkpoints and all seven saved operator files. It counts the 36 raw LLHH additive terms and creates new recovery reports and an evidence ZIP **without modifying the old v3 results and without rerunning Wolfram**. The recovered status is independent of the broken v3 status; no false physical certification flags are raised.
+`scripts/mixed/RecoverT3BCXRawMatching.py`: NEW read-only evidence recovery. It validates the original v3 source hash, old report, heavy X check, running log, ordered stage checkpoints and all seven saved operator files. It counts the 36 raw LLHH additive terms and creates new recovery reports and an evidence ZIP **without modifying the old v3 results and without rerunning Wolfram**. The recovered status is independent of the broken v3 status; no false physical certification flags are raised.
 
 `tests/test_t3_bc_x_raw_recovery_v4.py`: new tests including missing-file, wrong source hash, omitted one-loop checkpoint, bad matching-input fallback, and two-model atomicity negative controls.
 
@@ -30,7 +30,7 @@ From `C:\thesistemp\T3neutrinomassmodelpipeline`:
 ```powershell
 Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\t3_bc_x_raw_match_recovery_v4.zip" -DestinationPath . -Force
 python -m unittest discover -s tests -p "test_t3_bc_x_raw_recovery_v4.py" -v
-python -u -X utf8 -m scripts.RecoverT3BCXRawMatching --all
+python -u -X utf8 -m scripts.mixed.RecoverT3BCXRawMatching --all
 ```
 
 Expected:

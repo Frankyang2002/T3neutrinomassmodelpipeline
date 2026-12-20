@@ -27,8 +27,8 @@ from Numerical.experimental.GeneralT3ScalarQuadraticMasses import REP, load_mani
 
 REGISTRY = ROOT / "RGE/general/generated/general_rgbeta_quartic_registry.json"
 MANIFEST = ROOT / "docs/general_scalar_trial_operator_manifest.json"
-LAGRANGIAN = ROOT / "Lagrangian/RunFullGeneralScalarBuild.wl"
-MAT_AUDIT = ROOT / "Lagrangian/RunGeneralQuadraticMatcheteAudit.wl"
+LAGRANGIAN = ROOT / "validation/lagrangian/UVBuildDiagnostics.wl"
+MAT_AUDIT = ROOT / "validation/lagrangian/UVBuildDiagnostics.wl"
 RGBETA = ROOT / "RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl"
 OUT = ROOT / "output/studies/general_scalar_extended/complete_scalar_symbolic"
 MASS_SYMBOLS = {"self_s1": "muT3GeneralS1Sq",
@@ -177,7 +177,7 @@ def run_one(model: str, run_dir: Path, executable: str,
         environment = os.environ.copy()
         environment["T3_EXPERIMENTAL_GENERAL_QUADRATICS"] = "1"
         build_path = folder / "lagrangian.json"
-        lag = execute("Lagrangian", [executable, "-file", str(LAGRANGIAN),
+        lag = execute("Lagrangian", [executable, "-file", str(LAGRANGIAN), "build",
                     str(build_path), family, alpha], build_path,
                     folder / "lagrangian.log", env=environment)
         validate_build(model, lag, int(kind != "none"))

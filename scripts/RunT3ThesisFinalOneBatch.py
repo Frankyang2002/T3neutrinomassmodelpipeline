@@ -33,8 +33,8 @@ from Numerical.parallel_t3.background.general_batch1_api import decode_native, l
 from Numerical.parallel_t3.complete.final_one_batch_fit import fit_18_real
 from Numerical.parallel_t3.background.general_batch1_api import read_json
 
-NATIVE = ROOT / 'Lagrangian/RunT3FullGeneralTwoThresholdNative.wl'
-EVALUATOR = ROOT / 'Lagrangian/RunT3FullGeneralNativeC5Numerics.wl'
+NATIVE = ROOT / 'Lagrangian/matching/Thresholds.wl'
+EVALUATOR = ROOT / 'Numerical/matching/RunT3FullGeneralNativeC5Numerics.wl'
 BENCHMARK = ROOT/'configs/thesis_numerics/t3_thesis_A4_Dm2_pilot.json'
 B1 = ROOT / 'output/parallel_t3/full_general_batch1/thesis_full_general_batch1_v1'
 B2 = ROOT / 'output/parallel_t3/full_general_batch2/thesis_full_general_batch2_raw_v1'
@@ -61,7 +61,7 @@ def run_wolfram(model: str, out: Path, executable: str,
                 timeout: int) -> dict:
     env = dict(os.environ)
     env.update({v: '1' for v in ENV})
-    cmd = [executable, '-file', str(NATIVE.resolve()), str(out.resolve()), model]
+    cmd = [executable, '-file', str(NATIVE.resolve()), "native-soft", str(out.resolve()), model]
     # A(-4) first threshold completed in the initial run, and exported
     # the exact canonical inputs to stage 2. Reuse those files if present.
     # Do not reuse the failed scalar result or overwrite the old run.

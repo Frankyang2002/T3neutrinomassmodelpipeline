@@ -24,7 +24,7 @@ This experiment runs *native Matchete* on the saved F-first canonical EOMEFT wit
 
 - `Lagrangian/RunGeneralT3EFT1ScalarThresholdProbe.wl`: currently classifies BOTH X and Y as heavy and integrates them out together. Its native source includes CG reconstruction, mass-basis field registration, canonical EOMEFT import, hermiticity checks, and the `RunT3Matching[scalarEFT,5,0/1]` stages.
 - `scripts/RunGeneralT3EFT1ScalarThresholdProbe.py`: existing input preparation and source-certificate checks.
-- `Lagrangian/RunMatching.wl`: the original Matchete driver.
+- `Lagrangian/matching/RunMatching.wl`: the original Matchete driver.
 
 All source files above remain untouched. The new builder uses strict single-occurrence source-structure guards to create a **complete standalone** `Lagrangian/RunT3BCYOnlyMatching.experimental.wl` from the installed native program. The generated standalone program is a new file, not a patch to the original. If the original script changes structurally, generation aborts. Its source fingerprint is recorded.
 

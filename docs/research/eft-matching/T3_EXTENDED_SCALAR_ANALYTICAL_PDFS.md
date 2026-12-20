@@ -28,14 +28,14 @@ The original PDFs remain at `Reports/output/analytical/{Lagrangian,RGE,GroupFact
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath .\T3_ExtendedScalar_PaperNotation_TeXFix.zip -DestinationPath . -Force
 python -m pytest -q tests\test_build_t3_extended_scalar_analytical_pdfs.py
-python -m scripts.BuildT3ExtendedScalarAnalyticalPDFs --check
-python -u -m scripts.BuildT3ExtendedScalarAnalyticalPDFs
+python -m scripts.studies.BuildT3ExtendedScalarAnalyticalPDFs --check
+python -u -m scripts.studies.BuildT3ExtendedScalarAnalyticalPDFs
 ```
 
 The generator requires `pdflatex` (MiKTeX or TeX Live) to be on `PATH`. To make only `.tex`, use `--tex-only`. To include every exported running coupling rather than scalar sector only, use:
 
 ```powershell
-python -u -m scripts.BuildT3ExtendedScalarAnalyticalPDFs --rge-scope all
+python -u -m scripts.studies.BuildT3ExtendedScalarAnalyticalPDFs --rge-scope all
 ```
 
 Only the new `Reports/output/analytical/extended_scalar/` folder is written. A `manifest.json` records SHA-256 values for every imported registry, manifest and beta export. The generator fails instead of filling in missing or changed source equations.
@@ -56,14 +56,14 @@ For the thesis, this is suitable as a **supplementary technical appendix / explo
 To copy the old analytical UV TeX reports into the new documents and append the scalar extension, use:
 
 ```powershell
-python -u -m scripts.BuildT3ExtendedScalarAnalyticalPDFs --append-original
+python -u -m scripts.studies.BuildT3ExtendedScalarAnalyticalPDFs --append-original
 ```
 
 This builds separate `*_with_original.pdf` files under the same `extended_scalar/` directory. The old TeX/PDF files remain unchanged. Because the original reports are very large, use the standalone addenda for a faster build. If the old TeX has compilation issues, the standalone reports do not depend on it.
 
 ## Notation-only revision
 
-This package replaces the full `scripts/BuildT3ExtendedScalarAnalyticalPDFs.py` and its unit tests, not the underlying source data or original analytical reports. It does not rename RGBeta symbols in calculation files. After extraction, regenerate the new extended-scalar reports with the commands above. The metadata `manifest.json` keeps the exact original identifiers for audit and reproducibility. No additional Wolfram calculation is needed.
+This package replaces the full `scripts/studies/BuildT3ExtendedScalarAnalyticalPDFs.py` and its unit tests, not the underlying source data or original analytical reports. It does not rename RGBeta symbols in calculation files. After extraction, regenerate the new extended-scalar reports with the commands above. The metadata `manifest.json` keeps the exact original identifiers for audit and reproducibility. No additional Wolfram calculation is needed.
 
 The earlier `Reports/output/analytical/extended_scalar/previews/` PDFs used raw identifiers and are superseded. Open the regenerated full PDFs in the three category folders instead. The display numbering is deterministic from the current registry and must be regenerated if that registry changes.
 

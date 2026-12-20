@@ -13,6 +13,15 @@ No restricted-production fallback and no GitHub modifications.
 
 from __future__ import annotations
 
+# Direct command-line invocation and python -m resolve the same package root.
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
+
+from Lagrangian.matching.Runner import native_threshold_command
+
 import argparse
 import json
 import os
@@ -24,7 +33,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "output/general_sequential_pilot/D_m2_stage1"
-WOLFRAM_SCRIPT = ROOT / "Lagrangian/dminus2/RunGeneralDMinus2Stage1.wl"
+WOLFRAM_SCRIPT = ROOT / "Lagrangian/matching/Thresholds.wl"
 MODEL = "D_-2"
 EXTRA_Q_RE = re.compile(r"lambdaT3ExtraQ\d+I\d+")
 EXTRA_M = "lambdaT3ExtraM000002I1"
@@ -195,7 +204,8 @@ def run_wolfram(output: Path, executable: str) -> int:
     if not WOLFRAM_SCRIPT.is_file():
         raise FileNotFoundError(f"Wolfram script missing: {WOLFRAM_SCRIPT}")
     output.mkdir(parents=True, exist_ok=True)
-    command = [executable, "-file", str(WOLFRAM_SCRIPT), str(output)]
+    command = native_threshold_command(ROOT, "D_-2", "fermion", [output],
+        executable=executable, phase_resolved_singlet=True, driver=WOLFRAM_SCRIPT)
     env = dict(os.environ)
     env["T3_EXPERIMENTAL_GENERAL_QUADRATICS"] = "1"
     env["T3_EXPERIMENTAL_GENERAL_FERMIONS"] = "1"

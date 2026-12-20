@@ -64,7 +64,7 @@ class TestFourBarInvariance(unittest.TestCase):
             self.assertFalse(result['physical_C5_certified'])
 
     def test_probe_source_does_not_override_matchete(self):
-        src=(ROOT/'Lagrangian/RunT3A4FourDoubletCGIsolatedProbe.wl').read_text(encoding='utf-8')
+        src=(ROOT/'validation/lagrangian/RunT3A4FourDoubletCGIsolatedProbe.wl').read_text(encoding='utf-8')
         self.assertIn('InvariantTensors[SU[2],t3AlgebraReps]',src)
         self.assertIn('DefineCG[T3A4BadFourBarProbeCG',src)
         self.assertIn('DefineCG[T3A4GoodFourBarProbeCG',src)

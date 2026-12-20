@@ -54,9 +54,9 @@ The scalar-threshold probe failed at `scalar-threshold-EFT1-lagrangian-check-sta
 
 ## Verified source-level cause / corrective design
 
-The failed scalar-threshold Python runner supplied `*_eft1_tree.inputform.txt`, namely `matchingResult["MatchedEFT"]` from the first-stage matching. The repository's authoritative `Lagrangian/RunMatching.wl`, `CanonicalTransitionEFT`, explicitly returns `EOMEFT` for the **next threshold**, because `ReplaceEffectiveCouplings` may undo canonical mass/kinetic field redefinitions. This is a verified architectural error in the previous scalar-probe handoff; whether it was the only cause of the live failure is **not yet proven** without rerunning local Matchete.
+The failed scalar-threshold Python runner supplied `*_eft1_tree.inputform.txt`, namely `matchingResult["MatchedEFT"]` from the first-stage matching. The repository's authoritative `Lagrangian/matching/RunMatching.wl`, `CanonicalTransitionEFT`, explicitly returns `EOMEFT` for the **next threshold**, because `ReplaceEffectiveCouplings` may undo canonical mass/kinetic field redefinitions. This is a verified architectural error in the previous scalar-probe handoff; whether it was the only cause of the live failure is **not yet proven** without rerunning local Matchete.
 
-Separately, the second-stage Wolfram code wrapped `CheckLagrangian` inside `Quiet @ Check[..., $Failed]`. `Check` returns its failure alternative on *any* message, including nonfatal messages, as noted in `Lagrangian/RunMatching.wl`. First-stage Matchete validation already uses `CheckAbort[CheckLagrangian[...],$Aborted]`; the second stage now does likewise and records diagnostics. It does **not** ignore a failed canonicalization or bypass the heavy-mass-basis check.
+Separately, the second-stage Wolfram code wrapped `CheckLagrangian` inside `Quiet @ Check[..., $Failed]`. `Check` returns its failure alternative on *any* message, including nonfatal messages, as noted in `Lagrangian/matching/RunMatching.wl`. First-stage Matchete validation already uses `CheckAbort[CheckLagrangian[...],$Aborted]`; the second stage now does likewise and records diagnostics. It does **not** ignore a failed canonicalization or bypass the heavy-mass-basis check.
 
 ## Changes
 
@@ -66,7 +66,7 @@ Separately, the second-stage Wolfram code wrapped `CheckLagrangian` inside `Quie
 - `scripts/RunGeneralT3EFT1ScalarThresholdProbe.py` (full replacement): reads the newly exported canonical EOMEFT from the validated first-stage **tree-only** run; rejects missing/stale transition files. Prior one-loop fermion-threshold outputs remain independently validated and are not rerun.
 - Both corresponding `tests/python/test_*.py` are full replacements with canonical handoff regression tests.
 
-The root `Lagrangian/RunMatching.wl` and all Matchete CGs/couplings are untouched. No GitHub changes. The one-loop hard pole/log/finite export and the numerical C5 benchmark code are untouched.
+The root `Lagrangian/matching/RunMatching.wl` and all Matchete CGs/couplings are untouched. No GitHub changes. The one-loop hard pole/log/finite export and the numerical C5 benchmark code are untouched.
 
 ## PowerShell, repository root
 
@@ -567,7 +567,7 @@ documentation before executing commands reproduced below.
 
 - Prior **live** user logs: both models passed the native Matchete heavy mass-eigenfield check and exploratory all-heavy one-loop coefficient extraction. Frozen-reference scalar-aligned one-scale masses and SM+Weinberg endpoint running also passed on the user's Windows machine.
 - This **new** experiment has **not** yet been run in Matchete. Offline Python tests are not a physical EFT matching certificate.
-- Source checked: `Lagrangian/model/T3Fields.wl` supports `Mass -> {Heavy,mass}` / `{Light,mass}`; `Lagrangian/RunMatching.wl` exposes `RunT3Matching[lag,eftOrder,loopOrder]` and implements `Match` plus Greens/EOM/loop/effective-coupling stages.
+- Source checked: `Lagrangian/model/T3Fields.wl` supports `Mass -> {Heavy,mass}` / `{Light,mass}`; `Lagrangian/matching/RunMatching.wl` exposes `RunT3Matching[lag,eftOrder,loopOrder]` and implements `Match` plus Greens/EOM/loop/effective-coupling stages.
 
 ## Physical threshold intended
 
@@ -659,7 +659,7 @@ It does **not** insert a separately postulated neutrino-mass loop formula.
 
 The source holds `hbar` as a loop-counting variable. It is evaluated **once**
 at `1/(16*pi^2)` (Matchete's documented convention). The project
-`Lagrangian/RunMatching.wl` defines the symmetric flavour coefficient by
+`Lagrangian/matching/RunMatching.wl` defines the symmetric flavour coefficient by
 `C5[i,j] = A5[i,j] + A5[j,i]` for the extracted ordered holomorphic
 coefficient. The numerical mass matrix is `mnu = -(v**2 / 2) * C5`.
 `numpy.linalg.svd(mnu)` returns the three nonnegative Takagi mass values
@@ -1189,7 +1189,7 @@ documentation before executing commands reproduced below.
 
 Two **new** project files introduce a symbolic exploratory diagnostic while leaving `RunGeneralT3MassEigenMatchete.wl`, the validated heavy-basis checker, unchanged.
 
-- `Lagrangian/RunGeneralT3MassEigenOneLoop.wl`: forks the verified eigenfield construction in a fresh Wolfram process, rechecks `HeavyMassBasis`, calls the existing `Lagrangian/RunMatching.wl` entry point `RunT3Matching[lag,5,1]`, exports the matched EFT in raw `InputForm`, and invokes `ExtractWeinbergCoefficient[matchedEFT]`. If a holomorphic dimension-five Weinberg term is found, saves the **ordered**, raw Matchete coefficient in `InputForm`. The built-in optional display canonicalizer assumes `MS1/MS2`, so it is not certified for `MSX/MSY` and is deliberately not used for a numerical C5.
+- `Lagrangian/RunGeneralT3MassEigenOneLoop.wl`: forks the verified eigenfield construction in a fresh Wolfram process, rechecks `HeavyMassBasis`, calls the existing `Lagrangian/matching/RunMatching.wl` entry point `RunT3Matching[lag,5,1]`, exports the matched EFT in raw `InputForm`, and invokes `ExtractWeinbergCoefficient[matchedEFT]`. If a holomorphic dimension-five Weinberg term is found, saves the **ordered**, raw Matchete coefficient in `InputForm`. The built-in optional display canonicalizer assumes `MS1/MS2`, so it is not certified for `MSX/MSY` and is deliberately not used for a numerical C5.
 - `scripts/RunGeneralT3MassEigenOneLoop.py`: requires the previous successful local native heavy-basis result, rechecks the numerical mixing input/provenance, executes the symbolic probe, and validates the status and exported artifacts. Failures report the `*.progress.json` stage and full `*.log`.
 - `tests/python/test_general_t3_mass_eigen_one_loop.py`: offline interface and fail-closed checks. They do not constitute a live Matchete one-loop matching test.
 
@@ -1261,7 +1261,7 @@ oscillation result and must not be labelled as such.
 
 ## Project files
 
-- `scripts/RunGeneralT3LowScaleOneScale.py` (new)
+- `scripts/studies/RunGeneralT3LowScaleOneScale.py` (new)
 - `tests/python/test_general_t3_low_scale_one_scale.py` (new)
 - `docs/T3_GENERAL_T3_ONE_SCALE_SM_WEINBERG_ENDPOINT.md` (new)
 
@@ -1277,7 +1277,7 @@ From repository root:
 ```powershell
 Expand-Archive -LiteralPath "C:\path\to\T3_General_OneScale_SM_Weinberg_Endpoint.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_low_scale_one_scale.py
-python -m scripts.RunGeneralT3LowScaleOneScale --all
+python -m scripts.studies.RunGeneralT3LowScaleOneScale --all
 ```
 
 Prerequisite:
@@ -1335,7 +1335,7 @@ The projection fails closed if the prior 68/68 cancellation certificate, scoped 
 
 ## Matchete-to-physical convention
 
-For the 232-term fixed-muF operator, there are exactly 116 `Proj[-1]` terms with two unbarred Higgs fields and 116 conjugate `Proj[1]` terms. The exporter confirms both SU(2) epsilon tensors, the entire noncommutative Majorana chain and both lepton flavour indices for each term. For C_-1, some external-leg patterns are related to the standard orientation by *two* epsilon index exchanges, yielding no extra minus sign. The script strips these operator factors **in the same manner as** `StripWeinbergOperatorStructure` in the existing `Lagrangian/RunMatching.wl`. No arbitrary group or spinor multipliers are introduced.
+For the 232-term fixed-muF operator, there are exactly 116 `Proj[-1]` terms with two unbarred Higgs fields and 116 conjugate `Proj[1]` terms. The exporter confirms both SU(2) epsilon tensors, the entire noncommutative Majorana chain and both lepton flavour indices for each term. For C_-1, some external-leg patterns are related to the standard orientation by *two* epsilon index exchanges, yielding no extra minus sign. The script strips these operator factors **in the same manner as** `StripWeinbergOperatorStructure` in the existing `Lagrangian/matching/RunMatching.wl`. No arbitrary group or spinor multipliers are introduced.
 
 The remaining ordered scalar coefficient \(A_{5,ij}\) is a full symbolic InputForm expression with `y1`, `y2`, `MF`, scalar masses, \(U_{ij}\) and quartics retained. Its `Proj[1]` counterpart is checked for the expected field/epsilon orientations, not used for an additional physical factor of two.
 

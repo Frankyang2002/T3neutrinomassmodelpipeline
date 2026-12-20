@@ -41,16 +41,15 @@ FORMAT = "t3-general-interactions-16-symbolic-study-v1"
 EXTRA_Y_MODELS = {"A_-2", "A_+0", "D_-2", "D_+0", "E_-2", "E_+0"}
 MIXED_MASS_MODELS = {"B_-1", "C_-1"}
 REQUIRED_SOURCES = (
-    "Lagrangian/RunFullGeneralScalarBuild.wl",
+    "validation/lagrangian/UVBuildDiagnostics.wl",
     "Lagrangian/model/LagrangianBuilder.wl",
     "Lagrangian/model/T3ModelCatalog.wl",
     "Lagrangian/model/T3Fields.wl",
     "Lagrangian/interactions/T3Topology.wl",
     "Lagrangian/interactions/ScalarPotential.wl",
-    "Lagrangian/interactions/GeneralScalarOperators.wl",
-    "Lagrangian/interactions/GeneralScalarVerifiedQuartics.wl",
+
+    "validation/lagrangian/fixtures/GeneralScalarVerifiedQuartics.wl",
     "Lagrangian/model/SU2Invariants.wl",
-    "Lagrangian/RunGeneralQuadraticMatcheteAudit.wl",
     "RGE/running/rgbeta/T3RGBetaModel.wl",
     "RGE/running/rgbeta/T3RGBetaRunnerCommon.wl",
     "RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl",

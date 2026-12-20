@@ -13,9 +13,6 @@
    exported separately with RunGeneralT3QuadraticRGBeta.wl.
    A non-diagonal heavy mass is NOT a valid Matchete matching basis. *)
 
-Get[FileNameJoin[{DirectoryName @ ExpandFileName[$InputFileName],
-  "GeneralScalarOperators.wl"}]];
-
 T3ExperimentalGeneralQuadraticsQ[] :=
   Environment["T3_EXPERIMENTAL_GENERAL_QUADRATICS"] === "1";
 

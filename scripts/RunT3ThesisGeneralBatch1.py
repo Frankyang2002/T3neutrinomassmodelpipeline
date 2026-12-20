@@ -346,7 +346,7 @@ def run_one(model: str, cfg_path: Path, symbolic_run_id: str, run_id: str,
         'heavy_fermion_singular_masses_GeV': encode_native(fermions.masses_gev),
         'singular_mass_note': 'singular values only; no physical Matchete fermion mass-basis rotation applied',
         'native_coordinate_basis': 'RGBeta interaction and flavour coordinates, not Matchete tensor coefficients',
-        'symbolic_matching_engine_to_reuse': 'Lagrangian/RunMatching.wl::RunSequentialT3Matching',
+        'symbolic_matching_engine_to_reuse': 'Lagrangian/matching/RunMatching.wl::RunSequentialT3Matching',
         'fermion_one_loop_wilson_matching_performed': False,
         'renormalisable_one_loop_boundary_shifts_derived_by_batch1': False,
     }

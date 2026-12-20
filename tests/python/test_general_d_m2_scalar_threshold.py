@@ -206,7 +206,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
 
     def test_wolfram_profile_uses_original_eft1_and_no_one_loop_probe(self):
         actual = (Path(__file__).resolve().parents[2] /
-                  "Lagrangian/dminus2/RunGeneralDMinus2ScalarThreshold.wl")
+                  "Lagrangian/matching/Thresholds.wl")
         code = actual.read_text(encoding="utf-8")
         self.assertIn("profileTree = Expand[currentTree]", code)
         self.assertIn("ReplaceEffectiveCouplings[transitionTree]", code)
@@ -221,7 +221,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
 
     def test_profile_does_not_split_canonical_eft1_as_one_giant_term(self):
         actual = (Path(__file__).resolve().parents[2] /
-                  "Lagrangian/dminus2/RunGeneralDMinus2ScalarThreshold.wl")
+                  "Lagrangian/matching/Thresholds.wl")
         code = actual.read_text(encoding="utf-8")
         self.assertIn("profileCompactTree = Expand[transitionTree]", code)
         self.assertIn("profileTree = Expand[currentTree]", code)
@@ -234,7 +234,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         # Static guard: B takes transitionTree, C takes transitionFullCanonical;
         # directC5 is exported but must not appear in RunT3Matching arguments.
         actual = (Path(__file__).resolve().parents[2] /
-                  "Lagrangian/dminus2/RunGeneralDMinus2ScalarThreshold.wl")
+                  "Lagrangian/matching/Thresholds.wl")
         if not actual.is_file():
             self.skipTest("Run from the generated project overlay")
         code = actual.read_text()
@@ -249,7 +249,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         # Stage 1 uses UsingFrontEnd[RunT3Matching[...]]; the second
         # threshold must not run Match[] in a kernel without that wrapper.
         actual = (Path(__file__).resolve().parents[2] /
-                  "Lagrangian/dminus2/RunGeneralDMinus2ScalarThreshold.wl")
+                  "Lagrangian/matching/Thresholds.wl")
         code = actual.read_text(encoding="utf-8")
         self.assertIn("UsingFrontEnd[\n        Match[profileInput, EFTOrder -> 5, LoopOrder -> 0]", code)
         self.assertIn("treeResult = UsingFrontEnd[RunT3Matching[transitionTree, 5, 0]]", code)
@@ -297,7 +297,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
 
     def test_bsm_wolfram_inputs_constructed_without_standalone_lsm(self):
         src = (Path(__file__).resolve().parents[2] /
-               "Lagrangian/dminus2/RunGeneralDMinus2ScalarThreshold.wl").read_text()
+               "Lagrangian/matching/Thresholds.wl").read_text()
         self.assertIn('profileBSMFree = profileHeavyOnly;', src)
         self.assertIn('profileBSMStandard = RelabelIndices[Expand[', src)
         self.assertIn('profileBSMGeneral = RelabelIndices[Expand[', src)
@@ -332,7 +332,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
 
     def test_smoke_wolfram_sectors_do_not_modify_full_match(self):
         actual = (Path(__file__).resolve().parents[2] /
-                  "Lagrangian/dminus2/RunGeneralDMinus2ScalarThreshold.wl")
+                  "Lagrangian/matching/Thresholds.wl")
         code = actual.read_text(encoding="utf-8")
         for probe in ("sm-only", "s2r-only", "s1-only", "heavy-only"):
             self.assertIn(f'"{probe}",', code)
@@ -381,7 +381,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
 
     def test_profile_strict_physical_scalar_sector_is_constructed_from_lsm_free(self):
         actual = (Path(__file__).resolve().parents[2] /
-                  "Lagrangian/dminus2/RunGeneralDMinus2ScalarThreshold.wl")
+                  "Lagrangian/matching/Thresholds.wl")
         code = actual.read_text(encoding="utf-8")
         self.assertIn('uvBuild["LSM"] + FreeLag[NewScalar1, T3S2R, T3S2I]', code)
         self.assertIn('D2ProfileScalarDegree[term_]', code)

@@ -76,7 +76,7 @@ def canonical_species(name: str) -> tuple[str, bool]:
     """Canonical species names: H/S1/S2 and Bar[H]/Bar[S1]/Bar[S2]."""
     t = name.replace(' ', '')
     conjugated = False
-    # Actual T3ExtendedSpeciesList in GeneralScalarOperators.wl uses Hdag,
+    # Actual T3ExtendedSpeciesList in ScalarPotential.wl uses Hdag,
     # S1dag, S2dag (not Bar[...] strings).
     if t in ('Hdag', 'S1dag', 'S2dag'):
         return t[:-3], True

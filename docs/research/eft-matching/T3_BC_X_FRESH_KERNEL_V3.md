@@ -53,7 +53,7 @@ python -u -X utf8 -m scripts.RunT3BCXFreshKernel --all --check-x
 python -u -X utf8 -m scripts.RunT3BCXFreshKernel --all --match-x
 
 # Always usable even when either X match fails:
-python -u -X utf8 -m scripts.CollectT3BCXFreshEvidence --all
+python -u -X utf8 -m scripts.mixed.CollectT3BCXFreshEvidence --all
 ```
 
 Output directory: `output/general_t3_mass_eigen_matchete/eft1_scalar_xy_fresh_kernel_v3/`

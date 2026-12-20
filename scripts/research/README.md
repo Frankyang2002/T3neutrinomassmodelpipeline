@@ -2,8 +2,7 @@
 
 This directory is separate from the supported pipeline entry points:
 `pipeline.py` and `full16_symbolic.py` in the project root. The command index
-at [`scripts/INDEX.md`](../INDEX.md) classifies the remaining scripts by
-scientific responsibility without changing their established import paths.
+at [`scripts/INDEX.md`](../INDEX.md) classifies scripts by scientific responsibility. See [repository layout](../../docs/REPOSITORY_LAYOUT.md) for the audited domain moves.
 
 ## Experimental programs
 

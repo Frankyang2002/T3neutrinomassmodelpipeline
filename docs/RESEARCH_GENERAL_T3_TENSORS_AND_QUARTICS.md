@@ -1103,7 +1103,7 @@ Expand-Archive -LiteralPath .\T3_General_Scalar_Batch20.zip -DestinationPath . -
 python -m pytest -q tests\python\test_general_t3_general_quartic_r_g_beta.py tests\python\test_general_t3_general_quartic_quadratics.py
 
 powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3GeneralQuarticRGBeta.ps1
-python -m scripts.RunGeneralT3QuadraticAudit
+python -m scripts.validation.RunGeneralT3QuadraticAudit
 ```
 
 To export candidate beta functions, start with **two high-value controls**

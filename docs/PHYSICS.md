@@ -39,9 +39,9 @@ with the conjugations and representation-dependent invariant tensors supplied by
 | Subsystem | Responsibility |
 |---|---|
 | `common/T3Model.py`, `common/T3Fields.py`, `model/T3Study.py` | Physical model identity and study selection |
-| `Lagrangian/T3ModelMatching.py`, `Lagrangian/Runner.py` | Orchestration and matching boundaries |
+| `Lagrangian/T3ModelMatching.py`, `Lagrangian/matching/Runner.py` | Orchestration and matching boundaries |
 | `Lagrangian/model/`, `Lagrangian/interactions/` | Explicit fields, SU(2) invariants and interaction vertices |
-| `Lagrangian/RunModel.wl`, `RunMatching.wl`, `RunThresholdStage.wl` | External Wolfram/Matchete stages |
+| `Lagrangian/matching/RunModel.wl`, `RunMatching.wl`, `RunThresholdStage.wl` | External Wolfram/Matchete stages |
 | `RGE/group_factors/` | Representation/group-factor algebra, recoupling, validation |
 | `RGE/running/rgbeta/` | RGBeta model, extraction and beta-function exports |
 | `RGE/running/intermediate/` | Scalar-only EFT evolution, LLSS and direct Weinberg mixing |

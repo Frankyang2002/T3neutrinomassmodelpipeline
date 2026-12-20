@@ -73,7 +73,7 @@ def test_source_ledger() -> None:
         src={
             'Lagrangian/interactions/T3Topology.wl':
                 '"Expression" -> PlusHc[ lambdaT3[] H[i] H[j] s1 s2 CG[T3MixCG, labels] ]\n',
-            'Lagrangian/interactions/GeneralScalarOperators.wl':
+            'Lagrangian/interactions/ScalarPotential.wl':
                 'contribution = coupling[] product If[cg === None, 1, CG[cg, labels]]; "Expression" -> PlusHc[contribution]\n',
             'RGE/running/rgbeta/T3RGBetaModel.wl':
                 'T3RGBetaAddMixingQuartic[ x ] := AddQuartic[lambdaT3, {H, H, S1, Bar @ S2}]; T3RGBetaYukawaInvariant[x];\n',

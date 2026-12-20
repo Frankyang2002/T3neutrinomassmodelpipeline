@@ -24,8 +24,8 @@ T3A18Sources={
  "Lagrangian/model/T3Fields.wl",
  "Lagrangian/interactions/T3Topology.wl",
  "Lagrangian/interactions/ScalarPotential.wl",
- "Lagrangian/interactions/GeneralScalarOperators.wl",
- "Lagrangian/interactions/GeneralScalarVerifiedQuartics.wl",
+
+ "validation/lagrangian/fixtures/GeneralScalarVerifiedQuartics.wl",
  "scripts/RunT3ParallelAExportComplexMatcheteV18.wl"};
 If[!AllTrue[T3A18Sources,FileExistsQ[FileNameJoin[{T3A18Root,#}]]&],
  Print["v18 source files missing"];Exit[2]];

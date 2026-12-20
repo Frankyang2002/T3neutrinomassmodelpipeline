@@ -121,7 +121,8 @@ def test_bad_artifact_refused(tmp_path,filename,newtext):
 
 
 def test_script_has_matching_power_counting_and_no_physical_claim():
-    script=(Path(__file__).resolve().parents[2]/'Lagrangian/MixedMassBasis.wl').read_text()
+    script=(Path(__file__).resolve().parents[2]/'Lagrangian/matching/Thresholds.wl').read_text()
+    script=script.split('(* BEGIN_T3ME_MASS_BODY *)',1)[1].split('(* END_T3ME_MASS_BODY *)',1)[0]
     assert 'Mass->{Light,MSX}' in script and 'Mass->{Light,MSY}' in script
     assert 'RunT3Matching[lag,5,0]' in script
     assert 'RunT3Matching[lag,5,1]' in script
@@ -141,9 +142,10 @@ def test_tree_dependency_fail_closed(monkeypatch,tmp_path):
 
 
 def test_fake_successful_wolfram_execution(monkeypatch,tmp_path):
-    root=tmp_path/'repo';(root/'Lagrangian').mkdir(parents=True);(root/'output').mkdir()
-    wl=root/'Lagrangian/MixedMassBasis.wl';wl.write_text('Matchete matching script')
-    match=root/'Lagrangian/RunMatching.wl';match.write_text('MatchingStages[]')
+    root=tmp_path/'repo';(root/'Lagrangian'/'matching').mkdir(parents=True);(root/'output').mkdir()
+    wl=root/'Lagrangian/matching/Thresholds.wl';wl.write_text('Matchete matching script')
+    wl.with_name('MassBasis.wl').write_text('shared mass basis')
+    match=root/'Lagrangian/matching/RunMatching.wl';match.write_text('MatchingStages[]')
     parms=root/'output/input.json';parms.write_text('{}')
     cert=root/'output/mass.json';cert.write_text('{}')
     tree=root/'output/tree.json';tree.write_text('{}')
@@ -168,9 +170,10 @@ def test_fake_successful_wolfram_execution(monkeypatch,tmp_path):
 
 
 def test_nonzero_exit_refused(monkeypatch,tmp_path):
-    root=tmp_path/'repo';(root/'Lagrangian').mkdir(parents=True);(root/'output').mkdir()
-    wl=root/'Lagrangian/MixedMassBasis.wl';wl.write_text('Matchete script')
-    match=root/'Lagrangian/RunMatching.wl';match.write_text('MatchingStages[]')
+    root=tmp_path/'repo';(root/'Lagrangian'/'matching').mkdir(parents=True);(root/'output').mkdir()
+    wl=root/'Lagrangian/matching/Thresholds.wl';wl.write_text('Matchete script')
+    wl.with_name('MassBasis.wl').write_text('shared mass basis')
+    match=root/'Lagrangian/matching/RunMatching.wl';match.write_text('MatchingStages[]')
     parms=root/'output/input.json';parms.write_text('{}')
     cert=root/'output/mass.json';cert.write_text('{}')
     tree=root/'output/tree.json';tree.write_text('{}')

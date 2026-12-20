@@ -35,7 +35,7 @@ SOURCE_MAT = ('Lagrangian/model/T3ModelCatalog.wl',
               'Lagrangian/model/T3Fields.wl',
               'Lagrangian/interactions/T3Topology.wl',
               'Lagrangian/interactions/ScalarPotential.wl',
-              'Lagrangian/interactions/GeneralScalarOperators.wl')
+              'Lagrangian/interactions/ScalarPotential.wl')
 SOURCE_RGB = ('RGE/running/rgbeta/T3RGBetaModel.wl',
               'scripts/RGBetaNativeAccess.wl')
 

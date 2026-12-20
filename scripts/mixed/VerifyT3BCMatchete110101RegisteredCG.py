@@ -39,7 +39,7 @@ CG_NAMES = ('T3ExtraCGQ110101I1', 'T3ExtraCGQ110101I2')
 MAT_LIVE = ROOT / 'output/audits/t3_bc_matchete_action/matchete_110101_v2.json'
 RGB_LIVE_LAM = ROOT / 'output/audits/t3_bc_native_lam/native_lam_coeff_v4.json'
 BRIDGE = ROOT / 'output/audits/t3_bc_110101_live_action_bridge/bc_live_action_bridge_v1/summary.json'
-MAT_SOURCE = ROOT / 'Lagrangian/interactions/GeneralScalarOperators.wl'
+MAT_SOURCE = ROOT / 'Lagrangian/interactions/ScalarPotential.wl'
 OUT = ROOT / 'output/audits/t3_bc_matchete_registered_cg'
 
 

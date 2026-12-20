@@ -5,7 +5,7 @@
 ## Physics conventions verified in repository
 
 - `RGE/general/WilsonTensorRGE.py` implements the seven terms of arXiv:2512.16890v1 Eq. (4.85), using **symmetric** Weyl `C[i,j,a,b]` and real-scalar components. This new NumPy evaluator reproduces those seven terms, rather than modifying that source.
-- `RGE/matching/WeinbergTensorAdapter.py` defines a polynomial `kappa*(nu*H0 - e*H+)**2`, uses `H=(Re+i Im)/sqrt(2)`, and divides four polynomial derivatives by 4 to build `C[i,j,a,b]`. In this repository the physical symmetric Weinberg convention is `L5 = (1/2) C5[p,q] (L_p.H)(L_q.H) + h.c.` and `m_nu = -v**2*C5/2` (`physics/NeutrinoMass.py` and `Lagrangian/RunMatching.wl`). **Hence `C[nu_p,nu_q,ReH0,ReH0]=C5[p,q]/4`.** The tensor is transpose-symmetric in flavour, without complex conjugation of the off-diagonals.
+- `RGE/matching/WeinbergTensorAdapter.py` defines a polynomial `kappa*(nu*H0 - e*H+)**2`, uses `H=(Re+i Im)/sqrt(2)`, and divides four polynomial derivatives by 4 to build `C[i,j,a,b]`. In this repository the physical symmetric Weinberg convention is `L5 = (1/2) C5[p,q] (L_p.H)(L_q.H) + h.c.` and `m_nu = -v**2*C5/2` (`physics/NeutrinoMass.py` and `Lagrangian/matching/RunMatching.wl`). **Hence `C[nu_p,nu_q,ReH0,ReH0]=C5[p,q]/4`.** The tensor is transpose-symmetric in flavour, without complex conjugation of the off-diagonals.
 - `Numerical/running/GeneralT3OrderedTensor.py` and `GeneralT3WilsonNormalizationAudit.py` label the existing source-factorised, ordered Matchete outputs **not canonical**, and explicitly leave the `GammaCC` to two-component Weyl sign/factor unresolved. `output/general_observable/ordered_wilson_tensor_v4/` is therefore NOT a physical input for this code.
 
 ## The retained master RGE

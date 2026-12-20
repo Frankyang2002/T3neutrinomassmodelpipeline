@@ -11,7 +11,7 @@ from __future__ import annotations
 from hashlib import sha256
 from pathlib import Path
 
-BASE_NAME = 'RunGeneralT3EFT1ScalarThresholdProbe.wl'
+BASE_NAME = 'Thresholds.wl'
 GENERATED_NAME = 'RunT3BCYOnlyMatching.experimental.wl'
 FORMAT = 't3-bc-y-only-matchete-source-adaptation-v1'
 
@@ -27,7 +27,33 @@ def replace_once(source: str, old: str, new: str, label: str) -> str:
     return source.replace(old, new, 1)
 
 
-def adapt(source: str) -> str:
+# Legacy standalone joint CLI preamble. The calculation itself is read from
+# the shared native driver. This preserves the exact archived Y-only source.
+_JOINT_PREAMBLE = '(* Experimental second scalar-threshold matching from saved canonical tree EOMEFT (B_-1/C_-1).\n   Fork of the independently live-validated mass-eigenfield Lagrangian builder.\n   In a fresh kernel F is removed and X,Y are registered HEAVY.\n   Match at EFTOrder -> 5, LoopOrder -> 0 then 1 on the *saved canonical tree EOMEFT*.\n   Subtract Matchete-matched EFTs to isolate scalar-loop LLHH candidates.\n   No inherited hard one-loop piece, EFT1 running, counterterm certification,\n   complete scalar threshold C5 or final neutrino mass is claimed.\n\n   wolframscript -file Lagrangian/RunGeneralT3EFT1ScalarThresholdProbe.wl \\\n     output/general_t3_mass_eigen_matchete/B_m1_final_parameters.json \\\n     output/general_t3_mass_eigen_matchete/eft1_fermion_first_oneloop/B_m1_final_eft1_fermion_first_oneloop_eft1_tree.inputform.txt \\\n     output/general_t3_mass_eigen_matchete/eft1_scalar_threshold_probe/B_m1_final_eft1_scalar_threshold_probe.json\n\n   The numerical mass mixing is diagonalised upstream in Python. Matchete\n   is rebuilt with F HEAVY and TWO HEAVY Y=-1/2 eigen-doublets X,Y.  The\n   scalar kinetic/mass terms are diagonal, and all native SU(2) interaction\n   tensors are the independently checked mass-basis tensors. Both scalars are integrated out, while F has already been removed\n   by the first-threshold tree-level EFT1 calculation. The EOMEFT\n   continuation is deliberately NOT the ReplaceEffectiveCouplings-expanded MatchedEFT.\n*)\nClearAll["Global`*"];\nargs = Rest[$ScriptCommandLine];\nIf[Length[args] =!= 3,\n  Print["Usage: RunGeneralT3EFT1ScalarThresholdProbe.wl INPUT.json EFT1_TREE.inputform.txt OUTPUT.json"];\n  Exit[2]\n];\ninPath = ExpandFileName[args[[1]]];\ntreePath = ExpandFileName[args[[2]]];\noutPath = ExpandFileName[args[[3]]];\nscriptDir = DirectoryName @ ExpandFileName[$InputFileName];\n(* Opt-in leading Weinberg-sector projection.  This does NOT fix Hermiticity\n   of the FULL EFT and cannot be represented as complete scalar EFT matching.\n   Its 1-loop LLHH subtheory keeps every LLSS and Higgs-bearing quartic.\n   Four-heavy-scalar interactions cannot supply the required two external H\n   lines together with LLSS at one loop.  Never run this mode silently. *)\n$T3MELeadingC5Only = (Environment["T3_EFT1_LEADING_C5_ONLY"] === "1");\n\n'
+_NATIVE_CG_GUARD = '  If[diagnosticMode === "native-cg",\n    $T3BCNativeCrossProjected=crossProjected];\n'
+
+def joint_source(source: str, mass_basis_source: str | None = None) -> str:
+    """Reconstruct the former joint native program without duplicated physics."""
+    def section(name: str, text: str = source) -> str:
+        begin = f"(* BEGIN_{name} *)\n"
+        end = f"(* END_{name} *)\n"
+        require(text.count(begin) == text.count(end) == 1,
+                "missing/duplicate consolidated source section " + name)
+        return text.split(begin, 1)[1].split(end, 1)[0]
+    if "(* BEGIN_T3ME_COMMON_HEAD *)" in source:
+        require(mass_basis_source is not None, "missing shared MassBasis.wl")
+        common = (section("T3ME_COMMON_HEAD") + section("T3ME_COMMON_LOAD") +
+                  section("T3ME_COMMON_MODEL") +
+                  section("T3ME_COMMON_TRANSFORMS", mass_basis_source))
+    else:
+        common = section("T3ME_COMMON")
+    require(common.count(_NATIVE_CG_GUARD) == 1, "native-CG guard drift")
+    return (_JOINT_PREAMBLE + common.replace(_NATIVE_CG_GUARD, "", 1) +
+            section("T3ME_SCALAR_HELPERS") + section("T3ME_JOINT_BODY"))
+
+def adapt(source: str, mass_basis_source: str | None = None) -> str:
+    if "(* BEGIN_T3ME_COMMON" in source:
+        source = joint_source(source, mass_basis_source)
     require(len(source) > 80000, 'native program unexpectedly short')
     require('T3MELeadingC5OneLoopProjection' in source and
             'RunT3Matching[scalarEFT,5,1]' in source and
@@ -141,7 +167,8 @@ def build(source_path: Path, target_path: Path, *, overwrite: bool=False) -> dic
     require(source_path.parent==target_path.parent,
             'generated program must be next to original and RunMatching.wl')
     require(source_path!=target_path, 'never replace authoritative Matchete source')
-    code=adapt(source_path.read_text(encoding='utf-8-sig'))
+    basis_path=source_path.with_name('MassBasis.wl')
+    code=adapt(source_path.read_text(encoding='utf-8-sig'), basis_path.read_text(encoding='utf-8-sig'))
     if target_path.exists():
         require(target_path.read_text(encoding='utf-8')==code,
                 'existing generated file differs; resolve before regeneration')
@@ -150,6 +177,7 @@ def build(source_path: Path, target_path: Path, *, overwrite: bool=False) -> dic
     return {
         'format':FORMAT,
         'native_source_sha256':sha256(source_path.read_bytes()).hexdigest(),
+        'mass_basis_source_sha256':sha256(basis_path.read_bytes()).hexdigest(),
         'generated_source_sha256':sha256(target_path.read_bytes()).hexdigest(),
         'source':str(source_path),'generated':str(target_path),
         'source_edits_fail_closed':True,'physical_matching_certified':False,

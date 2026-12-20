@@ -6,7 +6,7 @@ between the v6 scalar rotation and the Matchete source Lagrangian. This is a
 candidate remedy; the actual all-16 repository run must confirm whether the
 four projection residuals are now within tolerance.
 
-The original Matchete source `Lagrangian/RunT3GeneralSelfMassBasis.wl`
+The original Matchete source `Lagrangian/matching/Thresholds.wl`
 explicitly defines, for each identical SU(2) component index `k`,
 
     S[k] = (T3ScalarMinus[k] + i*T3ScalarPlus[k])/sqrt(2).

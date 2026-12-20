@@ -87,8 +87,8 @@ def model_registry_quartics(model:str,registry:dict)->list[dict]:
 
 def generator_contract(root:Path)->dict:
     """Inspect the literal *local* Matchete operator generator, not a guess."""
-    p=root/'Lagrangian/interactions/GeneralScalarOperators.wl'
-    q=root/'Lagrangian/interactions/GeneralScalarVerifiedQuartics.wl'
+    p=root/'Lagrangian/interactions/ScalarPotential.wl'
+    q=root/'validation/lagrangian/fixtures/GeneralScalarVerifiedQuartics.wl'
     b=root/'Lagrangian/model/LagrangianBuilder.wl'
     t=root/'Lagrangian/interactions/T3Topology.wl'
     for path in (p,q,b,t):
@@ -308,7 +308,7 @@ def orientation_candidate_ratios(model:str,registry_entries:list[dict],live:dict
 
 
 def experimental_inputform_evidence(path:Path,model:str,expected:list[dict])->dict:
-    """Existing RunFullGeneralScalarBuild.wl UV artifacts are *not* EFT1 seeds.
+    """Existing UVBuildDiagnostics.wl build-mode UV artifacts are *not* EFT1 seeds.
 
     Recognises a validated general-scalar UV output and reports whether its
     named extra complex couplings occur. Never manufactures the missing CGs.

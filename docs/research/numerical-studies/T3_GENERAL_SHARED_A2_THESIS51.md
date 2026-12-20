@@ -41,7 +41,7 @@ are identical. Class E retains its reference topology-coupling convention.
 
 ## Installed file
 
-- `scripts/RunT3GeneralSharedA2.py`: new, complete standalone script;
+- `scripts/studies/RunT3GeneralSharedA2.py`: new, complete standalone script;
   reuses current repository numerical kernels. It does not modify production.
 
 ## Commands (PowerShell, from the local project root)
@@ -54,18 +54,18 @@ Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\T3_general_shared_A2_all
   -DestinationPath . -Force
 
 # Check local Python dependencies and source compatibility.
-python -X utf8 -m scripts.RunT3GeneralSharedA2 --self-test
+python -X utf8 -m scripts.studies.RunT3GeneralSharedA2 --self-test
 
 # Verify each model's general betas, Matchete C5, B/C mixed-scalar inputs.
-python -X utf8 -m scripts.RunT3GeneralSharedA2 `
+python -X utf8 -m scripts.studies.RunT3GeneralSharedA2 `
   --run-id thesis51_shared_a2_v1 --preflight
 
 # Calculate all 16 models once; no Sobol optimisation.
-python -u -X utf8 -m scripts.RunT3GeneralSharedA2 `
+python -u -X utf8 -m scripts.studies.RunT3GeneralSharedA2 `
   --run-id thesis51_shared_a2_v1
 
 # If some models fail and their local prerequisites have been repaired:
-python -u -X utf8 -m scripts.RunT3GeneralSharedA2 `
+python -u -X utf8 -m scripts.studies.RunT3GeneralSharedA2 `
   --run-id thesis51_shared_a2_v1 --resume
 
 Import-Csv .\output\studies\general_scalar_extended\shared_general_A_m2\thesis51_shared_a2_v1\summary.csv | `

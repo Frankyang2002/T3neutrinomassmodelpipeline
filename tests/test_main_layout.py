@@ -14,13 +14,75 @@ def test_saved_aligned_geometry_hashes():
 
 
 def test_dminus2_launch_targets():
-    stages = ROOT / "Lagrangian/dminus2"
-    targets = set()
-    for driver in (ROOT / "scripts").rglob("*.py"):
-        targets.update(re.findall(r"RunGeneralDMinus2\w+\.wl", driver.read_text(encoding="utf-8-sig")))
-    assert targets
-    assert targets <= {f.name for f in stages.glob("*.wl")}
-    for f in stages.glob("*.wl"):
-        for line in f.read_text(encoding="utf8").splitlines():
-            if "$InputFileName" in line:
-                assert "DirectoryName[ExpandFileName[$InputFileName], 2]" in line
+    from scripts.RunGeneralDMinus2SequentialMatching import native_stage_command
+    from scripts.RunGeneralDMinus2Stage1 import WOLFRAM_SCRIPT
+    from scripts.RunGeneralDMinus2ScalarThreshold import SCRIPT, make_command
+    assert SCRIPT == WOLFRAM_SCRIPT == ROOT / "Lagrangian/matching/Thresholds.wl"
+    assert native_stage_command("scalar_hard_one_loop", ["out", "running", "90"], "wolframscript")[3] == "scalar-real-singlet"
+    assert make_command(ROOT, ROOT / "insertion.wl")[3] == "scalar-real-singlet-profile"
+    for mode in ("fermion-real-singlet", "scalar-real-singlet", "scalar-real-singlet-profile"):
+        assert f"(* BEGIN_BODY_{mode} *)" in SCRIPT.read_text()
+
+
+def test_relocated_research_scripts():
+    moves = json.loads((ROOT / "docs/SCRIPT_MOVES.json").read_text())
+    assert moves
+    assert len(set(moves.values())) == len(moves)
+    for old, new in moves.items():
+        assert not (ROOT / old).exists(), old
+        target = ROOT / new
+        assert target.is_file(), new
+        text = target.read_text(encoding="utf-8")
+        assert "Path(__file__).resolve().parents[2]" in text, new
+        compile(text, new, "exec")
+
+
+def test_common_native_threshold_routes():
+    from collections import Counter
+    from common.T3Model import neutral_t3_class_points
+    from Lagrangian.matching.Runner import native_scalar_basis, native_threshold_route
+    models = [f"{cls}_{alpha:+d}" for cls, alpha in neutral_t3_class_points(range(-4, 3))]
+    assert len(models) == 16
+    assert Counter(map(native_scalar_basis, models)) == {
+        "ordinary": 8, "self-bilinear": 6, "mixed-complex": 2
+    }
+    for model in models:
+        basis = native_scalar_basis(model)
+        for order in (0, 1):
+            route = native_threshold_route(model, "fermion", loop_order=order)
+            assert (ROOT / route.driver).is_file()
+            assert route.stage == "fermion"
+        if basis == "self-bilinear":
+            try:
+                native_threshold_route(model, "scalar")
+            except NotImplementedError:
+                pass
+            else:
+                raise AssertionError(f"{model}: incompatible generic scalar basis accepted")
+        else:
+            route = native_threshold_route(model, "scalar")
+            assert route.mode == ("joint" if basis == "mixed-complex" else "scalar-ordinary")
+            assert (ROOT / route.driver).is_file()
+    assert native_threshold_route("D_-2", "scalar", phase_resolved_singlet=True).mode == "scalar-real-singlet"
+    assert native_threshold_route("D_-2", "fermion", phase_resolved_singlet=True).mode == "fermion-real-singlet"
+
+
+def test_lagrangian_validation_moves():
+    moves = json.loads((ROOT / "docs/LAGRANGIAN_VALIDATION_MOVES.json").read_text())
+    for old, new in moves.items():
+        assert not (ROOT / old).exists(), old
+        assert (ROOT / new).is_file(), new
+
+
+
+def test_matching_layout_and_study_retirement():
+    assert not list((ROOT / "Lagrangian").glob("*.wl"))
+    assert not list((ROOT / "Lagrangian").glob("*.py"))
+    moves = json.loads((ROOT / "docs/LAGRANGIAN_MATCHING_MOVES.json").read_text())
+    for old, new in moves.items():
+        assert not (ROOT / old).exists(), old
+        assert (ROOT / new).is_file(), new
+    for retired in json.loads((ROOT / "docs/RETIRED_MATCHING_STUDIES.json").read_text()):
+        assert not (ROOT / retired).exists(), retired
+    from Lagrangian.matching.Runner import RUN_MODEL_SCRIPT
+    assert RUN_MODEL_SCRIPT == ROOT / "Lagrangian/matching/RunModel.wl"

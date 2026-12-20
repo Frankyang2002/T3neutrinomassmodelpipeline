@@ -58,7 +58,7 @@ from physics.LowEnergyNeutrino import (
     run_smeft_weinberg_rge,
 )
 from model.T3Study import select_study_models as _select_study_models
-from Lagrangian.T3ModelMatching import (
+from Lagrangian.matching.Runner import (
     build_and_match_t3_models as _build_and_match_t3_models,
 )
 from RGE.running.UVRunning import run_uv_rge as run_uv_rgbeta_stage

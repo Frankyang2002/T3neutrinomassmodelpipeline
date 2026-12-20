@@ -29,7 +29,7 @@ Lagrangian/RunGeneralT3FermionFirstEFT1OneLoop.wl
   -> NO numerical full-general A_-4 / D_-2 bridge
 ```
 
-**Important existing implementation:** `Lagrangian/RunMatching.wl` already defines `RunSequentialT3Matching`, with separate tree and one-loop stage matching, inherited one-loop terms propagated through tree matching at the next stage, and fresh-kernel threshold handling. Therefore symbolic two-stage matching need not be reinvented. The gap is full-general A(-4)/D(-2) invocation, running-scale insertion, operator coefficient extraction, general mass/tensor mapping, and numerical handoff.
+**Important existing implementation:** `Lagrangian/matching/RunMatching.wl` already defines `RunSequentialT3Matching`, with separate tree and one-loop stage matching, inherited one-loop terms propagated through tree matching at the next stage, and fresh-kernel threshold handling. Therefore symbolic two-stage matching need not be reinvented. The gap is full-general A(-4)/D(-2) invocation, running-scale insertion, operator coefficient extraction, general mass/tensor mapping, and numerical handoff.
 
 **No source entry point was found that connects these general-Lagrangian branches to full general fermion-first matching, general EFT1 coefficient evolution, general two-scalar threshold, and the two-model optimizer in one numerical evaluation.** This is a claim about inspected code paths, not proof no unshared local work exists.
 
@@ -68,7 +68,7 @@ Only after that single point runs through F matching -> EFT1 coefficient evoluti
 - `Lagrangian/model/LagrangianBuilder.wl`, `Lagrangian/interactions/GeneralScalarOperators.wl`, `Lagrangian/RunFullGeneralScalarBuild.wl`
 - `RGE/running/rgbeta/T3RGBetaModel.wl`, `RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl`, `RGE/general/generated/general_rgbeta_quartic_registry.json`
 - `scripts/RunT3CompleteGeneralScalarSymbolic.py`, `scripts/RunT3FullScalarContinuous.py`
-- `Lagrangian/RunMatching.wl`, `Lagrangian/RunGeneralPhysicalMatching.wl`, `scripts/RunT3GeneralMatcheteMatching.py`
+- `Lagrangian/matching/RunMatching.wl`, `Lagrangian/RunGeneralPhysicalMatching.wl`, `scripts/RunT3GeneralMatcheteMatching.py`
 - `Lagrangian/RunGeneralT3FermionFirstEFT1OneLoop.wl`, `scripts/RunGeneralT3FermionFirstEFT1OneLoop.py`
 - `scripts/RunT3FHardTriangleBatch1.py`, `Numerical/parallel_t3/rough_inputs/builder.py`, `Numerical/parallel_t3/wilson/strict_one_loop_batch2.py`, `Numerical/parallel_t3/threshold/matching.py`
 - `Numerical/parallel_t3/wilson/native_pole_closure_batch7.py`, `Numerical/parallel_t3/wilson/final_repro_batch8.py`

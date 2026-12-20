@@ -6,6 +6,8 @@ All outputs from its batch driver belong under the owned spinor output tree.
 """
 from __future__ import annotations
 
+from Lagrangian.matching.Runner import native_threshold_command
+
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -14,8 +16,8 @@ from typing import Any
 from .boundary import MODELS, BoundaryError, require, tag
 
 MIXED = {'B_-1', 'C_-1'}
-ORDINARY_DRIVER = 'Lagrangian/RunT3GeneralFThreshold.wl'
-MIXED_DRIVER = 'Lagrangian/MixedMassBasis.wl'
+ORDINARY_DRIVER = 'Lagrangian/matching/Thresholds.wl'
+MIXED_DRIVER = 'Lagrangian/matching/Thresholds.wl'
 MIXED_INPUT = 'output/general_t3_mass_eigen_matchete/{tag}_final_parameters.json'
 FORMAT = 't3-f-only-raw-one-loop-native-evidence-v1'
 
@@ -47,10 +49,11 @@ def model_command(root: Path, model: str, directory: Path,
         require(obj.get('quartic_source_count') == 17 and
                 obj.get('yukawa_source_count') == 2,
                 f'{model}: incomplete mixed source interaction inventory')
-        return [executable, '-file', str(driver), "fermion-loop", str(source),
-                str(directory / f'{tag(model)}_native_one_loop.json')]
-    return [executable, '-file', str(root / ORDINARY_DRIVER),
-            str(directory), model, '1']
+        return native_threshold_command(root, model, "fermion",
+            [source, directory / f"{tag(model)}_native_one_loop.json"],
+            executable=executable, driver=driver)
+    return native_threshold_command(root, model, "fermion", [directory, model, "1"],
+        executable=executable, driver=root / ORDINARY_DRIVER)
 
 
 def preflight(root: Path, model: str) -> dict:
@@ -187,7 +190,7 @@ def blocked_record(model: str, reason: str, run_return_code: int | None = None) 
     }
 
 
-PHASE_DRIVER = 'Lagrangian/NativeUVValidation.wl'
+PHASE_DRIVER = 'validation/lagrangian/NativeUVValidation.wl'
 PHASE_KEYS = (
     'gamma_cc_square_minus_one',
     'gamma_cc_transpose_antisymmetric',

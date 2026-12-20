@@ -26,7 +26,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MATCHING = ROOT / "output/general_sequential_pilot/D_m2_stage1"
 STAGE_SUBDIR = Path("data/general_d_m2_scalar_threshold")
-SCRIPT = ROOT / "Lagrangian/dminus2/RunGeneralDMinus2ScalarThreshold.wl"
+SCRIPT = ROOT / "Lagrangian/matching/Thresholds.wl"
 WXF_FILES = (
     "eft1_after_F_realbasis_tree.wxf",
     "eft1_after_F_realbasis_loop.wxf",
@@ -126,6 +126,7 @@ def preflight(matching_dir: Path, script: Path = SCRIPT) -> dict[str, Any]:
 def make_command(matching_dir: Path, insertion_file: Path,
                  wolframscript: str = "wolframscript", script: Path = SCRIPT) -> list[str]:
     return [wolframscript, "-file", str(Path(script).resolve()),
+            *(["scalar-real-singlet-profile"] if Path(script).name == "Thresholds.wl" else []),
             str(Path(matching_dir).resolve()), str(Path(insertion_file).resolve())]
 
 
@@ -164,6 +165,7 @@ def make_profile_command(
         raise ValueError("probe_timeout_seconds must be between 5 and 3600")
     return [
         wolframscript, "-file", str(Path(script).resolve()),
+        *(["scalar-real-singlet-profile"] if Path(script).name == "Thresholds.wl" else []),
         str(Path(matching_dir).resolve()), str(Path(insertion_file).resolve()),
         f"profile:{probe}", str(probe_timeout_seconds),
     ]

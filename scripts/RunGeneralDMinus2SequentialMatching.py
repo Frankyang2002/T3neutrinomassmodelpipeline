@@ -12,6 +12,15 @@ model-specific Clebsch-Gordan normalization.
 """
 from __future__ import annotations
 
+# Direct command-line invocation and python -m resolve the same package root.
+if __package__ in (None, ""):
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
+
+from Lagrangian.matching.Runner import native_threshold_command
+
 import argparse
 from collections import deque
 from datetime import datetime, timezone
@@ -37,6 +46,8 @@ BOUNDARY_FILES = (
     "eft1_after_F_realbasis_transition_tree.wxf",
     "eft1_after_F_realbasis_transition_full.wxf",
 )
+SCALAR_DRIVER = "Thresholds.wl"
+C5_DRIVER = "C5Diagnostics.wl"
 STAGE_REPORTS = {
     "scalar_hard_one_loop": "profile_full_scalar_one_loop_result.json",
     "components": "profile_fixed_order_components_result.json",
@@ -326,7 +337,7 @@ def initial_preflight(out: Path) -> Path:
     # original tensor seeds and the direct-running insertion, but this time
     # verifies the new integrated scalar driver instead of the legacy driver.
     from scripts.RunGeneralDMinus2ScalarThreshold import preflight
-    scalar_wl = ROOT / "Lagrangian/dminus2/RunGeneralDMinus2SequentialScalarThreshold.wl"
+    scalar_wl = ROOT / "Lagrangian/matching/Thresholds.wl"
     return Path(preflight(out, script=scalar_wl)["insertion_file"])
 
 
@@ -336,19 +347,25 @@ def validate_sources(config: Path) -> None:
         "scripts/RunGeneralDMinus2RealEFT1RGE.py",
         "scripts/RunGeneralDMinus2FullFlavorRunning.py",
         "scripts/RunGeneralDMinus2ScalarThreshold.py",
-        "Lagrangian/dminus2/RunGeneralDMinus2Stage1.wl",
-        "Lagrangian/dminus2/RunGeneralDMinus2SequentialScalarThreshold.wl",
-        "Lagrangian/dminus2/RunGeneralDMinus2FixedOrderComponents.wl",
-        "Lagrangian/dminus2/RunGeneralDMinus2C5FlavourStructureAudit.wl",
-        "Lagrangian/dminus2/RunGeneralDMinus2RunningSymmetryAudit.wl",
-        "Lagrangian/dminus2/RunGeneralDMinus2C5FlavourAssemblyCandidate.wl",
-        "Lagrangian/dminus2/RunGeneralDMinus2C5NormalizationReference.wl",
-        "Lagrangian/dminus2/RunGeneralDMinus2C5RoughBenchmark.wl",
-        "Lagrangian/dminus2/RunGeneralDMinus2C5PoleCancellationAudit.wl",
+        "Lagrangian/matching/Thresholds.wl",
+        "Lagrangian/matching/MassBasis.wl",
+        "validation/lagrangian/C5Diagnostics.wl",
     ]
     missing = [p for p in needed if not (ROOT / p).is_file()]
     check(not missing, "Missing project source files: " + ", ".join(missing))
     check(config.is_file(), f"Missing benchmark configuration: {config}")
+
+
+def native_stage_command(stage: str, args: list[str], executable: str) -> list[str]:
+    """Only the scalar-hard stage invokes Match; all C5 modes are read-only diagnostics."""
+    check(stage in STAGE_REPORTS, f"Unknown D(-2) stage: {stage}")
+    driver = SCALAR_DRIVER if stage == "scalar_hard_one_loop" else C5_DRIVER
+    path = ROOT / "Lagrangian" / "matching" / driver if stage == "scalar_hard_one_loop" else ROOT / "validation" / "lagrangian" / driver
+    check(path.is_file(), f"Missing Wolfram source: {path}")
+    if stage == "scalar_hard_one_loop":
+        return native_threshold_command(ROOT, "D_-2", "scalar", args,
+            executable=executable, phase_resolved_singlet=True, driver=path)
+    return [executable, "-file", str(path), stage, *args]
 
 
 def run_pipeline(out: Path, config: Path, *, reuse_boundary: bool,
@@ -417,7 +434,7 @@ def run_pipeline(out: Path, config: Path, *, reuse_boundary: bool,
         manifest["eft1_boundary_sha256"] = boundary_before
         json_write(manifest_path, manifest)
 
-        def wolfram(name: str, script_filename: str, args: list[str],
+        def wolfram(name: str, args: list[str],
                     seconds: int, report: str) -> dict[str, Any]:
             target = profile / report
             target.unlink(missing_ok=True)  # prevent stale previous success
@@ -435,10 +452,7 @@ def run_pipeline(out: Path, config: Path, *, reuse_boundary: bool,
                     (profile / artifact_filename).unlink(missing_ok=True)
             if name == "candidate_assembly":
                 (profile / "profile_c5_flavour_candidate_total_provisional.wxf").unlink(missing_ok=True)
-            script_path = ROOT / "Lagrangian" / "dminus2" / script_filename
-            check(script_path.is_file() and script_path.suffix.lower() == ".wl",
-                  f"{name}: missing Wolfram source: {script_path}")
-            execute(name, [wolframscript, "-file", str(script_path), *args], seconds)
+            execute(name, native_stage_command(name, args, wolframscript), seconds)
             data = read_object(target)
             validate_report(name, data)
             if name == "scalar_hard_one_loop":
@@ -461,23 +475,23 @@ def run_pipeline(out: Path, config: Path, *, reuse_boundary: bool,
             print("[D(-2) sequential] Reusing six validated scalar/C5 stages; "
                   "continuing with benchmark and exact pole", flush=True)
         else:
-            wolfram("scalar_hard_one_loop", "RunGeneralDMinus2SequentialScalarThreshold.wl",
+            wolfram("scalar_hard_one_loop",
                     [str(out), str(insertion), str(scalar_stage_timeout)],
                     7 * scalar_stage_timeout + startup_allowance,
                     STAGE_REPORTS["scalar_hard_one_loop"])
-            wolfram("components", "RunGeneralDMinus2FixedOrderComponents.wl",
+            wolfram("components",
                     [str(out), str(insertion)], wcap, STAGE_REPORTS["components"])
-            wolfram("operator_structure", "RunGeneralDMinus2C5FlavourStructureAudit.wl",
+            wolfram("operator_structure",
                     [str(out)], wcap, STAGE_REPORTS["operator_structure"])
-            wolfram("running_symmetry", "RunGeneralDMinus2RunningSymmetryAudit.wl",
+            wolfram("running_symmetry",
                     [str(out), str(insertion)], wcap, STAGE_REPORTS["running_symmetry"])
-            wolfram("candidate_assembly", "RunGeneralDMinus2C5FlavourAssemblyCandidate.wl",
+            wolfram("candidate_assembly",
                     [str(out), str(insertion)], wcap, STAGE_REPORTS["candidate_assembly"])
-            wolfram("warsaw_reference", "RunGeneralDMinus2C5NormalizationReference.wl",
+            wolfram("warsaw_reference",
                     [str(out)], wcap, STAGE_REPORTS["warsaw_reference"])
-        numerical = wolfram("benchmark", "RunGeneralDMinus2C5RoughBenchmark.wl",
+        numerical = wolfram("benchmark",
                             [str(out), str(config)], wcap, STAGE_REPORTS["benchmark"])
-        pole = wolfram("exact_pole", "RunGeneralDMinus2C5PoleCancellationAudit.wl",
+        pole = wolfram("exact_pole",
                        [str(out), "1"], max(wcap, 420), STAGE_REPORTS["exact_pole"])
 
         step = "boundary_integrity"
@@ -513,9 +527,248 @@ def run_pipeline(out: Path, config: Path, *, reuse_boundary: bool,
         raise
 
 
+def classify_components(code: int | None, timed_out: bool,
+             report: dict[str, Any] | None) -> str:
+    if timed_out:
+        return "ExternalTimeout"
+    if code != 0:
+        return "WolframFailed"
+    if report is None or report.get("Status") != "ComponentsAudited":
+        return "InvalidComponentsReport"
+    expected = {
+        "NoNewMatchPerformed": True,
+        "TreeHasLinearHeavySource": False,
+        "SavedHardSectorMatchesProcessedO1": True,
+        "SavedHardSectorContainsHeavy": False,
+        "HardC5LinearInHbar": True,
+        "HardCandidateMatchesSavedText": True,
+        "DirectRunningHasLog": True,
+        "DirectRunningHasExplicitHbar": False,
+        "InheritedPureSMHasZeroHbarPart": True,
+        "InheritedPureSMHasHbarSquared": False,
+        "FixedOrderSMEFTAssembled": False,
+        "FullGeneralScalarThresholdCertified": False,
+    }
+    if any(report.get(k) is not v for k, v in expected.items()):
+        return "InconsistentComponentsReport"
+    if report.get("HardWeinbergExtractionStatus") != "Success":
+        return "HardC5ExtractionNotVerified"
+    if report.get("InheritedPureSMWeinbergExtractionStatus") not in {"Success", "NotFound"}:
+        return "InheritedC5ExtractionPending"
+    if report.get("FlavourAssemblyCertified") is not False:
+        return "InvalidFlavourCertification"
+    return "ComponentsAudited"
+
+def classify_operator_structure(code: int | None, timed_out: bool, report: dict[str, Any] | None) -> str:
+    if timed_out:
+        return "ExternalTimeout"
+    if code != 0:
+        return "WolframFailed"
+    if not isinstance(report, dict):
+        return "MissingResult"
+    if report.get("Status") != "WeinbergStructureAudited":
+        return "UncertifiedStructure"
+    if not all(report.get(x) is True for x in (
+        "NoNewMatching", "AllCandidateTermsHaveTwoLeptonsTwoHiggs",
+        "AllCandidateTermsHaveUnambiguousChirality",
+        "HardC5IsLinearInHbar", "InheritedC5IsLinearInHbar")):
+        return "InvalidStructureChecks"
+    if not all(report.get(x) is False for x in (
+        "FlavourIndexMappingCertified", "C5SymmetricNormalizationCertified",
+        "FixedOrderSMEFTAssembled")):
+        return "PrematureC5Certification"
+    return "WeinbergStructureAudited"
+
+def classify_candidate_assembly(code: int | None, timed_out: bool,
+             report: dict[str, Any] | None) -> str:
+    if timed_out:
+        return "ExternalTimeout"
+    if code != 0:
+        return "WolframFailed"
+    if not isinstance(report, dict) or report.get("Status") != "C5FlavourCandidateExported":
+        return "NoValidCandidate"
+    checks = {
+        "NoNewMatchPerformed": True,
+        "EachHolomorphicTermHasTwoDifferentLeptonFlavourLabels": True,
+        "HardSymmetricByConstruction": True,
+        "InheritedSymmetricByConstruction": True,
+        "RunningLeftUnsymmetrized": True,
+        "HardCoefficientHasNativeHbar": True,
+        "InheritedCoefficientHasNativeHbar": True,
+        "RunningInsertedWithHbar": True,
+        "TotalCandidateLinearInHbar": True,
+        "FixedOrderC5CandidateAssembled": True,
+        "OperatorNormalizationIndependentlyCertified": False,
+        "InheritedSMCanonicalizationCertified": False,
+        "PhysicalScalarMassRelationsImposed": False,
+        "FixedOrderSMEFTCertified": False,
+    }
+    if any(report.get(k) is not v for k, v in checks.items()):
+        return "InconsistentCandidateMetadata"
+    if report.get("HardHolomorphicTermCount") != 34:
+        return "HardTermInventoryChanged"
+    if report.get("InheritedHolomorphicTermCount") != 6:
+        return "InheritedTermInventoryChanged"
+    return "C5FlavourCandidateExported"
+
+def classify_warsaw_reference(exit_code: int | None, timed_out: bool,
+             report: dict[str, Any] | None) -> str:
+    if timed_out:
+        return "ExternalTimeout"
+    if exit_code != 0:
+        return "WolframFailed"
+    if report is None:
+        return "MissingOrInvalidResult"
+    if report.get("Status") != "WarsawNormalizationReferenceAudited":
+        return "ReferenceNotAudited"
+    required = {
+        "NoNewMatching": True,
+        "ProvisionalCandidateUnchanged": True,
+        "ProjectExtractorRecognizesWarsawWeinbergOperator": True,
+        "ProjectExtractorLinearOnWarsawReference": True,
+        "WarsawOperatorNeutrinoVEVComponentIsPlusVSquaredOverTwo": True,
+        "FullPhysicalC5NormalizationCertified": False,
+        "PhysicalMassRelationsImposed": False,
+        "NumericalBenchmarkPerformed": False,
+    }
+    if any(report.get(key) is not expected for key, expected in required.items()):
+        return "InconsistentReferenceReport"
+    return "WarsawNormalizationReferenceAudited"
+
+def inspect_config(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing benchmark configuration: {path}")
+    with path.open("r", encoding="utf-8-sig") as file:
+        config = json.load(file)
+    if not isinstance(config, dict):
+        raise ValueError("Benchmark JSON must be an object")
+    if config.get("NF") not in range(1, 7):
+        raise ValueError("NF must be an integer 1..6")
+    if config.get("PoleHandling", "Reject") not in ("Reject", "FinitePartDiagnostic"):
+        raise ValueError("PoleHandling must be Reject or FinitePartDiagnostic")
+    for name in ("y1", "y2", "y2Conj"):
+        matrix = config.get("Yukawas", {}).get(name)
+        if not isinstance(matrix, list) or len(matrix) != 3 or any(
+            not isinstance(row, list) or len(row) != config["NF"] or any(
+                not isinstance(x, (float, int)) or isinstance(x, bool) for x in row)
+            for row in matrix
+        ):
+            raise ValueError(f"{name} must be a numeric 3 x NF matrix")
+    return config
+
+def classify_benchmark(returncode: int | None, timed_out: bool,
+             report: dict[str, Any] | None) -> str:
+    if timed_out:
+        return "ExternalTimeout"
+    if returncode != 0:
+        return "WolframFailed"
+    if not isinstance(report, dict):
+        return "InvalidResultReport"
+    valid_statuses = {
+        "ProvisionalNumericalBenchmarkEvaluated",
+        "ProvisionalFinitePartBenchmarkEvaluated",
+    }
+    if report.get("Status") not in valid_statuses:
+        return "NoNumericalBenchmark"
+    if not (report.get("NoNewMatchPerformed") is True
+            and report.get("NumericalBenchmarkCertifiedPhysical") is False
+            and report.get("PhysicalC5NormalizationIndependentlyCertified") is False
+            and isinstance(report.get("NeutrinoMasses_eV"), list)
+            and len(report["NeutrinoMasses_eV"]) == 3):
+        return "InconsistentBenchmarkMetadata"
+    if report.get("Status") == "ProvisionalFinitePartBenchmarkEvaluated":
+        if not (report.get("FinitePartOnly") is True
+                and report.get("RenormalizationCertified") is False
+                and report.get("PoleHandling") == "FinitePartDiagnostic"):
+            return "InconsistentBenchmarkMetadata"
+    return report["Status"]
+
+def classify_exact_pole(code: int | None, timed_out: bool,
+             result: dict[str, Any] | None) -> str:
+    if timed_out:
+        return "ExternalTimeout"
+    if code != 0:
+        return "WolframFailed"
+    if not isinstance(result, dict):
+        return "InvalidResultReport"
+    status = result.get("Status")
+    if status not in {"ExactNF1PoleCancellationVerified",
+                      "ExactNF1PoleCancellationNotEstablished"}:
+        return "InvalidResultStatus"
+    if (result.get("NoNewMatchPerformed") is not True
+            or result.get("RenormalizationCertified") is not False
+            or result.get("NF") != 1):
+        return "InconsistentMetadata"
+    return status
+
+MANUAL_CLASSIFIERS = {
+    "components": classify_components,
+    "operator_structure": classify_operator_structure,
+    "candidate_assembly": classify_candidate_assembly,
+    "warsaw_reference": classify_warsaw_reference,
+    "benchmark": classify_benchmark,
+    "exact_pole": classify_exact_pole,
+}
+
+
+def run_diagnostic(stage: str, out: Path, config: Path, *, executable: str,
+                   seconds: int, inspect_only: bool = False) -> dict[str, Any]:
+    """Replace the seven old standalone C5 launchers; no new matching."""
+    check(stage in STAGE_REPORTS and stage != "scalar_hard_one_loop",
+          "Manual mode supports C5 diagnostics only")
+    out = out.resolve()
+    profile = out / REL_PROFILE
+    result = profile / STAGE_REPORTS[stage]
+    log_dir = out / REL_RUN / "diagnostics"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    classifier = MANUAL_CLASSIFIERS.get(stage)
+    def classify_result(report: dict[str, Any]) -> str:
+        if classifier is not None:
+            return classifier(0, False, report)
+        return report.get("Status", "UnrecognizedWolframStatus")
+    if not inspect_only:
+        parameters = [str(out)]
+        if stage in {"components", "running_symmetry", "candidate_assembly"}:
+            parameters.append(str(initial_preflight(out)))
+        elif stage == "benchmark":
+            inspect_config(config.resolve())
+            parameters.append(str(config.resolve()))
+        elif stage == "exact_pole":
+            parameters.append("1")
+        if stage in {"warsaw_reference", "benchmark", "exact_pole"}:
+            validate_report("candidate_assembly", read_object(
+                profile / STAGE_REPORTS["candidate_assembly"]))
+            check((profile / "profile_c5_flavour_candidate_total_provisional.wxf").is_file(),
+                  "Missing assembled candidate WXF")
+        result.unlink(missing_ok=True)
+        if stage == "candidate_assembly":
+            (profile / "profile_c5_flavour_candidate_total_provisional.wxf").unlink(missing_ok=True)
+        run_command(stage, native_stage_command(stage, parameters, executable),
+                    cap_seconds=seconds, log_dir=log_dir)
+    data = read_object(result)
+    status = classify_result(data)
+    # Preserve diagnostic-only outcomes but never claim a passing benchmark.
+    accepted = {EXPECTED_STATUSES[stage]}
+    if stage == "benchmark":
+        accepted.add("ProvisionalNumericalBenchmarkEvaluated")
+    if stage == "exact_pole":
+        accepted.add("ExactNF1PoleCancellationNotEstablished")
+    summary = {"stage": stage, "status": status, "no_new_matching": True,
+               "report": str(result), "inspect_only": inspect_only,
+               "physical_c5_normalization_certified": False,
+               "full_smeft_operator_basis_certified": False}
+    json_write(profile / (result.stem.replace("_result", "") + "_summary.json"), summary)
+    print(status, ":", result, flush=True)
+    check(status in accepted, f"Diagnostic report rejected: {status}")
+    return summary
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--matching-dir", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--matching-dir", "--output", dest="matching_dir", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--stage", choices=[s for s in STAGE_REPORTS if s != "scalar_hard_one_loop"],
+                        help="Run one saved-EFT C5 diagnostic instead of the sequential pipeline")
+    parser.add_argument("--inspect-only", action="store_true", help="Inspect an existing --stage result")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--reuse-boundary", action="store_true",
                         help="Reuse verified UV->F EFT1 and RGE inputs; execute entire scalar and C5 stack")
@@ -526,7 +779,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--stage1-timeout-seconds", type=int, default=3600)
     parser.add_argument("--python-stage-timeout-seconds", type=int, default=1800)
     parser.add_argument("--scalar-stage-timeout-seconds", type=int, default=90)
-    parser.add_argument("--wolfram-stage-timeout-seconds", type=int, default=360)
+    parser.add_argument("--wolfram-stage-timeout-seconds", "--timeout-seconds", type=int, default=360)
     parser.add_argument("--startup-allowance-seconds", type=int, default=180)
     args = parser.parse_args(argv)
     if any(x < 30 for x in (args.stage1_timeout_seconds,
@@ -534,7 +787,17 @@ def main(argv: list[str] | None = None) -> int:
                             args.wolfram_stage_timeout_seconds,
                             args.startup_allowance_seconds)) or not 5 <= args.scalar_stage_timeout_seconds <= 3600:
         parser.error("Invalid stage timeout")
+    if args.inspect_only and not args.stage:
+        parser.error("--inspect-only requires --stage")
+    if args.stage and (args.reuse_boundary or args.resume_from_benchmark):
+        parser.error("--stage is separate from sequential resume options")
     try:
+        if args.stage:
+            result = run_diagnostic(args.stage, args.matching_dir, args.config,
+                                    executable=args.wolframscript,
+                                    seconds=args.wolfram_stage_timeout_seconds + args.startup_allowance_seconds,
+                                    inspect_only=args.inspect_only)
+            return 0  # Accepted diagnostic status, not a sequential physical certification.
         run_pipeline(args.matching_dir, args.config, reuse_boundary=args.reuse_boundary,
                      wolframscript=args.wolframscript,
                      stage1_timeout=args.stage1_timeout_seconds,

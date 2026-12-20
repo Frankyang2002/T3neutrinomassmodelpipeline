@@ -285,7 +285,7 @@ The accurate thesis formulation is **"a systematically justified restricted scal
 | Extra quadratic spectrum | `scripts/AuditT3QuadraticImpact.py`, `output/scalar_relevance/quadratic_impact_audit.json` |
 | Candidate quadratic RG source | `scripts/AuditT3QuadraticRGClosure.py`, `output/scalar_relevance/quadratic_rg_zero_boundary_audit.json` |
 | Candidate RG insertion order | `scripts/AuditT3ReducedScalarRG.py`, `output/scalar_relevance/reduced_scalar_rg_order_audit.json` |
-| Fail-closed synthesis of those audits | `scripts/FinalizeT3LeadingScalarPotential.py`, `output/scalar_relevance/final_leading_scalar_potential.json` and `.md` |
+| Fail-closed synthesis of those audits | `scripts/leading_order/FinalizeT3LeadingScalarPotential.py`, `output/scalar_relevance/final_leading_scalar_potential.json` and `.md` |
 | Reduced-Sobol fit campaign and final reporting | `scripts/RunT3ReducedScalarSobolComparison.py`, `scripts/BuildT3ReducedScalarFinalResults.py` |
 
 The audit outputs contain SHA-256 source provenance. **Do not delete the manifest, input JSON data, source scripts or validated numerical artifacts solely because their explanations were consolidated into this file.** The synthesis script reads the previous Batch 1–5 JSON files; it does not recreate them from this document.

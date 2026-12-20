@@ -29,7 +29,7 @@ def _load(path: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--input', type=Path, default=Path('docs/general_c5_toy_benchmark.json'))
-    ap.add_argument('--matchete-source', type=Path, default=Path('Lagrangian/interactions/GeneralScalarOperators.wl'))
+    ap.add_argument('--matchete-source', type=Path, default=Path('Lagrangian/interactions/ScalarPotential.wl'))
     ap.add_argument('--rgbeta-source', type=Path, default=Path('RGE/running/rgbeta/T3RGBetaModel.wl'))
     ap.add_argument('--trial-root', type=Path, default=Path('output/general_t3_trial'))
     ap.add_argument('--stage13-root', type=Path, default=Path('output/general_t3_stage13'))

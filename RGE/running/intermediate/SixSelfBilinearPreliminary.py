@@ -31,7 +31,7 @@ from RGE.running.intermediate.B1PreliminaryNumerics import (
 )
 
 FORMAT = 't3-six-self-split-lambdaT3-conditional-v1'
-NATIVE_ROTATION_SOURCE = 'Lagrangian/RunSixSelfBilinearEigenMatchete.wl::T3SBRotate'
+NATIVE_ROTATION_SOURCE = 'validation/lagrangian/RunSixSelfBilinearEigenMatchete.wl::T3SBRotate'
 MASS_INPUT_SOURCE = 'output/general_observable/all16_v1'
 SPLIT_SHAPES = {
     'A_-2': (1, 3, 2), 'A_+0': (1, 3, 1),

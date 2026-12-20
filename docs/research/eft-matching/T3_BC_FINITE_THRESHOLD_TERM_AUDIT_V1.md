@@ -62,7 +62,7 @@ due to the **post-export `AssociateTo` reporting bug**. The runner does not
 promote that status; it independently demands the positive source/handoff
 flags, two completed Matchete pipelines, the post-export checkpoint, and the
 36-term LLHH file. For stronger provenance, first run
-`scripts.RecoverT3BCXRawMatching --all` from the previous v4 package.
+`scripts.mixed.RecoverT3BCXRawMatching --all` from the previous v4 package.
 
 ### Install and run (Windows PowerShell)
 
@@ -70,7 +70,7 @@ flags, two completed Matchete pipelines, the post-export checkpoint, and the
 Set-Location C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\t3_bc_finite_threshold_term_audit_v1.zip" -DestinationPath . -Force
 python -m unittest discover -s tests -p "test_t3_bc_matchete_finite_terms_v1.py" -v
-python -u -X utf8 -m scripts.ExtractT3BCFiniteScalarTerms --all
+python -u -X utf8 -m scripts.mixed.ExtractT3BCFiniteScalarTerms --all
 ```
 
 Outputs are saved to

@@ -3,13 +3,13 @@
 The compact benchmark checkpoint packages the verified A(−4) runner, its support files, and the 14 archived inputs used by its default benchmark. Extract that ZIP into the project root. The threshold order is all fermions followed by both scalars.
 
 ```powershell
-python -X utf8 -m scripts.RunT3A4VerifiedBenchmark
+python -X utf8 -m scripts.aminus4.RunT3A4VerifiedBenchmark
 ```
 
 The default run uses Matchete through `wolframscript`. To replay the packaged Matchete 0.6.1 result, run:
 
 ```powershell
-python -X utf8 -m scripts.RunT3A4VerifiedBenchmark --native-report "output/parallel_t3/a4_verified_benchmark_inputs/native_match_reference.json"
+python -X utf8 -m scripts.aminus4.RunT3A4VerifiedBenchmark --native-report "output/parallel_t3/a4_verified_benchmark_inputs/native_match_reference.json"
 ```
 
 The runner writes `summary.json` and its reports under `output/parallel_t3/a4_verified_benchmark/<timestamp>/`.

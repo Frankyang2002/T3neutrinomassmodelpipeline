@@ -36,7 +36,7 @@ from RGE.matching.WeinbergFlavorMatching import extract_one_generation_loop_kern
 ROOT = Path(__file__).resolve().parents[1]
 SYM_ROOT = ROOT / 'output/studies/general_scalar_extended/complete_scalar_symbolic'
 OUTPUT = ROOT / 'output/studies/general_scalar_extended/a2_bilinear_normalization'
-NATIVE = ROOT / 'Lagrangian/RunA2NativeBilinearTensor.wl'
+NATIVE = ROOT / 'validation/lagrangian/NativeUVValidation.wl'
 MASS = 'muT3GeneralS2Sq'
 MODEL = 'A_-2'
 FORMAT = 't3-a-minus2-bilinear-convention-and-loop-shape-v1'
@@ -111,7 +111,7 @@ def parse_native_metric(native: dict) -> complex:
 
 
 def validate_source_conventions() -> dict:
-    mat = ROOT/'Lagrangian/interactions/GeneralScalarOperators.wl'
+    mat = ROOT/'Lagrangian/interactions/ScalarPotential.wl'
     rgb = ROOT/'RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl'
     a,b=mat.read_text(encoding='utf-8'),rgb.read_text(encoding='utf-8')
     # The UV interaction and RGBeta scalar potential have opposite overall sign.
@@ -260,7 +260,7 @@ def main() -> int:
     env=os.environ.copy()
     env['T3_EXPERIMENTAL_GENERAL_QUADRATICS']='1'
     env['T3_EXPERIMENTAL_GENERAL_QUARTICS']='1'
-    proc=subprocess.run([args.wolframscript,'-file',str(NATIVE),str(native_path)],
+    proc=subprocess.run([args.wolframscript,'-file',str(NATIVE),'legacy-a2',str(native_path)],
                         cwd=ROOT,env=env,capture_output=True,text=True,check=False)
     (out/'native_matchete.log').write_text(proc.stdout+'\n'+proc.stderr,encoding='utf-8')
     require(proc.returncode==0 and native_path.is_file(),

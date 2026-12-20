@@ -468,7 +468,7 @@ def source_contract(root:Path, payload:Mapping|None=None)->dict:
     cat=(root/'Lagrangian/model/T3ModelCatalog.wl').read_text(encoding='utf8')
     t3=(root/'RGE/running/rgbeta/T3RGBetaModel.wl').read_text(encoding='utf8')
     other=(root/'Lagrangian/interactions/T3Topology.wl').read_text(encoding='utf8')
-    v=(root/'Lagrangian/interactions/GeneralScalarVerifiedQuartics.wl').read_text(encoding='utf8')
+    v=(root/'validation/lagrangian/fixtures/GeneralScalarVerifiedQuartics.wl').read_text(encoding='utf8')
     reg_path=root/'RGE/general/generated/general_rgbeta_quartic_registry.json'
     reg=json.loads(reg_path.read_text(encoding='utf8'))['models']['A_-4']
     tests=(('model class','"A" -> {1, 3, 2}',cat),
@@ -507,7 +507,7 @@ def source_contract(root:Path, payload:Mapping|None=None)->dict:
     if payload is not None:validate_beta_payload(payload)
     sources=('Lagrangian/model/T3ModelCatalog.wl',
              'Lagrangian/interactions/T3Topology.wl',
-             'Lagrangian/interactions/GeneralScalarVerifiedQuartics.wl',
+             'validation/lagrangian/fixtures/GeneralScalarVerifiedQuartics.wl',
              'RGE/running/rgbeta/T3RGBetaModel.wl',
              'RGE/general/generated/general_rgbeta_quartic_registry.json',
              'Numerical/running/IntermediateScalarRunner.py',

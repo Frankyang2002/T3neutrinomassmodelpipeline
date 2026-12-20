@@ -26,10 +26,10 @@ From project root, install the ZIP, then:
 python -m unittest discover -s tests -p "test_all16_conditional_full_wilson_trial.py" -v
 
 # Check A(-4) before running 16 models:
-python scripts\RunT3All16ConditionalFullWilsonTrial.py --model A_-4 --steps 2 --output-root "output\general_observable\all16_full_wilson_A_m4_smoke_v1"
+python scripts\matching\RunT3All16ConditionalFullWilsonTrial.py --model A_-4 --steps 2 --output-root "output\general_observable\all16_full_wilson_A_m4_smoke_v1"
 
 # Full trial, lower precision first pass:
-python scripts\RunT3All16ConditionalFullWilsonTrial.py --steps 2 --output-root "output\general_observable\all16_full_wilson_reduced_potential_v1"
+python scripts\matching\RunT3All16ConditionalFullWilsonTrial.py --steps 2 --output-root "output\general_observable\all16_full_wilson_reduced_potential_v1"
 ```
 
 Add `--save-tensors` to save the full boundary/endpoint C arrays. Use `--steps 4` in a fresh output directory to check integration-step sensitivity. A single whole-batch summary/CSV is produced even if some models fail, with explicit per-model error messages and exit code 2.

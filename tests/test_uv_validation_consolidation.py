@@ -5,9 +5,9 @@ import sys
 
 import pytest
 
-from Lagrangian import UVScalarValidation as scalar
-from Lagrangian import UVNativeValidation as native
-from Lagrangian import YukawaValidation as yukawa
+from validation.lagrangian import UVScalarValidation as scalar
+from validation.lagrangian import UVNativeValidation as native
+from validation.lagrangian import YukawaValidation as yukawa
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,7 +29,7 @@ def test_retained_validation_self_tests(check):
     ("YukawaValidation", "ward"), ("YukawaValidation", "normalization"),
 ])
 def test_validation_cli_dispatch(module, mode):
-    command = [sys.executable, str(ROOT / "Lagrangian" / (module + ".py")),
+    command = [sys.executable, str(ROOT / "validation" / "lagrangian" / (module + ".py")),
                mode, "--help"]
     result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, timeout=60)
     assert result.returncode == 0, result.stderr
@@ -63,7 +63,7 @@ def test_current_native_registry_does_not_need_retired_report(tmp_path):
 
 
 def test_native_modes_keep_package_initialization_before_symbol_use():
-    lag = ROOT / "Lagrangian"
+    lag = ROOT / "validation" / "lagrangian"
     uv = (lag / "NativeUVValidation.wl").read_text(encoding="utf-8")
     rg = (lag / "NativeRGBetaValidation.wl").read_text(encoding="utf-8")
     assert uv.count('Needs["Matchete`"]') == 1

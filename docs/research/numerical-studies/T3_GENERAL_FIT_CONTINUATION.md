@@ -27,9 +27,9 @@ Unzip at the local repository root (do not extract into `scripts` directly):
 ```powershell
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\T3_general_fit_continuation.zip" -DestinationPath . -Force
-python -X utf8 -m scripts.ContinueT3GeneralPoorFits --self-test
-python -X utf8 -m scripts.ContinueT3GeneralPoorFits --run-id continue_general16_v1 --preflight
-python -u -X utf8 -m scripts.ContinueT3GeneralPoorFits --run-id continue_general16_v1
+python -X utf8 -m scripts.fitting.ContinueT3GeneralPoorFits --self-test
+python -X utf8 -m scripts.fitting.ContinueT3GeneralPoorFits --run-id continue_general16_v1 --preflight
+python -u -X utf8 -m scripts.fitting.ContinueT3GeneralPoorFits --run-id continue_general16_v1
 ```
 
 The last command runs local RGE integrations, C5 matching and optimisation. It **does not touch GitHub or overwrite** `thesis16_general_c5_full_v1`.
@@ -37,7 +37,7 @@ The last command runs local RGE integrations, C5 matching and optimisation. It *
 If interrupted after some models finish:
 
 ```powershell
-python -u -X utf8 -m scripts.ContinueT3GeneralPoorFits --run-id continue_general16_v1 --resume
+python -u -X utf8 -m scripts.fitting.ContinueT3GeneralPoorFits --run-id continue_general16_v1 --resume
 ```
 
 For a deeper *second* continuation, use a **different run ID** and adjust budgets, e.g. `--restarts 2 --stage18-nfev 300`. The script continues from the original saved study each time; it does not yet chain from a prior continuation. Existing accepted models remain untouched.
@@ -49,7 +49,7 @@ The full-general self-bilinear Matchete C5 kernel currently requires a **positiv
 If D(+0) remains blocked, that is a **matching/benchmark issue**, not evidence that the representation cannot fit oscillation data. One optional diagnostic changes D(+0)'s scalar-bilinear UV boundary while keeping the rest of the settings:
 
 ```powershell
-python -u -X utf8 -m scripts.ContinueT3GeneralPoorFits `
+python -u -X utf8 -m scripts.fitting.ContinueT3GeneralPoorFits `
   --run-id continue_general16_d0_mu2_05_v1 --models D_+0 `
   --d0-mu2-fraction 0.05
 ```

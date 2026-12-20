@@ -1,6 +1,6 @@
 (* Experimental *formal* C5 regression for Matchete baseline/extended runs.
    Requires no FrontEnd and no new Lagrangian construction.
-   Reads C5 InputForm exactly as exported by Lagrangian/RunModel.wl.
+   Reads C5 InputForm exactly as exported by Lagrangian/matching/RunModel.wl.
 
    wolframscript -file scripts/CompareGeneralT3C5.wl \
       output/general_t3_trial output/general_t3_trial/c5_algebraic_report.json

@@ -4,8 +4,8 @@ Models: `A_-2`, `A_+0`, `D_-2`, `D_+0`, `E_-2`, `E_+0`. All other T3 models rema
 
 **New files**
 
-- `Lagrangian/RunSixSelfBilinearNativeTensor.wl`: extracts each actual Matchete holomorphic mass invariant, including singlet cases; records the tensor and factor `k_native`. No matching operation.
-- `scripts/VerifySixT3SelfBilinearBatch.py`: checks the existing 16-model symbolic summaries, UV/EFT1 scalar mass betas, operator names and signs, native tensors, an independent one-loop triangle integral, and both C5 channels.
+- `validation/lagrangian/NativeBilinearValidation.wl`: extracts each actual Matchete holomorphic mass invariant, including singlet cases; records the tensor and factor `k_native`. No matching operation.
+- `scripts/validation/VerifySixT3SelfBilinearBatch.py`: checks the existing 16-model symbolic summaries, UV/EFT1 scalar mass betas, operator names and signs, native tensors, an independent one-loop triangle integral, and both C5 channels.
 - `tests/test_six_t3_self_bilinear_batch.py`: pure algebra and certificate-schema regression tests.
 - This document.
 
@@ -15,8 +15,8 @@ Models: `A_-2`, `A_+0`, `D_-2`, `D_+0`, `E_-2`, `E_+0`. All other T3 models rema
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "C:\path\to\T3_six_self_bilinear_batch.zip" -DestinationPath . -Force
 python -X utf8 -m pytest -q tests/test_six_t3_self_bilinear_batch.py
-python -u -X utf8 -m scripts.VerifySixT3SelfBilinearBatch --model A_-2 --run-id six_self_a2_preflight_v1
-python -u -X utf8 -m scripts.VerifySixT3SelfBilinearBatch --all --run-id six_self_all_v1
+python -u -X utf8 -m scripts.validation.VerifySixT3SelfBilinearBatch --model A_-2 --run-id six_self_a2_preflight_v1
+python -u -X utf8 -m scripts.validation.VerifySixT3SelfBilinearBatch --all --run-id six_self_all_v1
 ```
 
 All six native CG probes invoke local Mathematica/Matchete. The earlier successful `all16_v1` symbolic export must exist at `output/studies/general_scalar_extended/complete_scalar_symbolic/all16_v1`. A failed model is reported in the combined summary; a new `--run-id` prevents stale result reuse. The runner does **not** overwrite production Lagrangians, RGBeta source, benchmark configurations or prior certificate files. It may take appreciable time because six Matchete initializations and 36 high-precision loop integrations are performed.
@@ -24,7 +24,7 @@ All six native CG probes invoke local Mathematica/Matchete. The earlier successf
 Optional illustrative inputs (independent of fitted couplings):
 
 ```powershell
-python -u -X utf8 -m scripts.VerifySixT3SelfBilinearBatch --all --run-id six_self_phase2_v1 --mu2-fraction 0.02 --mu2-phase 1.1 --extra-rgbeta-real 0.02 --extra-rgbeta-imag -0.01
+python -u -X utf8 -m scripts.validation.VerifySixT3SelfBilinearBatch --all --run-id six_self_phase2_v1 --mu2-fraction 0.02 --mu2-phase 1.1 --extra-rgbeta-real 0.02 --extra-rgbeta-imag -0.01
 ```
 
 
@@ -33,7 +33,7 @@ python -u -X utf8 -m scripts.VerifySixT3SelfBilinearBatch --all --run-id six_sel
 If the already generated `continuous_v1` 16-model trajectories are present locally, the same batch can additionally invoke the repository's existing `scripts.RunT3SelfBilinearMassDependentC5.calculate` for each of the six models. That reuses their evolved UV/EFT1 parameters and low-energy SM+Weinberg stage; it does not duplicate or rederive that code. The separate *illustrative* static calculations above are clearly distinguished in each certificate.
 
 ```powershell
-python -u -X utf8 -m scripts.VerifySixT3SelfBilinearBatch --all --run-id six_self_with_running_v1 --continuous-run-id continuous_v1
+python -u -X utf8 -m scripts.validation.VerifySixT3SelfBilinearBatch --all --run-id six_self_with_running_v1 --continuous-run-id continuous_v1
 ```
 
 The input trajectories are expected under `output/studies/general_scalar_extended/continuous_full_scalar/continuous_v1/<model-tag>/continuous_trajectory.json`. No trajectories are regenerated. The additional candidate outputs are `<model-tag>/<model-tag>_massdependent_c5.json`, and the summary includes the reported relative change in low-energy neutrino mass matrix. They remain **conditional one-scale matching predictions**, not certified sequential threshold EFT results. If any trajectory is absent, the preflight fails before creating the output directory.

@@ -10,7 +10,7 @@ def main():
     witness=check(); (out/'matrix_witness.json').write_text(json.dumps(witness,indent=2)+'\n')
     native=out/'native_matchete.json';native.unlink(missing_ok=True)
     env=os.environ.copy();env.update(T3_EXPERIMENTAL_GENERAL_FERMIONS='1',T3_EXPERIMENTAL_FLAVOR_MASSES='1',T3_EXPERIMENTAL_GENERAL_QUARTICS='1',T3_EXPERIMENTAL_GENERAL_QUADRATICS='0')
-    cmd=['wolframscript','-file',str(ROOT/'Lagrangian/ProbeT3BCMajoranaNativeChiral.wl'),str(native)]
+    cmd=['wolframscript','-file',str(ROOT/'validation/lagrangian/NativeUVValidation.wl'),'bc-majorana',str(native)]
     try:
         proc=subprocess.run(cmd,cwd=ROOT,env=env,capture_output=True,text=True,errors='replace')
         (out/'native_matchete.log').write_text('COMMAND: '+' '.join(cmd)+'\nSTDOUT:\n'+proc.stdout+'\nSTDERR:\n'+proc.stderr,encoding='utf-8')

@@ -12,7 +12,7 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
 JSON_PATH = PROJECT / 'docs/general_scalar_trial_operator_manifest.json'
-WL_PATH = PROJECT / 'Lagrangian/interactions/GeneralScalarVerifiedQuartics.wl'
+WL_PATH = PROJECT / 'validation/lagrangian/fixtures/GeneralScalarVerifiedQuartics.wl'
 DIMS = {'A': (1, 3), 'B': (2, 2), 'C': (2, 2), 'D': (3, 1), 'E': (3, 3)}
 
 

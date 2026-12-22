@@ -7,17 +7,8 @@ import unittest
 
 import numpy as np
 
-from Numerical.fitting.OscillationFit import (
-    OscillationFitResult,
-)
-from Numerical.fitting.ParameterScan import (
-    ScanParameter,
-    grid_parameter_points,
-    random_parameter_points,
-    run_parameter_scan,
-    scan_result_to_json_dict,
-    write_scan_result,
-)
+from Numerical.observables.OscillationLikelihood import OscillationFitResult
+from Numerical.optimisation.Scan import ScanParameter, grid_parameter_points, random_parameter_points, run_parameter_scan, scan_result_to_json_dict, write_scan_result
 
 
 def _fit(

@@ -12,9 +12,14 @@ import unittest
 
 import numpy as np
 
-from RGE.running.intermediate.GeneralEFT1SevenTermFlow import (
-    Couplings, TensorBasis, SymmetricCoordinates, TERMS, LOOP, c5_projection,
-    collinear, evolve, master_beta, symmetry_residual, total_beta,
+from Numerical.running.WilsonBeta import Couplings, TERMS, collinear, master_beta, total_beta
+from Numerical.running.Wilson import (
+    TensorBasis,
+    SymmetricCoordinates,
+    LOOP,
+    c5_projection,
+    evolve,
+    symmetry_residual,
     gauge_ward_residual,
 )
 from tests.fixtures.Batch34SyntheticAminus4 import fixtures
@@ -128,14 +133,14 @@ def slow_terms(c,p):
 
 class ContractionTests(unittest.TestCase):
     def test_a4_portal_coordinates_match_the_signed_scalar_eft_log(self):
-        from Numerical.core.RGBetaEvaluator import evaluate_inputform_expression
-        from Numerical.parallel_t3.background.general_batch1_api import decode_native
-        from Numerical.parallel_t3.complete.a4_direct_hard_soft import portal_coordinate_map
-        from Numerical.running.Aminus4EFT1Couplings import BETA_NAMES, one_loop_scalar_higgs_coefficients
-        from Numerical.running.T3A4NativeWilsonBridge import formal_tree_master, three_flavour_wbar
-        from RGE.running.intermediate.GeneralEFT1SixTermReferenceCandidate import six_term_beta_total
-        from scripts.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, SPINOR_ACTION, _json, fixed_order_same_point
-        from scripts.RunT3A4WilsonMixing import build_running_context
+        from Numerical.running import evaluate_inputform_expression
+        from research.parallel_t3.background.general_batch1_api import decode_native
+        from research.parallel_t3.complete.a4_direct_hard_soft import portal_coordinate_map
+        from research.running.Aminus4EFT1Couplings import BETA_NAMES, one_loop_scalar_higgs_coefficients
+        from research.running.T3A4NativeWilsonBridge import formal_tree_master, three_flavour_wbar
+        from Numerical.running.WilsonBeta import six_term_beta_total
+        from research.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, SPINOR_ACTION, _json, fixed_order_same_point
+        from research.matching.aminus4.RunT3A4WilsonMixing import build_running_context
 
         tree_seed, quartic_seed = (_json(A4/'data'/name) for name in (
             'eft1_after_F_wilson_seed.json', 'eft1_after_F_scalar_quartic_seed.json'))
@@ -252,17 +257,17 @@ class ContractionTests(unittest.TestCase):
                     self.assertLess(gauge_ward_residual(coeff,t,theta),5e-13,name)
 
     def test_a_minus4_published_self_mixing_and_complex_covariance(self):
-        from Numerical.parallel_t3.complete.two_model_master_wilson_batch13 import (
+        from research.parallel_t3.complete.two_model_master_wilson_batch13 import (
             gauge_sectors, sm_yukawa_tensor,
         )
-        from Numerical.parallel_t3.complete.two_model_scalar_coordinate_batch16 import ROOT_B13
-        from Numerical.running.Aminus4EFT1Couplings import F_LABELS
-        from RGE.running.intermediate.GeneralEFT1CrossedWardCandidate import crossed_candidate
-        from RGE.running.intermediate.GeneralEFT1IndependentOneLoopReference import (
+        from research.parallel_t3.complete.two_model_scalar_coordinate_batch16 import ROOT_B13
+        from research.running.Aminus4EFT1Couplings import F_LABELS
+        from Numerical.running.WilsonBeta import crossed_candidate
+        from validation.rge.GeneralEFT1IndependentOneLoopReference import (
             equation22_gauge, equation22_gaugeless, sum_reference,
         )
-        from RGE.running.intermediate.GeneralEFT1SixTermReferenceCandidate import six_term_beta_total
-        from scripts.RunT3A4DirectHardSoft import B1, _json
+        from Numerical.running.WilsonBeta import six_term_beta_total
+        from research.matching.aminus4.RunT3A4DirectHardSoft import B1, _json
 
         root = Path(__file__).resolve().parents[1]
         model = 'A_-4'
@@ -337,7 +342,7 @@ class ContractionTests(unittest.TestCase):
     def test_original_symbolic_master_if_repo_installed(self):
         try:
             import sympy as sp
-            from RGE.general.ScalarBasis import ScalarBasis,ComplexScalar
+            from RGE.general.FieldBasis import ScalarBasis,ComplexScalar
             from RGE.general.WilsonTensorRGE import WilsonRGEInputs,calculate_wilson_tensor_rge
             from RGE.general.GaugeGenerators import GaugeSector
         except ImportError:
@@ -445,8 +450,9 @@ class FlowTests(unittest.TestCase):
 
     def test_installed_original_fixed_log_and_evolved_short_log(self):
         try:
-            from RGE.running.intermediate.GeneralEFT1C5Mixing import solve_boundary,load_boundary
-            from RGE.running.intermediate.GeneralEFT1SevenTermFlow import run_contracts
+            from validation.rge.FixedOrderWilsonReference import solve_boundary
+            from Numerical.sources.MasterBoundary import load_boundary
+            from Numerical.sources.WilsonContracts import run_contracts
         except ImportError:
             self.skipTest('Current upstream GeneralEFT1C5Mixing source is not mounted')
         boundary,cp=fixtures()

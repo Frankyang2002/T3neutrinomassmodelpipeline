@@ -5,7 +5,7 @@ import sympy as sp
 
 from RGE.general.GaugeGenerators import quadratic_casimir_matrix
 from RGE.general.WilsonTensorRGE import HALF, WilsonRGEInputs
-from RGE.general.ScalarBasis import ScalarBasis
+from RGE.general.FieldBasis import ScalarBasis
 
 # Collinear anomalous dimensions used by the generic one-loop Wilson-tensor RGE.
 

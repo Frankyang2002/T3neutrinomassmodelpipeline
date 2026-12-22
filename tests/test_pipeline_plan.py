@@ -12,8 +12,11 @@ from common.Thresholds import (
 )
 
 
-def test_default_common_threshold_plan_preserves_existing_scale_convention() -> None:
-    plan = PipelinePlan.from_threshold_configuration(None)
+def test_default_is_fermion_first_and_common_reference_remains_explicit() -> None:
+    sequential = PipelinePlan.from_threshold_configuration(None)
+    assert sequential.threshold_plan == (("F",), ("S1", "S2"))
+    assert sequential.threshold_scales == ("MF", "MS")
+    plan = PipelinePlan.from_threshold_configuration([["F", "S1", "S2"]])
 
     assert plan.threshold_plan == (("F", "S1", "S2"),)
     assert plan.threshold_scales == ("M_F_S1_S2",)

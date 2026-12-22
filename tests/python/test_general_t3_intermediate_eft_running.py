@@ -12,7 +12,7 @@ import types
 import numpy as np
 import pytest
 
-from scripts import IntermediateEFTRunning as stage
+from research.running.legacy import IntermediateEFTRunning as stage
 
 
 @dataclass
@@ -68,12 +68,12 @@ def _beta(keys=('gY', 'g2')):
 
 
 def _stub_numerical(monkeypatch, *, lambda_error=False):
-    vecmod = types.ModuleType('Numerical.running.IntermediateScalarStateVector')
+    vecmod = types.ModuleType('Numerical.State')
     vecmod.pack_intermediate_scalar_state = lambda state: (np.array([0.4, 0.5]), SimpleNamespace(names=('gY', 'g2')))
-    evalmod = types.ModuleType('Numerical.running.IntermediateScalarRGBetaEvaluator')
+    evalmod = types.ModuleType('Numerical.running')
     evalmod.EXPECTED_CONVENTION = '16*pi^2*dX/dln(mu); gauge BetaTerm divided by 2*g'
-    monkeypatch.setitem(sys.modules, 'Numerical.running.IntermediateScalarStateVector', vecmod)
-    monkeypatch.setitem(sys.modules, 'Numerical.running.IntermediateScalarRGBetaEvaluator', evalmod)
+    monkeypatch.setitem(sys.modules, 'Numerical.State', vecmod)
+    monkeypatch.setitem(sys.modules, 'Numerical.running', evalmod)
 
 
 def test_stage34_inventory_and_scales():
@@ -193,7 +193,7 @@ def test_running_uses_native_intermediate_runner(monkeypatch,tmp_path):
     report_file=tmp_path/'stage34_A_p0_eft1_full_betas.json'
     report_file.write_text(json.dumps(_beta()))
     calls=[]
-    runner=types.ModuleType('Numerical.running.IntermediateScalarRunner')
+    runner=types.ModuleType('Numerical.running')
     class Solved:
         solver_success=True
         nfev=200
@@ -207,10 +207,10 @@ def test_running_uses_native_intermediate_runner(monkeypatch,tmp_path):
         calls.append((x,payload,mu_final_gev,opts))
         return Solved()
     runner.run_intermediate_scalar_segment=run
-    monkeypatch.setitem(sys.modules,'Numerical.running.IntermediateScalarRunner',runner)
-    mod=types.ModuleType('Numerical.running.ScalarThresholdBoundary')
+    monkeypatch.setitem(sys.modules,'Numerical.running',runner)
+    mod=types.ModuleType('Numerical.Pipeline')
     mod.scalar_threshold_masses=lambda st:SimpleNamespace(masses_gev=(1100.,1000.))
-    monkeypatch.setitem(sys.modules,'Numerical.running.ScalarThresholdBoundary',mod)
+    monkeypatch.setitem(sys.modules,'Numerical.Pipeline',mod)
     # s33.json_state accepts dataclasses but DummyRep, DummySM must remain simple.
     result=stage.run_model('A_+0',folder=tmp_path)
     assert calls and calls[0][2] == 1e3
@@ -225,13 +225,13 @@ def test_running_uses_native_intermediate_runner(monkeypatch,tmp_path):
 
 def test_wolfram_exporter_integrity():
     root=Path(__file__).resolve().parents[2]
-    src=(root/'scripts/ExportGeneralT3EFT1OneLoop.wl').read_text()
+    src=(root/'research/matching/native/ExportGeneralT3EFT1OneLoop.wl').read_text()
     assert 'RGBeta`BetaTerm[RGBeta`Quartic,1]' in src
     assert 'T3RGBetaBuildEFT1[' in src
     assert 'new_stage29_quartics_integrated' in src
     assert 'Check[Catch' not in src
     assert 'T3RGBetaWriteJSON' in src
-    runner=(root/'scripts/RunGeneralT3IntermediateEFTRunning.ps1').read_text()
+    runner=(root/'research/running/workflows/RunGeneralT3IntermediateEFTRunning.ps1').read_text()
     assert 'ExportGeneralT3EFT1OneLoop.wl' in runner
     assert 'IntermediateEFTRunning' in runner
 

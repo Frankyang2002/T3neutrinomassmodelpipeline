@@ -5,13 +5,13 @@ import unittest
 
 import numpy as np
 
-from Numerical.core.State import (
+from Numerical.State import (
     SMNumericalState,
     T3Representation,
     T3UVState,
 )
-from Numerical.core.RGBetaEvaluator import load_rgbeta_payload
-from Numerical.running.UVRunner import run_uv_segment
+from Numerical.running import load_rgbeta_payload
+from Numerical.running import run_uv_segment
 
 
 FIXTURE = (

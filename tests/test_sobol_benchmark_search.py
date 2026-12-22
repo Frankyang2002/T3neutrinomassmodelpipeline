@@ -4,18 +4,12 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from Numerical.fitting.OscillationFit import OscillationFitResult
+from Numerical.observables.OscillationLikelihood import OscillationFitResult
 
 import numpy as np
 
-from Numerical.fitting.SobolBenchmarkSearch import (
-    BenchmarkParameter,
-    apply_benchmark_parameters,
-    default_ordinary_t3_parameters,
-    generate_sobol_parameter_points,
-    refine_sobol_candidates,
-    retarget_payload_to_record,
-)
+from Numerical.optimisation.BenchmarkParameters import BenchmarkParameter, apply_benchmark_parameters, default_ordinary_t3_parameters, generate_sobol_parameter_points, retarget_payload_to_record
+from Numerical.optimisation.BenchmarkSearch import refine_sobol_candidates
 
 
 def test_sobol_points_are_reproducible_and_bounded() -> None:

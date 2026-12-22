@@ -9,15 +9,15 @@ import unittest
 
 import numpy as np
 
-from Numerical.core.State import SMNumericalState, T3Representation, T3UVState
-from Numerical.running.FermionThresholdBoundary import build_intermediate_scalar_boundary
-from Numerical.running.SMWeinbergEvolution import SMWeinbergInitialConditions
-from Numerical.experimental.GeneralT3ScalarRGState import GeneralT3ScalarRGState
-from Numerical.experimental.GeneralT3EFTHandoffController import (
+from Numerical.State import SMNumericalState, T3Representation, T3UVState
+from Numerical.Pipeline import build_intermediate_scalar_boundary
+from Numerical.running.SMEFT import SMWeinbergInitialConditions
+from research.experimental.GeneralT3ScalarRGState import GeneralT3ScalarRGState
+from research.experimental.GeneralT3EFTHandoffController import (
     Callback, EFTHandoffController, ThresholdEvent, HandoffContractError,
 )
-from Numerical.experimental.GeneralT3NumericalStateAdapters import bridge_native_state
-from Numerical.experimental.GeneralT3NumericalChecks import (
+from research.experimental.GeneralT3NumericalStateAdapters import bridge_native_state
+from research.experimental.GeneralT3NumericalChecks import (
     EXPECTED_BC_MASSES_EV, bc_wilson_block, check_bc_conditional_report,
     check_neutrino_matrix, complex_matrix_payload, validate_bc_wilson_tensor,
     validate_c5,
@@ -132,7 +132,7 @@ class TestStage4NumericalInterfaces(unittest.TestCase):
         # Use the actual registry when present. It is source material, not a
         # substitute hand-written inventory. Missing registry skips this test.
         from pathlib import Path
-        from Numerical.experimental.GeneralT3ScalarRGState import load_registry
+        from research.experimental.GeneralT3ScalarRGState import load_registry
         registry_path=Path(__file__).resolve().parents[1]/'RGE/general/generated/general_rgbeta_quartic_registry.json'
         if not registry_path.is_file():
             self.skipTest('Candidate RGBeta quartic registry not installed')

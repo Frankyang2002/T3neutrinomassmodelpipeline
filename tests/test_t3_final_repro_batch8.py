@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from Numerical.parallel_t3.wilson.final_repro_batch8 import (
+from research.parallel_t3.wilson.final_repro_batch8 import (
     B7, B7_SCHEMA, B7_STATUS, MODELS, SOURCE_CODE,
     SCENARIOS, FACTORS, ReproError, c5, collect, digest,
     source_paths, tag, verify_report, write_report,
@@ -230,7 +230,7 @@ def test_refuse_to_write_within_existing_source_batch(fixture_root):
 
 def test_one_command_collect_only_and_verify_only(fixture_root):
     import subprocess
-    script = ROOT/'scripts/RunT3FinalRepro.py'
+    script = ROOT/'research/orchestration/benchmarks/RunT3FinalRepro.py'
     p = subprocess.run([sys.executable, str(script), '--root', str(fixture_root),
                         '--collect-only', '--skip-tests'], capture_output=True, text=True)
     assert p.returncode == 0, p.stdout + p.stderr

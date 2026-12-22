@@ -2,7 +2,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 
-from RGE.running.backends.ScalarOnlyAfterFermion import _record_full_flavor_success
+from RGE.running.IntermediateEFTRunning import _record_full_flavor_success
 
 
 def test_transport_summary_uses_nested_scales_and_real_term_count(tmp_path: Path):

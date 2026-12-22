@@ -47,6 +47,7 @@ def _run_rgbeta(
     *,
     shared_scalar: bool,
     runner_path: Path,
+    stage: str,
     output_name: str,
     failure_message: str,
     result_type: type[RGBetaT3Result] | type[RGBetaT3IntermediateResult],
@@ -91,6 +92,9 @@ def _run_rgbeta(
                 _wolfram_integer_token(alpha),
                 str(output_path),
             ]
+
+        if runner.name == "RunBetaFunctions.wl":
+            command[3:3] = ["BASE", stage]
 
         completed = subprocess.run(
             command,
@@ -161,7 +165,7 @@ def run_rgbeta_t3(
     runner = (
         Path(runner_path)
         if runner_path is not None
-        else Path(__file__).resolve().parent / "RunT3RGBeta.wl"
+        else Path(__file__).resolve().parent / "RunBetaFunctions.wl"
     )
 
     return _run_rgbeta(
@@ -171,6 +175,7 @@ def run_rgbeta_t3(
         alpha,
         shared_scalar=shared_scalar,
         runner_path=runner,
+        stage="UV",
         output_name="rgbeta_t3_uv_rge.json",
         failure_message="RGBeta T3 UV-RGE generation failed.",
         result_type=RGBetaT3Result,
@@ -193,7 +198,7 @@ def run_rgbeta_t3_scalar_only(
     runner = (
         Path(runner_path)
         if runner_path is not None
-        else Path(__file__).resolve().parent / "RunT3ScalarOnlyRGBeta.wl"
+        else Path(__file__).resolve().parent / "RunBetaFunctions.wl"
     )
 
     return _run_rgbeta(
@@ -203,6 +208,7 @@ def run_rgbeta_t3_scalar_only(
         alpha,
         shared_scalar=shared_scalar,
         runner_path=runner,
+        stage="EFT1",
         # Historical output filename retained for report/config compatibility.
         output_name="rgbeta_t3_eft1_rge.json",
         failure_message="RGBeta T3 scalar-only renormalisable RGE generation failed.",

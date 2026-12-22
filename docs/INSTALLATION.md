@@ -30,16 +30,16 @@ These commands do **not** perform live Matchete threshold matching:
 ```powershell
 python -X utf8 pipeline.py --help
 python -X utf8 full16_symbolic.py --help
-python -X utf8 -m scripts.RunT3GeneralSymbolicStudy --self-test
-.\scripts\RunCoreTests.ps1
+python -X utf8 -m model.SymbolicStudy --self-test
+.\tools\RunTests.ps1
 ```
 
-The core test selection is defined in `scripts/RunCoreTests.ps1`. The most recent user-reported local execution passed **189 tests** on 8 November 2026. That is a recorded baseline, **not** a fresh verification of every future checkout.
+The core test selection is defined in `tools/RunTests.ps1`. The most recent user-reported local execution passed **189 tests** on 8 November 2026. That is a recorded baseline, **not** a fresh verification of every future checkout.
 
 For the broader retained test suite:
 
 ```powershell
-.\scripts\RunCoreTests.ps1 -Full
+.\tools\RunTests.ps1 -Full
 ```
 
 The extended suite has previously reported missing generated artifacts, superseded test interfaces and scientific/numerical mismatches. A failure there is **not** evidence that the `pip` installation alone is wrong. See [testing strategy](TEST_STRATEGY.md) and [test-failure triage](TEST_FAILURE_TRIAGE_2026_11_08.md).
@@ -52,7 +52,7 @@ The following tools are **not installed by pip**:
 | --- | --- | --- |
 | Wolfram Language / `wolframscript` | `Lagrangian/WolframRunner.py` launches `wolframscript -file Lagrangian/matching/RunModel.wl` | New symbolic model and threshold calculations |
 | Matchete | `Lagrangian/matching/RunModel.wl` evaluates ``Needs["Matchete`"]`` | Native invariant Lagrangian and matching |
-| RGBeta | `RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl` evaluates ``Needs["RGBeta`"]`` | Fresh beta-function generation |
+| RGBeta | `RGE/running/rgbeta/RunBetaFunctions.wl` evaluates ``Needs["RGBeta`"]`` | Fresh beta-function generation |
 | LaTeX engine, where relevant | `Reports/` produces LaTeX/PDF materials | PDF compilation only, not basic Python tests |
 
 Check that the Wolfram executable is discoverable:
@@ -81,13 +81,12 @@ For an existing, compatible local configuration:
 python -X utf8 -m Numerical.fitting.ScanCLI path\to\existing_scan.json --dry-run
 ```
 
-Replace the placeholder with a **real** existing configuration; do not assume a generic file is included. After reviewing its referenced paths, omit `--dry-run` to run the scan. A saved-input one-point smoke utility is also present:
-
+Replace the placeholder with a **real** existing configuration; do not assume a generic file is included. After reviewing its referenced paths, omit `--dry-run` to run the scan. For an independent synthetic smoke test of all 16 assignments:
 ```powershell
-python -X utf8 scripts/maintenance/SmokeTestFullPipeline.py
+$env:PYTHONDONTWRITEBYTECODE = "1"
+python -B pipeline.py solve --uv-demo all --summary-only --out "$env:TEMP/T3_smoke"
 ```
-
-That utility inspects existing configurations and writes under `output/audit/end_to_end_smoke/`. It may fail if generated JSON exports have been moved to an external archive. Restore or regenerate the *correct* source-matched artifacts rather than substituting unrelated JSON files. The last reported operational smoke test covered one ordinary T3-B(-1) benchmark; it was not a clean-room physics certification.
+This exercises the numerical engine, not a fresh native Matchete/RGBeta calculation. Restore or regenerate correct source-matched artifacts for native saved-input runs.
 
 ## 5. Capture the actual environment for reproducibility
 

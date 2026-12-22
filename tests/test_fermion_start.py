@@ -6,7 +6,7 @@ import pytest
 from scipy.integrate import quad
 from solve import main
 
-EXAMPLE = Path(__file__).resolve().parents[1]/'t3/example.json'
+EXAMPLE = Path(__file__).resolve().parents[1]/'examples/numerical_example.json'
 
 
 def run(cfg, tmp, label, mode='strict_one_loop'):
@@ -68,10 +68,10 @@ def test_invalid_hierarchy(tmp_path):
 
 def test_cartesian_catalogue(tmp_path):
     from scipy.linalg import block_diag
-    from t3.catalogue import ALL_MODELS, MIXED, SELF_S1, SELF_S2
-    from t3.fermion_start import PAULI, EPS, dimensions
-    from t3.matching import scalar_gauge_ward_residuals
-    from t3.eft1 import gauge_ward_residual
+    from common.T3Model import ALL_MODELS, MIXED, SELF_S1, SELF_S2
+    from Numerical.matching.FermionMatching import PAULI, EPS, dimensions
+    from Numerical.matching.ScalarMatching import scalar_gauge_ward_residuals
+    from Numerical.running.Wilson import gauge_ward_residual
 
     root = tmp_path/'catalogue'
     main(['--fermion-demo','all','--mode','strict_one_loop','--out',str(root)])
@@ -97,8 +97,8 @@ def test_cartesian_catalogue(tmp_path):
             generators.append(g)
             pairs.append((np.kron(np.eye(3),gen(2,-.5)),g))
             assert gauge_ward_residual(tree,np.kron(np.eye(3),gen(2,-.5)),g)<1e-12, model
-        from t3.fermion_start import light_beta
-        from t3.eft1 import Couplings, master_beta, total_beta
+        from Numerical.matching.FermionMatching import light_beta
+        from Numerical.running.Wilson import Couplings, master_beta, total_beta
         n = tree.shape[-1]
         q0 = np.zeros((n,)*4)
         zero = np.zeros((3,3))
@@ -142,8 +142,8 @@ ARCHIVED = {
 
 
 def test_native_tree_phase():
-    from t3.catalogue import ALL_MODELS, SPECIAL
-    from t3.fermion_start import boundary, dimensions, native_to_cartesian
+    from common.T3Model import ALL_MODELS, SPECIAL
+    from Numerical.matching.FermionMatching import boundary, dimensions, native_to_cartesian
     y = np.zeros((2,3,1),complex)
     y[0,0,0],y[1,1,0] = 1+2j,3-1j
     for model in ALL_MODELS:
@@ -161,8 +161,8 @@ def test_native_tree_phase():
 
 def test_special_native_projections():
     """Fixed complex projections of archived tensors regenerated in SecondPass."""
-    from t3.fermion_start import boundary
-    from t3.catalogue import MIXED, SPECIAL
+    from Numerical.matching.FermionMatching import boundary
+    from common.T3Model import MIXED, SPECIAL
     refs = {
         'A_-2': (7.239923835833848-11.67467492836834j),
         'A_+0': (12.953582464471063+9.852981061595312j),
@@ -188,7 +188,7 @@ def test_special_native_projections():
 
 
 def test_native_mixed_rotation():
-    from t3.fermion_start import native_to_cartesian
+    from Numerical.matching.FermionMatching import native_to_cartesian
     x = np.zeros((6,6,8,8),complex)
     x[0,0,4,4] = 1
     rotated = native_to_cartesian(x,'C_-1',np.eye(2))
@@ -198,7 +198,7 @@ def test_native_mixed_rotation():
 
 
 def test_native_portal_archive():
-    from t3.fermion_start import ALL_MODELS, native_portal, portal_names
+    from Numerical.matching.FermionMatching import ALL_MODELS, native_portal, portal_names
     # Projections of original-field Matchete HHSS derivatives after axis reordering.
     refs = dict(A=-.091074341165722,B=-.5882160207716189,C=-.5882160207716189,
                 D=-.9556740594669118,E=-1.152315522196373)
@@ -234,7 +234,7 @@ def test_native_portal_replay(tmp_path):
 
 
 def test_matched_catalogue(tmp_path):
-    from t3.catalogue import ALL_MODELS
+    from common.T3Model import ALL_MODELS
     root = tmp_path/'matched'
     main(['--matched-demo','all','--mode','strict_one_loop','--out',str(root)])
     for model in ALL_MODELS:
@@ -269,7 +269,7 @@ def test_matching_scales_and_hierarchy(tmp_path):
 
 
 def test_uv_integral_equal_masses():
-    from t3.fermion_start import triangle_reference
+    from Numerical.matching.FermionMatching import triangle_reference
     for r in (1e-8,.02,.7):
         exact,leading = triangle_reference(r,r)
         assert exact == pytest.approx((np.log(r)+1-r)/(1-r)**2,rel=2e-13)
@@ -277,9 +277,9 @@ def test_uv_integral_equal_masses():
 
 
 def test_light_higgs_block():
-    from t3.fermion_start import light_beta
-    from t3.matching import master_weinberg_template
-    from t3.smeft import sm_weinberg_beta
+    from Numerical.matching.FermionMatching import light_beta
+    from Numerical.matching.ScalarMatching import master_weinberg_template
+    from Numerical.running.SMEFT import sm_weinberg_beta
     rng = np.random.default_rng(28)
     k,ye,yu,yd = rng.normal(size=(4,3,3))+1j*rng.normal(size=(4,3,3))
     k += k.T.copy()
@@ -294,7 +294,7 @@ def test_light_higgs_block():
 
 
 def test_running_demonstration(tmp_path):
-    from t3.catalogue import ALL_MODELS
+    from common.T3Model import ALL_MODELS
     root = tmp_path/'light'
     main(['--running-demo','all','--mode','strict_one_loop','--out',str(root)])
     for model in ALL_MODELS:
@@ -304,8 +304,8 @@ def test_running_demonstration(tmp_path):
 
 
 def test_light_llss_complex_yukawa():
-    from t3.fermion_start import H,light_beta,tensors
-    from t3.eft1 import Couplings,master_beta,total_beta
+    from Numerical.matching.FermionMatching import H,light_beta,tensors
+    from Numerical.running.Wilson import Couplings,master_beta,total_beta
     rng = np.random.default_rng(83)
     ye = rng.normal(size=(3,3))+1j*rng.normal(size=(3,3))
     y = rng.normal(size=(2,3,3))+1j*rng.normal(size=(2,3,3))
@@ -323,9 +323,9 @@ def test_light_llss_complex_yukawa():
 
 
 def test_scalar_sm_and_radial_limits():
-    from t3.fermion_start import (
+    from Numerical.matching.FermionMatching import (
         scalar_gauge_data,scalar_legs,quartic_beta,mass_beta,radial_tensor)
-    from t3.smeft import sm_weinberg_beta
+    from Numerical.running.SMEFT import sm_weinberg_beta
     gy,g2,lh = .36,.65,.256
     ye,yu,yd = [v*np.eye(3) for v in (.01,.5,.02)]
     trace,h4 = [sum(w*np.trace((y@y.T)**p)
@@ -347,8 +347,8 @@ def test_scalar_sm_and_radial_limits():
 
 
 def test_dynamic_scalar_catalogue(tmp_path):
-    from t3.catalogue import ALL_MODELS
-    from t3.matching import scalar_gauge_ward_residuals
+    from common.T3Model import ALL_MODELS
+    from Numerical.matching.ScalarMatching import scalar_gauge_ward_residuals
     root = tmp_path/'dynamic'
     main(['--scalar-demo','all','--mode','strict_one_loop','--out',str(root)])
     for model in ALL_MODELS:
@@ -366,7 +366,7 @@ def test_dynamic_scalar_catalogue(tmp_path):
 
 
 def test_uv_chain_and_comparison(tmp_path):
-    from t3.catalogue import ALL_MODELS, MIXED
+    from common.T3Model import ALL_MODELS, MIXED
     import csv
     root = tmp_path/'chain'
     main(['--uv-demo','all','--compare','--out',str(root)])

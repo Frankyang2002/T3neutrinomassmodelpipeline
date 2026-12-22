@@ -8,8 +8,8 @@ unit or integration test is currently correct.
 ## Verified run results
 
 - 110 test modules archived under `C:\thesistemp\T3_external_archives\test_cleanup_20261108T071306028000Z`.
-- Core `scripts/RunCoreTests.ps1`: 189 passed.
-- `scripts/RunCoreTests.ps1 -Full`: 4,453 passed, 73 failed, 51 skipped,
+- Core `tools/RunTests.ps1`: 189 passed.
+- `tools/RunTests.ps1 -Full`: 4,453 passed, 73 failed, 51 skipped,
   1 collection error; 665 passing subtests (as pytest reported).
 - The 14 maintenance tests in the v2 archive tool previously failed in three
   Windows-only test cases and passed in 11.
@@ -100,7 +100,7 @@ $repo = "C:\thesistemp\T3neutrinomassmodelpipeline"
 Set-Location $repo
 python -X utf8 -m pytest -q tests/python/test_reduce_historical_tests.py
 python -X utf8 -m pytest -q tests/test_intermediate_scalar_vector.py tests/test_threshold_boundary_naming.py tests/test_t3_bc_native_y_llhh_kernel_v1.py
-.\scripts\RunCoreTests.ps1
+.\tools\RunTests.ps1
 ```
 
 For full-suite diagnostics without the accidental imported helper (temporary

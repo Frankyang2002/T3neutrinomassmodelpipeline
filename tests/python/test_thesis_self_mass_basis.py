@@ -1,5 +1,6 @@
 """Offline interface and algebra checks; actual Matchete test is on Windows."""
 from __future__ import annotations
+from common.MatchingSource import matching_source
 
 from pathlib import Path
 import json
@@ -10,7 +11,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from scripts import RunT3GeneralMatcheteMatching as matching
+from research.matching.workflows import RunT3GeneralMatcheteMatching as matching
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / 'Lagrangian' / 'matching' / 'Thresholds.wl'
@@ -46,7 +47,7 @@ def test_real_bilinear_diagonalization_and_nonzero_splitting():
 
 
 def test_wolfram_source_retains_yukawas_and_quartics_and_checks_matching():
-    s = SCRIPT.read_text(encoding='utf-8')
+    s = matching_source(SCRIPT)
     assert 'BuildT3Lagrangian[model]' in s
     assert 'AdditionalYukawasIncluded' in s
     assert 'AdditionalQuarticsIncluded' in s

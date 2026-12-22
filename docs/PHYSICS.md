@@ -45,7 +45,7 @@ with the conjugations and representation-dependent invariant tensors supplied by
 | `RGE/group_factors/` | Representation/group-factor algebra, recoupling, validation |
 | `RGE/running/rgbeta/` | RGBeta model, extraction and beta-function exports |
 | `RGE/running/intermediate/` | Scalar-only EFT evolution, LLSS and direct Weinberg mixing |
-| `RGE/matching/` | Authoritative matched Weinberg coefficient and flavour/tensor adapters |
+| `Lagrangian/matching/` | Authoritative matched Weinberg coefficient and flavour matching; tensor embedding in RGE/general/ |
 | `RGE/running/weinberg/` | Final SM + Weinberg running model |
 | `physics/` | Low-energy physical masses, mixing and observables |
 
@@ -112,7 +112,7 @@ The recorded Matchete CG-tensor audit verified 16 models/48 topology tensors und
 | D | 1 | \(-2\sqrt3/3\) |
 | E | 2 | \(\sqrt6/3\) per channel |
 
-The *benchmark-only* normalisation in `studies/FullT3Study.py` is
+The *benchmark-only* normalisation in `model/FullStudy.py` is
 
 ```python
 LAMBDA_T3_NORMALISATION = {"A": 1.0, "B": 1.0, "C": 1.0, "D": 1.0, "E": 0.5}

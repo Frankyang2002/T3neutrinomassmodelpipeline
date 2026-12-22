@@ -10,10 +10,7 @@ import unittest
 
 import numpy as np
 
-from Numerical.matching.GeneralT3MixedFlavourC5 import (
-    DIRECT_RGBETA_TO_MAT, GeneralT3MixedFlavourC5, _source_files,
-    evaluate_ordered_coefficient, map_direct_quartics, validate_source,
-)
+from Numerical.sources.NativeCoefficients import DIRECT_RGBETA_TO_MAT, GeneralT3MixedFlavourC5, _source_files, evaluate_ordered_coefficient, map_direct_quartics, validate_source
 
 
 class TestMixedConditionalC5(unittest.TestCase):
@@ -81,7 +78,7 @@ class TestMixedConditionalC5(unittest.TestCase):
         self.assertTrue(np.allclose(out,out.T,atol=0))
 
     def test_archived_sources_if_present(self):
-        from Numerical.matching.GeneralT3MixedFlavourC5 import DEFAULT_SOURCE
+        from Numerical.sources.NativeCoefficients import DEFAULT_SOURCE
         for model in ("B_-1", "C_-1"):
             coefficient, probe = _source_files(model, DEFAULT_SOURCE)
             if not coefficient.is_file() or not probe.is_file():

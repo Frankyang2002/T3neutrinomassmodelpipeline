@@ -34,8 +34,8 @@ def test_demo_and_replay(tmp_path):
 
 
 def test_running_lepton_basis(tmp_path):
-    from t3.fixtures import make_fixture
-    from t3.pipeline import digest
+    from examples.NumericalDemo import make_fixture
+    from Numerical.Pipeline import digest
     w, b = make_fixture('A_-4',tmp_path)
     path = b.parent/'background.npz'
     with np.load(path) as f:

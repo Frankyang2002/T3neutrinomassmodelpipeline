@@ -4,12 +4,12 @@ Synthetic coefficients test interfaces; they do not certify physical matching.
 """
 import numpy as np
 import pytest
-from Numerical.core.State import SMNumericalState, T3Representation, T3UVState
-from Numerical.running.FermionThresholdBoundary import build_intermediate_scalar_boundary
-from Numerical.running.IntermediateScalarStateVector import (
+from Numerical.State import SMNumericalState, T3Representation, T3UVState
+from Numerical.Pipeline import build_intermediate_scalar_boundary
+from Numerical.State import (
     pack_intermediate_scalar_state, unpack_intermediate_scalar_state,
 )
-from Numerical.running.IntermediateScalarRGBetaEvaluator import (
+from Numerical.running import (
     evaluate_intermediate_scalar_rgbeta_payload,
 )
 

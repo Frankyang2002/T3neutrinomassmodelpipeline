@@ -16,10 +16,10 @@ RGBeta, the native Matchete matching scripts, or the accepted results.
 
 ## Complete files to install
 
-- `Numerical/experimental/T3BCMegaPhysicalBridge.py` — explicit complex
+- `research/experimental/T3BCMegaPhysicalBridge.py` — explicit complex
   conjugation and spinor-action redefinition, tagged source provenance,
   validated same-scale C5, numerical SM+Weinberg continuation.
-- `Numerical/experimental/T3BCComplexUVStress.py` — full coupled UV B/C
+- `research/experimental/T3BCComplexUVStress.py` — full coupled UV B/C
   RGBeta beta-function basis covariance with complex 3x3 flavour matrices,
   including two separate real ODE integrations per test case. Checks the
   `y1@conj(U), y2@U, U.T@MF@U` convention against native betas and compares

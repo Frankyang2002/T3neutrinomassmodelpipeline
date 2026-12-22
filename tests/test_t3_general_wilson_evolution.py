@@ -9,12 +9,12 @@ import unittest
 
 import numpy as np
 
-from Numerical.running.GeneralT3OrderedTensor import scalar_basis
-from Numerical.running.GeneralT3WilsonEvolution import (
+from Numerical.sources.OperatorBasis import scalar_basis
+from Numerical.running.Wilson import (
     FORMAT, STATUS, MODELS, GAMMA_FORMAT, tag, boundary_coordinates, digest,
     save_json, verify_batch, extend_to_gamma_basis, aggregate_source_coordinates, evolve_given_gamma,
 )
-from scripts.RunT3GeneralWilsonEvolution import main
+from research.running.workflows.RunT3GeneralWilsonEvolution import main
 
 
 def fake_tensor(model, source_index=1):

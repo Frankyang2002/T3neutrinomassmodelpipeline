@@ -40,17 +40,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from RGE.group_factors.core.MixingQuarticTensorAlgebra import (
+from RGE.group_factors.core.QuarticTensorAlgebra import (
     basis_tensor,
     build_cross_tensor,
     project_onto_direction,
     scalar_dimension,
     tensor_inner_product,
 )
-from RGE.running.intermediate.ScalarOnlyTensorAdapters import (
-    SparseQuarticTensor,
-    load_and_build_eft1_quartic_tensor,
-)
+from RGE.running.intermediate.tensors.QuarticTensorAdapter import SparseQuarticTensor, load_and_build_eft1_quartic_tensor
 
 
 REAL_TARGETS = (

@@ -237,44 +237,37 @@ def _wolfram_command(
     ]
 
 
-def _stream_process(command: list[str]) -> WolframProcessResult:
-    """Run Wolfram, stream merged output, and make Ctrl+C terminate it."""
-
+def _stream_process(command: list[str], *, working_directory: Path | None = None,
+                    live_log=None, interrupt_timeout: int = 5) -> WolframProcessResult:
+    """The shared Wolfram subprocess boundary; stream output and terminate on Ctrl+C."""
     process_handle = subprocess.Popen(
-        command,
-        cwd=PROJECT_ROOT,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        bufsize=1,
+        command, cwd=working_directory or PROJECT_ROOT,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
     )
-
     output_lines: list[str] = []
-
     assert process_handle.stdout is not None
-
     try:
         for line in process_handle.stdout:
             output_lines.append(line)
-            print(line, end="", flush=True)
+            if live_log is None:
+                print(line, end="", flush=True)
+            else:
+                print(line.rstrip("\n"), flush=True)
+                live_log.write(line)
+                live_log.flush()
     except KeyboardInterrupt:
+        if live_log is not None:
+            print("\n[resume] Interrupted; terminating Wolfram process...", flush=True)
         process_handle.terminate()
         try:
-            process_handle.wait(timeout=5)
+            process_handle.wait(timeout=interrupt_timeout)
         except subprocess.TimeoutExpired:
             process_handle.kill()
             process_handle.wait()
         raise
     finally:
         process_handle.stdout.close()
-
-    return_code = process_handle.wait()
-
-    return WolframProcessResult(
-        returncode=return_code,
-        stdout="".join(output_lines),
-        stderr="",
-    )
+    return WolframProcessResult(returncode=process_handle.wait(), stdout="".join(output_lines), stderr="")
 
 
 def _write_process_logs(

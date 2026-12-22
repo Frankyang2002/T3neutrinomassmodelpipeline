@@ -15,37 +15,14 @@ from pathlib import Path
 
 import sympy as sp
 
-from RGE.matching.FinalWeinbergAdapter import (
-    is_hierarchical_final_c5,
-    load_hierarchical_majorana_c5,
-)
-from RGE.matching.WeinbergFlavorMatching import (
-    build_flavor_c5_from_matchete,
-)
+from Lagrangian.matching.coefficients.WeinbergCoefficient import is_hierarchical_final_c5, load_hierarchical_majorana_c5
+from Lagrangian.matching.coefficients.WeinbergCoefficient import build_flavor_c5_from_matchete
 
 
 v = sp.Symbol("v")
 
 
-def numerical_neutrino_mass_matrix(
-    c5_matrix,
-    *,
-    vev_gev: float = 246.22,
-):
-    """Return numerical m_nu = -(v^2/2) C5 in the project convention."""
-
-    import numpy as np
-
-    c5 = np.asarray(c5_matrix, dtype=complex)
-
-    if c5.shape != (3, 3):
-        raise ValueError("C5 must be a 3x3 matrix.")
-
-    vev = float(vev_gev)
-    if not np.isfinite(vev) or vev <= 0.0:
-        raise ValueError("vev_gev must be finite and positive.")
-
-    return -(vev**2 / 2.0) * c5
+from Numerical.observables.Neutrinos import numerical_neutrino_mass_matrix
 
 
 def build_neutrino_mass_matrix(

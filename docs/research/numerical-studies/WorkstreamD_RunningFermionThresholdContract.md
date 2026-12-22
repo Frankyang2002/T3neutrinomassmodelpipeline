@@ -7,7 +7,7 @@ Status: **candidate, no sequential matching, no physical certification**.
 Stage 2 adds a separate read-only numerical audit; it does not edit the Stage 1 scalar adapter or these legacy files:
 
 - `scripts/RunT3FullScalarContinuous.py` — complete UV candidate RGBeta state, initial quartics and quadratic, RHS, beta convention, original DOP853 tolerances;
-- `Numerical/experimental/GeneralT3ScalarRGState.py` — pack/unpack with full 3x3 complex `MF`;
+- `research/experimental/GeneralT3ScalarRGState.py` — pack/unpack with full 3x3 complex `MF`;
 - `Numerical/core/StateVector.py` — `MF` packed as flattened real part followed by flattened imaginary part;
 - `Numerical/running/FermionThresholdBoundary.py` — existing physical singular-mass definition;
 - `scripts/AuditGeneralT3MassCrossings.py` — Stage 1 scalar mass crossings and grouped-F reference state.

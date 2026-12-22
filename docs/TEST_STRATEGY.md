@@ -7,7 +7,7 @@ The test suites check different levels of evidence. A successful software test d
 Run from the repository root in Windows PowerShell:
 
 ```powershell
-.\scripts\RunCoreTests.ps1
+.\tools\RunTests.ps1
 ```
 
 This executes a selected group of tests for model identities, charge and threshold conventions, pipeline orchestration, numerical state representations, Weinberg running, coupling inventories and the fermion-first intermediate EFT.
@@ -17,7 +17,7 @@ The last locally reported execution on 8 November 2026 completed **189 tests suc
 ## Extended suite
 
 ```powershell
-.\scripts\RunCoreTests.ps1 -Full
+.\tools\RunTests.ps1 -Full
 ```
 
 The extended suite includes model-specific calculations, older study interfaces, numerical references, generated-artifact integration checks and source-dependent tests. Some tests assume saved Matchete/RGBeta exports or certificates exist at particular paths. A missing artifact should be reported separately from a wrong numerical result.

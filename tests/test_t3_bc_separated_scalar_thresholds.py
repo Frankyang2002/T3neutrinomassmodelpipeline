@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from Numerical.experimental.GeneralT3MixedScalarMassBasis import MixedDoubletMassBasis
-from scripts.RunT3BCSeparatedScalarThresholds import (
+from Numerical.matching.mass_basis.ScalarMassBasis import MixedDoubletMassBasis
+from research.matching.mixed.RunT3BCSeparatedScalarThresholds import (
     PHASE_Y2, STATUS, FORMAT, exact_scale_crossing,
     yukawa_weights, boundary, validate_inputs, check_native_mixing,
 )
@@ -86,7 +86,7 @@ def test_unsupported_model_rejected():
 
 
 def valid_payloads():
-    from scripts import RunGeneralT3QuadraticEFT1 as qeft
+    from research.running.workflows import RunGeneralT3QuadraticEFT1 as qeft
     q = {'format':qeft.FORMAT,'status':'CandidateQuadraticAndFullQuarticEFT1Integrated',
          'model':'B_-1','quadratic_kind':'mixed', 'mu2_beta_included':True,
          'new_quartics_evolved':1,'reused_quartics_evolved':6,
@@ -115,7 +115,7 @@ def test_falsely_certified_input_rejected(flag):
 
 
 def test_sequential_claims_deliberately_false_in_source():
-    src = Path(__file__).resolve().parents[1] / 'scripts/RunT3BCSeparatedScalarThresholds.py'
+    src = Path(__file__).resolve().parents[1] / 'research/matching/mixed/RunT3BCSeparatedScalarThresholds.py'
     text = src.read_text(encoding='utf-8')
     for key in ('Y_threshold_Wilson_matching_performed',
                 'X_only_EFT2_beta_functions_available_here',
@@ -140,7 +140,7 @@ def test_complex_mixing_phases_are_kept():
 
 def test_beta_source_registry_hash_checks_remain_fail_closed():
     source = (Path(__file__).resolve().parents[1] /
-              'scripts/RunT3BCSeparatedScalarThresholds.py').read_text(encoding='utf-8')
+              'research/matching/mixed/RunT3BCSeparatedScalarThresholds.py').read_text(encoding='utf-8')
     assert 'saved qeft beta source differs' in source
     assert 'quadratic EFT1 registry/manifest source changed' in source
     assert 'one-scale replay used a different quadratic EFT1 source' in source

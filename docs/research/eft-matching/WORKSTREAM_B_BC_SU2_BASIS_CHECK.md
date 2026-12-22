@@ -5,7 +5,7 @@
 Read-only source inspection of the current project `main` as of 2026-10-31,
 including `Lagrangian/model/T3Fields.wl`,
 `Lagrangian/interactions/GeneralScalarOperators.wl`,
-`Numerical/experimental/GeneralT3MixedScalarMassBasis.py`,
+`research/experimental/GeneralT3MixedScalarMassBasis.py`,
 `RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl`,
 `scripts/ProbeT3BCMixedBilinear{Matchete,RGBeta}.wl`, and
 `scripts/ExportGeneralT3SU2NativeCovariance.wl`.

@@ -17,13 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from Numerical.running.GeneralT3OrderedTensor import (
-    scalar_basis, ScalarLeg, scalar_legs, REPRESENTATIONS, project_ordered_term,
-)
-from Numerical.running.GeneralT3LinearWilsonFlow import (
+from Numerical.sources.OperatorBasis import scalar_basis, ScalarLeg, scalar_legs, REPRESENTATIONS, project_ordered_term
+from Numerical.running.Wilson import (
     validate_gamma, evolve_explicit_gamma, LOOP,
 )
-from scripts import RunT3GeneralOrderedWilsonTensor as run
+from research.running.workflows import RunT3GeneralOrderedWilsonTensor as run
 
 
 def example_gamma(coords, value=2.0):
@@ -97,7 +95,7 @@ class BasisTests(unittest.TestCase):
     def test_full_ordered_component_projection_with_stubbed_cg_adapter(self):
         """Numerical scalar + SU2 + flavour multiplication, with empty CG product."""
         import sys
-        fake = ModuleType("RGE.running.intermediate.ScalarOnlyTensorAdapters")
+        fake = ModuleType("RGE.running.intermediate.tensors.WilsonTensorAdapter")
         fake.load_wilson_cg_registry = lambda seed: {}
         fake._find_wilson_cg_calls = lambda term: []
         fake._find_lepton_dummies = lambda term: ("li", "lj")
@@ -121,7 +119,7 @@ class BasisTests(unittest.TestCase):
         fakesub2.__path__ = []
         with patch.dict(sys.modules, {"RGE": fakepkg, "RGE.running": fakesub,
                                       "RGE.running.intermediate": fakesub2,
-                                      "RGE.running.intermediate.ScalarOnlyTensorAdapters": fake,
+                                      "RGE.running.intermediate.tensors.WilsonTensorAdapter": fake,
                                       "RGE.running.intermediate.IntermediateMatcheteParsing": fakeparse}):
             data = project_ordered_term(term, [], "A_-4")
         self.assertEqual(data["component_count"], 48)
@@ -135,7 +133,7 @@ class RepeatedDummyTests(unittest.TestCase):
 
     @staticmethod
     def _project(model, scalar_fields):
-        fake = ModuleType("RGE.running.intermediate.ScalarOnlyTensorAdapters")
+        fake = ModuleType("RGE.running.intermediate.tensors.WilsonTensorAdapter")
         fake.load_wilson_cg_registry = lambda seed: {}
         fake._find_wilson_cg_calls = lambda source: []
         fake._find_lepton_dummies = lambda source: ("li", "lj")
@@ -161,7 +159,7 @@ class RepeatedDummyTests(unittest.TestCase):
             "RGE": fakepkg,
             "RGE.running": fakesub,
             "RGE.running.intermediate": fakesub2,
-            "RGE.running.intermediate.ScalarOnlyTensorAdapters": fake,
+            "RGE.running.intermediate.tensors.WilsonTensorAdapter": fake,
             "RGE.running.intermediate.IntermediateMatcheteParsing": fakeparse,
         }):
             return project_ordered_term(term, [], model)

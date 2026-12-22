@@ -30,13 +30,11 @@ import json
 from pathlib import Path
 
 from common.RunRecords import RunRecord
-from Numerical.running.SMWeinbergStage import (
-    run_sm_weinberg_numerical_stage as _run_sm_weinberg_numerical_stage,
-)
+from Numerical.sources.CoefficientEvaluation import run_sm_weinberg_numerical_stage as _run_sm_weinberg_numerical_stage
 from physics.NeutrinoMass import (
     run_symbolic_neutrino_mass_stage as _run_symbolic_neutrino_mass_stage,
 )
-from RGE.running.weinberg.OneGenerationWeinbergBenchmarkStage import (
+from validation.rge.OneGenerationWeinbergBenchmark import (
     run_one_generation_weinberg_benchmark,
 )
 from physics.NeutrinoObservables import run_neutrino_observables_stage

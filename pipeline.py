@@ -7,14 +7,20 @@ from __future__ import annotations
 
 import sys
 
+# Keep project bytecode out of normal pipeline runs, including child processes.
+if __name__ == "__main__":
+    import os
+    sys.dont_write_bytecode = True
+    os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+
 if __name__ == "__main__" and len(sys.argv) > 1:
     import runpy
     routes = {
         "solve": "solve",
-        "symbolic": "scripts.RunT3GeneralSymbolicStudy",
-        "inventory": "scripts.RunT3CompleteGeneralScalarSymbolic",
-        "fit": "Numerical.fitting.OscillationOptimizer",
-        "scan": "Numerical.fitting.ScanCLI",
+        "symbolic": "model.SymbolicStudy",
+        "inventory": "model.ScalarInventory",
+        "fit": "Numerical.optimisation.Fit",
+        "scan": "Numerical.optimisation.Scan",
     }
     if sys.argv[1] in routes:
         module = routes[sys.argv.pop(1)]
@@ -27,7 +33,7 @@ if __name__ == "__main__" and len(sys.argv) > 1:
 import argparse
 from pathlib import Path
 
-from studies.FullT3Study import run_full_study
+from model.FullStudy import run_full_study
 from RGE.running.IntermediateEFTRunning import (
     mark_intermediate_running_not_applicable,
     run_intermediate_eft_interval,
@@ -42,11 +48,11 @@ from common.PipelineCLI import (
     study_name as _study_name,
 )
 from common.RunRecords import EFTStageRecord, RunRecord
-from Numerical.orchestration.NumericalConfig import (
+from Numerical.Config import (
     freeze_resolved_benchmark_config as _freeze_resolved_benchmark_config,
     prepare_model_numerical_config as _prepare_model_numerical_config,
 )
-from Numerical.orchestration.PipelineNumericalResults import (
+from Reports.NumericalResults import (
     is_pipeline_numerical_results_config,
     run_pipeline_numerical_results,
 )
@@ -236,7 +242,7 @@ def _use_general_symbolic(args: argparse.Namespace, parser: argparse.ArgumentPar
 
 def _run_general_symbolic(args: argparse.Namespace) -> int:
     """Delegate to the already-working 16-model symbolic/report workflow."""
-    from scripts.RunT3GeneralSymbolicStudy import main as run_general
+    from model.SymbolicStudy import main as run_general
 
     argv = ["--study", args.study or "full16_general_symbolic"]
     if args.reports_only:
@@ -288,6 +294,8 @@ def main() -> int:
     pipeline_plan = _resolve_pipeline_plan(
         parser, args, shared_scalar_mode=shared_scalar_mode,
     )
+    if pipeline_plan.is_common_threshold:
+        print("Explicit common-threshold fixed-order reference; no intermediate EFT interval.")
     study_name = _study_name(args)
     study_output_dir = OUTPUT_DIR / study_name
     study_report_dir = REPORT_OUTPUT_DIR / study_name

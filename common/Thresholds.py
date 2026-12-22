@@ -40,8 +40,8 @@ def heavy_fields(*, shared_scalar: bool = False) -> tuple[str, ...]:
 
 
 def default_threshold_plan(*, shared_scalar: bool = False) -> ThresholdPlan:
-    """Return the common-threshold plan in which all heavy fields are removed together."""
-    return (heavy_fields(shared_scalar=shared_scalar),)
+    """Default sequential plan: all fermions first, all physical scalars second."""
+    return (("F",), ("S",) if shared_scalar else ("S1", "S2"))
 
 
 def _threshold_aliases(*, shared_scalar: bool) -> dict[str, str]:

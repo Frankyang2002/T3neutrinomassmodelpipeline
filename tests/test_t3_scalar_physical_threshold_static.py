@@ -3,6 +3,7 @@
 These verify the currently implemented indirection and safeguards; they do not
 run Matchete or establish a physical matched C5.
 """
+from common.MatchingSource import matching_source, matching_source_digest
 from pathlib import Path
 import unittest
 
@@ -15,9 +16,9 @@ D_SCRIPT = A_SCRIPT
 class TestPhysicalScalarContinuation(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.parent = PARENT.read_text(encoding='utf-8').split('(* BEGIN_NATIVE_SOFT_DRIVER *)',1)[1].split('(* END_NATIVE_SOFT_DRIVER *)',1)[0]
-        cls.a = A_SCRIPT.read_text(encoding='utf-8').split('(* BEGIN_A_SCALAR_BODY *)', 1)[1].split('(* END_A_SCALAR_BODY *)', 1)[0]
-        cls.d = D_SCRIPT.read_text(encoding='utf-8').split('(* BEGIN_D_SCALAR_BODY *)', 1)[1].split('(* END_D_SCALAR_BODY *)', 1)[0]
+        cls.parent = matching_source(PARENT).split('(* BEGIN_NATIVE_SOFT_DRIVER *)',1)[1].split('(* END_NATIVE_SOFT_DRIVER *)',1)[0]
+        cls.a = matching_source(A_SCRIPT).split('(* BEGIN_A_SCALAR_BODY *)', 1)[1].split('(* END_A_SCALAR_BODY *)', 1)[0]
+        cls.d = matching_source(D_SCRIPT).split('(* BEGIN_D_SCALAR_BODY *)', 1)[1].split('(* END_D_SCALAR_BODY *)', 1)[0]
 
     def test_parent_does_not_repeat_d_fermion_matching(self):
         self.assertIn('(* BEGIN_D_SCALAR_BODY *)', self.parent)

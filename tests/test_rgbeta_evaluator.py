@@ -5,19 +5,19 @@ import unittest
 
 import numpy as np
 
-from Numerical.core.BetaVector import LOOP_FACTOR
-from Numerical.core.RGBetaEvaluator import (
+from Numerical.State import LOOP_FACTOR
+from Numerical.running import (
     derivative_from_rgbeta_payload,
     evaluate_inputform_expression,
     evaluate_rgbeta_payload,
     load_rgbeta_payload,
 )
-from Numerical.core.State import (
+from Numerical.State import (
     SMNumericalState,
     T3Representation,
     T3UVState,
 )
-from Numerical.core.StateVector import pack_uv_state
+from Numerical.State import pack_uv_state
 
 
 FIXTURE = (

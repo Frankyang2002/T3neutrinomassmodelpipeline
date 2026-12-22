@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from Numerical.running.T3GeneralScalarBackground import (
+from research.running.T3GeneralScalarBackground import (
     MODEL_DIMS, AffineTensor, construct_affine, build_scalar_background,
     replace_source_hhss,
 )

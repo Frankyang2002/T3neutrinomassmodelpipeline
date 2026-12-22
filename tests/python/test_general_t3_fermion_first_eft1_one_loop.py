@@ -1,5 +1,6 @@
 """Offline contracts only; full Matchete Match requires the user's local kernel."""
 from __future__ import annotations
+from common.MatchingSource import matching_source, matching_source_digest
 
 import json
 from pathlib import Path
@@ -7,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts import RunGeneralT3FermionFirstEFT1OneLoop as task
+from research.running.workflows import RunGeneralT3FermionFirstEFT1OneLoop as task
 
 
 def certificate(model='B_-1', stem='B_m1_final_eft1_fermion_first_oneloop', n=2):
@@ -121,7 +122,7 @@ def test_bad_artifact_refused(tmp_path,filename,newtext):
 
 
 def test_script_has_matching_power_counting_and_no_physical_claim():
-    script=(Path(__file__).resolve().parents[2]/'Lagrangian/matching/Thresholds.wl').read_text()
+    script=matching_source(Path(__file__).resolve().parents[2]/'Lagrangian/matching/Thresholds.wl')
     script=script.split('(* BEGIN_T3ME_MASS_BODY *)',1)[1].split('(* END_T3ME_MASS_BODY *)',1)[0]
     assert 'Mass->{Light,MSX}' in script and 'Mass->{Light,MSY}' in script
     assert 'RunT3Matching[lag,5,0]' in script

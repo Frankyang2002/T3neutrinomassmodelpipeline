@@ -9,8 +9,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from Numerical.experimental.GeneralT3CoupledUV import construct_uv_state, ALL_COMPLEX
-from Numerical.experimental.GeneralT3HierarchicalTrajectory import (
+from research.experimental.GeneralT3CoupledUV import construct_uv_state, ALL_COMPLEX
+from research.experimental.GeneralT3HierarchicalTrajectory import (
     _threshold_scales, _guard_running_hierarchy, _validate_payload,
     _transport_summary, _matrix_json, _complex_json, ThresholdScales,
 )
@@ -31,7 +31,7 @@ def test_good_hierarchy_and_fields(model):
     t=_threshold_scales(config,initial_proxy(config))
     assert t.mu_f > t.mu_s > t.mu_low
     assert min(config['MF'])>t.mu_f>max(config['MS1'],config['MS2'])
-    if (ROOT/'Numerical/core/State.py').exists():
+    if (ROOT/'Numerical/State.py').exists():
         state=construct_uv_state(model,config)
         assert state.representation.alpha==-1
         assert all(getattr(state,name)==0 for name in ALL_COMPLEX)

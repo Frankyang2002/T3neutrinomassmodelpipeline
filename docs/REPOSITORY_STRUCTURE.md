@@ -4,19 +4,22 @@ The repository groups calculations by scientific responsibility. Most readers sh
 
 | Location | What it contains |
 | --- | --- |
-| `common/`, `model/` | T3 field representations, model definitions and threshold conventions |
+| `common/`, `model/` | T3 field representations, model definitions, threshold conventions and general symbolic/full-study workflows |
 | `Lagrangian/` | Symmetry-allowed interactions, model construction and symbolic matching |
 | `RGE/` | Group-theory factors, renormalisation-group equations and effective-operator evolution |
 | `Numerical/` | Numerical evolution, parameter optimisation and analysis |
 | `physics/` | Neutrino mass matrices and oscillation observables |
 | `configs/`, `input/` | Benchmark and calculation inputs |
-| `Reports/`, `display/` | Numerical tables, figures and presentation material |
+| `Reports/`, `display/` | Numerical tables, reusable LaTeX expression formatting, figures and presentation material |
 | `output/`, `Reports/output/` | Saved coefficients, computed results and reproducibility information |
 | `tests/`, `validation/` | Software and scientific checks |
 | `docs/` | Model description, methods, assumptions, results and reproducibility |
-| `scripts/`, `tools/` | Supporting commands and specialist calculations |
+| `studies/`, `research/` | Remaining conditional research and independent historical scientific study drivers (not the core calculation) |
+| `tools/` | Repository maintenance and test invocation |
 
-The principal commands are `pipeline.py` for available combined calculations, `full16_symbolic.py` for the 16-model symbolic study, and `Numerical/fitting/ScanCLI.py` for configured numerical scans. Use the documented command-line help to determine which operations and source inputs are supported.
+The principal commands are `pipeline.py` for available combined calculations, `full16_symbolic.py` for the 16-model symbolic study, and `pipeline.py scan` for configured numerical scans. Use the documented command-line help to determine which operations and source inputs are supported.
+
+For the latest retirement/replacement decisions and current command paths, see [streamline layout](STREAMLINE_LAYOUT.md) and [workflow index](WORKFLOW_INDEX.md).
 
 ## What should be preserved
 

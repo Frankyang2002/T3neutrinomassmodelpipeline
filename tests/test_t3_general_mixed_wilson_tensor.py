@@ -9,11 +9,11 @@ from unittest.mock import patch
 import numpy as np
 import sympy as sp
 
-from Numerical.running.GeneralT3MixedWilsonTensor import (
+from research.running.GeneralT3MixedWilsonTensor import (
     split_matchete_sum, factorise_matched_term, build_mixed_source_terms,
     project_mixed_terms, _cg_used,
 )
-from scripts.RunT3GeneralMixedWilsonTensor import instrument_source, CG_STAGE_ANCHOR
+from research.matching.mixed.RunT3GeneralMixedWilsonTensor import instrument_source, CG_STAGE_ANCHOR
 
 
 class MixedWilsonTests(unittest.TestCase):
@@ -40,13 +40,13 @@ class MixedWilsonTests(unittest.TestCase):
             project_mixed_terms('B_-1',terms,{'format':'bad','model':'B_-1','CGRegistry':[]})
 
     def test_barred_spurion_recognition(self):
-        from Numerical.running.GeneralT3MixedWilsonTensor import _SPURION
+        from research.running.GeneralT3MixedWilsonTensor import _SPURION
         z=complex(0.18,0.24)
         self.assertEqual(_SPURION.findall('Bar[Coupling[T3MEU21, {}, 0]]'), [('Bar[','T3MEU21',']')])
         self.assertAlmostEqual(abs(z),0.3)
 
     def test_source_chirality_matches_native_runmatching_convention(self):
-        from Numerical.running.GeneralT3MixedWilsonTensor import factorise_matched_term
+        from research.running.GeneralT3MixedWilsonTensor import factorise_matched_term
         bare = ("Bar[Coupling[y1, {Index[d$$1, Flavor], Index[d$$9, NFlavor]}, 0]]"
                 "*Bar[Coupling[y2, {Index[d$$2, Flavor], Index[d$$9, NFlavor]}, 0]]"
                 "*NCM[Transp[Field[l, Fermion, {}, {}]],"
@@ -95,9 +95,9 @@ class MixedWilsonTests(unittest.TestCase):
                 # cannot establish numerical Matchete CG phases/norms.
                 cg_names=_cg_used(terms)
                 fake_registry=[{'Name':name} for name in sorted(cg_names)]
-                with patch('RGE.running.intermediate.ScalarOnlyTensorAdapters.load_wilson_cg_registry',
+                with patch('RGE.running.intermediate.tensors.WilsonTensorAdapter.load_wilson_cg_registry',
                            return_value={x:object() for x in cg_names}), \
-                     patch('RGE.running.intermediate.ScalarOnlyTensorAdapters._wilson_cg_value',
+                     patch('RGE.running.intermediate.tensors.WilsonTensorAdapter._wilson_cg_value',
                            return_value=sp.S.One):
                     projected=project_mixed_terms(model,terms,{
                         'format':'t3-mixed-matchete-native-cg-registry-v1',

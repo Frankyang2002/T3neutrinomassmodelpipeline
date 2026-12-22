@@ -48,7 +48,7 @@ Source snapshot verified: GitHub main `166ed4c57b8c32eb0bb55e5b0cc9e30b67e7bb64`
 ## Project paths (full replacements / additions)
 
 - `tools/ConsolidateFittedBenchmarks.py`: new, preview and checksum-verify 16 winning fits; optionally archive three historical stages.
-- `Numerical/orchestration/studies/fitted_rge/RunFittedSensitivityComparison.py`: full replacement, authoritative `best_candidate` reads `fitted_benchmarks` and verifies SHA256 against the manifest; original `fit_stage` is retained for provenance.
+- `research/orchestration/studies/fitted_rge/RunFittedSensitivityComparison.py`: full replacement, authoritative `best_candidate` reads `fitted_benchmarks` and verifies SHA256 against the manifest; original `fit_stage` is retained for provenance.
 - `tools/RebuildCurrentReports.py`: full replacement, sends plotted figures into `Reports/output/display/full_studies/`, uses saved numerical data, leaves original HTML destinations.
 - `tools/RedirectStudyFigures.py`: new display-only `Figure.savefig` redirection for current report rebuilding.
 - `tools/MoveStudyFigures.py`: new preview-first relocation of existing PNGs from `full/` to `display/full_studies/`.
@@ -110,7 +110,7 @@ documentation before executing commands reproduced below.
 # Fermion-start reports via established plot builders
 
 This study does NOT replace `InteractiveModelComparison.py` or `BuildFittedModelEnvelopes.py`.
-The adapter `Numerical/orchestration/BuildFermionStartExistingReports.py` prepares saved data in their input structures and then invokes these exact pre-existing HTML renderers.
+The adapter `research/orchestration/BuildFermionStartExistingReports.py` prepares saved data in their input structures and then invokes these exact pre-existing HTML renderers.
 
 ## Numerical convention
 
@@ -126,11 +126,11 @@ Modes `optimised`, `shared_a_m2`. Neither fitting nor symbolic RGEs are rerun.
 
 ```powershell
 # Verify a single fitted model and established HTML builders first
-python -m Numerical.orchestration.BuildFermionStartExistingReports `
+python -m research.orchestration.BuildFermionStartExistingReports `
   --case 5e-9 --mode optimised --model T3-A-m2 --kind all
 
 # Generate all cases, models, and modes (about 2*2*16*(3*11+1) numerical evaluations)
-python -m Numerical.orchestration.BuildFermionStartExistingReports `
+python -m research.orchestration.BuildFermionStartExistingReports `
   --case all --mode all --kind all
 ```
 
@@ -304,9 +304,9 @@ If your model-specific artifact locations differ, pass the same `--artifact-map 
 If the 0.5 point has **not** been fitted, first run the previously provided high-scalar workflow (do **not** use an unfitted rescaled seed as a completed benchmark):
 
 ```powershell
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart preflight --check-artifacts
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart prepare
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart fit --resume --model T3-B-m1
+python -m research.orchestration.RunHighScalarHalfFermionStart preflight --check-artifacts
+python -m research.orchestration.RunHighScalarHalfFermionStart prepare
+python -m research.orchestration.RunHighScalarHalfFermionStart fit --resume --model T3-B-m1
 ```
 
 `fit --model T3-B-m1` uses the existing local workflow; it may require its Sobol search and EFT runs and is separate from this **no-refit diagnostic**.
@@ -394,7 +394,7 @@ At the 1 TeV RG endpoint, diagonalise
  \Phi=(S_1,\epsilon S_2^*),\quad \Phi=U(X,Y),\quad U^\dagger A U=\operatorname{diag}(M_X^2,M_Y^2).
 \]
 
-Reuse `Numerical.experimental.GeneralT3MixedScalarMassBasis.MixedDoubletMassBasis.build` and feed **its** complex `U`, positive eigenmasses, the saved historical 3×3 Yukawas, `MF`, and the two quartic values into the **existing** ordered `B_m1_final` / `C_m1_final` Matchete one-loop expression. Symmetrise as `C5 = A5 + A5.T` (no complex conjugation), with `hbar=1/(16π²)`.
+Reuse `research.experimental.GeneralT3MixedScalarMassBasis.MixedDoubletMassBasis.build` and feed **its** complex `U`, positive eigenmasses, the saved historical 3×3 Yukawas, `MF`, and the two quartic values into the **existing** ordered `B_m1_final` / `C_m1_final` Matchete one-loop expression. Symmetrise as `C5 = A5 + A5.T` (no complex conjugation), with `hbar=1/(16π²)`.
 
 Unlike Batch 9's original preview, the candidate `C5_joint` here uses the **actual nonzero RG-generated mixing**. The script also provides unmixed controlled projections to isolate mixing effects. This re-evaluation is **not a new matching derivation**, and success does not establish the Matchete native mixed-field `CheckLagrangian`, `HeavyMassBasis`, one-loop EFT1 scalar threshold matching, or the physical signed map.
 
@@ -426,7 +426,7 @@ The script also records *singular values* of `-v² C5 / 2` in eV, for illustrati
 
 All new files:
 
-- `scripts/AnalyzeT3BCMatchingConventions.py`
+- `research/matching/mixed/AnalyzeT3BCMatchingConventions.py`
 - `tests/python/test_t3_bc_matching_conventions.py`
 - `docs/T3_BC_CONDITIONAL_MIXED_C5_CONVENTION_AUDIT.md`
 
@@ -447,12 +447,12 @@ Expand-Archive `
 python -m pytest -q tests\python\test_t3_bc_matching_conventions.py
 
 # Re-evaluate existing quartic-only candidate RG endpoint, with its induced mu2:
-python -m scripts.AnalyzeT3BCMatchingConventions `
+python -m research.matching.mixed.AnalyzeT3BCMatchingConventions `
   --all --source-run-id pilot_q0p1_c5_unmixed `
   --run-id matching_conventions_v1
 
 # Optional: use the existing nonzero-input mu2 scenario as well (new run ID):
-python -m scripts.AnalyzeT3BCMatchingConventions `
+python -m research.matching.mixed.AnalyzeT3BCMatchingConventions `
   --all --source-run-id pilot_q0p1_c5_unmixed `
   --mixing-run-id pilot_q0p1_mu0p01 `
   --run-id matching_with_mu_v1
@@ -487,7 +487,7 @@ documentation before executing commands reproduced below.
 
 ## Scope
 
-**New independent numerical studies only.** `scripts/RunT3GeneralScalarBCExploratoryFit.py` reuses the verified historical fitted inputs and the **existing** Sobol / sensitivity-ranked (5/8/12 active-parameter) Yukawa optimiser. The scalar extra-coupling boundary is **fixed**, not fitted. There are 18 real Yukawa fit variables (`y1` and `y2`, three by three each).
+**New independent numerical studies only.** `research/orchestration/fits/RunT3GeneralScalarBCExploratoryFit.py` reuses the verified historical fitted inputs and the **existing** Sobol / sensitivity-ranked (5/8/12 active-parameter) Yukawa optimiser. The scalar extra-coupling boundary is **fixed**, not fitted. There are 18 real Yukawa fit variables (`y1` and `y2`, three by three each).
 
 Each **trial** (including its starting historical Yukawa point) executes:
 
@@ -520,17 +520,17 @@ Extract the ZIP at `C:\thesistemp\T3neutrinomassmodelpipeline`. Run from that di
 python -m pytest -q tests\python\test_t3_general_scalar_bc_exploratory_fit.py
 
 # Verify exact historical seeds before optimisation (two independent runs).
-python -m scripts.RunT3GeneralScalarBCExploratoryFit `
+python -m research.orchestration.fits.RunT3GeneralScalarBCExploratoryFit `
   --case small_uv_frozen_5e-9 --model B_-1 --run-id b_small_seed_v1
-python -m scripts.RunT3GeneralScalarBCExploratoryFit `
+python -m research.orchestration.fits.RunT3GeneralScalarBCExploratoryFit `
   --case large_uv_frozen_0p5 --model C_-1 --run-id c_large_seed_v1
 
 # After both probes succeed: separate local refits. Default: 8 Sobol points
 # then the existing staged 5/8/12-parameter refinement if necessary.
-python -m scripts.RunT3GeneralScalarBCExploratoryFit `
+python -m research.orchestration.fits.RunT3GeneralScalarBCExploratoryFit `
   --case small_uv_frozen_5e-9 --model B_-1 --fit `
   --sobol-points 8 --run-id b_small_fit_v1
-python -m scripts.RunT3GeneralScalarBCExploratoryFit `
+python -m research.orchestration.fits.RunT3GeneralScalarBCExploratoryFit `
   --case large_uv_frozen_0p5 --model C_-1 --fit `
   --sobol-points 8 --run-id c_large_fit_v1
 
@@ -610,7 +610,7 @@ Extract the ZIP at the project root:
 
 The ZIP has **only these three new files**:
 
-- `scripts/ContinueT3GeneralScalarBCExploratoryFit.py`
+- `research/orchestration/fits/ContinueT3GeneralScalarBCExploratoryFit.py`
 - `tests/python/test_t3_general_scalar_bc_continuation.py`
 - `docs/T3_BC_GENERAL_SCALAR_EXPLORATORY_REFIT_CONTINUATION_BATCH12.md`
 
@@ -624,7 +624,7 @@ Expand-Archive -LiteralPath "C:\path\to\T3_BC_General_Scalar_Fit_Continuation_Ba
 python -m pytest -q tests\python\test_t3_general_scalar_bc_continuation.py
 
 # First continue B(-1), small scalar, UV frozen:
-python -m scripts.ContinueT3GeneralScalarBCExploratoryFit `
+python -m research.orchestration.fits.ContinueT3GeneralScalarBCExploratoryFit `
   --case small_uv_frozen_5e-9 `
   --model B_-1 `
   --previous-run-id b_small_fit_v1 `
@@ -632,7 +632,7 @@ python -m scripts.ContinueT3GeneralScalarBCExploratoryFit `
   --max-nfev 60
 
 # Then continue C(-1), large scalar, UV frozen:
-python -m scripts.ContinueT3GeneralScalarBCExploratoryFit `
+python -m research.orchestration.fits.ContinueT3GeneralScalarBCExploratoryFit `
   --case large_uv_frozen_0p5 `
   --model C_-1 `
   --previous-run-id c_large_fit_v1 `
@@ -726,7 +726,7 @@ No production RGE, Matchete coefficient, fitted input, or historical result is e
 
 ## Project paths (new files)
 
-- `scripts/mixed/ValidateT3BCGeneralScalarSixFits.py`
+- `research/matching/mixed/ValidateT3BCGeneralScalarSixFits.py`
 - `tests/python/test_t3_bc_general_scalar_six_validation.py`
 - `docs/T3_BC_GENERAL_SCALAR_SIX_FIT_VALIDATION_BATCH18.md`
 
@@ -739,7 +739,7 @@ Expand-Archive -LiteralPath "C:\path\to\T3_BC_General_Scalar_Six_Fit_Validation_
 python -m pytest -q tests\python\test_t3_bc_general_scalar_six_validation.py
 
 # Full RG and C5 replay, 10 saved samples per running interval, new-only output:
-python -m scripts.mixed.ValidateT3BCGeneralScalarSixFits --run-id bc_six_validation_v1
+python -m research.matching.mixed.ValidateT3BCGeneralScalarSixFits --run-id bc_six_validation_v1
 
 Get-Content -Encoding UTF8 output\studies\general_scalar_extended\validation\bc_six_validation_v1\summary.md
 ```
@@ -747,7 +747,7 @@ Get-Content -Encoding UTF8 output\studies\general_scalar_extended\validation\bc_
 For a fast *saved-file-only* source/fit check (not full trajectory validation), with a different output ID:
 
 ```powershell
-python -m scripts.mixed.ValidateT3BCGeneralScalarSixFits --run-id bc_six_saved_v1 --saved-only
+python -m research.matching.mixed.ValidateT3BCGeneralScalarSixFits --run-id bc_six_saved_v1 --saved-only
 ```
 
 The outputs for the full run are:
@@ -828,7 +828,7 @@ No scalar-first or sequential EFT matching is generated. These are mass
 
 ## Project files
 
-- `scripts/FitT3BCUVHierarchyConstrained.py` — **new, complete** runner.
+- `research/orchestration/fits/FitT3BCUVHierarchyConstrained.py` — **new, complete** runner.
 - `tests/python/test_t3_bc_uv_hierarchy_constrained_fit.py` — unit and
   mocked full-run tests.
 - `docs/T3_BC_UV_HIERARCHY_CONSTRAINED_FIT_BATCH17.md` — this document.
@@ -845,12 +845,12 @@ into the project root:
 python -m pytest -q tests\python\test_t3_bc_uv_hierarchy_constrained_fit.py
 
 # First pilot: one texture, selected mass-safe seed factors, modest budget.
-python -m scripts.FitT3BCUVHierarchyConstrained `
+python -m research.orchestration.fits.FitT3BCUVHierarchyConstrained `
   --model B_-1 --run-id b_uv_constrained_pilot_v1 `
   --seed-source historical_fit --seed-factors "0.005,0.01,0.02" `
   --sobol-points 8 --seed-count 1 --max-nfev 20
 
-python -m scripts.FitT3BCUVHierarchyConstrained `
+python -m research.orchestration.fits.FitT3BCUVHierarchyConstrained `
   --model C_-1 --run-id c_uv_constrained_pilot_v1 `
   --seed-source historical_fit --seed-factors "0.005,0.01,0.015" `
   --sobol-points 8 --seed-count 1 --max-nfev 20
@@ -960,7 +960,7 @@ A candidate with chi-square <=5.86 is a conditional seed-level fit only. Because
 
 ## Files (new; no existing file replacements)
 
-- `scripts/ProbeT3BCUVNeutrinoNormalization.py` — full standalone numerical probe runner.
+- `validation/matching/ProbeT3BCUVNeutrinoNormalization.py` — full standalone numerical probe runner.
 - `tests/python/test_t3_bc_uv_neutrino_normalization.py` — 25 offline contract and mock-interface tests.
 - `docs/T3_BC_UV_NEUTRINO_NORMALIZATION_BATCH16.md` — this file.
 
@@ -983,14 +983,14 @@ Expand-Archive -LiteralPath "C:\path\to\T3_BC_UV_Neutrino_Normalization_Batch16.
 python -m pytest -q tests\python\test_t3_bc_uv_neutrino_normalization.py
 
 # First: inexpensive 14-trial fixed-normalization probe (two Yukawa textures).
-python -m scripts.ProbeT3BCUVNeutrinoNormalization `
+python -m validation.matching.ProbeT3BCUVNeutrinoNormalization `
   --run-id uv_neutrino_norm_k1_v1 `
   --lambda-multipliers "1"
 
 Get-Content -Encoding UTF8 output\studies\general_scalar_extended\diagnostics\uv_neutrino_norm_k1_v1\summary.md
 
 # If needed, a separate 42-trial lambda sensitivity run; never reuses an ID.
-python -m scripts.ProbeT3BCUVNeutrinoNormalization `
+python -m validation.matching.ProbeT3BCUVNeutrinoNormalization `
   --run-id uv_neutrino_norm_grid_v1 `
   --lambda-multipliers "0.1,1,10"
 
@@ -1042,7 +1042,7 @@ It also reports the implemented ODE derivatives \(dm_{S_i}^2/d\ln\mu\) at the en
 
 ## Full new project files
 
-- `scripts/DiagnoseT3BCUVScalarHierarchy.py`
+- `validation/matching/DiagnoseT3BCUVScalarHierarchy.py`
 - `tests/python/test_t3_bc_uv_scalar_hierarchy.py`
 - `docs/T3_BC_UV_RUNNING_MASS_HIERARCHY_BATCH14.md`
 
@@ -1056,7 +1056,7 @@ Unpack the ZIP in `C:\thesistemp\T3neutrinomassmodelpipeline` (replace the place
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "C:\path\to\T3_BC_UV_Mass_Hierarchy_Diagnostic_Batch14.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_t3_bc_uv_scalar_hierarchy.py
-python -m scripts.DiagnoseT3BCUVScalarHierarchy --run-id uv_mass_hierarchy_v1
+python -m validation.matching.DiagnoseT3BCUVScalarHierarchy --run-id uv_mass_hierarchy_v1
 Get-Content -Encoding UTF8 output\studies\general_scalar_extended\diagnostics\uv_mass_hierarchy_v1\summary.md
 ```
 
@@ -1101,7 +1101,7 @@ From the project root, unpack the replacement ZIP and rerun:
 ```powershell
 Expand-Archive -LiteralPath "C:\path\to\T3_BC_UV_Mass_Hierarchy_Diagnostic_Batch14_Fix.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_t3_bc_uv_scalar_hierarchy.py
-python -m scripts.DiagnoseT3BCUVScalarHierarchy --run-id uv_mass_hierarchy_v1
+python -m validation.matching.DiagnoseT3BCUVScalarHierarchy --run-id uv_mass_hierarchy_v1
 Get-Content -Encoding UTF8 output\studies\general_scalar_extended\diagnostics\uv_mass_hierarchy_v1\summary.md
 ```
 
@@ -1152,7 +1152,7 @@ Yukawas' overall scale is more informative than changing small quartic inputs.
 
 ## What the new script genuinely does
 
-**New source:** `scripts/StudyT3BCUVScalarMassFeasibility.py`.
+**New source:** `research/matching/mixed/StudyT3BCUVScalarMassFeasibility.py`.
 
 1. Read saved Batch 13 / Batch 12 general-scalar UV-running best Yukawas from
    `general_fresh_v1_B_m1_cont` / `general_fresh_v1_C_m1_cont` using the
@@ -1199,7 +1199,7 @@ interpreting these points as a physical exclusion.
 
 ## Files to extract (complete files, no patches)
 
-- `scripts/StudyT3BCUVScalarMassFeasibility.py`
+- `research/matching/mixed/StudyT3BCUVScalarMassFeasibility.py`
 - `tests/python/test_t3_bc_uv_mass_feasibility.py`
 - `docs/T3_BC_UV_SCALAR_MASS_FEASIBILITY_BATCH15.md`
 
@@ -1215,7 +1215,7 @@ python -m pytest -q tests\python\test_t3_bc_uv_mass_feasibility.py tests\python\
 
 # Default: B and C, 4 Yukawa factors x 3 scalar-mass factors = 24 UV replays.
 # Only positive, F-first ordered endpoints proceed into EFT1.
-python -m scripts.StudyT3BCUVScalarMassFeasibility --run-id uv_mass_feasibility_v1
+python -m research.matching.mixed.StudyT3BCUVScalarMassFeasibility --run-id uv_mass_feasibility_v1
 
 Get-Content -Encoding UTF8 output\studies\general_scalar_extended\diagnostics\uv_mass_feasibility_v1\summary.md
 ```
@@ -1223,7 +1223,7 @@ Get-Content -Encoding UTF8 output\studies\general_scalar_extended\diagnostics\uv
 For a smaller B-only pilot with exact historical baseline included:
 
 ```powershell
-python -m scripts.StudyT3BCUVScalarMassFeasibility `
+python -m research.matching.mixed.StudyT3BCUVScalarMassFeasibility `
   --model B_-1 --yukawa-factors "0.1,0.5,1" `
   --uv-scalar-factors "0.5,1" `
   --run-id uv_mass_feasibility_b_pilot_v1
@@ -1317,8 +1317,8 @@ is replaced:
 
 | Project path | Purpose |
 |---|---|
-| `scripts/ExportT3BPlus1EFT1GeneralOneLoop.wl` | Native B(+1) RGBeta 18+1 EFT1 beta export |
-| `scripts/RunT3BPlus1GeneralEFT1.py` | Provenance checks + coupled numerical running and control |
+| `research/matching/native/ExportT3BPlus1EFT1GeneralOneLoop.wl` | Native B(+1) RGBeta 18+1 EFT1 beta export |
+| `research/running/workflows/RunT3BPlus1GeneralEFT1.py` | Provenance checks + coupled numerical running and control |
 | `tests/python/test_t3_b_plus1_general_eft1.py` | Offline interface, fail-closed, and synthetic ODE tests |
 | `docs/T3_B_PLUS1_COUPLED_EFT1_BATCH20.md` | This file |
 
@@ -1332,7 +1332,7 @@ Expand-Archive `
 
 python -m pytest -q tests\python\test_t3_b_plus1_general_eft1.py
 
-python -m scripts.RunT3BPlus1GeneralEFT1 `
+python -m research.running.workflows.RunT3BPlus1GeneralEFT1 `
   --run-id b_p1_eft1_general_v1
 
 Get-Content -Encoding UTF8 `
@@ -1449,7 +1449,7 @@ that observation does not imply it has no effect through the UV/EFT1 RGEs.
 ## Files (new, full files, no replacements)
 
 - `scripts/ProbeT3BPlus1GeneralC5.py`: new-only run coordinator and structural checks.
-- `scripts/CompareT3BPlus1OneScaleC5.wl`: native Mathematica numerical ordered-C5 check.
+- `validation/matching/CompareT3BPlus1OneScaleC5.wl`: native Mathematica numerical ordered-C5 check.
 - `tests/python/test_t3_b_plus1_general_c5_probe.py`: offline fail-closed regressions.
 - `docs/T3_B_PLUS1_GENERAL_C5_PROBE_BATCH19.md`: this note.
 
@@ -1555,7 +1555,7 @@ Wolfram `*^`-style numeric notation is one plausible cause; the updated
 comparison writer removes that possible incompatibility without changing any
 of the underlying numerical C5 expressions or the high-precision comparisons.
 
-- `scripts/CompareT3BPlus1OneScaleC5.wl` (full replacement): uses finite
+- `validation/matching/CompareT3BPlus1OneScaleC5.wl` (full replacement): uses finite
   machine-precision real numbers for JSON diagnostics, normalises any Wolfram
   scientific `*^` exponent formatting to JSON `e`, and checks an independent
   Wolfram RawJSON import before writing the result. High-precision arithmetic
@@ -1646,7 +1646,7 @@ EFT1 trajectory once; UV-running points independently rerun UV and EFT1.
 
 Extract the archive into the project root. It adds:
 
-- `scripts/FitT3BPlus1GeneralThreeStudies.py`
+- `research/orchestration/fits/FitT3BPlus1GeneralThreeStudies.py`
 - `tests/python/test_t3_b_plus1_general_three_studies.py`
 - `docs/T3_B_PLUS1_THREE_GENERAL_SCALAR_STUDIES_BATCH21.md`
 
@@ -1662,11 +1662,11 @@ cd C:\thesistemp\T3neutrinomassmodelpipeline
 python -m pytest -q tests\python\test_t3_b_plus1_general_three_studies.py
 
 # First run a cheap 3-scenario pilot (historical + 4 Sobol points, no local fit).
-python -m scripts.FitT3BPlus1GeneralThreeStudies `
+python -m research.orchestration.fits.FitT3BPlus1GeneralThreeStudies `
   --all --run-id b_p1_three_pilot_v1 --sobol-points 4 --max-nfev 0
 
 # Full pilot optimisation. Reuse the same Batch20 betas, but a NEW run ID.
-python -m scripts.FitT3BPlus1GeneralThreeStudies `
+python -m research.orchestration.fits.FitT3BPlus1GeneralThreeStudies `
   --all --run-id b_p1_three_fit_v1 --sobol-points 8 `
   --max-nfev 25 --seed-count 1
 ```
@@ -1765,7 +1765,7 @@ The target 0.5–5 TeV band, `rhoF <= 0.5` and Yukawa/quartic perturbativity are
 
 ## Full files in this package
 
-- `scripts/validation/ProbeT3ReducedUVScalarBoundaries.py` — complete new pilot source
+- `validation/matching/ProbeT3ReducedUVScalarBoundaries.py` — complete new pilot source
 - `tests/python/test_t3_reduced_uv_scalar_boundary_pilot.py` — offline tests for the affine reconstruction, numerical validation, signed roots and constrained mass-window feasibility
 - `docs/T3_REDUCED_UV_SCALAR_BOUNDARY_PILOT.md` — this procedure
 
@@ -1784,14 +1784,14 @@ python -m pytest -q tests\python\test_t3_reduced_uv_scalar_boundary_pilot.py
 Run the baseline A(-2) pilot:
 
 ```powershell
-python -u -m scripts.validation.ProbeT3ReducedUVScalarBoundaries --run-id a_m2_historical_v1
+python -u -m validation.matching.ProbeT3ReducedUVScalarBoundaries --run-id a_m2_historical_v1
 Get-Content -Encoding UTF8 output\studies\reduced_scalar_uv_boundary_pilot\a_m2_historical_v1\summary.md
 ```
 
 Optional independent Yukawa-boundary sensitivity check, using the A(-2) best fit from the **completed frozen-low overnight run**:
 
 ```powershell
-python -u -m scripts.validation.ProbeT3ReducedUVScalarBoundaries --run-id a_m2_frozen_yukawas_v1 --yukawa-source frozen-newfit
+python -u -m validation.matching.ProbeT3ReducedUVScalarBoundaries --run-id a_m2_frozen_yukawas_v1 --yukawa-source frozen-newfit
 Get-Content -Encoding UTF8 output\studies\reduced_scalar_uv_boundary_pilot\a_m2_frozen_yukawas_v1\summary.md
 ```
 
@@ -1800,7 +1800,7 @@ Output per run:
 - `result.json`: exact forward trajectories, scalar mass² affine map, validation errors, inferred signed target and LP feasibility, physically screened follow-up trials, and input source digests.
 - `summary.md`: concise result and caveats.
 
-The script reuses `scripts/RunT3GeneralScalar48Campaign.py`, `scripts/RunT3ReducedScalarSobolComparison.py`, the existing Stage31 UV RGEs and the prior native EFT1 beta export. If the native EFT1 export is not already present, the previous reduced-scalar runner may invoke local `wolframscript` to generate it in this new isolated output directory.
+The script reuses `studies/analysis/RunT3GeneralScalar48Campaign.py`, `research/orchestration/fits/RunT3ReducedScalarSobolComparison.py`, the existing Stage31 UV RGEs and the prior native EFT1 beta export. If the native EFT1 export is not already present, the previous reduced-scalar runner may invoke local `wolframscript` to generate it in this new isolated output directory.
 
 ## Interpretation
 
@@ -1838,17 +1838,17 @@ The same preexisting scalar/Yukawa/mass representation and the same frozen fitte
 2. Tree-project at the fermion threshold; native candidate scalar EFT1 one-loop RGBeta, \(10^5 \to 10^3\) GeV, including the allowed quadratic coefficient.
 3. Fail if saved Batch 7 input hashes or endpoint snapshots disagree, if scalar squared masses are nonpositive, or if the extra quadratic mixing is appreciable: the existing Stage36 matching presumes diagonal complex scalars.
 4. Reuse the model's **own existing validated hierarchical** fixed-order \(C_5\) artifact; evaluate it with the newly RG-evolved Yukawas, masses and baseline \(\lambda_{T3}\) using `Numerical/running/FinalC5TrajectoryAdapter.py` and `SMWeinbergStage.py`.
-5. Reuse SM+Weinberg one-loop evolution \(10^3 \to 100\) GeV and existing neutrino observables code, following `scripts/FinalWeinbergRunning.py`.
+5. Reuse SM+Weinberg one-loop evolution \(10^3 \to 100\) GeV and existing neutrino observables code, following `research/running/legacy/FinalWeinbergRunning.py`.
 6. Compare \(\|C_5^{\rm zero-boundary}-C_5^{\rm Stage36}\|_F/\|C_5^{\rm Stage36}\|_F\) at \(10^3\) and \(100\) GeV, and output both neutrino spectra. **This is a boundary-scenario comparison**: original Stage36 starts with nonzero Stage29 additional quartics, not the zero boundary. It is NOT \(\epsilon_{C_5}\) from inserting a generated extra quartic alone.
 
 ## Delivered project paths
 
-- `scripts/RunT3ZeroBoundaryLowEnergyC5.py` — new complete batch runner
+- `research/matching/workflows/RunT3ZeroBoundaryLowEnergyC5.py` — new complete batch runner
 - `tests/python/test_t3_zero_boundary_low_energy_batch8.py` — offline tests
 - `docs/T3_REDUCED_SCALAR_POTENTIAL_CONCLUSION.md` — permanent restricted-potential conclusion
 - `docs/T3_ZERO_BOUNDARY_LOW_ENERGY_BATCH8.md` — this implementation and interpretation guide
 
-Existing production files are not replaced. The batch **depends on** the previously installed Batch 7 script (`scripts/RunT3ZeroExtraBoundaryBenchmark.py`) and the existing Stage31/Stage36 numerical modules.
+Existing production files are not replaced. The batch **depends on** the previously installed Batch 7 script (`research/orchestration/benchmarks/RunT3ZeroExtraBoundaryBenchmark.py`) and the existing Stage31/Stage36 numerical modules.
 
 ## PowerShell (project root)
 
@@ -1856,14 +1856,14 @@ Existing production files are not replaced. The batch **depends on** the previou
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_Scalar_Conclusion_and_LowEnergy_Batch8.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_t3_zero_boundary_low_energy_batch8.py
-python -m scripts.RunT3ZeroBoundaryLowEnergyC5 --all
+python -m research.matching.workflows.RunT3ZeroBoundaryLowEnergyC5 --all
 Get-Content -Encoding UTF8 output\scalar_relevance\zero_boundary_low_energy\summary.md
 ```
 
 If `output/scalar_relevance/zero_boundary_benchmark/B_m1/result.json` and its C counterpart do not exist, first run:
 
 ```powershell
-python -m scripts.RunT3ZeroExtraBoundaryBenchmark --all
+python -m research.orchestration.benchmarks.RunT3ZeroExtraBoundaryBenchmark --all
 ```
 
 `--model B_-1` or `--model C_-1` can be used for focused runs.

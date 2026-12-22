@@ -4,16 +4,16 @@ import unittest
 
 import numpy as np
 
-from Numerical.running.IntermediateScalarState import (
+from Numerical.State import (
     SharedT3IntermediateScalarState,
     T3IntermediateScalarState,
 )
-from Numerical.running.ScalarThresholdBoundary import (
+from Numerical.Pipeline import (
     build_sm_weinberg_initial_conditions,
     build_final_sm_boundary,
     scalar_threshold_masses,
 )
-from Numerical.core.State import (
+from Numerical.State import (
     SMNumericalState,
     T3Representation,
 )

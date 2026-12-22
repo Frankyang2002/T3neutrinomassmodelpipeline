@@ -9,7 +9,7 @@ from hashlib import sha256
 import json
 from typing import Any, Mapping
 
-from .GeneralEFT1C5Mixing import FORMAT, CERTIFICATES, BoundaryError, load_boundary
+from Numerical.sources.MasterBoundary import FORMAT, CERTIFICATES, BoundaryError, load_boundary
 
 CHAT1_FORMAT = "t3-chat1-canonical-master-weyl-boundary-v1"
 CONTEXT_FORMAT = "t3-eft1-renormalizable-couplings-MSbar-v1"

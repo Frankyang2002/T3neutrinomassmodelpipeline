@@ -4,6 +4,7 @@ No Mathematica installation or live matching required. Uses small synthetic
 reports solely to test control flow and fail-closed validation.
 """
 from __future__ import annotations
+from common.MatchingSource import matching_source, matching_source_digest
 
 import importlib.util
 import json
@@ -12,7 +13,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-SCRIPT = Path(__file__).resolve().parents[2] / "scripts/RunGeneralDMinus2SequentialMatching.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "research/matching/self_bilinear/RunGeneralDMinus2SequentialMatching.py"
 SPEC = importlib.util.spec_from_file_location("general_d2_seq", SCRIPT)
 assert SPEC and SPEC.loader
 m = importlib.util.module_from_spec(SPEC)
@@ -174,11 +175,13 @@ class ReportContractTests(unittest.TestCase):
                         source.index('wolfram("exact_pole"'))
 
     def test_strict_mass_order_promotion_in_consolidated_scalar_driver(self):
-        wl = SCRIPT.parents[1] / "Lagrangian/matching/Thresholds.wl"
-        t = wl.read_text(encoding="utf-8")
-        for symbol in ("MS1", "T3S2RMass", "T3S2IMass"):
-            self.assertIn(f"Matchete`Coupling[{symbol}, {{}}, 1]", t)
-            self.assertIn(f"Matchete`Coupling[{symbol}, {{}}, 0]", t)
+        wl = Path(__file__).resolve().parents[2] / "Lagrangian/matching/Thresholds.wl"
+        t = matching_source(wl)
+        basis = wl.with_name("MassBasis.wl").read_text(encoding="utf-8")
+        self.assertIn('masses=Join[masses,{T3S2RMass,T3S2IMass}]', basis)
+        self.assertIn('HoldPattern[Matchete`Coupling[mass,{},old]] :> Matchete`Coupling[mass,{},new]', basis)
+        self.assertIn('T3ScalarMassOrder[expr,massSymbols,1,0]', t)
+        self.assertIn('T3ScalarMassOrder[expr,massSymbols,0,1]', t)
         self.assertIn('Match[matchInput, EFTOrder -> 5, LoopOrder -> 1]', t)
         self.assertIn('PureHeavyQuadraticAlphaEqualToFreeLag', t)
         self.assertIn('NoLinearHeavyScalarSources', t)

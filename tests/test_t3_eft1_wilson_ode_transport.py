@@ -9,14 +9,14 @@ from unittest.mock import patch
 
 import numpy as np
 
-from Numerical.running.T3EFT1WilsonODETransport import (
+from research.running.T3EFT1WilsonODETransport import (
     LOOP, SourceBridgeError, integrate_master_tensor,
 )
 
 
 class MasterODETests(unittest.TestCase):
     def test_coupled_running_and_zero_boundary_generated_c5(self):
-        stub = types.ModuleType('RGE.running.intermediate.GeneralEFT1C5Mixing')
+        stub = types.ModuleType('validation.rge.FixedOrderWilsonReference')
 
         def fake_master_beta(ctx, C):
             # Seven toy terms: LLSS self-running and LLSS -> HH mixing.
@@ -36,7 +36,7 @@ class MasterODETests(unittest.TestCase):
             return {'gamma': 0.2 + 0.03*math.log(mu/mf),
                     'lambda': 0.04 + 0.002*math.log(mu/mf)}
 
-        with patch.dict(sys.modules, {'RGE.running.intermediate.GeneralEFT1C5Mixing':stub}):
+        with patch.dict(sys.modules, {'validation.rge.FixedOrderWilsonReference':stub}):
             C, info = integrate_master_tensor(C0, running, mf, ms,
                                                rtol=2e-10, atol=1e-22)
         self.assertGreater(len(grid), 5)

@@ -20,7 +20,7 @@ bilinear because it required the entire ODE vector to have length `layout.size`.
 
 ## Changes
 
-1. `Numerical/experimental/GeneralT3RunningFermionThresholds.py` now accepts an
+1. `research/experimental/GeneralT3RunningFermionThresholds.py` now accepts an
    **explicit** `trailing_components=2` in `mass_matrix_from_vector`, validating
    the whole ODE vector and extracting `MF` using the original named block.
    It retains zero as the default, rejecting undeclared trailing coordinates.

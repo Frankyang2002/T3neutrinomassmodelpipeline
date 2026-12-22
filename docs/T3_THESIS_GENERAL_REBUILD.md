@@ -4,15 +4,15 @@ This campaign uses the existing 16-model sequential neutrino-mass pipeline with 
 
 ## Reproduction
 
-Run from the repository root with the environment used for `scripts.RunT3ThesisSequentialRebuild`. The original restricted campaign's fit JSONs and report tables are required as the reference. The runner reads the same recorded native matching and beta sources.
+Run from the repository root with the environment used for `studies.analysis.RunT3ThesisSequentialRebuild`. The original restricted campaign's fit JSONs and report tables are required as the reference. The runner reads the same recorded native matching and beta sources.
 
 ```powershell
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:OMP_NUM_THREADS = '1'
 $env:MKL_NUM_THREADS = '1'
-python -X utf8 -m scripts.RunT3ThesisGeneralRebuild --jobs 8
+python -X utf8 -m studies.analysis.RunT3ThesisGeneralRebuild --jobs 8
 if ($LASTEXITCODE -ne 0) { throw 'General rebuild failed' }
-python -X utf8 -m scripts.BuildT3ThesisGeneralTables
+python -X utf8 -m studies.analysis.BuildT3ThesisGeneralTables
 if ($LASTEXITCODE -ne 0) { throw 'General tables failed' }
 $report = '.\Reports\output\thesis_new_pipeline\general_rebuild_v1'
 Start-Process (Resolve-Path "$report\T3_Thesis_General_Tables.html").Path

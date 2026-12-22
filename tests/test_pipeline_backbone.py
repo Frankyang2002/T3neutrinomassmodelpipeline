@@ -77,7 +77,7 @@ def test_pipeline_imports_configuration_helpers_instead_of_implementing_them() -
         node
         for node in tree.body
         if isinstance(node, ast.ImportFrom)
-        and node.module == "Numerical.orchestration.NumericalConfig"
+        and node.module == "Numerical.Config"
     ]
     assert len(numerical_config_imports) == 1
     assert {(item.name, item.asname) for item in numerical_config_imports[0].names} == {
@@ -177,7 +177,7 @@ def test_full_study_orchestration_is_outside_the_single_study_backbone() -> None
     imports = [
         node
         for node in tree.body
-        if isinstance(node, ast.ImportFrom) and node.module == "studies.FullT3Study"
+        if isinstance(node, ast.ImportFrom) and node.module == "model.FullStudy"
     ]
     assert len(imports) == 1
     assert {(item.name, item.asname) for item in imports[0].names} == {

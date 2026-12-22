@@ -12,37 +12,37 @@ T3RGBetaParseIntegerToken[token_String] := If[
 ];
 
 (* Get runner arugment *)
-T3RGBetaParseRunnerArguments[] := Module[
+T3RGBetaParseRunnerArguments[argv_: $ScriptCommandLine] := Module[
     {sharedMode, dS, dS1, dS2, dF, alpha, outputPath},
 
     sharedMode = (
-        Length[$ScriptCommandLine] >= 2 &&
-        ToUpperCase[$ScriptCommandLine[[2]]] === "SHARED"
+        Length[argv] >= 2 &&
+        ToUpperCase[argv[[2]]] === "SHARED"
     );
 
     If[sharedMode,
-        If[Length[$ScriptCommandLine] < 5,
+        If[Length[argv] < 5,
             Print["Usage: ... SHARED dS dF output.json"];
             Exit[2];
         ],
-        If[Length[$ScriptCommandLine] < 6,
+        If[Length[argv] < 6,
             Print["Usage: ... dS1 dS2 dF alpha output.json"];
             Exit[2];
         ]
     ];
 
     If[sharedMode,
-        dS = T3RGBetaParseIntegerToken[$ScriptCommandLine[[3]]];
-        dF = T3RGBetaParseIntegerToken[$ScriptCommandLine[[4]]];
+        dS = T3RGBetaParseIntegerToken[argv[[3]]];
+        dF = T3RGBetaParseIntegerToken[argv[[4]]];
         dS1 = dS;
         dS2 = dS;
         alpha = -1;
-        outputPath = $ScriptCommandLine[[5]],
-        dS1 = T3RGBetaParseIntegerToken[$ScriptCommandLine[[2]]];
-        dS2 = T3RGBetaParseIntegerToken[$ScriptCommandLine[[3]]];
-        dF = T3RGBetaParseIntegerToken[$ScriptCommandLine[[4]]];
-        alpha = T3RGBetaParseIntegerToken[$ScriptCommandLine[[5]]];
-        outputPath = $ScriptCommandLine[[6]]
+        outputPath = argv[[5]],
+        dS1 = T3RGBetaParseIntegerToken[argv[[2]]];
+        dS2 = T3RGBetaParseIntegerToken[argv[[3]]];
+        dF = T3RGBetaParseIntegerToken[argv[[4]]];
+        alpha = T3RGBetaParseIntegerToken[argv[[5]]];
+        outputPath = argv[[6]]
     ];
 
     <|

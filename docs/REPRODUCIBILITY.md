@@ -32,7 +32,7 @@ Do not label a rerun using cached symbolic exports as a newly regenerated matchi
 ```powershell
 python -X utf8 pipeline.py --help
 python -X utf8 full16_symbolic.py --help
-.\scripts\RunCoreTests.ps1
+.\tools\RunTests.ps1
 ```
 
 These commands verify interfaces and a selected software regression suite; they do not execute or certify every symbolic and numerical calculation.

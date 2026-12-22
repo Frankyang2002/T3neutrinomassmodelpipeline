@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 from common.RunRecords import RunRecord
-from studies.FullT3Study import (
+from model.FullStudy import (
     MODELS, COMPARISON_SCENARIOS, DEFAULT_TEMPLATE, PROJECT_ROOT,
     OUTPUT_ROOT, REPORT_ROOT, CONFIG_SET_ROOT, _model_key,
     _load_json, _write_json, _fixed_comparison_config, _dashboard,
@@ -72,8 +72,8 @@ def _scenario_record(source: RunRecord, scenario: str) -> RunRecord:
 
 
 def run(*, rebuild: bool = False, template_path: Path = DEFAULT_TEMPLATE) -> int:
-    from Numerical.orchestration import PipelineNumericalResults as numerical_module
-    from Numerical.orchestration.PipelineNumericalResults import run_pipeline_numerical_results
+    from Reports import NumericalResults as numerical_module
+    from Reports.NumericalResults import run_pipeline_numerical_results
 
     # Work around the verified parents[1] bug without changing repository files.
     numerical_module.PROJECT_ROOT = PROJECT_ROOT

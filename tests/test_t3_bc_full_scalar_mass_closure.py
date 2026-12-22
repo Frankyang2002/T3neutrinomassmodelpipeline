@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts import VerifyT3BCFullScalarMassClosure as audit
+from validation.matching import VerifyT3BCFullScalarMassClosure as audit
 
 
 def sample(model='B_-1',stage='EFT1'):
@@ -84,7 +84,7 @@ def synthetic_betas():
 
 
 def test_native_runner_is_opt_in_and_reports_all_mass_betas():
-    src=(Path(__file__).resolve().parents[1]/'RGE/running/rgbeta/RunT3BCFullScalarMassRGBeta.wl').read_text()
+    src=(Path(__file__).resolve().parents[1]/'validation/rge/RunT3BCFullScalarMassRGBeta.wl').read_text()
     assert 'Length[$ScriptCommandLine] =!= 4' in src
     assert 'AddScalarMass[mHSq,{Bar@H,H}' in src
     assert 'AddScalarMass[muT3GeneralS1S2,{Bar@S1,Bar@S2}' in src

@@ -26,7 +26,7 @@ The Python script reads the existing *actual native Matchete B/C outputs*:
 It verifies all 132 terms per model and checks that every pole and constant
 has two H, two lepton fields, two SU(2) epsilon CGs, one `GammaCC` and one
 loop/mass factor, preserving the PR/H.c. orientations. It uses the repository's
-existing `Numerical.experimental.T3BCMatcheteFiniteTerms.split_inputform`.
+existing `research.experimental.T3BCMatcheteFiniteTerms.split_inputform`.
 
 **This proves a structure inventory compatible with the published Warsaw
 operator; it does *not* independently fix the native `GammaCC` to Warsaw

@@ -32,7 +32,7 @@ Inserting it into a **one-loop** matching graph yields a contribution formally o
 
 ## 3. Locally reported Batch 7 numerical benchmark
 
-The user ran `python -m scripts.RunT3ZeroExtraBoundaryBenchmark --all --c5-preview`, and reported success for B(-1) and C(-1). The script integrates native candidate RGBeta from \(10^7\to 10^5\to10^3\) GeV and reuses a **tree-level** fermion-threshold projection, with all seven additional quartics and the one additional quadratic coefficient set exactly zero at \(10^7\) GeV for each B/C model.
+The user ran `python -m research.orchestration.benchmarks.RunT3ZeroExtraBoundaryBenchmark --all --c5-preview`, and reported success for B(-1) and C(-1). The script integrates native candidate RGBeta from \(10^7\to 10^5\to10^3\) GeV and reuses a **tree-level** fermion-threshold projection, with all seven additional quartics and the one additional quadratic coefficient set exactly zero at \(10^7\) GeV for each B/C model.
 
 | Candidate RGBeta coordinate at \(10^3\) GeV | B(-1) | C(-1) |
 |---|---:|---:|

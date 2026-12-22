@@ -118,7 +118,7 @@ These appear in the saved symbolic one-loop C5 artifacts **if their coefficients
 
 The Wick test establishes **necessary field-flow conditions**, not a complete amplitude proof: spinor contractions, Majorana conventions, CG tensors and normalization can still determine whether an eligible amplitude vanishes or its coefficient. The four eligible extra terms are supported separately by their occurrence in saved symbolic matching results. The 46 exclusions do **not** imply that these operators are absent from the full potential or unable to influence RG running, scalar spectra, vacuum stability, electroweak breaking or other Feynman diagrams.
 
-**Sources:** `scripts/AuditT3ScalarRelevance.py`, `scripts/AuditT3OneLoopScalarVertices.py`, `output/scalar_relevance/operator_classification.json`, `output/scalar_relevance/leading_c5_vertex_audit.json`, `output/general_matching_symbolic_report.json`.
+**Sources:** `scripts/AuditT3ScalarRelevance.py`, `validation/matching/AuditT3OneLoopScalarVertices.py`, `output/scalar_relevance/operator_classification.json`, `output/scalar_relevance/leading_c5_vertex_audit.json`, `output/general_matching_symbolic_report.json`.
 
 ## 4. Additional quadratic interactions: a distinct assumption
 
@@ -226,7 +226,7 @@ with saved RGBeta symbols `lambdaS1S1bar2S2bar` and `lambdaS1barS2S2bar2`. Hence
 
 ### 6.1 Conditional B/C zero-boundary pilot (not final physical general matching)
 
-The earlier `scripts/RunT3ZeroExtraBoundaryBenchmark.py` study examined **B(-1) and C(-1)** with all seven model-specific additional quartics and the one model-specific extra quadratic exactly zero at `muUV=10^7 GeV`; candidate one-loop UV and EFT1 RGBeta equations were integrated across `10^7 -> 10^5 -> 10^3 GeV`. The optional *frozen one-scale* C5 preview numerically **identified RGBeta and Matchete quartics by assumption** and used frozen Yukawa/diagonal scalar masses. The associated numerical response is **not a certified C5 uncertainty or neutrino-mass prediction**. The follow-up low-energy continuation reused the existing model-specific C5 rather than calculating a complete matching with the additional quartics.
+The earlier `research/orchestration/benchmarks/RunT3ZeroExtraBoundaryBenchmark.py` study examined **B(-1) and C(-1)** with all seven model-specific additional quartics and the one model-specific extra quadratic exactly zero at `muUV=10^7 GeV`; candidate one-loop UV and EFT1 RGBeta equations were integrated across `10^7 -> 10^5 -> 10^3 GeV`. The optional *frozen one-scale* C5 preview numerically **identified RGBeta and Matchete quartics by assumption** and used frozen Yukawa/diagonal scalar masses. The associated numerical response is **not a certified C5 uncertainty or neutrino-mass prediction**. The follow-up low-energy continuation reused the existing model-specific C5 rather than calculating a complete matching with the additional quartics.
 
 Relevant outputs: `output/scalar_relevance/zero_boundary_benchmark/` and `output/scalar_relevance/zero_boundary_low_energy/`.
 
@@ -242,7 +242,7 @@ The completed reduced study uses **16 models x 2 UV-frozen scenarios** with `lam
 
 Source campaign: `output/studies/reduced_scalar_sobol/reduced_frozen_overnight_v2/`.
 Final reporting: `output/studies/reduced_scalar_final_reports/final_reduced_v2/`.
-Authoritative campaign/report scripts: `scripts/RunT3ReducedScalarSobolComparison.py`, `scripts/BuildT3ReducedScalarFinalResults.py`.
+Authoritative campaign/report scripts: `research/orchestration/fits/RunT3ReducedScalarSobolComparison.py`, `Reports/studies/BuildT3ReducedScalarFinalResults.py`.
 
 A separate historical UV-running diagnostic from `10^7 -> 10^5 GeV` found that its chosen scalar masses can leave the **0.5–5 TeV** benchmark region, making the nominal scalar EFT1 endpoint unsuitable for a physically rematched low-energy neutrino prediction in those cases. This does **not** exclude all UV-running T3 boundaries.
 
@@ -281,12 +281,12 @@ The accurate thesis formulation is **"a systematically justified restricted scal
 | Gauge-invariant scalar operator inventory | `docs/general_scalar_trial_operator_manifest.json`, `Lagrangian/interactions/GeneralScalarOperators.wl` |
 | Original scalar potential/topology | `Lagrangian/interactions/ScalarPotential.wl`, `Lagrangian/interactions/T3Topology.wl` |
 | Operator count and field relevance | `scripts/AuditT3ScalarRelevance.py`, `output/scalar_relevance/operator_classification.json` |
-| Wick necessary-condition selection | `scripts/AuditT3OneLoopScalarVertices.py`, `output/scalar_relevance/leading_c5_vertex_audit.json` |
+| Wick necessary-condition selection | `validation/matching/AuditT3OneLoopScalarVertices.py`, `output/scalar_relevance/leading_c5_vertex_audit.json` |
 | Extra quadratic spectrum | `scripts/AuditT3QuadraticImpact.py`, `output/scalar_relevance/quadratic_impact_audit.json` |
 | Candidate quadratic RG source | `scripts/AuditT3QuadraticRGClosure.py`, `output/scalar_relevance/quadratic_rg_zero_boundary_audit.json` |
 | Candidate RG insertion order | `scripts/AuditT3ReducedScalarRG.py`, `output/scalar_relevance/reduced_scalar_rg_order_audit.json` |
-| Fail-closed synthesis of those audits | `scripts/leading_order/FinalizeT3LeadingScalarPotential.py`, `output/scalar_relevance/final_leading_scalar_potential.json` and `.md` |
-| Reduced-Sobol fit campaign and final reporting | `scripts/RunT3ReducedScalarSobolComparison.py`, `scripts/BuildT3ReducedScalarFinalResults.py` |
+| Fail-closed synthesis of those audits | `research/lo_certification/workflows/FinalizeT3LeadingScalarPotential.py`, `output/scalar_relevance/final_leading_scalar_potential.json` and `.md` |
+| Reduced-Sobol fit campaign and final reporting | `research/orchestration/fits/RunT3ReducedScalarSobolComparison.py`, `Reports/studies/BuildT3ReducedScalarFinalResults.py` |
 
 The audit outputs contain SHA-256 source provenance. **Do not delete the manifest, input JSON data, source scripts or validated numerical artifacts solely because their explanations were consolidated into this file.** The synthesis script reads the previous Batch 1–5 JSON files; it does not recreate them from this document.
 

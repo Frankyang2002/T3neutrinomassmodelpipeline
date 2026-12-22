@@ -45,7 +45,7 @@ def numerical_cross_quartic_tensors():
 
 
 def matchete_cross_quartic_tensors(quartic_seed,rgbeta):
-    from RGE.running.intermediate.ScalarOnlyTensorAdapters import load_and_build_scalar_only_quartic_tensor
+    from RGE.running.intermediate.tensors.QuarticTensorAdapter import load_and_build_scalar_only_quartic_tensor
     full=load_and_build_scalar_only_quartic_tensor(Path(quartic_seed),Path(rgbeta))
     keys=[key for key in combinations_with_replacement(range(5,13),4)
           if sum(5<=x<=8 for x in key)==2 and sum(9<=x<=12 for x in key)==2]

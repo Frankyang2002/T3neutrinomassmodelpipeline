@@ -9,7 +9,7 @@ import sys
 import numpy as np
 import pytest
 
-from Numerical.running.T3SequentialBatchNumerics import (
+from research.running.T3SequentialBatchNumerics import (
     DEFAULT_MODELS, MODELS, PhysicsInputError, assemble_llss,
     dminus2_existing_reference, from_archived_v6,
     from_dynamic_case, mass_class, model_tag, normalize_model,

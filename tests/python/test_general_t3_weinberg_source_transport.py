@@ -9,7 +9,7 @@ import sympy as sp
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from Numerical.experimental import GeneralT3WeinbergProjection as mod
+from research.experimental import GeneralT3WeinbergProjection as mod
 
 
 def checked_normalization():
@@ -137,9 +137,9 @@ def test_full_symbolic_certification_uses_all_thirty_components(monkeypatch):
     monkeypatch.setattr(mod,'real_quartic_entries',lambda:{})
     monkeypatch.setattr(mod,'extra_scalar_pair_component',lambda quartic,w,i,j,a,b:sp.simplify(k*template.get((i,j,a,b),0)))
     import types
-    fake=types.ModuleType('RGE.running.intermediate.ScalarOnlyTensorAdapters')
+    fake=types.ModuleType('RGE.running.intermediate.tensors.WilsonTensorAdapter')
     fake.build_eft1_wilson_tensor=lambda *a,**kw:object()
-    monkeypatch.setitem(sys.modules,'RGE.running.intermediate.ScalarOnlyTensorAdapters',fake)
+    monkeypatch.setitem(sys.modules,'RGE.running.intermediate.tensors.WilsonTensorAdapter',fake)
     source={'status':'ExtraEFT1ScalarPairMixingDerived','model':'B_m1',
             'components':[{'higgs_real_indices':list(pair),
                            'beta_16pi2_expression':sp.sstr(k*val)} for pair,val in mod._analytic_mixed_template().items()]}
@@ -165,9 +165,9 @@ def test_full_symbolic_rejects_non_weinberg_component(monkeypatch):
         return sp.simplify(k*template.get((i,j,a,b),0) +
                            (k if (i,j,a,b)==(1,1,3,3) else 0))
     monkeypatch.setattr(mod,'extra_scalar_pair_component',beta)
-    fake=types.ModuleType('RGE.running.intermediate.ScalarOnlyTensorAdapters')
+    fake=types.ModuleType('RGE.running.intermediate.tensors.WilsonTensorAdapter')
     fake.build_eft1_wilson_tensor=lambda *a,**kw:object()
-    monkeypatch.setitem(sys.modules,'RGE.running.intermediate.ScalarOnlyTensorAdapters',fake)
+    monkeypatch.setitem(sys.modules,'RGE.running.intermediate.tensors.WilsonTensorAdapter',fake)
     source={'status':'ExtraEFT1ScalarPairMixingDerived','model':'B_m1',
             'components':[{'higgs_real_indices':list(pair),
                            'beta_16pi2_expression':sp.sstr(k*val)}

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts import AuditT3SavedStudyScalarBoundaries as a
+from validation.matching import AuditT3SavedStudyScalarBoundaries as a
 
 # Model inventory is synthetic, but matches the 50/38/12/8 registry totals.
 COUNTS = {

@@ -8,13 +8,13 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from Numerical.running.GeneralT3WilsonNormalizationAudit import (
+from research.running.GeneralT3WilsonNormalizationAudit import (
     STATUS, identify_chirality, verify_native_convention,
     verify_source_chiralities, verify_saved_polynomial, audit_model,
 )
-from Numerical.running.GeneralT3WilsonPolynomialBatch import build_polynomial_bridge
-from Numerical.running.GeneralT3WilsonEvolution import MODELS, tag, digest
-from scripts.RunT3GeneralWilsonNormalizationAudit import main
+from research.running.GeneralT3WilsonPolynomialBatch import build_polynomial_bridge
+from Numerical.running.Wilson import MODELS, tag, digest
+from validation.matching.RunT3GeneralWilsonNormalizationAudit import main
 from tests.test_t3_general_wilson_polynomial_batch import fixture
 
 
@@ -132,7 +132,7 @@ class ModelBatchTests(unittest.TestCase):
                 'format':'t3-ordered-source-flavour-and-real-scalar-tensor-v1',
                 'ordered_real_tensor_count':16,'blocked_count':0,'results':rows
             }),encoding='utf-8')
-            with patch('scripts.RunT3GeneralWilsonNormalizationAudit.master_evidence',
+            with patch('validation.matching.RunT3GeneralWilsonNormalizationAudit.master_evidence',
                        return_value={'test':True}):
                 status=main(['--all','--boundary-root',str(boundary),
                              '--polynomial-root',str(polys),'--output-root',str(out)])

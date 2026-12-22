@@ -1,6 +1,6 @@
 """Exact charge-spectrum regression tests."""
 from fractions import Fraction
-from Numerical.diagnostics.AuditT3ChargeSpectrum import audit, charge_spectrum
+from validation.diagnostics.AuditT3ChargeSpectrum import audit, charge_spectrum
 
 
 def test_doublet_and_triplet_charges():

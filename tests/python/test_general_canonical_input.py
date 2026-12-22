@@ -1,6 +1,6 @@
 """Canonical export integration: reject missing model metadata and unknown couplings."""
 import pytest
-from Numerical.core.GeneralCouplingLayout import spec_for
+from Numerical.State import spec_for
 
 
 def test_extra_fermion_yukawa_types():

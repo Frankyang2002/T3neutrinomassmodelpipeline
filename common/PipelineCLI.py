@@ -190,7 +190,7 @@ def resolve_pipeline_plan(
 
     try:
         plan = PipelinePlan.from_threshold_configuration(
-            args.threshold or [["F"], ["S"] if shared_scalar_mode else ["S1", "S2"]],
+            args.threshold,
             args.threshold_scale,
             shared_scalar=shared_scalar_mode,
         )

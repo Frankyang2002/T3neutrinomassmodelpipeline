@@ -11,14 +11,8 @@ from pathlib import Path
 
 import sympy as sp
 
-from RGE.matching.FinalWeinbergAdapter import (
-    is_hierarchical_final_c5,
-    load_hierarchical_majorana_c5,
-)
-from RGE.matching.WeinbergFlavorMatching import (
-    build_flavor_c5_from_matchete,
-    write_flavor_matching_outputs,
-)
+from Lagrangian.matching.coefficients.WeinbergCoefficient import is_hierarchical_final_c5, load_hierarchical_majorana_c5
+from Lagrangian.matching.coefficients.WeinbergCoefficient import build_flavor_c5_from_matchete, write_flavor_matching_outputs
 from RGE.running.weinberg.WeinbergRGE import (
     beta_weinberg_matrix,
     symbolic_complex_matrix,

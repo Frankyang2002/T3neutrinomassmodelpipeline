@@ -43,17 +43,17 @@ The existing numbered research names refer to genuinely different calculations. 
 
 | Original source | Descriptive filename |
 |---|---|
-| `scripts/Stage30CoupledA0UVRunning.py` | `scripts/CoupledA0UVRunning.py` |
-| `scripts/Stage31CoupledUVRunning.py` | `scripts/CoupledUVRunning.py` |
-| `scripts/Stage33FermionThresholdHandoff.py` | `scripts/FermionThresholdHandoff.py` |
-| `scripts/Stage34IntermediateEFTRunning.py` | `scripts/IntermediateEFTRunning.py` |
-| `scripts/Stage35ScalarThresholdHandoff.py` | `scripts/ScalarThresholdHandoff.py` |
-| `scripts/Stage36FinalWeinbergRunning.py` | `scripts/FinalWeinbergRunning.py` |
-| `scripts/RunGeneralT3Stage16.py` | `scripts/RunGeneralT3FermionFirstThresholds.py` |
-| `scripts/RunGeneralT3Stage17.py` | `scripts/RunGeneralT3EFT1ScalarPairMixing.py` |
-| `scripts/RunGeneralT3Stage18.py` | `scripts/RunGeneralT3EFT1WilsonSourceTransport.py` |
-| `scripts/RunGeneralT3Stage19.py` | `scripts/RunGeneralT3WeinbergSourceTransport.py` |
-| `scripts/Stage22TensorAlgebra.py` | `scripts/RGBetaTensorAlgebra.py` |
+| `scripts/Stage30CoupledA0UVRunning.py` | `research/running/legacy/CoupledA0UVRunning.py` |
+| `scripts/Stage31CoupledUVRunning.py` | `research/running/legacy/CoupledUVRunning.py` |
+| `scripts/Stage33FermionThresholdHandoff.py` | `research/running/legacy/FermionThresholdHandoff.py` |
+| `scripts/Stage34IntermediateEFTRunning.py` | `research/running/legacy/IntermediateEFTRunning.py` |
+| `scripts/Stage35ScalarThresholdHandoff.py` | `research/running/legacy/ScalarThresholdHandoff.py` |
+| `scripts/Stage36FinalWeinbergRunning.py` | `research/running/legacy/FinalWeinbergRunning.py` |
+| `scripts/RunGeneralT3Stage16.py` | `research/matching/workflows/RunGeneralT3FermionFirstThresholds.py` |
+| `scripts/RunGeneralT3Stage17.py` | `research/running/workflows/RunGeneralT3EFT1ScalarPairMixing.py` |
+| `scripts/RunGeneralT3Stage18.py` | `research/running/workflows/RunGeneralT3EFT1WilsonSourceTransport.py` |
+| `scripts/RunGeneralT3Stage19.py` | `research/orchestration/benchmarks/RunGeneralT3WeinbergSourceTransport.py` |
+| `scripts/Stage22TensorAlgebra.py` | `validation/group_factors/RGBetaTensorAlgebra.py` |
 | `docs/GENERAL_T3_STAGE17_STATUS.md` | `docs/GENERAL_T3_EFT1_SCALAR_PAIR_MIXING.md` |
 | `tests/python/test_general_t3_stage36_final_weinberg.py` | `tests/python/test_general_t3_final_weinberg.py` |
 
@@ -143,7 +143,7 @@ documentation before executing commands reproduced below.
 
 Audited against public repository main commit `166ed4c57b8c32eb0bb55e5b0cc9e30b67e7bb64` (20 Oct 2026). **Local-only**. Does not update GitHub, recompute fits, or modify physics.
 
-The active `best_candidate()` in `Numerical/orchestration/studies/fitted_rge/RunFittedSensitivityComparison.py` scans three fitting stages in order:
+The active `best_candidate()` in `research/orchestration/studies/fitted_rge/RunFittedSensitivityComparison.py` scans three fitting stages in order:
 
 1. `fit_feasibility`
 2. `fit_feasibility_retry`
@@ -167,10 +167,10 @@ From the project root, after placing the ZIP next to `pipeline.py`:
 
 ```powershell
 Expand-Archive .\T3_FIT_CANDIDATE_CLEANUP.zip -DestinationPath . -Force
-Unblock-File .\scripts\ArchiveSupersededFits.ps1
-.\scripts\ArchiveSupersededFits.ps1                # preview only
-.\scripts\ArchiveSupersededFits.ps1 -Apply -WhatIf # PowerShell no-op simulation
-.\scripts\ArchiveSupersededFits.ps1 -Apply         # move, never permanently delete
+Unblock-File .\tools\ArchiveSupersededFits.ps1
+.\tools\ArchiveSupersededFits.ps1                # preview only
+.\tools\ArchiveSupersededFits.ps1 -Apply -WhatIf # PowerShell no-op simulation
+.\tools\ArchiveSupersededFits.ps1 -Apply         # move, never permanently delete
 ```
 
 The archive is under `.cleanup_quarantine/superseded_fit_candidates/<UTC timestamp>/Reports/output/full/...` with an `archive_manifest.csv` identifying original and retained stage/chi2. The script recomputes winners from your actual **local** summary JSON, requires 16 unique valid models, leaves any unexpected directory contents alone, and checks for a conflicting saved `fitted_rge` stage before archiving that model's old candidates.
@@ -260,10 +260,10 @@ documentation before executing commands reproduced below.
 
 The research filename migration changes the Matchete tensor export script from
 `scripts/ExportGeneralT3Stage22Matchete.wl` to
-`scripts/ExportGeneralT3ScalarTensorMatchete.wl`. The original saved report
+`research/rge/native/ExportGeneralT3ScalarTensorMatchete.wl`. The original saved report
 `output/general_t3_stage22/stage23_quartic_prefactor_candidates.json` still
 records the old pathname in `source_verified.matchete_source` as historical
-provenance. The current `scripts/QuarticPrefactorAudit.py` correctly describes
+provenance. The current `validation/rge/QuarticPrefactorAudit.py` correctly describes
 its renamed source instead.
 
 `NativeQuarticActionAudit.py` now permits precisely this **single string
@@ -361,15 +361,15 @@ If found locally: `beta_dominance/`, `observable_sensitivity/`, `common_scalar_p
 
 Do **not** automatically remove `normalized_fitted_sensitivity/`: `tools/RebuildCurrentReports.py` currently generates it from `fitted_sensitivity/`, even though another historical cleanup script names it for retirement. Keeping or moving that derived output is a separate report-layout decision.
 
-**Avoid running `scripts/CleanReportOutput.ps1 -Apply` for this selective job.** It intentionally deletes all PNGs and HTML under `Reports/output`, including actively retained figures, and its scope is much broader.
+**Avoid running `tools/CleanReportOutput.ps1 -Apply` for this selective job.** It intentionally deletes all PNGs and HTML under `Reports/output`, including actively retained figures, and its scope is much broader.
 
 ## Install and run (PowerShell at repository root)
 
 ```powershell
 Expand-Archive -LiteralPath .\T3_REPORTS_FULL_AUDIT.zip -DestinationPath . -Force
-.\scripts\AuditAndPruneReportsFull.ps1
-.\scripts\AuditAndPruneReportsFull.ps1 -Apply -WhatIf
-.\scripts\AuditAndPruneReportsFull.ps1 -Apply
+.\tools\AuditAndPruneReportsFull.ps1
+.\tools\AuditAndPruneReportsFull.ps1 -Apply -WhatIf
+.\tools\AuditAndPruneReportsFull.ps1 -Apply
 ```
 
 The script is preview-only by default; deletion requires explicit `-Apply` (add `-Confirm` for individual confirmations). Retired trees are moved to `.cleanup_quarantine/reports_full/<timestamp>/` outside the report tree. Empty files are deleted and empty directories are removed bottom-up. The script does **not** delete unrecognized nonempty directories, current numerical studies, fitted benchmark JSON/CSV, or files outside `Reports/output/full` (aside from creating the quarantine for recoverability).

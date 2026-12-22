@@ -29,7 +29,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 # When invoked as `python validation\lagrangian\RunSixSelfBilinearEigenAudit.py`, sys.path[0]
 # is Lagrangian rather than the repository root.  Add the repository root
-# explicitly so the existing Numerical.experimental package is importable.
+# explicitly so the existing research.experimental package is importable.
 # This changes only this runner process; no production code or PYTHONPATH.
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -66,7 +66,7 @@ def native_dim(model: str) -> int:
 def parse_native_factor(value: str) -> complex:
     # The existing native-expression parser accepts only explicit exact
     # Mathematica numeric InputForm, NOT general Wolfram expressions.
-    from Numerical.experimental.T3SelfBilinearMassBasis import parse_matchete_constant
+    from Numerical.matching.mass_basis.ScalarMassBasis import parse_matchete_constant
     return parse_matchete_constant(value)
 
 
@@ -167,8 +167,8 @@ def static_selftest() -> None:
     # Regression: the original --all run raised ModuleNotFoundError on
     # `Numerical` after A_-2 produced its Wolfram report.  Exercise the
     # real repository module import even under direct script invocation.
-    require((ROOT / "Numerical/experimental/T3SelfBilinearMassBasis.py").is_file(),
-            "Missing source parser: Numerical/experimental/T3SelfBilinearMassBasis.py")
+    require((ROOT / "Numerical/matching/mass_basis/ScalarMassBasis.py").is_file(),
+            "Missing source parser: Numerical/matching/mass_basis/ScalarMassBasis.py")
     for raw, expected in (("1", 1.0 + 0j),
                           ("-1/Sqrt[3]", -1.0 / math.sqrt(3)),
                           ("I/Sqrt[3]", 1j / math.sqrt(3))):

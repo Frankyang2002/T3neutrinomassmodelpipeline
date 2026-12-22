@@ -22,11 +22,11 @@ Use the thesis benchmark for fixed inputs (in particular `lambdaT3=0.1`, no hist
 ## Existing components to reuse, rather than recreate
 
 - `Lagrangian/model/LagrangianBuilder.wl`, `Lagrangian/RunFullGeneralScalarBuild.wl`: general native Matchete Lagrangian and interaction checks.
-- `RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl`, `scripts/RunT3CompleteGeneralScalarSymbolic.py`, `scripts/RunT3FullScalarContinuous.py`: general one-loop renormalisable RG exports and numerical evolution.
+- `RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl`, `model/ScalarInventory.py`, `research/orchestration/benchmarks/RunT3FullScalarContinuous.py`: general one-loop renormalisable RG exports and numerical evolution.
 - `Lagrangian/matching/RunMatching.wl`: **already contains** `RunSequentialT3Matching`, which matches successive stages, propagates inherited one-loop corrections through later tree matching at order `hbar`, and uses a fresh kernel for subsequent thresholds. This is implemented symbolic matching logic, **not yet a proven integrated general numerical pipeline**.
-- `Numerical/parallel_t3/wilson/adm.py`: existing full `psi2phi2` candidate EFT1 Wilson evolution.
-- `Numerical/parallel_t3/threshold/matching.py`, `Numerical/parallel_t3/threshold/pipeline.py`: existing joint scalar threshold and SMEFT numerical infrastructure, currently with a limited bubble-based one-loop matching prescription.
-- `scripts/RunT3ReducedScalarSobolComparison.py` and the local v3 `scripts/RunT3ThesisTwoModelPilot.py`: existing 18-real-Yukawa Sobol/least-squares search and numerical evaluation caching. The v3 pilot **still computes the restricted analytic triangle**, not the requested general one-loop matched result.
+- `research/parallel_t3/wilson/adm.py`: existing full `psi2phi2` candidate EFT1 Wilson evolution.
+- `research/parallel_t3/threshold/matching.py`, `Numerical/Pipeline.py`: existing joint scalar threshold and SMEFT numerical infrastructure, currently with a limited bubble-based one-loop matching prescription.
+- `research/orchestration/fits/RunT3ReducedScalarSobolComparison.py` and the local v3 `studies/analysis/RunT3ThesisTwoModelPilot.py`: existing 18-real-Yukawa Sobol/least-squares search and numerical evaluation caching. The v3 pilot **still computes the restricted analytic triangle**, not the requested general one-loop matched result.
 
 ## Batch 1 — general running inputs and numerical interfaces
 

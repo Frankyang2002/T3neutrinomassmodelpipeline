@@ -612,7 +612,7 @@ If[$T3D2C5Loaded =!= True,
   ]; Exit[3]
 ];
 If[MemberQ[{"components","operator_structure","candidate_assembly"}, $T3D2C5Mode],
-  Get[FileNameJoin[{scriptDir, "matching", "PhysicsNotation.wl"}]]];
+  Get[FileNameJoin[{scriptDir, "..", "Reports", "PhysicsNotation.wl"}]]];
 If[MemberQ[{"components","operator_structure","candidate_assembly","warsaw_reference"}, $T3D2C5Mode],
   Get[FileNameJoin[{scriptDir, "matching", "RunMatching.wl"}]]];
 

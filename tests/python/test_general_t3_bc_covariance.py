@@ -5,11 +5,11 @@ from pathlib import Path
 import pytest
 import sympy as sp
 
-from scripts.BCQuarticRemainderCovariance import (
+from research.orchestration.benchmarks.BCQuarticRemainderCovariance import (
     OLD, PROPOSED, FIELDS, MODELS, covariance, components, calculate,
     group_blocks, global_doublet_scan, run,
 )
-from scripts.VerifyGeneralT3BCQuarticNativeInvariants import verify
+from validation.rge.VerifyGeneralT3BCQuarticNativeInvariants import verify
 
 
 @pytest.mark.parametrize('name',sorted(PROPOSED))
@@ -77,9 +77,9 @@ def test_synthetic_post_110101_evidence_has_eight_exact_candidate_matches(tmp_pa
     """Only a pre-Stage24 native export can exercise this historical witness."""
     import hashlib
     import json
-    from scripts.RGBetaAlignedGeometry import analyze
-    from scripts.QuarticPrefactorAudit import INPUTS, CORRECTED, CORRECTED_FUNCTION
-    from scripts.QuarticPrefactorAudit import compact
+    from research.orchestration.benchmarks.RGBetaAlignedGeometry import analyze
+    from validation.rge.QuarticPrefactorAudit import INPUTS, CORRECTED, CORRECTED_FUNCTION
+    from validation.rge.QuarticPrefactorAudit import compact
     src = Path('output/general_t3_stage22')
     if not all((src/f).is_file() for f in INPUTS[:3]):
         pytest.skip('No saved Stage22 native evidence for synthetic regression fixture')

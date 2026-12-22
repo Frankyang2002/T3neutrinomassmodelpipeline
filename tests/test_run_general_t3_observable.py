@@ -11,7 +11,7 @@ import unittest
 
 import numpy as np
 
-from scripts import RunGeneralT3Observable as m
+from research.orchestration.benchmarks import RunGeneralT3Observable as m
 
 
 class GeneralObservableHelperTests(unittest.TestCase):

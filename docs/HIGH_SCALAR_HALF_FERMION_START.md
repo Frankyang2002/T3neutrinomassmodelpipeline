@@ -1,6 +1,6 @@
 # T3 high scalar (0.5) — fermion-threshold-start reproduction
 
-**Install:** `Numerical/orchestration/RunHighScalarHalfFermionStart.py` (one new module only).  **Use locally; do not push to GitHub.**
+**Install:** `research/orchestration/RunHighScalarHalfFermionStart.py` (one new module only).  **Use locally; do not push to GitHub.**
 
 Reference source inspected: GitHub `main` commit `9abe36f583e3cb2d7a3d1ce709032af7bb357a7f` (24 Oct 2026).  This is an *adapter* to the repository's already implemented `RunFermionStartLambdaStudy.py`, `BuildFermionStartRunningReports.py`, and `BuildFermionStartExistingReports.py`; it does not replace those files.
 
@@ -31,37 +31,37 @@ Run everything from the repository root, with your usual project's Python enviro
 # Verify working tree before extracting a new module.
 git status --short
 Expand-Archive -LiteralPath .\T3_HIGH_SCALAR_HALF_FERMION_START.zip -DestinationPath . -Force
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart --help
+python -m research.orchestration.RunHighScalarHalfFermionStart --help
 
 # Inspect old fitted seeds and per-model symbolic matching/RGE artifacts.
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart preflight --check-artifacts
+python -m research.orchestration.RunHighScalarHalfFermionStart preflight --check-artifacts
 
 # 1. Fermion-start, UV-frozen inputs (all 16 models).
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart prepare
+python -m research.orchestration.RunHighScalarHalfFermionStart prepare
 
 # 2. Fit the donor first (256 Sobol candidates, rescalings + local refinement).
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart fit --model T3-A-m2 --sobol-points 256 --resume
+python -m research.orchestration.RunHighScalarHalfFermionStart fit --model T3-A-m2 --sobol-points 256 --resume
 
 # 3. Fit the other 15 models and retain the successful donor fit.
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart fit --sobol-points 256 --resume
+python -m research.orchestration.RunHighScalarHalfFermionStart fit --sobol-points 256 --resume
 
 # 4. Compare own fitted Yukawas vs the new A(-2) shared Yukawas.
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart compare --mode both
+python -m research.orchestration.RunHighScalarHalfFermionStart compare --mode both
 
 # 5. Endpoint HTML, PNG comparison graphs, and central overview page.
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart display
+python -m research.orchestration.RunHighScalarHalfFermionStart display
 
 # 6. Actual EFT1 / Weinberg trajectories, CSVs and interactive SVG HTML.
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart running --mode both --samples 15
+python -m research.orchestration.RunHighScalarHalfFermionStart running --mode both --samples 15
 
 # 7. Existing interactive-RGE and sensitivity-oval HTML generators.
-python -m Numerical.orchestration.RunHighScalarHalfFermionStart reports --mode both --kind all
+python -m research.orchestration.RunHighScalarHalfFermionStart reports --mode both --kind all
 
 # View results.
 Start-Process 'Reports\output\display_fermion_start\0p5\overview.html'
 ```
 
-**Single-run alternative:** `python -m Numerical.orchestration.RunHighScalarHalfFermionStart all --resume --check-artifacts` runs the same stages sequentially. This is a significant optimisation + trajectory study; it is not the single fixed-Yukawa `RunT3BHighScalarHalf.py` analysis.
+**Single-run alternative:** `python -m research.orchestration.RunHighScalarHalfFermionStart all --resume --check-artifacts` runs the same stages sequentially. This is a significant optimisation + trajectory study; it is not the single fixed-Yukawa `RunT3BHighScalarHalf.py` analysis.
 
 **Checkpoint note:** Keep `--sobol-points` and all Sobol range arguments identical when using `--resume`. A change in those parameters invalidates the saved checkpoint signature. If you pilot at 64 points, move the previous model's `sobol/<model>.json` out of the study folder before repeating at 256. Do not overwrite the original `5e-9` or `5e-10` study paths.
 

@@ -12,7 +12,7 @@
 
 ## Files to add (no replacements)
 
-- `scripts/RunT3FullScalarContinuous.py`
+- `research/orchestration/benchmarks/RunT3FullScalarContinuous.py`
 - `tests/test_t3_full_scalar_continuous.py`
 - `docs/T3_FULL_SCALAR_CONTINUOUS_BATCH.md` (this file)
 
@@ -41,7 +41,7 @@ From the local repository root, ensure the existing saved artifacts are availabl
 
 `<MODEL>` uses e.g. `B_m1`, `A_p0`. There should be **16 UV + 16 EFT1** quadratic-aware beta files. These are distinct from your previously validated `output/general_t3_stage20/*_rgbeta.json` files. The GitHub repository snapshot contains the quadratic-aware files, but their presence and integrity on the **local** machine must be checked.
 
-For optional B/C C5, the previously used `scripts/RunT3QuadraticEndpointC5.py` and its Matchete one-scale inputs must be present. If these are absent, the scalar UV/EFT1 integration still produces outputs; C5 is recorded as blocked.
+For optional B/C C5, the previously used `research/matching/workflows/RunT3QuadraticEndpointC5.py` and its Matchete one-scale inputs must be present. If these are absent, the scalar UV/EFT1 integration still produces outputs; C5 is recorded as blocked.
 
 ## Run in PowerShell
 
@@ -50,19 +50,19 @@ For optional B/C C5, the previously used `scripts/RunT3QuadraticEndpointC5.py` a
 python -X utf8 -m pytest -q tests/test_t3_full_scalar_continuous.py
 
 # All 16 models, including nonzero allowed quadratic coefficients:
-python -m scripts.RunT3FullScalarContinuous --all --run-id continuous_v1 --mu2-fraction 0.01
+python -m research.orchestration.benchmarks.RunT3FullScalarContinuous --all --run-id continuous_v1 --mu2-fraction 0.01
 
 # Resume after Ctrl+C (same command plus --resume; completed models are skipped):
-python -m scripts.RunT3FullScalarContinuous --all --run-id continuous_v1 --mu2-fraction 0.01 --resume
+python -m research.orchestration.benchmarks.RunT3FullScalarContinuous --all --run-id continuous_v1 --mu2-fraction 0.01 --resume
 
 # Or run one model to get started:
-python -m scripts.RunT3FullScalarContinuous --model B_-1 --run-id b_m1_v1 --mu2-fraction 0.01
+python -m research.orchestration.benchmarks.RunT3FullScalarContinuous --model B_-1 --run-id b_m1_v1 --mu2-fraction 0.01
 ```
 
 To run the 16-model RG **without** optional C5:
 
 ```powershell
-python -m scripts.RunT3FullScalarContinuous --all --run-id continuous_rg_v1 --mu2-fraction 0.01 --skip-c5
+python -m research.orchestration.benchmarks.RunT3FullScalarContinuous --all --run-id continuous_rg_v1 --mu2-fraction 0.01 --skip-c5
 ```
 
 A second run with different inputs **must use a new run ID**. Saved checkpoints use SHA-256 of source inputs and refuse resume after mismatched inputs. The script saves the summary after every completed model. `Ctrl+C` between model completion messages is the cleanest stopping point.

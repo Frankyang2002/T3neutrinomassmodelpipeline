@@ -1,7 +1,7 @@
 from pathlib import Path
 import pytest
-from Numerical.orchestration.ModelNames import model_label, shorten, long_name
-from scripts.RenameT3ModelFolders import migrate
+from research.orchestration.ModelNames import model_label, shorten, long_name
+from tools.RenameT3ModelFolders import migrate
 
 
 def test_classes():

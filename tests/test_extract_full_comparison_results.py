@@ -2,7 +2,7 @@
 from __future__ import annotations
 import json
 from pathlib import Path
-from Numerical.diagnostics.ExtractFullComparisonResults import collect, extract_case, write_results
+from validation.diagnostics.ExtractFullComparisonResults import collect, extract_case, write_results
 
 
 def make_case(root: Path, scenario="largeY_largeL", model="T3_dS1_3_dS2_3_dF_2_alpha_p2", cls="T3_E_alpha_p2") -> Path:

@@ -24,10 +24,10 @@ from uuid import uuid4
 # branch via GitHub Contents API. FNV-1a checksums cover newline-joined,
 # sorted immediate filenames. This prevents deletion of unexpected local files.
 REVIEWED_DIRECTORIES = {
-    'Numerical/experimental': (64, '4f4325ea'),
+    'research/experimental': (64, '4f4325ea'),
     'Numerical/direct_one_loop': (8, '0cbc0129'),
-    'Numerical/lo_certification/direct_uv': (24, 'd7e50a5d'),
-    'Numerical/lo_patterns_16': (32, '5d1bfdd6'),
+    'research/lo_certification/direct_uv': (24, 'd7e50a5d'),
+    'studies/lo_patterns_16': (32, '5d1bfdd6'),
 }
 
 # Scripts identified alongside those independent / provisional projects.
@@ -37,7 +37,7 @@ REVIEWED_SCRIPTS = (
     'scripts/AnalyseLOPatternStudy16.py',
     'scripts/AuditT3DirectUVPortalBasis.py',
     'scripts/BuildLOFinalSynthesis16.py',
-    'scripts/BuildT3DirectOneLoopInputs.py',
+    'research/orchestration/benchmarks/BuildT3DirectOneLoopInputs.py',
     'scripts/ExplainLOPatterns16.py',
     'scripts/ResolveT3DirectUVPortalIdentity.py',
     'scripts/RunLODirectUVAmplitudeBridge.py',
@@ -54,10 +54,10 @@ REVIEWED_SCRIPTS = (
     'scripts/RunLODirectUVPortalDictionary.py',
     'scripts/RunLODirectUVSpinorMassDictionary.py',
     'scripts/RunLOPatternStudy16.py',
-    'scripts/RunT3DirectOneLoop.py',
+    'research/orchestration/benchmarks/RunT3DirectOneLoop.py',
     'scripts/RunT3DirectOneLoopPortalSignSensitivity.py',
     'scripts/SynthesiseLOPatterns16.py',
-    'Numerical/diagnostics/worker5_scalar_matching.py',
+    'validation/diagnostics/worker5_scalar_matching.py',
 )
 SOURCE_ROOTS = (
     'common', 'model', 'Lagrangian', 'RGE', 'Numerical', 'physics',
@@ -182,7 +182,7 @@ def token_patterns(rel: str, group: str) -> list[re.Pattern]:
     if group.startswith('script:'):
         tokens = [re.escape(p.name), re.escape(p.stem)]
         return [re.compile(r'(?<!\w)' + token + r'(?!\w)') for token in tokens]
-    if group == 'Numerical/experimental':
+    if group == 'research/experimental':
         if p.name == '__init__.py':
             return [re.compile(r'(?m)^\s*(?:import\s+Numerical\.experimental\s*$|from\s+Numerical\s+import\s+experimental\b)')]
         stem = re.escape(p.stem)
@@ -215,13 +215,13 @@ def scan_references(root: Path, candidates: set[str], groups: dict[str, str], se
         changed = False
         for rel in tuple(protected):
             group = groups[rel]
-            if group in REVIEWED_DIRECTORIES and group != 'Numerical/experimental':
+            if group in REVIEWED_DIRECTORIES and group != 'research/experimental':
                 for member, member_group in groups.items():
                     if member_group == group and member not in protected:
                         protected[member] = rel + ' (package consistency)'
                         changed = True
-            if group == 'Numerical/experimental' and Path(rel).name != '__init__.py':
-                init = 'Numerical/experimental/__init__.py'
+            if group == 'research/experimental' and Path(rel).name != '__init__.py':
+                init = 'research/experimental/__init__.py'
                 if init in candidates and init not in protected:
                     protected[init] = rel + ' (package __init__)'
                     changed = True

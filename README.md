@@ -1,8 +1,16 @@
 # T3 research pipeline
 
+RGE cleanup and source ownership: [RGE phases 1–3](docs/RGE_PHASE_1_3.md).
+
+Current numerical architecture: [organised numerical package](docs/NUMERICAL_ORGANISED_LAYOUT.md). All numerical running uses one log-scale IVP backend. The two matching thresholds, source conventions, benchmark data and independent checks retain their explicit boundaries. Apply the cumulative local cleanup installer rather than overlaying files; it also removes stale project bytecode caches and empty project directories. For standalone imports/tests, set `$env:PYTHONDONTWRITEBYTECODE = "1"` in PowerShell.
+
 For the current two-phase source consolidation (105 → 65 Lagrangian source files), see [Lagrangian refactor](docs/LAGRANGIAN_REFACTOR.md). Apply the replacement bundle to the existing local Git checkout. The older distribution notes below describe the historical first cleanup.
 
-This distribution is based on main 423ed2f4ebb3bfde2d7c0efff262f9afeacbc198. Extract to a new directory. An overlay leaves the retired copies in place. Keep the original Git checkout for historical data. The original numerical solver and the research pipeline are separate calculation routes. See audit/README.md for scope, command changes, data recovery and verification.
+This cleanup is based on main 423ed2f4ebb3bfde2d7c0efff262f9afeacbc198. Install the cumulative replacement bundle into the existing local checkout using its preview/apply installer. A simple overlay would leave obsolete paths in place. See audit/README.md for the historical distribution record; the current file layout is documented above.
+
+The former standalone `scripts/` tree has been removed. Workflows now live with their responsible domain; see [workflow layout](docs/WORKFLOW_LAYOUT.md) and [command index](docs/WORKFLOW_INDEX.md). Historical research and validation are not part of the default numerical pipeline.
+
+Latest source cleanup: [streamline layout and verification](docs/STREAMLINE_LAYOUT.md). Historical benchmark-only commands and superseded validation launchers are retired; use the current workflow index for retained commands.
 
 ## Start here
 
@@ -28,13 +36,13 @@ wolframscript -code 'Needs["Matchete`"]; Needs["RGBeta`"]; Print[$Version]'
 
 The first native run builds general UV and EFT1 renormalisable interactions and RGEs. Omit --model and choose a new study and run ID for the catalogue. B_-1 and C_-1 retain a mixed mass basis limitation in Matchete. The second run uses restricted matching. Its default CLI order is now UV → remove F at MF → remove all scalars at MS → SMEFT. Explicit threshold groups remain available for legacy studies. Native products go under output/ and Reports/output/. There is no automatic general-symbolic to general-numerical matching bridge.
 
-Use pipeline.py scan --help and pipeline.py fit --help for the original scan and bounded optimiser. A real fit needs a compatible scan configuration with parameter bounds, generated trajectory inputs and a successful seed result. The frozen reference configs are inputs under Numerical/benchmarks/fitted_reference/. The optimiser unit test uses a toy residual. It does not reproduce a physics fit.
+Use pipeline.py scan --help and pipeline.py fit --help for the original scan and bounded optimiser. A real fit needs a compatible scan configuration with parameter bounds, generated trajectory inputs and a successful seed result. The frozen reference configs are inputs under benchmarks/fitted_reference/. The optimiser unit test uses a toy residual. It does not reproduce a physics fit.
 
 To regenerate the scalar definitions from the included manifest, run in a clean working copy. These commands rewrite tracked source files.
 
 ```powershell
-& $py scripts/GenerateGeneralScalarWLManifest.py
-& $py scripts/GenerateGeneralT3RGBetaBasis.py
+& $py validation/lagrangian/GenerateGeneralScalarWLManifest.py
+& $py RGE/general/GenerateGeneralT3RGBetaBasis.py
 & $py -m pytest -q tests/test_research.py
 ```
 
@@ -91,7 +99,7 @@ From the folder containing solve.py, use a fresh output path on each run.
 
 ```powershell
 python -m pip install pytest
-python solve.py --fermion t3/example.json --mode strict_one_loop --out runs/fermion
+python solve.py --fermion examples/numerical_example.json --mode strict_one_loop --out runs/fermion
 python solve.py --demo all --out runs/demo
 python solve.py --wilson runs/demo/A_-4/inputs/wilson.json --background runs/demo/A_-4/inputs/background.json --low 91.1876 --out runs/replay
 python -m pytest -q tests
@@ -110,7 +118,7 @@ These are running masses. Other finite diagrams, wavefunction terms, full operat
 
 ## Restricted fermion-threshold diagnostic
 
-The --fermion option takes the JSON structure in t3/example.json. All inputs to this option are flagged synthetic. The legacy B_-1 example uses singlet Majorana fermions in their diagonal positive mass basis, matched together at MF. The scalar doublets are D = (epsilon S1*, S2). Y[r,p,k] couples doublet r to lepton p and heavy eigenstate k. Complex arrays use real and imag blocks. The two diagonal scalar masses squared and the upper-right mixing entry in GeV² refer to (S1, epsilon S2*). The scalar mixing pair is [real, imaginary].
+The --fermion option takes the JSON structure in examples/numerical_example.json. All inputs to this option are flagged synthetic. The legacy B_-1 example uses singlet Majorana fermions in their diagonal positive mass basis, matched together at MF. The scalar doublets are D = (epsilon S1*, S2). Y[r,p,k] couples doublet r to lepton p and heavy eigenstate k. Complex arrays use real and imag blocks. The two diagonal scalar masses squared and the upper-right mixing entry in GeV² refer to (S1, epsilon S2*). The scalar mixing pair is [real, imaginary].
 
 With L containing -M NN/2 - J N, tree elimination gives +J M^-1 J/2. The portal potential is lambda5[r,s] (H†D_r)(H†D_s)/2 + h.c. summed over both doublets. The code constructs the symmetric tensors in real components. Only this portal enters the EFT1 anomalous dimension. Gauge and light Yukawa terms vanish by construction. The scalar couplings and mass background are fixed. Running of other couplings, UV evolution, finite hard matching at MF, model generation and fitting are excluded. The general crossed-term problem remains unresolved.
 

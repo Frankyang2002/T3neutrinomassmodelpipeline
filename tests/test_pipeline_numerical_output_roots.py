@@ -2,7 +2,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 
-from Numerical.orchestration import PipelineNumericalResults as pipeline
+from Reports import NumericalResults as pipeline
 
 
 def test_repo_output_roots():

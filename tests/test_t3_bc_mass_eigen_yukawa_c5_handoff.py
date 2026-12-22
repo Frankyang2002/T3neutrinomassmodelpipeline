@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0,str(ROOT))
 
-from scripts import RunT3BCMassEigenYukawaC5Handoff as gate
+from research.matching.mixed import RunT3BCMassEigenYukawaC5Handoff as gate
 
 
 def matchete(model):
@@ -192,7 +192,7 @@ def test_full_readonly_handoff_synthetic_files(tmp_path, monkeypatch):
     """Exercise both files, U alignment, frozen flavour, and complete writer."""
     import types
     from hashlib import sha256
-    from Numerical.experimental.GeneralT3MixedScalarMassBasis import MixedDoubletMassBasis
+    from Numerical.matching.mass_basis.ScalarMassBasis import MixedDoubletMassBasis
 
     def write(p,data):
         p.parent.mkdir(parents=True,exist_ok=True)
@@ -244,11 +244,11 @@ def test_full_readonly_handoff_synthetic_files(tmp_path, monkeypatch):
         write(p['parameters'],para);write(p['matchete'],mat)
         write(p['one_loop'],one);write(p['endpoint'],ep)
     monkeypatch.setattr(gate,'paths',lambda root,model:input_paths[model])
-    mod=types.ModuleType('scripts.RunGeneralT3ReferenceC5')
+    mod=types.ModuleType('research.matching.workflows.RunGeneralT3ReferenceC5')
     mod.make_transfer=lambda *args:{'y1':gate.pairing_matrix(np.ones((3,1))),
                                    'y2':gate.pairing_matrix(2*np.ones((3,1))),
                                    'vev_gev':246.22}
-    monkeypatch.setitem(sys.modules,'scripts.RunGeneralT3ReferenceC5',mod)
+    monkeypatch.setitem(sys.modules,'research.matching.workflows.RunGeneralT3ReferenceC5',mod)
     loc=tmp_path/'output/audits/t3_bc_matchete_registered_cg/bc_live_registered_cg_v1'
     write(loc/'summary.json',cg_example())
     out=tmp_path/'handoff_v1'

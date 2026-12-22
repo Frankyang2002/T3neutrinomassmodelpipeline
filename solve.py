@@ -1,11 +1,39 @@
 """Run a T3 boundary from the UV, fermion or scalar threshold."""
+import sys
+
+# Run the repository's inspectable source rather than generating new bytecode
+# caches. The source-only installer removes already-existing project caches.
+if __name__ == "__main__":
+    import os
+    sys.dont_write_bytecode = True
+    os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+
 import argparse
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from t3.catalogue import ALL_MODELS, MIXED
-from t3.pipeline import run_case
+from common.T3Model import ALL_MODELS, MIXED
+from Numerical.sources.Endpoint import run_case
+
+
+# Only the maintained numerical modules and their small shared dependencies are
+# packaged; historical studies and validation scripts are not runtime dependencies.
+PORTABLE_FILES = (
+    'Numerical/__init__.py', 'Numerical/matching/__init__.py',
+    'Numerical/observables/__init__.py', 'Numerical/matching/mass_basis/__init__.py', 'Numerical/matching/mass_basis/ScalarMassBasis.py', 'Numerical/matching/mass_basis/FermionMassBasis.py',
+    'Numerical/matching/ScalarMatching.py', 'Numerical/Pipeline.py',
+    'Numerical/running/Wilson.py', 'Numerical/matching/FermionMatching.py',
+    'Numerical/running/SMEFT.py', 'Numerical/observables/Neutrinos.py',
+    'Numerical/State.py', 'Numerical/sources/__init__.py',
+    'Numerical/sources/Endpoint.py', 'Numerical/sources/CartesianInputs.py',
+    'Numerical/sources/RGBetaInputs.py', 'Numerical/running/__init__.py',
+    'Numerical/running/IVP.py', 'Numerical/running/BetaFunctions.py',
+    'Numerical/running/Renormalisable.py', 'Numerical/running/Cartesian.py',
+    'Numerical/running/WilsonBeta.py',
+    'common/T3Model.py', 'examples/__init__.py',
+    'examples/NumericalDemo.py', 'examples/numerical_example.json',
+)
 
 
 def compare_thresholds(w,b,folder,low):
@@ -66,9 +94,10 @@ def main(argv=None):
         root = Path(__file__).resolve().parent
         if not root.is_dir():
             parser.error('Build the app from the extracted source')
-        files = sorted((root/'t3').glob('*.py'))+[root/'t3/example.json']
+        files = [root / name for name in PORTABLE_FILES]
         with zipfile.ZipFile(args.build_app,'x',compression=zipfile.ZIP_DEFLATED) as z:
             z.write(root/'solve.py','__main__.py')
+            z.writestr('common/__init__.py','')
             for f in files:
                 z.write(f,f.relative_to(root).as_posix())
         return 0
@@ -89,17 +118,17 @@ def main(argv=None):
         work = Path(tmp)
         results = work / 'results'
         if selected:
-            from t3.fermion_start import example
+            from examples.NumericalDemo import example
             models = ALL_MODELS if selected=='all' else [selected]
             options = dict(native=not (args.fermion_demo or args.uv_demo),
                            matched=bool(matched),light=bool(light),
                            dynamic=bool(dynamic),uv=bool(args.uv_demo))
             pairs = (example(m,work/'inputs'/m,**options) for m in models)
         elif args.fermion:
-            from t3.fermion_start import prepare
+            from Numerical.sources.CartesianInputs import prepare
             pairs = [prepare(args.fermion, work/'inputs')]
         elif args.demo:
-            from t3.fixtures import make_fixture
+            from examples.NumericalDemo import make_fixture
             models = ALL_MODELS if args.demo == 'all' else [args.demo]
             pairs = (make_fixture(model, work/'inputs') for model in models)
         else:

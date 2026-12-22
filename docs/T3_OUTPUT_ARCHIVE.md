@@ -1,15 +1,17 @@
 # T3 output archiving
 
+Historical instructions: some generators mentioned below have since been retired. See [the retirement ledger](NUMERICAL_RETIREMENTS.json). Existing saved outputs are unchanged.
+
 ## Byte-identical output copies
 
 Preview and apply from the repository root. The files retain their project-relative paths under the sibling directory `T3neutrinomassmodelpipeline_duplicate_outputs_archive`.
 
 ```powershell
-python -X utf8 -m scripts.ArchiveT3Outputs duplicate-outputs archive
-python -X utf8 -m scripts.ArchiveT3Outputs duplicate-outputs archive --apply
+python -X utf8 -m tools.ArchiveT3Outputs duplicate-outputs archive
+python -X utf8 -m tools.ArchiveT3Outputs duplicate-outputs archive --apply
 ```
 
-Restore with `python -X utf8 -m scripts.ArchiveT3Outputs duplicate-outputs restore --apply`. The archive records the original file hashes in `duplicate_outputs_manifest.json`.
+Restore with `python -X utf8 -m tools.ArchiveT3Outputs duplicate-outputs restore --apply`. The archive records the original file hashes in `duplicate_outputs_manifest.json`.
 
 | Archived folder | Retained copy | Files | Bytes on the inspected Linux checkout |
 |---|---|---:|---:|
@@ -31,11 +33,11 @@ On a test copy based on `f0fd2d0`, all 83 files restored byte for byte. The orig
 Preview and apply from the repository root. The files retain their original project-relative paths under `T3neutrinomassmodelpipeline_symbolic_history_archive`, a sibling directory.
 
 ```powershell
-python -X utf8 -m scripts.ArchiveT3Outputs symbolic-history archive
-python -X utf8 -m scripts.ArchiveT3Outputs symbolic-history archive --apply
+python -X utf8 -m tools.ArchiveT3Outputs symbolic-history archive
+python -X utf8 -m tools.ArchiveT3Outputs symbolic-history archive --apply
 ```
 
-Restore with `python -X utf8 -m scripts.ArchiveT3Outputs symbolic-history restore --apply`. Keep `symbolic_history_manifest.json` in the archive directory to verify the original SHA-256 digests.
+Restore with `python -X utf8 -m tools.ArchiveT3Outputs symbolic-history restore --apply`. Keep `symbolic_history_manifest.json` in the archive directory to verify the original SHA-256 digests.
 
 | Archived directories | Folders | Files | Bytes on the inspected Linux checkout |
 |---|---:|---:|---:|
@@ -52,7 +54,7 @@ The saved-input benchmark runs all 16 models with `--beta-source archived`. Use 
 
 ```powershell
 $runId = 'symbolic_archive_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
-python -X utf8 -m scripts.RunT3All16DynamicSequential16 --all --beta-source archived `
+python -X utf8 -m research.orchestration.benchmarks.RunT3All16DynamicSequential16 --all --beta-source archived `
   --run-id $runId --output-root output/parallel_t3/archive_validation_symbolic
 ```
 
@@ -61,11 +63,11 @@ python -X utf8 -m scripts.RunT3All16DynamicSequential16 --all --beta-source arch
 Run these commands from the repository root. The archive preserves relative paths under the sibling directory `T3neutrinomassmodelpipeline_llss_report_replots_archive`.
 
 ```powershell
-python -X utf8 -m scripts.ArchiveT3Outputs llss-report-replots archive
-python -X utf8 -m scripts.ArchiveT3Outputs llss-report-replots archive --apply
+python -X utf8 -m tools.ArchiveT3Outputs llss-report-replots archive
+python -X utf8 -m tools.ArchiveT3Outputs llss-report-replots archive --apply
 ```
 
-To restore the original folders, run `python -X utf8 -m scripts.ArchiveT3Outputs llss-report-replots restore --apply`. Keep `llss_report_replots_manifest.json` beside the archived folders. It records one SHA-256 digest per file and is checked before and after restoration.
+To restore the original folders, run `python -X utf8 -m tools.ArchiveT3Outputs llss-report-replots restore --apply`. Keep `llss_report_replots_manifest.json` beside the archived folders. It records one SHA-256 digest per file and is checked before and after restoration.
 
 | Archived folder | Retained report or input | Files | Bytes on the inspected Linux checkout |
 |---|---|---:|---:|
@@ -81,7 +83,7 @@ On a test copy based on `f0fd2d0`, the archive round trip preserved all 64 origi
 The A(−4) and D(−2) replot uses the saved observables under `eft1_llss_both_donors_end`. The archive check allows rounding differences only in the D(−2) derived `pct_LLSS_effect_vs_W_FROZEN` columns. The report can be rendered at its original presentation settings with:
 
 ```powershell
-python -X utf8 -m scripts.RunT3EFT1LLSSBothDonors `
+python -X utf8 -m research.running.workflows.RunT3EFT1LLSSBothDonors `
   --output output/parallel_t3/eft1_llss_final_figures4_rebuilt `
   --font-size 20 --axis-label-fontsize 18 --bottom-tick-fontsize 16 `
   --top-tick-fontsize 19 --y-tick-fontsize 17 --cell-fontsize 16 `
@@ -100,9 +102,9 @@ python -X utf8 -m scripts.reporting.PlotT3CorrectedAll16TwoHeatmaps --run-id cor
 Preview, move, or restore the selected exports from the repository root. The default archive is the sibling directory `T3neutrinomassmodelpipeline_zee_sensitivity_figures_archive`.
 
 ```powershell
-python -X utf8 -m scripts.ArchiveT3Outputs zee-sensitivity-figures archive
-python -X utf8 -m scripts.ArchiveT3Outputs zee-sensitivity-figures archive --apply
-python -X utf8 -m scripts.ArchiveT3Outputs zee-sensitivity-figures restore --apply
+python -X utf8 -m tools.ArchiveT3Outputs zee-sensitivity-figures archive
+python -X utf8 -m tools.ArchiveT3Outputs zee-sensitivity-figures archive --apply
+python -X utf8 -m tools.ArchiveT3Outputs zee-sensitivity-figures restore --apply
 ```
 
 | Archived folder under `Reports/output/thesis_general_5_3/` | Contents | Files | Bytes on the inspected Linux checkout |
@@ -118,8 +120,8 @@ On a test copy of commit `f0fd2d0`, both plotters regenerated all 108 archived f
 To regenerate the same figure sets from the retained inputs without creating a conflict with archive restoration, give the plotters fresh output paths.
 
 ```powershell
-python -X utf8 -m scripts.PlotT3GeneralZeeOvals --output-dir Reports/output/thesis_general_5_3/zee_ovals_rebuilt
-python -X utf8 -m scripts.PlotT3SplitZeeSensitivity --thesis-width-in 8.0 --output-dir Reports/output/thesis_general_5_3/zee_split_rebuilt
+python -X utf8 -m Reports.studies.PlotT3GeneralZeeOvals --output-dir Reports/output/thesis_general_5_3/zee_ovals_rebuilt
+python -X utf8 -m Reports.studies.PlotT3SplitZeeSensitivity --thesis-width-in 8.0 --output-dir Reports/output/thesis_general_5_3/zee_split_rebuilt
 ```
 
 ## Earlier LLSS report editions
@@ -127,11 +129,11 @@ python -X utf8 -m scripts.PlotT3SplitZeeSensitivity --thesis-width-in 8.0 --outp
 From the repository root, preview and then move the selected report folders into the sibling directory `T3neutrinomassmodelpipeline_llss_report_editions_archive`.
 
 ```powershell
-python -X utf8 -m scripts.ArchiveT3Outputs llss-report-editions archive
-python -X utf8 -m scripts.ArchiveT3Outputs llss-report-editions archive --apply
+python -X utf8 -m tools.ArchiveT3Outputs llss-report-editions archive
+python -X utf8 -m tools.ArchiveT3Outputs llss-report-editions archive --apply
 ```
 
-Restore the original paths with `python -X utf8 -m scripts.ArchiveT3Outputs llss-report-editions restore --apply`.
+Restore the original paths with `python -X utf8 -m tools.ArchiveT3Outputs llss-report-editions restore --apply`.
 
 | Archived folder under `output/parallel_t3/` | Retained edition under `output/parallel_t3/` | Files | Bytes on the inspected Linux checkout |
 |---|---|---:|---:|
@@ -151,11 +153,11 @@ The two-donor renderer reads `eft1_llss_both_donors_end`. The thesis renderer ac
 Run these commands from the repository root. The first command previews the paths and sizes. The second moves them into the `T3neutrinomassmodelpipeline_optimised_yukawa_archive` sibling, preserving their relative paths.
 
 ```powershell
-python -X utf8 -m scripts.ArchiveT3Outputs optimised-yukawa archive
-python -X utf8 -m scripts.ArchiveT3Outputs optimised-yukawa archive --apply
+python -X utf8 -m tools.ArchiveT3Outputs optimised-yukawa archive
+python -X utf8 -m tools.ArchiveT3Outputs optimised-yukawa archive --apply
 ```
 
-Use `python -X utf8 -m scripts.ArchiveT3Outputs optimised-yukawa restore --apply` to restore the paths.
+Use `python -X utf8 -m tools.ArchiveT3Outputs optimised-yukawa restore --apply` to restore the paths.
 
 The batch selects three runs under `output/studies/general_scalar_extended/optimal_yukawa_thesis_refresh/`.
 
@@ -166,7 +168,7 @@ The batch selects three runs under `output/studies/general_scalar_extended/optim
 | `llss_off_optimised_both_v1` | Seven blocked D(−2) donor attempts | 2 | 9,561 |
 | Total | | 27 | 25,217,157 |
 
-The zero-conjugate result records a separate physics assumption. Restore the run before reproducing its own plots. The active three-stage heatmaps read `optimal_yukawa_thesis_heatmaps_3stage_v1`. The saved LLSS-off comparison uses `llss_off_optimised_both_v2` and `llss_off_comparison_both_v2`. The latter directory must be specified with `--output` when rendering the saved comparison with `scripts.fitting.RunT3OptimisedYukawaLLSSOff --plot-only`.
+The zero-conjugate result records a separate physics assumption. Restore the run before reproducing its own plots. The active three-stage heatmaps read `optimal_yukawa_thesis_heatmaps_3stage_v1`. The saved LLSS-off comparison uses `llss_off_optimised_both_v2` and `llss_off_comparison_both_v2`. The latter directory must be specified with `--output` when rendering the saved comparison with `research.orchestration.fits.RunT3OptimisedYukawaLLSSOff --plot-only`.
 
 On a disposable copy of commit `b6282c3`, the archive and restore round trip preserved all 27 files byte for byte. The two report commands regenerated 22 identical output files before and after moving the archive. The LLSS-off renderer checks the saved Windows donor hashes, which were matched in the test by restoring CRLF line endings to the six donor JSON files.
 
@@ -177,14 +179,14 @@ The preview reports actual local byte counts, which may differ with Windows line
 Run these commands from the repository root. The first command previews the exact paths and sizes. The second moves the listed directories to a sibling of the checkout named `T3neutrinomassmodelpipeline_sequential_ablation_archive`, preserving their relative paths.
 
 ```powershell
-python -X utf8 -m scripts.ArchiveT3Outputs sequential-ablation archive
-python -X utf8 -m scripts.ArchiveT3Outputs sequential-ablation archive --apply
+python -X utf8 -m tools.ArchiveT3Outputs sequential-ablation archive
+python -X utf8 -m tools.ArchiveT3Outputs sequential-ablation archive --apply
 ```
 
 Restore the original paths with:
 
 ```powershell
-python -X utf8 -m scripts.ArchiveT3Outputs sequential-ablation restore --apply
+python -X utf8 -m tools.ArchiveT3Outputs sequential-ablation restore --apply
 ```
 
 The batch selects three earlier runs beneath `output/studies/general_scalar_extended/general_sequential_rge_ablation/`.
@@ -196,7 +198,7 @@ The batch selects three earlier runs beneath `output/studies/general_scalar_exte
 | `general_seq_03` | 15/16 | 18 | 8,210,692 |
 | Total | | 54 | 8,341,516 |
 
-`scripts.running.AnalyzeT3RepresentationRunning` reads the complete `general_seq_05` run and uses `general_seq_bc_normalized_01` for B(−1) and C(−1). The archive batch leaves those input directories in place and requires `general_seq_05` to have 16 computed models. On a copy of commit `b6282c3`, regenerating the all-16 report after archiving produced the same 12 files byte for byte, with 256 cases verified.
+`research.running.AnalyzeT3RepresentationRunning` reads the complete `general_seq_05` run and uses `general_seq_bc_normalized_01` for B(−1) and C(−1). The archive batch leaves those input directories in place and requires `general_seq_05` to have 16 computed models. On a copy of commit `b6282c3`, regenerating the all-16 report after archiving produced the same 12 files byte for byte, with 256 cases verified.
 
 The move reduces the checkout's working-tree size by the listed payload. The sibling archive still uses disk space, and tracked paths appear as deletions in `git status`. Git retains committed versions in its history.
 
@@ -205,7 +207,7 @@ The move reduces the checkout's working-tree size by the listed payload. The sib
 The earlier A(−4) commands still use the `T3neutrinomassmodelpipeline_a4_diagnostics_archive` sibling, including any files already moved there.
 
 ```powershell
-python -X utf8 -m scripts.ArchiveT3A4Diagnostics archive
-python -X utf8 -m scripts.ArchiveT3A4Diagnostics archive --apply
-python -X utf8 -m scripts.ArchiveT3A4Diagnostics restore --apply
+python -X utf8 -m tools.ArchiveT3A4Diagnostics archive
+python -X utf8 -m tools.ArchiveT3A4Diagnostics archive --apply
+python -X utf8 -m tools.ArchiveT3A4Diagnostics restore --apply
 ```

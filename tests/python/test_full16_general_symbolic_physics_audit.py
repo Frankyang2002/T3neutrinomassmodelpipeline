@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts import AuditFull16GeneralSymbolicPhysics as a
+from validation.matching import AuditFull16GeneralSymbolicPhysics as a
 
 
 class GeneralSymbolicPhysicsAuditTests(unittest.TestCase):

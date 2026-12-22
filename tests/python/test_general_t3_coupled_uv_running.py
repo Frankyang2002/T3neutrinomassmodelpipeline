@@ -15,12 +15,12 @@ import types
 import numpy as np
 import pytest
 
-from scripts.CoupledUVRunning import (
+from research.running.legacy.CoupledUVRunning import (
     MODELS, START, STOP, BETA_CONVENTION, COMPLEX_REUSED,
     inventories, stage29_values, config_path, prepare_state,
     validate_export, summarize,
 )
-from scripts.CoupledA0UVRunning import integrate_vector
+from research.running.legacy.CoupledA0UVRunning import integrate_vector
 
 COUNTS = {'A_-2': (5, 0), 'A_-4': (0, 0), 'B_+1': (1, 0),
           'B_-1': (1, 6), 'B_-3': (1, 0), 'C_+1': (1, 0),
@@ -159,25 +159,24 @@ def test_reject_corrupt_live_rgbeta_export(field,change):
 
 
 def test_both_reused_benchmark_values_are_overwritten_in_memory(monkeypatch):
-    import scripts.CoupledUVRunning as module
+    import research.running.legacy.CoupledUVRunning as module
     entry,new,reused=inventories(make_registry(),'B_-1')
     original={'representation':{'d_s1':2,'d_s2':2,'d_f':1,'alpha':-1,'shared_scalar':False},
               'base_state':{'mu_gev':START,'ordinary':{
                   name:{'real':0.0,'imag':0.0} for name in reused}}}
     values={name:complex(-0.015,0) for name in reused}
     captured=[]
-    fake_scan=types.ModuleType('Numerical.fitting.ScanCLI')
-    fake_vector=types.ModuleType('Numerical.core.StateVector')
+    fake_scan=types.ModuleType('Numerical.optimisation.ScanConfig')
+    fake_vector=types.ModuleType('Numerical.State')
     def make_state(ns,params):
         captured.append(ns.raw)
         return types.SimpleNamespace(mu_gev=START,validated=lambda:types.SimpleNamespace(mu_gev=START))
     fake_scan.build_uv_state_from_config=make_state
     fake_vector.pack_uv_state=lambda st: (np.array([0.]),types.SimpleNamespace(names=reused))
     monkeypatch.setitem(sys.modules,'Numerical',types.ModuleType('Numerical'))
-    monkeypatch.setitem(sys.modules,'Numerical.fitting',types.ModuleType('Numerical.fitting'))
-    monkeypatch.setitem(sys.modules,'Numerical.core',types.ModuleType('Numerical.core'))
-    monkeypatch.setitem(sys.modules,'Numerical.fitting.ScanCLI',fake_scan)
-    monkeypatch.setitem(sys.modules,'Numerical.core.StateVector',fake_vector)
+    monkeypatch.setitem(sys.modules,'Numerical.optimisation',types.ModuleType('Numerical.optimisation'))
+    monkeypatch.setitem(sys.modules,'Numerical.optimisation.ScanConfig',fake_scan)
+    monkeypatch.setitem(sys.modules,'Numerical.State',fake_vector)
     module.prepare_state(original,entry,reused,values)
     assert captured[0]['base_state']['ordinary'][reused[0]]=={'real':-0.015,'imag':0.0}
     assert original['base_state']['ordinary'][reused[0]]=={'real':0.0,'imag':0.0}
@@ -192,7 +191,7 @@ def test_backward_integrator_for_zero_and_six_new_complex_slots():
 
 
 def test_wolfram_export_uses_projected_native_quartic_betas_without_headless_check():
-    path=Path(__file__).resolve().parents[2]/'scripts/ExportGeneralT3AllModelsUVOneLoop.wl'
+    path=Path(__file__).resolve().parents[2]/'research/matching/native/ExportGeneralT3AllModelsUVOneLoop.wl'
     s=path.read_text(encoding='utf-8')
     assert s.index('Needs["RGBeta`"]') < s.index('T3S31Export[] :=')
     assert 'BetaTerm[Quartic,1]' in s
@@ -204,7 +203,7 @@ def test_wolfram_export_uses_projected_native_quartic_betas_without_headless_che
 
 def test_runner_only_targets_15_and_summary_does_not_fake_completion():
     root=Path(__file__).resolve().parents[2]
-    s=(root/'scripts/RunGeneralT3CoupledUVRunning.ps1').read_text(encoding='utf-8')
+    s=(root/'research/running/workflows/RunGeneralT3CoupledUVRunning.ps1').read_text(encoding='utf-8')
     assert 'ExportGeneralT3AllModelsUVOneLoop.wl' in s
     assert 'CoupledUVRunning --model' in s
     assert 'CoupledUVRunning --summary' in s
@@ -212,7 +211,7 @@ def test_runner_only_targets_15_and_summary_does_not_fake_completion():
 
 
 def test_summary_fails_closed_without_saved_results(tmp_path,monkeypatch):
-    from scripts import CoupledUVRunning as module
+    from research.running.legacy import CoupledUVRunning as module
     reg=make_registry()
     fake_registry=tmp_path/'registry.json'
     fake_registry.write_text(json.dumps(reg),encoding='utf-8')
@@ -238,7 +237,7 @@ def test_wolfram_registry_empty_symbol_lists_preserved():
     Class A_-2 has five new couplings but no reused couplings; A_-4 has
     neither. Both symbol lists must be mapped record-by-record.
     """
-    path = Path(__file__).resolve().parents[2] / 'scripts/ExportGeneralT3AllModelsUVOneLoop.wl'
+    path = Path(__file__).resolve().parents[2] / 'research/matching/native/ExportGeneralT3AllModelsUVOneLoop.wl'
     source = path.read_text(encoding='utf-8')
     assert 'newRows=Lookup[entry,"new_rgbeta_symbols",Missing["new_rgbeta_symbols"]]' in source
     assert 'reusedRows=Lookup[entry,"preexisting_rgbeta_symbols",Missing["preexisting_rgbeta_symbols"]]' in source

@@ -236,3 +236,40 @@ def identify_t3_class(d_s1: int, d_s2: int, d_f: int) -> str | None:
             return model_class
 
     return None
+
+# Ordinary neutral catalogue and quadratic sectors.
+# The charge/representation catalogue is defined once for the entire repository.
+
+DIMS = dict(T3_CLASSES)
+SCALAR_DIMS = {k: dims[:2] for k, dims in DIMS.items()}
+# Q = T3 + Y, 2Y = alpha + offset. Neutrality implies
+# |alpha + offset| <= d - 1 with the appropriate isospin parity.
+_bounds = [(1-d-offset, d-1-offset)
+           for dims in DIMS.values() for d, offset in zip(dims, (0, 2, 1))]
+_points = neutral_t3_class_points(
+    range(min(lo for lo, hi in _bounds), max(hi for lo, hi in _bounds)+1),
+    tuple(DIMS),
+)
+ALPHAS = {k: tuple(a for family, a in _points if family == k) for k in DIMS}
+ALL_MODELS = tuple(f'{family}_{a:+d}' for family, a in _points)
+
+
+def _sector(family: str, alpha: int) -> str:
+    """Gauge singlets in the holomorphic quadratic potential in this catalogue."""
+    d1, d2 = SCALAR_DIMS[family]
+    y1, y2 = alpha, alpha + 2
+    # For identical commuting fields the invariant must be symmetric.
+    if y1 == 0 and d1 % 2:
+        return 'self_s1'
+    if y2 == 0 and d2 % 2:
+        return 'self_s2'
+    if d1 == d2 == 2 and y1 + y2 == 0:
+        return 'mixed_doublets'
+    return 'ordinary'
+
+
+SECTORS = {f'{k}_{a:+d}': _sector(k, a) for k, a in _points}
+MIXED = frozenset(k for k, s in SECTORS.items() if s == 'mixed_doublets')
+SELF_S1 = frozenset(k for k, s in SECTORS.items() if s == 'self_s1')
+SELF_S2 = frozenset(k for k, s in SECTORS.items() if s == 'self_s2')
+SPECIAL = MIXED | SELF_S1 | SELF_S2

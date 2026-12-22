@@ -6,7 +6,7 @@
 
 - Detailed numerical source: `Reports/output/thesis_qualitative/representation_running/csv/frozen_stage_observable_changes.csv`
 - Source heatmap matrices: `Reports/output/thesis_qualitative/representation_running/csv/oscillation_heatmap_masssq_table.csv` and `oscillation_heatmap_mixing_table.csv` in the same directory
-- Plotting source: `scripts/PlotT3OscillationHeatmaps.py`
+- Plotting source: `Reports/studies/PlotT3OscillationHeatmaps.py`
 - Generated locked hash manifest: `Reports/output/thesis_qualitative/representation_running/THESIS_DATASET_LOCK.json` (created locally using the audit script)
 
 For the thesis, NEVER copy numbers or figures from `output/parallel_t3/thesis_generalised_running_v1`, `thesis_original_style_figures_v2`, `thesis_original_style_figures_v3`, or `thesis_A4_Dm2_pilot_v1` into the old 16-model dataset. Those calculations have different conventions and are not comparable without a separate methodology section.
@@ -24,8 +24,8 @@ Each row uses `100 * (full_value - frozen_value) / frozen_value`.
 
 ## Required review before final thesis submission
 
-1. Run `python -X utf8 scripts/studies/LockT3ThesisDataset.py --write-lock` in the repository root. This checks all 512 detailed rows, exact stage switches, percentages, heatmap matrices and a checkpoint. Then use `--check-lock` to detect accidental substitutions.
-2. Replot from the **canonical CSV** only, or keep the existing figures if already correctly linked. Use: `python -X utf8 scripts/PlotT3OscillationHeatmaps.py --input Reports/output/thesis_qualitative/representation_running/csv/frozen_stage_observable_changes.csv --plot-dir Reports/output/thesis_qualitative/representation_running/plots --csv-dir Reports/output/thesis_qualitative/representation_running/csv`.
+1. Run `python -X utf8 studies/analysis/LockT3ThesisDataset.py --write-lock` in the repository root. This checks all 512 detailed rows, exact stage switches, percentages, heatmap matrices and a checkpoint. Then use `--check-lock` to detect accidental substitutions.
+2. Replot from the **canonical CSV** only, or keep the existing figures if already correctly linked. Use: `python -X utf8 Reports/studies/PlotT3OscillationHeatmaps.py --input Reports/output/thesis_qualitative/representation_running/csv/frozen_stage_observable_changes.csv --plot-dir Reports/output/thesis_qualitative/representation_running/plots --csv-dir Reports/output/thesis_qualitative/representation_running/csv`.
 3. Inspect thesis `.tex` figure paths: they must point to `Reports/output/thesis_qualitative/representation_running/plots/...` or copied images verified against that folder. Do not relabel a newer plot as original.
 4. The **upstream numerical producer remains unidentified**. The audit verifies data consistency, not its full one-loop physics correctness or complete matching. Record this honestly.
 

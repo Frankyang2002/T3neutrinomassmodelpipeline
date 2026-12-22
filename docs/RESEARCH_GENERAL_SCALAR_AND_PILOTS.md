@@ -63,7 +63,7 @@ python -m pytest -q tests\python\test_t3_general_scalar_48_campaign.py
 ## Resume the actual calculation
 
 ```powershell
-python -u -m scripts.RunT3GeneralScalar48Campaign `
+python -u -m studies.analysis.RunT3GeneralScalar48Campaign `
   --run-id bulk48_v1 --resume --phase all `
   --sobol-points 8 --max-nfev 25
 ```
@@ -127,7 +127,7 @@ the physical benchmark boundary.
 ```powershell
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 python -m pytest -q tests\python\test_t3_general_scalar_48_campaign.py
-python -u -m scripts.RunT3GeneralScalar48Campaign `
+python -u -m studies.analysis.RunT3GeneralScalar48Campaign `
   --run-id bulk48_v1 --resume --phase fit --models C_+1 `
   --sobol-points 16 --max-nfev 60
 Get-Content -Encoding UTF8 output\studies\general_scalar_extended\bulk_48\bulk48_v1\summary.md
@@ -255,13 +255,13 @@ cd C:\thesistemp\T3neutrinomassmodelpipeline
 python -m pytest -q tests\python\test_t3_general_scalar_bc_pilot.py
 
 # Fast pilot: B(-1) with the small UV-frozen study only:
-python -m scripts.RunT3GeneralScalarBCPilot --case small_uv_frozen_5e-9 --model B_-1 --run-id pilot_q0p1
+python -m research.orchestration.benchmarks.RunT3GeneralScalarBCPilot --case small_uv_frozen_5e-9 --model B_-1 --run-id pilot_q0p1
 
 # All three historical cases, both models; baseline versus 7 extra quartics:
-python -m scripts.RunT3GeneralScalarBCPilot --all --c5-preview --run-id pilot_q0p1_c5_unmixed_projection
+python -m research.orchestration.benchmarks.RunT3GeneralScalarBCPilot --all --c5-preview --run-id pilot_q0p1_c5_unmixed_projection
 
 # OPTIONAL: mixed-mass scenario also, as a separate NEW result ID:
-python -m scripts.RunT3GeneralScalarBCPilot --all --include-mixing --run-id pilot_q0p1_mu0p01
+python -m research.orchestration.benchmarks.RunT3GeneralScalarBCPilot --all --include-mixing --run-id pilot_q0p1_mu0p01
 
 # Read the six summaries:
 Get-ChildItem .\output\studies\general_scalar_extended\*\pilot_q0p1_c5\summary.md | ForEach-Object {
@@ -329,7 +329,7 @@ This is a *conditional exploratory* fit, not physical general-potential matching
 
 ## Files (all new, full files)
 
-- `scripts/studies/RunT3GeneralScalarNumericalCampaign.py` — read-only full inventory plus optional candidate B/C fitting campaign.
+- `studies/analysis/RunT3GeneralScalarNumericalCampaign.py` — read-only full inventory plus optional candidate B/C fitting campaign.
 - `tests/python/test_t3_general_scalar_numerical_campaign.py` — 22 offline tests for inventory, continuation, provenance and nonoverwrite policy.
 - `docs/T3_GENERAL_SCALAR_NUMERICAL_CAMPAIGN.md` — this document.
 
@@ -343,14 +343,14 @@ Expand-Archive -LiteralPath "C:\path\to\T3_General_Scalar_Numerical_Campaign_Bat
 python -m pytest -q tests\python\test_t3_general_scalar_numerical_campaign.py
 
 # Inspect 48 cells and detect accepted prior general-scalar B/C fits; WRITE NOTHING.
-python -m scripts.studies.RunT3GeneralScalarNumericalCampaign --plan
+python -m studies.analysis.RunT3GeneralScalarNumericalCampaign --plan
 
 # Reuse any accepted and source-hash-matched B/C fits; refit only the missing/poor ones.
-python -m scripts.studies.RunT3GeneralScalarNumericalCampaign --run --campaign general_v1
+python -m studies.analysis.RunT3GeneralScalarNumericalCampaign --run --campaign general_v1
 
 # Optional: genuinely rerun all SIX supported B/C cells as NEW fit directories;
 # computationally more expensive, never overwrites the results from general_v1.
-python -m scripts.studies.RunT3GeneralScalarNumericalCampaign --run --campaign general_fresh_v1 --fresh
+python -m studies.analysis.RunT3GeneralScalarNumericalCampaign --run --campaign general_fresh_v1 --fresh
 ```
 
 The campaign uses existing Batch 11 fitter and Batch 12 18-parameter continuation when needed. If a first fit has chi-square above 5.86, continuation starts from the first fit's saved best Yukawas. A continuation result still above 5.86 is correctly recorded as a **poor exploratory fit**; there is no guarantee of acceptance.

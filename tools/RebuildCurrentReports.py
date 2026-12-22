@@ -19,7 +19,7 @@ from collections.abc import Callable
 
 from tools.RedirectStudyFigures import redirect_matplotlib_saves
 from tools.LabelSensitivityDirections import label_html
-from Numerical.plotting.DisplayModelLabels import (
+from Reports.plotting.DisplayModelLabels import (
     presentation_labels_on_save, presentation_envelope_labels,
 )
 
@@ -50,7 +50,7 @@ def successful_diagnostics(folder: Path) -> list[Path]:
 
 
 def rebuild_running_figures(scenario: str) -> None:
-    from Numerical.plotting.RunningResultFigures import generate_running_result_figures
+    from Reports.plotting.RunningResultFigures import generate_running_result_figures
 
     total = 0
     for kind in ('fitted_rge', 'common_input_rge'):
@@ -64,10 +64,10 @@ def rebuild_running_figures(scenario: str) -> None:
 
 
 def rebuild_fitted_rge_display(scenario: str) -> None:
-    from Numerical.orchestration.studies.fitted_rge.RunFittedRGEDisplay import (
+    from research.orchestration.studies.fitted_rge.RunFittedRGEDisplay import (
         add_parameters_link, build_display_from_completed, write_parameter_report,
     )
-    from Numerical.orchestration.studies.fitted_rge.RunFittedSensitivityComparison import best_candidate
+    from research.orchestration.studies.fitted_rge.RunFittedSensitivityComparison import best_candidate
 
     folder = FULL / 'fitted_rge' / scenario
     records = []
@@ -93,7 +93,7 @@ def rebuild_fitted_rge_display(scenario: str) -> None:
 
 
 def rebuild_common_rge_display(scenario: str) -> None:
-    from Numerical.orchestration.studies.common_inputs.RunCommonInputRGE import make_dashboard
+    from research.orchestration.studies.common_inputs.RunCommonInputRGE import make_dashboard
 
     folder = FULL / 'common_input_rge' / scenario
     rows = [{'model': path.parent.name, 'status': 'AlreadyComplete',
@@ -104,7 +104,7 @@ def rebuild_common_rge_display(scenario: str) -> None:
 
 
 def fitted_sensitivity_plots(scenario: str) -> None:
-    from Numerical.orchestration.studies.fitted_rge.RunFittedSensitivityComparison import plot_comparison
+    from research.orchestration.studies.fitted_rge.RunFittedSensitivityComparison import plot_comparison
 
     folder = FULL / 'fitted_sensitivity' / scenario
     rows = scan_rows(folder / 'comparison_summary.json')
@@ -121,13 +121,13 @@ def fitted_sensitivity_thesis_plots(scenario: str) -> None:
         raise FileNotFoundError(f'No saved sensitivity scans: {folder}')
     # A separate Python process would otherwise bypass the figure-label context.
     subprocess.run([sys.executable, '-m', 'tools.PlotDisplayWrapper',
-                    'Numerical.plotting.PlotFittedSensitivityFigures',
+                    'Reports.plotting.PlotFittedSensitivityFigures',
                     '--input', str(folder), '--output', str(DISPLAY / 'full_studies' / 'fitted_sensitivity' / scenario / 'thesis_figures')],
                    cwd=ROOT, check=True)
 
 
 def fitted_sensitivity_envelopes(scenario: str) -> None:
-    from Numerical.plotting.BuildFittedModelEnvelopes import build
+    from Reports.plotting.BuildFittedModelEnvelopes import build
 
     output = DISPLAY / 'fitted_model_envelopes_all.html'
     with presentation_envelope_labels():
@@ -136,7 +136,7 @@ def fitted_sensitivity_envelopes(scenario: str) -> None:
 
 
 def common_input_envelopes(scenario: str) -> None:
-    from Numerical.orchestration.studies.common_inputs.RunCommonInputEnvelopes import make_common_envelopes
+    from research.orchestration.studies.common_inputs.RunCommonInputEnvelopes import make_common_envelopes
 
     output = DISPLAY / 'common_input_model_envelopes_all.html'
     with presentation_envelope_labels():
@@ -145,7 +145,7 @@ def common_input_envelopes(scenario: str) -> None:
 
 
 def normalized_sensitivity(scenario: str) -> None:
-    from Numerical.plotting.NormalizedFittedSensitivity import analyze
+    from Reports.plotting.NormalizedFittedSensitivity import analyze
 
     analyze(FULL / 'fitted_sensitivity' / scenario,
             FULL / 'normalized_fitted_sensitivity' / scenario)
@@ -156,40 +156,40 @@ def generic_saved_scan(folder: Path, filename: str, fn: Callable) -> None:
 
 
 def fermion_threshold_variation_plots(scenario: str) -> None:
-    from Numerical.plotting.FermionThresholdVariationFigures import rebuild
+    from Reports.plotting.FermionThresholdVariationFigures import rebuild
 
     rebuild('fermion-threshold', scenario)
 
 
 def weinberg_running_plots(scenario: str) -> None:
-    from Numerical.plotting.FermionThresholdVariationFigures import rebuild
+    from Reports.plotting.FermionThresholdVariationFigures import rebuild
 
     rebuild('weinberg', scenario)
 
 
 def fitted_fermion_plots(scenario: str) -> None:
-    from Numerical.plotting.FermionThresholdVariationFigures import rebuild
+    from Reports.plotting.FermionThresholdVariationFigures import rebuild
 
     rebuild('fitted-mass', scenario)
 
 
 def common_coupling_plots(scenario: str) -> None:
-    from Numerical.orchestration.studies.common_inputs.RunCommonInputCouplingScan import save_plots
+    from research.orchestration.studies.common_inputs.RunCommonInputCouplingScan import save_plots
 
     folder = FULL / 'common_input_coupling_scan' / scenario
     save_plots(scan_rows(folder / 'scan.json'), folder / 'plots')
 
 
 def common_fermion_plots(scenario: str) -> None:
-    from Numerical.orchestration.studies.common_inputs.RunCommonInputFermionScale import save_plots
+    from research.orchestration.studies.common_inputs.RunCommonInputFermionScale import save_plots
 
     folder = FULL / 'common_input_fermion_scale' / scenario
     save_plots(scan_rows(folder / 'scan.json'), folder / 'plots')
 
 
 def common_scalar_plots(scenario: str) -> None:
-    from Numerical.fitting.OscillationFit import OscillationFitTarget
-    from Numerical.orchestration.studies.scalar_rge.RunCommonScalarComparison import make_plots
+    from Numerical.observables.OscillationLikelihood import OscillationFitTarget
+    from research.orchestration.studies.scalar_rge.RunCommonScalarComparison import make_plots
 
     folder = FULL / 'common_scalar_comparison' / scenario
     rows = scan_rows(folder / 'comparison_summary.json')
@@ -201,14 +201,14 @@ def common_scalar_plots(scenario: str) -> None:
 
 
 def common_scalar_control_plots(scenario: str) -> None:
-    from Numerical.orchestration.studies.scalar_rge.RunCommonScalarRGControls import create_plots
+    from research.orchestration.studies.scalar_rge.RunCommonScalarRGControls import create_plots
 
     folder = FULL / 'common_scalar_rg_controls' / scenario
     create_plots(scan_rows(folder / 'running_vs_fixed.json'), folder / 'plots')
 
 
 def common_scalar_beta_plots(scenario: str) -> None:
-    from Numerical.orchestration.studies.scalar_rge.RunCommonScalarBetaDominance import plot_results
+    from research.orchestration.studies.scalar_rge.RunCommonScalarBetaDominance import plot_results
 
     folder = FULL / 'common_scalar_beta_dominance' / scenario
     payload = read_json(folder / 'beta_decomposition.json')
@@ -216,7 +216,7 @@ def common_scalar_beta_plots(scenario: str) -> None:
 
 
 def heavy_fermion_control_plots(scenario: str) -> None:
-    from Numerical.orchestration.studies.fermion_scales.RunHeavyFermionScaleComparison import save_plots
+    from research.orchestration.studies.fermion_scales.RunHeavyFermionScaleComparison import save_plots
 
     folder = FULL / 'heavy_fermion_scale_comparison' / scenario
     payload = read_json(folder / 'running_vs_fixed_mass_scan.json')

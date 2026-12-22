@@ -60,16 +60,16 @@ The contents are **actual saved outputs** except Figure 01 (schematic), Figure 0
 
 ## Reproducibility and project paths
 
-Extract this ZIP from the project root. **All figures** go in `Reports/output/thesis_assets/figures/`; **tables** in `Reports/output/thesis_assets/tables/`; this guide and the thesis plan in `docs/`. The existing reproducible generator is at `Numerical/analysis/BuildT3ThesisAssets.py`. The added panel-composition script is `Numerical/analysis/MakeT3ThesisMassMixingPanel.py`. Both use saved data; neither modifies production running or fits.
+Extract this ZIP from the project root. **All figures** go in `Reports/output/thesis_assets/figures/`; **tables** in `Reports/output/thesis_assets/tables/`; this guide and the thesis plan in `docs/`. The existing reproducible generator is at `studies/analysis/BuildT3ThesisAssets.py`. The added panel-composition script is `studies/analysis/MakeT3ThesisMassMixingPanel.py`. Both use saved data; neither modifies production running or fits.
 
 Using PowerShell in the project root:
 
 ```powershell
 Expand-Archive -LiteralPath .\T3_THESIS_FIGURES_BY_CHAPTER.zip -DestinationPath . -Force
 # Figures are ready as PDF+PNG. Optional: reconstruct plots using bundled saved snapshot
-python -m Numerical.analysis.BuildT3ThesisAssets --source snapshot
+python -m studies.analysis.BuildT3ThesisAssets --source snapshot
 # Optional: compose the side-by-side fig10 from fig08 and fig09 PDF pages
-python -m Numerical.analysis.MakeT3ThesisMassMixingPanel
+python -m studies.analysis.MakeT3ThesisMassMixingPanel
 ```
 
 For `\includegraphics`, paths below assume the **LaTeX compiler root is the repository root**. If your thesis is a separate LaTeX project, copy the selected figures into its `figures/` folder and adjust those paths. Tables use `\usepackage{booktabs}`, figures use `\usepackage{graphicx}`.

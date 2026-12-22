@@ -25,18 +25,16 @@ from RGE.general.WilsonTensorRGE import (
     WilsonRGEInputs,
     calculate_complete_wilson_tensor_rge,
 )
-from RGE.general.ScalarBasis import ScalarBasis
-from RGE.general.FermionBasis import build_gauge_sectors
-from RGE.matching.WeinbergTensorAdapter import (
+from RGE.general.FieldBasis import ScalarBasis
+from RGE.general.GaugeGenerators import build_gauge_sectors
+from RGE.general.WeinbergTensorAdapter import (
     SparseWilsonLookup,
     build_sm_eft,
     build_sm_yukawa,
     build_weinberg_wilson_tensor,
 )
-from RGE.running.intermediate.ScalarOnlyTensorAdapters import (
-    load_and_build_scalar_only_quartic_tensor,
-    load_and_build_scalar_only_wilson_tensor,
-)
+from RGE.running.intermediate.tensors.QuarticTensorAdapter import load_and_build_scalar_only_quartic_tensor
+from RGE.running.intermediate.tensors.WilsonTensorAdapter import load_and_build_scalar_only_wilson_tensor
 
 
 @dataclass(frozen=True)

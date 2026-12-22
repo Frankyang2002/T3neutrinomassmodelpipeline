@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from Numerical.core.State import (
+from Numerical.State import (
     SMNumericalState,
     SharedT3UVState,
     T3Representation,

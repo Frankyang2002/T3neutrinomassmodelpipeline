@@ -1,11 +1,12 @@
 """Offline contract tests; these do not claim live Matchete EFT1 success."""
 from __future__ import annotations
+from common.MatchingSource import matching_source, matching_source_digest
 import json
 from pathlib import Path
 from types import SimpleNamespace
 import pytest
 
-from scripts import RunGeneralT3FermionFirstEFT1Tree as task
+from research.running.workflows import RunGeneralT3FermionFirstEFT1Tree as task
 
 
 def certified(model='B_-1', stem='B_m1_final_eft1_fermion_first_tree'):
@@ -98,10 +99,10 @@ def test_reject_invalid_artifact(tmp_path):
 
 
 def test_wolfram_source_f_first_and_native_invariants():
-    s=(Path(__file__).resolve().parents[2]/'Lagrangian/matching/Thresholds.wl').read_text()
+    s=matching_source(Path(__file__).resolve().parents[2]/'Lagrangian/matching/Thresholds.wl')
     s=s.split('(* BEGIN_T3ME_MASS_BODY *)',1)[1].split('(* END_T3ME_MASS_BODY *)',1)[0]
     s += (Path(__file__).resolve().parents[2]/'Lagrangian/matching/MassBasis.wl').read_text()
-    s += (Path(__file__).resolve().parents[2]/'Lagrangian/matching/Thresholds.wl').read_text().split('(* BEGIN_T3ME_COMMON_HEAD *)',1)[0]
+    s += matching_source(Path(__file__).resolve().parents[2]/'Lagrangian/matching/Thresholds.wl').split('(* BEGIN_T3ME_COMMON_HEAD *)',1)[0]
     assert 'Mass->{Light,MSX}' in s and 'Mass->{Light,MSY}' in s
     assert 'If[fermionFirst,' in s
     assert 'fermionFirst = MemberQ[{"fermion-tree","fermion-loop"}, matchingMode];' in s

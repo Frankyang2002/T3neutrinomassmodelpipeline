@@ -75,7 +75,7 @@ Combining the generic `1/4!` quartic action, the native factor and the complex-f
 
 Thus the **RGBeta** contribution in model-builder complex fields is **`-lambda * invariant * fields`**, not `-6*lambda` and not `-lambda/4`. The conjugate interaction is present as a separate term for `SelfConjugate -> False`.
 
-In this project's `Lagrangian/model/LagrangianBuilder.wl`, the BSM interactions enter the action through `LInt = Total[Lookup[valid, "Expression", {}]]`. `scripts/ExportGeneralT3ScalarTensorMatchete.wl` records these new quartics as `+lambda[] times contracted fields in PlusHc[contribution]` with prefactor 1. Stage26 verifies these exact source strings locally, and **fails closed** if they change. This is a **source-level relative-sign argument**, not a new live Matchete-vs-RGBeta action evaluation.
+In this project's `Lagrangian/model/LagrangianBuilder.wl`, the BSM interactions enter the action through `LInt = Total[Lookup[valid, "Expression", {}]]`. `research/rge/native/ExportGeneralT3ScalarTensorMatchete.wl` records these new quartics as `+lambda[] times contracted fields in PlusHc[contribution]` with prefactor 1. Stage26 verifies these exact source strings locally, and **fails closed** if they change. This is a **source-level relative-sign argument**, not a new live Matchete-vs-RGBeta action evaluation.
 
 Consequently, under the **same physical field-component basis** and identical holomorphic orientation, a Stage22 tensor block `R=M A` requires
 
@@ -87,7 +87,7 @@ where `m` and `r` are Matchete and RGBeta coupling column vectors. Do not insert
 
 ## Stage26 implementation
 
-`python -m scripts.QuarticActionIdentity`:
+`python -m research.orchestration.benchmarks.QuarticActionIdentity`:
 
 1. Recomputes Stage23 and Stage25 diagnostics from their native inputs, compares them with stored JSON, and fails on stale evidence. In particular it needs the **live Stage25** RGBeta assembly file and its 50-slot/46-block result.
 2. Checks the local Matchete builder and Stage22 exporter source conventions.
@@ -100,7 +100,7 @@ where `m` and `r` are Matchete and RGBeta coupling column vectors. Do not insert
 
 ## Files
 
-- `scripts/QuarticActionIdentity.py` — complete new diagnostic
+- `research/orchestration/benchmarks/QuarticActionIdentity.py` — complete new diagnostic
 - `tests/python/test_general_t3_quartic_action_identity.py` — regression tests and optional live integration
 - `docs/GENERAL_T3_ACTION_IDENTITY.md` — this document
 
@@ -116,14 +116,14 @@ Expand-Archive -LiteralPath .\T3_General_Scalar_Stage26_ActionIdentity.zip `
 
 python -m pytest -q tests\python\test_general_t3_quartic_action_identity.py
 
-python -m scripts.QuarticActionIdentity
+python -m research.orchestration.benchmarks.QuarticActionIdentity
 ```
 
 Requires successful output from the previous commands:
 
-- `python -m scripts.RGBetaAlignedGeometry`
-- `python -m scripts.QuarticPrefactorAudit`
-- `python -m scripts.NativeQuarticActionAudit`
+- `python -m research.orchestration.benchmarks.RGBetaAlignedGeometry`
+- `python -m validation.rge.QuarticPrefactorAudit`
+- `python -m validation.rge.NativeQuarticActionAudit`
 
 **Expected output after the user's successful Stage25 live run:** 16 models, **50 quartic slots**, **46 complete conditional action blocks**, with source-supported sign and **physical coupling mapping UNCERTIFIED**.
 
@@ -168,9 +168,9 @@ No other `AddQuartic`, coupling name, or potential prefactor is altered. The ear
 
 ## Diagnostic compatibility
 
-`scripts/RGBetaAlignedGeometry.py` now recognises both the historical `J`-reindexed tensor candidates and the *fully* repaired Stage24 geometry profile. For the repaired profile, each of these eight slots has an **exact direct tensor equality** `R=M`, without a per-block `J`.
+`research/orchestration/benchmarks/RGBetaAlignedGeometry.py` now recognises both the historical `J`-reindexed tensor candidates and the *fully* repaired Stage24 geometry profile. For the repaired profile, each of these eight slots has an **exact direct tensor equality** `R=M`, without a per-block `J`.
 
-`scripts/QuarticPrefactorAudit.py` accepts the old and repaired **whole-model** classification profiles. It still emits a provisional signed matrix and retains `signed_physical_coupling_map_certified = false`. The shared potential-sign assumption, live real-scalar tensor normalisation and global field convention still require independent verification.
+`validation/rge/QuarticPrefactorAudit.py` accepts the old and repaired **whole-model** classification profiles. It still emits a provisional signed matrix and retains `signed_physical_coupling_map_certified = false`. The shared potential-sign assumption, live real-scalar tensor normalisation and global field convention still require independent verification.
 
 The old `BCQuarticRemainderCovariance.py`, `ExportGeneralT3BCQuarticNativeCovariance.wl`, and `VerifyGeneralT3BCQuarticNativeInvariants.py` are historical **pre-fix** diagnostics; do not rerun them against repaired native exports. Use the new post-fix exporter and verifier below.
 
@@ -192,17 +192,17 @@ python -m pytest -q tests\python\test_general_t3_bc_postfix.py tests\python\test
 Recheck the **live registered** quartics and compare all 8 SU(2) tensors with Matchete:
 
 ```powershell
-wolframscript -file .\scripts\ExportGeneralT3BCQuarticCovarianceCorrection.wl `
+wolframscript -file .\research\matching\native\ExportGeneralT3BCQuarticCovarianceCorrection.wl `
     output/general_t3_stage22/stage24_bc_postfix_wolfram_native_covariance.json
-python -m scripts.VerifyGeneralT3BCQuarticCovarianceCorrection
+python -m validation.rge.VerifyGeneralT3BCQuarticCovarianceCorrection
 ```
 
 Refresh the complete Stage22/23 native diagnostic evidence, in this order:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ScalarTensorCertification.ps1 -ExportRGBetaDeclarations -NativeDiagnosticsOnly
-python -m scripts.RGBetaAlignedGeometry
-python -m scripts.QuarticPrefactorAudit
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3ScalarTensorCertification.ps1 -ExportRGBetaDeclarations -NativeDiagnosticsOnly
+python -m research.orchestration.benchmarks.RGBetaAlignedGeometry
+python -m validation.rge.QuarticPrefactorAudit
 ```
 
 Expected Stage22 **conditional** geometry classes after the full correction:
@@ -263,7 +263,7 @@ For each `AddQuartic`, component indices `1,2,3,4` refer to the ordered fields i
 | `lambdaS1S1bar2S2bar` | `(S1, S1†, S1†, S2†)` | `(δ₁₃ε₂₄ + δ₁₂ε₃₄)/2` |
 | `lambdaHHdagS1barS1bar` | `(H†, H†, S1†, S1†)` | `(ε₁₄ε₂₃ + ε₁₃ε₂₄)/2` |
 
-The full native Mathematica expressions are in `scripts/ExportGeneralT3BCQuarticNativeCovariance.wl`; the explicit index-by-index Python expressions are in `scripts/BCQuarticRemainderCovariance.py`.
+The full native Mathematica expressions are in `research/matching/native/ExportGeneralT3BCQuarticNativeCovariance.wl`; the explicit index-by-index Python expressions are in `research/orchestration/benchmarks/BCQuarticRemainderCovariance.py`.
 
 For the two B/C models, the **Python exact calculation** establishes:
 
@@ -283,9 +283,9 @@ The live exporter has **not yet been run in this environment**. After it runs, `
 
 ## Files in this ZIP (complete new files)
 
-- `scripts/BCQuarticRemainderCovariance.py`
-- `scripts/ExportGeneralT3BCQuarticNativeCovariance.wl`
-- `scripts/VerifyGeneralT3BCQuarticNativeInvariants.py`
+- `research/orchestration/benchmarks/BCQuarticRemainderCovariance.py`
+- `research/matching/native/ExportGeneralT3BCQuarticNativeCovariance.wl`
+- `validation/rge/VerifyGeneralT3BCQuarticNativeInvariants.py`
 - `tests/python/test_general_t3_bc_covariance.py`
 - `docs/GENERAL_T3_BC_REUSED_COVARIANCE.md`
 
@@ -297,12 +297,12 @@ The live exporter has **not yet been run in this environment**. After it runs, `
 Expand-Archive -LiteralPath .\T3_General_Scalar_Stage24_BC_Covariance.zip -DestinationPath . -Force
 
 python -m pytest -q tests\python\test_general_t3_bc_covariance.py
-python -m scripts.BCQuarticRemainderCovariance
+python -m research.orchestration.benchmarks.BCQuarticRemainderCovariance
 
-wolframscript -file .\scripts\ExportGeneralT3BCQuarticNativeCovariance.wl `
+wolframscript -file .\research\matching\native\ExportGeneralT3BCQuarticNativeCovariance.wl `
     output/general_t3_stage22/stage24_bc_wolfram_native_covariance.json
 
-python -m scripts.VerifyGeneralT3BCQuarticNativeInvariants
+python -m validation.rge.VerifyGeneralT3BCQuarticNativeInvariants
 ```
 
 Expected Python result: 8/8 native failures, 8/8 covariant proposed tensors, no restricted global `I/J` field basis, physical mapping **UNCERTIFIED**. The live verifier should report `native_failed_expected: 8`, `proposed_su2_pass: 8`, `exact_python_wolfram_components_agree: True`. If a check fails, **do not** apply the candidates as production changes. Please provide the live output JSON for source review.
@@ -335,7 +335,7 @@ Source inspected: GitHub `main` at the time of packaging (read-only).
 Files inspected: `RGE/general/generated/general_rgbeta_quartic_registry.json`,
 `Lagrangian/interactions/{GeneralScalarOperators,GeneralScalarVerifiedQuartics,ScalarPotential}.wl`,
 `RGE/running/rgbeta/{T3RGBetaModel,RunGeneralT3RGBeta}.wl`,
-`Numerical/experimental/GeneralT3ScalarRGState.py`,
+`research/experimental/GeneralT3ScalarRGState.py`,
 `scripts/{FermionThresholdHandoff,IntermediateEFTRunning,ExportGeneralT3EFT1OneLoop}.py/.wl`,
 and documentation for Stages 22–29 and 34–36.
 
@@ -345,7 +345,7 @@ The ordinary Stage34 exporter **explicitly omits** the new Stage29 quartics.
 
 ## First correction
 
-Install **only** `scripts/RunGeneralT3EFT1Quartics.py`. This separate
+Install **only** `research/running/workflows/RunGeneralT3EFT1Quartics.py`. This separate
 experimental entrypoint uses the current `Stage33` EFT1 boundary and its
 38 new quartic sidecars, converts them to the existing
 `GeneralT3ScalarRGState`, regenerates **EFT1** full-projected RGBeta beta
@@ -381,14 +381,14 @@ higher-dimensional Wilson-coefficient running).
 ```powershell
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath C:\path\to\T3_Generalisation_EFT1_Fix.zip -DestinationPath . -Force
-python -m py_compile .\scripts\RunGeneralT3EFT1Quartics.py
-python -m scripts.RunGeneralT3EFT1Quartics --model B_+1
+python -m py_compile .\research\running\workflows\RunGeneralT3EFT1Quartics.py
+python -m research.running.workflows.RunGeneralT3EFT1Quartics --model B_+1
 ```
 
 For all 16 once the single-model check succeeds:
 
 ```powershell
-python -m scripts.RunGeneralT3EFT1Quartics --all
+python -m research.running.workflows.RunGeneralT3EFT1Quartics --all
 ```
 
 `wolframscript` must be on `PATH` with RGBeta installed. The Stage33 files
@@ -467,7 +467,7 @@ no RGBeta beta-export success is claimed.
 
 ## Local Windows command
 
-    powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3GeneralQuarticRGBeta.ps1 -ExportBetas -CheckGauge -Models B_-1,C_-1
+    powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3GeneralQuarticRGBeta.ps1 -ExportBetas -CheckGauge -Models B_-1,C_-1
 
 The JSON output metadata is candidate-only. Do **not** use these couplings as
 certified Matchete parameters or as complete physical neutrino-mass predictions.
@@ -523,7 +523,7 @@ native gauge invariance.
 
 ```powershell
 python -m pytest -q tests\python\test_general_t3_general_quartic_r_g_beta.py tests\python\test_general_t3_general_quartic_quadratics.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3GeneralQuarticRGBeta.ps1 -ExportBetas -CheckGauge -Models B_-1,C_-1
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3GeneralQuarticRGBeta.ps1 -ExportBetas -CheckGauge -Models B_-1,C_-1
 ```
 
 If RGBeta reports `ProjectionToUnmixedBetas::singular`, treat it as a genuine
@@ -640,10 +640,10 @@ Expand-Archive -LiteralPath .\T3_General_Scalar_Stage25_NativeAssembly.zip `
 
 python -m pytest -q tests\python\test_general_t3_native_quartic_action.py
 
-wolframscript -file .\scripts\ExportGeneralT3NativeQuarticAssembly.wl `
+wolframscript -file .\research\matching\native\ExportGeneralT3NativeQuarticAssembly.wl `
     output/general_t3_stage22/stage25_live_native_quartic_assembly.json
 
-python -m scripts.NativeQuarticActionAudit
+python -m validation.rge.NativeQuarticActionAudit
 ```
 
 Prerequisites: regenerated Stage 22 native declarations and aligned geometry,
@@ -651,10 +651,10 @@ Stage 23 prefactor report after Stage 24 corrections; `RGBeta` available in
 `wolframscript`. If these have not been run, regenerate before invoking Stage 25:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ScalarTensorCertification.ps1 `
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3ScalarTensorCertification.ps1 `
     -ExportRGBetaDeclarations -NativeDiagnosticsOnly
-python -m scripts.RGBetaAlignedGeometry
-python -m scripts.QuarticPrefactorAudit
+python -m research.orchestration.benchmarks.RGBetaAlignedGeometry
+python -m validation.rge.QuarticPrefactorAudit
 ```
 
 Successful Stage 25 live run writes:
@@ -792,7 +792,7 @@ Expand-Archive -LiteralPath .\T3_General_Scalar_Stage23_Prefactors.zip -Destinat
 
 python -m pytest -q tests\python\test_general_t3_prefactors.py
 
-python -m scripts.QuarticPrefactorAudit
+python -m validation.rge.QuarticPrefactorAudit
 ```
 
 The last command requires the actual corrected native exports already generated during Stage 22, including `stage22_aligned_geometry_diagnostics.json`. The script writes:
@@ -873,11 +873,11 @@ From the repository root, after extracting the ZIP:
 ```powershell
 python -m pytest -q tests\python\test_general_t3_triplet_native_structure.py
 
-wolframscript -file .\scripts\ExportGeneralT3NativeTripletStructure.wl `
+wolframscript -file .\research\matching\native\ExportGeneralT3NativeTripletStructure.wl `
     output/general_t3_stage22/stage28_live_rgbeta_triplet_structure.json
 if ($LASTEXITCODE -ne 0) { throw "Stage28 native probe failed" }
 
-python -m scripts.RGBetaTripletNativeStructureAudit
+python -m validation.rge.RGBetaTripletNativeStructureAudit
 python -m pytest -q tests\python\test_general_t3_triplet_native_structure.py
 ```
 
@@ -911,7 +911,7 @@ documentation before executing commands reproduced below.
 
 - Stage 22 native Matchete `matchete_tensors.json` (50 slots, 16 models) and native RGBeta `rgbeta_native_invariants.json` (50 slots).
 - Stage 25 live `CouplingTensorMap` audit, then Stage 26 signed-action/HC report. The command-line entry point calls the Stage 26 audit afresh and compares its **entire** result with the saved Stage 26 JSON; missing or stale inputs cause an error.
-- Inspected source: `Lagrangian/model/SU2Invariants.wl`, `Lagrangian/interactions/ScalarPotential.wl`, `RGE/running/rgbeta/T3RGBetaModel.wl`, and `scripts/RGBetaAlignedGeometry.py` from the project, plus RGBeta v1.2.0 `Package/FieldsAndCouplings.m`.
+- Inspected source: `Lagrangian/model/SU2Invariants.wl`, `Lagrangian/interactions/ScalarPotential.wl`, `RGE/running/rgbeta/T3RGBetaModel.wl`, and `research/orchestration/benchmarks/RGBetaAlignedGeometry.py` from the project, plus RGBeta v1.2.0 `Package/FieldsAndCouplings.m`.
 
 ## Independent A/D calibration
 
@@ -982,7 +982,7 @@ U=\begin{pmatrix}
 ## Files and outputs
 
 New files only:
-- `scripts/TripletIntertwiner.py`
+- `research/orchestration/benchmarks/TripletIntertwiner.py`
 - `tests/python/test_general_t3_triplet_intertwiner.py`
 - `docs/GENERAL_T3_TRIPLET_INTERTWINER.md`
 
@@ -990,7 +990,7 @@ From the repository root in PowerShell (after unpacking):
 
 ```powershell
 python -m pytest -q tests\python\test_general_t3_triplet_intertwiner.py
-python -m scripts.TripletIntertwiner
+python -m research.orchestration.benchmarks.TripletIntertwiner
 ```
 
 Report: `output/general_t3_stage22/stage27_triplet_generator_witness.json`.
@@ -1046,7 +1046,7 @@ Input: `docs/general_scalar_trial_operator_manifest.json` and the Matchete
 
 ## Implemented in this batch
 
-1. `scripts/GenerateGeneralT3RGBetaBasis.py`: deterministic field-monomial
+1. `RGE/general/GenerateGeneralT3RGBetaBasis.py`: deterministic field-monomial
    generator using RGBeta's native `eps`, `del`, `delS2` and triplet coupling
    structures, with Bose-symmetrised rank selection and a fail-closed check
    against all 50 independently enumerated structures.
@@ -1060,12 +1060,12 @@ Input: `docs/general_scalar_trial_operator_manifest.json` and the Matchete
    and includes them in `report_betas`. `-CheckGauge` runs an independent, explicit U(1)Y/Z2/field-type/SU(2)
    candidate-rank audit. RGBeta v1.2.0 rejects `CheckInvariance -> True`;
    therefore its native invariant Ward check is **not** invoked.
-4. `Numerical/experimental/GeneralT3ScalarRGState.py`: a general
+4. `research/experimental/GeneralT3ScalarRGState.py`: a general
    per-representation, manifest-checked state extension and generic
    UV/intermediate beta evaluator/ODE runner. It retains all generated
    extra-quartic components across a tree-level F threshold; no silent ignored
    beta keys and no claim of complete matching.
-5. `Numerical/experimental/GeneralT3ScalarQuadraticMasses.py`: **standalone,
+5. `research/experimental/GeneralT3ScalarQuadraticMasses.py`: **standalone,
    spherical SU(2) basis prototype** of mass-squared Hessians for all eight
    additional bilinears. It verifies a zero-coupling diagonal limit and tests
    the B/C(-1) two-multiplet analytic spectrum. Not incorporated into the
@@ -1102,22 +1102,22 @@ Expand-Archive -LiteralPath .\T3_General_Scalar_Batch20.zip -DestinationPath . -
 
 python -m pytest -q tests\python\test_general_t3_general_quartic_r_g_beta.py tests\python\test_general_t3_general_quartic_quadratics.py
 
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3GeneralQuarticRGBeta.ps1
-python -m scripts.validation.RunGeneralT3QuadraticAudit
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3GeneralQuarticRGBeta.ps1
+python -m validation.lagrangian.RunGeneralT3QuadraticAudit
 ```
 
 To export candidate beta functions, start with **two high-value controls**
 and request the independent structural charge/parity/rank check:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3GeneralQuarticRGBeta.ps1 -ExportBetas -CheckGauge -Models B_-1,C_-1
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3GeneralQuarticRGBeta.ps1 -ExportBetas -CheckGauge -Models B_-1,C_-1
 ```
 
 After that succeeds, export/verify both UV and scalar-EFT beta functions for
 **all 16 ordinary model assignments**:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3GeneralQuarticRGBeta.ps1 -ExportBetas -CheckGauge
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3GeneralQuarticRGBeta.ps1 -ExportBetas -CheckGauge
 ```
 
 Partial runs may select `-Models A_-2,E_-2` and/or `-Stage UV` / `-Stage EFT1`.
@@ -1171,10 +1171,10 @@ built BSM SU(2) tensors without first calling `LoadModel["SM"]`. The generator's
 
 ## Implemented
 
-- Full replacement `scripts/ExportGeneralT3TensorConvention.wl`: reloads the
+- Full replacement `research/rge/native/ExportGeneralT3TensorConvention.wl`: reloads the
   SM group registry immediately after every Matchete reset, *inside*
   `UsingFrontEnd`, and distinguishes a failed SM load from a tensor mismatch.
-- Full replacement `scripts/RunGeneralT3ScalarQuarticResponseAudit.ps1`: optional `-TensorOnly`
+- Full replacement `research/orchestration/benchmarks/RunGeneralT3ScalarQuarticResponseAudit.ps1`: optional `-TensorOnly`
   for retrying the failed stage without repeating proven C5 and RGBeta work.
 - Full replacement `tests/python/test_general_t3_scalar_quartic_response_audit.py`: adds regression
   checks for the prerequisite initialization and targeted runner mode.
@@ -1190,14 +1190,14 @@ normalisation, signs or scalar potential convention.
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch9.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_scalar_trial.py tests\python\test_scalar_quadratic_prototype.py tests\python\test_general_scalar_c5_proof.py tests\python\test_general_rgbeta_coverage.py tests\python\test_general_t3_scalar_quartic_response_audit.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ScalarQuarticResponseAudit.ps1 -TensorOnly
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3ScalarQuarticResponseAudit.ps1 -TensorOnly
 ```
 
 If the tensor stage passes, the existing Stage 8 formal-response and RGBeta
 reports can be retained, or run the complete Stage 6 script to refresh them:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ScalarQuarticResponseAudit.ps1
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3ScalarQuarticResponseAudit.ps1
 ```
 
 Expected tensor JSON:
@@ -1267,13 +1267,13 @@ fails to reproduce Stage 14's `negative/negative` scenario.
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch15.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_quartic_convention_c5.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3QuarticConventionC5.ps1
+powershell -ExecutionPolicy Bypass -File .\research\matching\workflows\RunGeneralT3QuarticConventionC5.ps1
 ```
 
 To run only the source convention check:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3QuarticConventionC5.ps1 -ConventionOnly
+powershell -ExecutionPolicy Bypass -File .\research\matching\workflows\RunGeneralT3QuarticConventionC5.ps1 -ConventionOnly
 ```
 
 Read-only inputs: Stage 11, 13, 14 report JSONs, experimental C5 kernel JSONs,
@@ -1339,13 +1339,13 @@ Unzip the Stage21 overlay at the project root, preserving paths.
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Stage21_ExportAudit.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_quartic_export_audit.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3QuarticExportAudit.ps1
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3QuarticExportAudit.ps1
 ```
 
 Optional diagnostic:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3QuarticExportAudit.ps1 -NumericProbe
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3QuarticExportAudit.ps1 -NumericProbe
 ```
 
 Required input files (already created by Stage 20): `RGE/general/generated/general_rgbeta_quartic_registry.json` and `output/general_t3_stage20/{MODEL}_{uv,eft1}_rgbeta.json`.
@@ -1416,7 +1416,7 @@ normalised symbolic couplings without verifying RGBeta's `delS2` conventions.
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch6.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_scalar_trial.py tests\python\test_scalar_quadratic_prototype.py tests\python\test_general_scalar_c5_proof.py tests\python\test_general_rgbeta_coverage.py tests\python\test_general_t3_scalar_quartic_response_audit.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ScalarQuarticResponseAudit.ps1
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3ScalarQuarticResponseAudit.ps1
 ```
 
 To revert the experimental version entirely, switch back to the pre-trial Git
@@ -1459,10 +1459,10 @@ The root cause is a **Wolfram symbol-context mismatch**: RGBeta associates nativ
 
 Full replacement files, all paths relative to repository root:
 
-1. `scripts/RGBetaNativeAccess.wl` — **new**; resolves native `$quartics` Association keys by their symbol name, checks exactly one match, insists on native four-field lists, and rejects `Missing` values before serialization.
-2. `scripts/ExportGeneralT3ScalarTensorRGBetaDeclarations.wl` — **replacement**; uses the common accessor, fails closed and clears stale output before a new export.
-3. `scripts/ExportGeneralT3ScalarTensorRGBetaInvariants.wl` — **replacement**; evaluates the actual native stored invariant function, rejects missing/unresolved expressions, and clears stale output.
-4. `scripts/RunGeneralT3ScalarTensorCertification.py` — **replacement**; rejects serialized Wolfram `Missing[...]` in both channels; validates explicit native four-field lists, compares corresponding native fields/invariants/coupling functions/arrangements between files, and marks all 50 slots uncertified on malformed evidence.
+1. `validation/rge/RGBetaNativeAccess.wl` — **new**; resolves native `$quartics` Association keys by their symbol name, checks exactly one match, insists on native four-field lists, and rejects `Missing` values before serialization.
+2. `research/rge/native/ExportGeneralT3ScalarTensorRGBetaDeclarations.wl` — **replacement**; uses the common accessor, fails closed and clears stale output before a new export.
+3. `research/rge/native/ExportGeneralT3ScalarTensorRGBetaInvariants.wl` — **replacement**; evaluates the actual native stored invariant function, rejects missing/unresolved expressions, and clears stale output.
+4. `research/orchestration/benchmarks/RunGeneralT3ScalarTensorCertification.py` — **replacement**; rejects serialized Wolfram `Missing[...]` in both channels; validates explicit native four-field lists, compares corresponding native fields/invariants/coupling functions/arrangements between files, and marks all 50 slots uncertified on malformed evidence.
 5. `tests/python/test_general_t3_scalar_tensor_certification.py` — **replacement**; regression coverage for the exact failure seen in uploaded JSON and cross-file metadata mismatch.
 6. `docs/GENERAL_T3_SCALAR_TENSOR_CERTIFICATION.md` — **replacement**; this document.
 
@@ -1473,7 +1473,7 @@ No change to native Matchete exporter, scalar operator generation, RGBeta model,
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Stage22_Fix2.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_scalar_tensor_certification.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ScalarTensorCertification.ps1 `
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3ScalarTensorCertification.ps1 `
   -ExportRGBetaDeclarations -NativeDiagnosticsOnly
 ```
 
@@ -1550,9 +1550,9 @@ Matchete–RGBeta coupling map. Stage 22 continues to FAIL CLOSED.
 ## Changed/generated full files
 
 - `RGE/running/rgbeta/T3RGBetaModel.wl`: full production replacement; one contraction changed.
-- `scripts/RGBeta110101Covariance.py`: supports old and corrected native exports, never silently accepts other tensors.
-- `scripts/RGBetaAlignedGeometry.py`: supports historical obstruction or exact corrected 2D block.
-- `scripts/VerifyGeneralT3SU2Tensor110101Correction.py`: strict check of independently generated live Wolfram native tensor components and covariance.
+- `research/orchestration/benchmarks/RGBeta110101Covariance.py`: supports old and corrected native exports, never silently accepts other tensors.
+- `research/orchestration/benchmarks/RGBetaAlignedGeometry.py`: supports historical obstruction or exact corrected 2D block.
+- `validation/rge/VerifyGeneralT3SU2Tensor110101Correction.py`: strict check of independently generated live Wolfram native tensor components and covariance.
 - `tests/python/test_general_t3_tensor_110101_covariance.py`: pre/post and synthetic correction tests.
 - `tests/python/test_general_t3_tensor_aligned_geometry.py`: old and synthetic corrected block tests.
 - `tests/python/test_general_t3_tensor_explicit_basis.py`: expected pre/post inventory totals.
@@ -1573,8 +1573,8 @@ Then run the existing Wolfram exporter to ensure RGBeta registered the
 corrected function in **both** models:
 
 ```powershell
-wolframscript -file .\scripts\ExportGeneralT3SU2NativeCovariance.wl output/general_t3_stage22/stage22_110101_wolfram_native_covariance.json
-python -m scripts.VerifyGeneralT3SU2Tensor110101Correction
+wolframscript -file .\research\matching\native\ExportGeneralT3SU2NativeCovariance.wl output/general_t3_stage22/stage22_110101_wolfram_native_covariance.json
+python -m validation.rge.VerifyGeneralT3SU2Tensor110101Correction
 python -m pytest -q tests\python\test_general_t3_tensor_live_110101_fix.py
 ```
 
@@ -1582,11 +1582,11 @@ After successful live audit, regenerate Stage 22 declarations and invariants
 without repeating the Matchete export:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ScalarTensorCertification.ps1 `
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3ScalarTensorCertification.ps1 `
     -ExportRGBetaDeclarations -NativeDiagnosticsOnly
-python -m scripts.RGBeta110101Covariance
-python -m scripts.RGBetaAlignedGeometry
-python -m scripts.RGBetaExplicitBasis
+python -m research.orchestration.benchmarks.RGBeta110101Covariance
+python -m research.orchestration.benchmarks.RGBetaAlignedGeometry
+python -m research.orchestration.benchmarks.RGBetaExplicitBasis
 ```
 
 Expected post-fix conditional aligned report totals:
@@ -1703,7 +1703,7 @@ Overlay the ZIP onto your existing repo root; do not push changes to GitHub:
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Stage22_110101_Covariance.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_tensor_110101_covariance.py
-python -m scripts.RGBeta110101Covariance
+python -m research.orchestration.benchmarks.RGBeta110101Covariance
 ```
 
 The Python checker reuses the existing native evidence in
@@ -1713,7 +1713,7 @@ The Python checker reuses the existing native evidence in
 For an **additional live-Wolfram RGBeta check**, run on your Windows machine:
 
 ```powershell
-wolframscript -file .\scripts\ExportGeneralT3SU2NativeCovariance.wl `
+wolframscript -file .\research\matching\native\ExportGeneralT3SU2NativeCovariance.wl `
   output/general_t3_stage22/stage22_110101_wolfram_native_covariance.json
 ```
 
@@ -1772,7 +1772,7 @@ From the repository root (PowerShell):
 
 ```powershell
 python -m pytest -q tests\python\test_general_t3_tensor_explicit_basis.py tests\python\test_general_t3_tensor_aligned_geometry.py
-python -m scripts.RGBetaAlignedGeometry
+python -m research.orchestration.benchmarks.RGBetaAlignedGeometry
 ```
 
 The report is `output/general_t3_stage22/stage22_aligned_geometry_diagnostics.json`. Its per-block `geometric.r_in_m` matrices express `R = M A` for **component tensors only**. They are not coupling transformations. The physical potential mapping requires verified relative Lagrangian signs, prefactors, conjugation and component-basis identification:
@@ -1870,7 +1870,7 @@ before using its old commands or provisional conclusions.
 ## Scope
 
 A new **non-certifying** source-to-tensor comparison is implemented by
-`scripts/RGBetaExplicitBasis.py`. It consumes existing native outputs:
+`research/orchestration/benchmarks/RGBetaExplicitBasis.py`. It consumes existing native outputs:
 
 - `output/general_t3_stage22/matchete_tensors.json`
 - `output/general_t3_stage22/rgbeta_native_declarations.json`
@@ -1937,7 +1937,7 @@ package's native representation and conjugation conventions.
 
 ```
 python -m pytest -q tests\python\test_general_t3_tensor_explicit_basis.py
-python -m scripts.RGBetaExplicitBasis
+python -m research.orchestration.benchmarks.RGBetaExplicitBasis
 ```
 
 Do not change `RunGeneralT3ScalarTensorCertification.py` to accept this provisional report as

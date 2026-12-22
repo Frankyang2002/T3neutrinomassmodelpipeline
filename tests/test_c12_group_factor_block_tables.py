@@ -80,7 +80,7 @@ def test_no_preexisting_c12_text_required(tmp_path, monkeypatch):
 
 
 def test_auto_discovery_can_use_saved_records(monkeypatch, tmp_path):
-    fake = types.ModuleType('scripts.BuildCombinedAnalyticalReports')
+    fake = types.ModuleType('Reports.BuildCombinedAnalyticalReports')
     fake.reconstruct_records=lambda path: [SimpleNamespace(name='T3-B-m1', output_dir=tmp_path/'model')]
-    monkeypatch.setitem(sys.modules, 'scripts.BuildCombinedAnalyticalReports', fake)
+    monkeypatch.setitem(sys.modules, 'Reports.BuildCombinedAnalyticalReports', fake)
     assert gf._discover_models(tmp_path) == [('T3-B-m1', tmp_path/'model'/'data')]

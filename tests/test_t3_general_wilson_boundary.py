@@ -10,7 +10,7 @@ import unittest
 
 import numpy as np
 
-SOURCE = Path(__file__).resolve().parents[1] / 'scripts' / 'RunT3GeneralWilsonBoundary.py'
+SOURCE = Path(__file__).resolve().parents[1] / 'research/running/workflows/RunT3GeneralWilsonBoundary.py'
 spec = importlib.util.spec_from_file_location('RunT3GeneralWilsonBoundary', SOURCE)
 mod = importlib.util.module_from_spec(spec)
 import sys

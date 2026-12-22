@@ -15,6 +15,9 @@ consolidated modes and retired scripts.
 | D(-2) sequential matching | Lagrangian/matching (Thresholds.wl) |
 | Renormalization group | RGE |
 | Numerical running, matching, fits | Numerical |
+| Numerical diagnostics | validation/diagnostics |
+| Numerical research analysis and LO patterns | studies/analysis, studies/lo_patterns_16 |
+| Numerical plots and report generation | Reports/plotting, Reports/ |
 | Supported general commands and shared launchers | scripts/ |
 | A(-4), D(-2), B/C and mixed research | scripts/aminus4, scripts/dminus2, scripts/mixed |
 | Matching and running studies | scripts/matching, scripts/running |
@@ -37,8 +40,8 @@ The exact mapping of old to new paths is [SCRIPT_MOVES.json](SCRIPT_MOVES.json).
 For example, instead of the former root-level command, run:
 
 ```powershell
-python -X utf8 -m scripts.leading_order.RunLOSpinorHardThreshold --help
-python -X utf8 -m scripts.validation.VerifySixT3SelfBilinearBatch --help
+python -X utf8 -m research.lo_certification.workflows.RunLOSpinorHardThreshold --help
+python -X utf8 -m validation.matching.VerifySixT3SelfBilinearBatch --help
 ```
 
 The code is retained as editable Python and Wolfram source. There are no
@@ -67,3 +70,5 @@ to reach a file-count target.
 Phase 6 shares the scalar-threshold registry, mass-label and RawJSON CG
 reconstruction inside MassBasis.wl, retaining separate boundary protocols.
 See [Lagrangian cleanup](LAGRANGIAN_REFACTOR.md#phase-6-model-derived-scalar-threshold-reconstruction).
+
+See [Numerical consolidation](NUMERICAL_REFACTOR.md) and [full file inventory](NUMERICAL_FILE_AUDIT.csv) for the numerical cleanup.

@@ -4,8 +4,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from scripts import RunT3SelfBilinearNeutrino as stage
-from Numerical.experimental.T3SelfBilinearMassBasis import SelfBilinearMassBasis
+from research.matching.self_bilinear import RunT3SelfBilinearNeutrino as stage
+from Numerical.matching.mass_basis.ScalarMassBasis import SelfBilinearMassBasis
 
 
 @dataclass(frozen=True)

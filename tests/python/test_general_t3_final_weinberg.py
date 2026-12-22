@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from scripts import FinalWeinbergRunning as stage
+from research.running.legacy import FinalWeinbergRunning as stage
 
 
 def _source_file(root, model, legacy=False):
@@ -156,14 +156,14 @@ def test_rge_uses_existing_services_with_correct_c5_source(tmp_path, monkeypatch
                                delta_m31_sq_ev2=2.5e-3,
                                delta_m32_sq_ev2=2.46e-3,
                                pmns_abs=np.eye(3), takagi_residual=1e-12)
-    _install_module(monkeypatch, 'Numerical.running.FinalC5TrajectoryAdapter',
+    _install_module(monkeypatch, 'Numerical.sources.CoefficientEvaluation',
                     extract_final_c5_inputs=inputs)
-    _install_module(monkeypatch, 'Numerical.running.SMWeinbergStage',
+    _install_module(monkeypatch, 'Numerical.sources.CoefficientEvaluation',
                     evaluate_final_weinberg_json=eval_hier,
                     evaluate_symbolic_c5=eval_legacy)
-    _install_module(monkeypatch, 'Numerical.running.ScalarThresholdBoundary',
+    _install_module(monkeypatch, 'Numerical.Pipeline',
                     build_sm_weinberg_initial_conditions=build)
-    _install_module(monkeypatch, 'Numerical.running.SMWeinbergEvolution',
+    _install_module(monkeypatch, 'Numerical.running.SMEFT',
                     evolve_sm_weinberg=evolve)
     _install_module(monkeypatch, 'physics.NeutrinoMass',
                     numerical_neutrino_mass_matrix=convert)

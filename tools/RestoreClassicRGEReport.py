@@ -1,7 +1,7 @@
 """Restore the established coloured T3 RGE report layout from saved diagnostics.
 
 Presentation-only wrapper around the repository's existing
-Numerical.plotting.InteractiveModelComparison.write_dashboard.
+Reports.plotting.InteractiveModelComparison.write_dashboard.
 Does not integrate RGEs, match Wilson coefficients, or manufacture LLSS curves.
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ import argparse
 import re
 from pathlib import Path
 
-from Numerical.plotting.InteractiveModelComparison import write_dashboard
+from Reports.plotting.InteractiveModelComparison import write_dashboard
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = ("smallY_smallL", "smallY_largeL", "largeY_smallL", "largeY_largeL")

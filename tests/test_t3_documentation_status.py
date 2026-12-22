@@ -5,7 +5,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 
-SOURCE = Path(__file__).resolve().parents[1] / 'scripts' / 'UpdateT3DocumentationStatus.py'
+SOURCE = Path(__file__).resolve().parents[1] / 'tools/UpdateT3DocumentationStatus.py'
 spec = importlib.util.spec_from_file_location('t3_docs_updater', SOURCE)
 updater = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
@@ -52,6 +52,6 @@ def test_apply_then_check_all_targets_and_links():
         assert updater.run(root, 'check') == 0
         assert updater.run(root, 'apply') == 0
         root_readme = (root / 'README.md').read_text(encoding='utf-8')
-        num = (root / 'Numerical/parallel_t3/wilson/README.md').read_text(encoding='utf-8')
+        num = (root / 'research/parallel_t3/wilson/README.md').read_text(encoding='utf-8')
         assert '(docs/IMPLEMENTATION_STATUS.md)' in root_readme
         assert '(../../../docs/IMPLEMENTATION_STATUS.md)' in num

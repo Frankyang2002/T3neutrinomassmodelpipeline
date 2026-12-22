@@ -50,7 +50,7 @@ These were produced in preceding successful user batches:
 - `output/a_minus4_eft1_batch2/A_m4_eft1_tensor_basis.json`
 
 The already installed
-`Numerical/running/Aminus4QuarticHessianIdentities.py` and
+`research/running/Aminus4QuarticHessianIdentities.py` and
 `scripts/RunAminus4FreshIndexCausalBatch.py` are imported strictly to reuse
 the independent exact Hessian and verified 55-probe evaluator, respectively.
 **Do not rerun the old four-mode experiment after replacing the source:**

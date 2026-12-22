@@ -24,8 +24,8 @@ from Reports.GroupFactorReports import (
 from Reports import ReportGeneration as RG
 from Reports import RGEComparison as RC
 from Reports import GroupFactorReports as GF
-from Numerical.experimental.GeneralT3ScalarQuadraticMasses import REP
-from scripts.RunT3GeneralSymbolicStudy import DEFAULT_DATA_ROOT, DEFAULT_REPORT_ROOT
+from Numerical.matching.mass_basis.ScalarMassBasis import REP
+from model.SymbolicStudy import DEFAULT_DATA_ROOT, DEFAULT_REPORT_ROOT
 
 # Reuse the existing conversion/notation functions, but not its document writers.
 from Reports.GeneralSymbolicPresentation import (

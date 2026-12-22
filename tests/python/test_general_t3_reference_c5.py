@@ -15,13 +15,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from scripts import RunGeneralT3NumericalC5 as num
-from scripts import RunGeneralT3ReferenceC5 as ref
+from research.matching.mixed import RunGeneralT3NumericalC5 as num
+from research.matching.workflows import RunGeneralT3ReferenceC5 as ref
 
 
 def test_manifest_extract_and_mismatch(tmp_path):
     slug = ref.REFERENCE_ID['B_-1'][0]
-    folder = tmp_path/'Numerical/benchmarks/fitted_reference'
+    folder = tmp_path/'benchmarks/fitted_reference'
     folder.mkdir(parents=True)
     z = lambda value: {'real':value,'imag':0.}
     y = lambda value: {
@@ -50,7 +50,7 @@ def test_manifest_extract_and_mismatch(tmp_path):
     digest = sha256(path.read_bytes()).hexdigest()
     entries = [{
         'model':slug,'sha256':digest,
-        'config_path':'Numerical/benchmarks/fitted_reference/'+slug+'.json',
+        'config_path':'benchmarks/fitted_reference/'+slug+'.json',
     }]
     entries.extend({'model':f'other_{i}'} for i in range(15))
     manifest = {'models': entries}

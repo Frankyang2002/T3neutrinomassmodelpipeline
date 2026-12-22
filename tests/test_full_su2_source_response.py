@@ -10,14 +10,15 @@ import unittest
 
 import numpy as np
 
-from RGE.running.intermediate.FullSU2SourceResponse import (
+from research.rge.source_response.FullSU2SourceResponse import (
     QUARTIC_FORMAT, SourceKernelError, _pair_blocks, _contract_pair,
     project_weinberg, read_diagnostic_quartic, read_source_blocks,
     run_diagnostic, weinberg_template,
 )
-from RGE.running.intermediate.ProvisionalSourceKernel import SOURCE_FORMAT, _orbit, _parse_coordinates
-from RGE.running.intermediate.GeneralEFT1C5Mixing import Context, calculate_master_beta
-from scripts import RunFullSU2SourceResponse
+from research.rge.source_response.ProvisionalSourceKernel import SOURCE_FORMAT, _orbit, _parse_coordinates
+from Numerical.sources.MasterBoundary import Context
+from validation.rge.FixedOrderWilsonReference import calculate_master_beta
+from research.orchestration.benchmarks import RunFullSU2SourceResponse
 
 
 def row(i,p,j,q,a,b,z):

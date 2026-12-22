@@ -16,7 +16,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from Numerical.plotting.FermionThresholdVariationFigures import rebuild
+from Reports.plotting.FermionThresholdVariationFigures import rebuild
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDIES = ('fermion-threshold', 'weinberg', 'fitted-mass')

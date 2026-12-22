@@ -12,7 +12,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from scripts import ScalarThresholdHandoff as stage
+from research.running.legacy import ScalarThresholdHandoff as stage
 
 
 @dataclass
@@ -71,14 +71,14 @@ def _fixture(tmp_path, monkeypatch):
     monkeypatch.setattr(stage.s34, 'decode_intermediate_state',
                         lambda raw: DummyState(mu_gev=float(raw['mu_gev'])))
     monkeypatch.setattr(stage.s34, '_snapshot', _snap)
-    boundary_module = types.ModuleType('Numerical.running.ScalarThresholdBoundary')
+    boundary_module = types.ModuleType('Numerical.Pipeline')
     called = []
     def project(st, *, matching_scale_gev):
         called.append((st.mu_gev, matching_scale_gev))
         return DummyFinalSM(mu_gev=matching_scale_gev, sm=st.sm)
     boundary_module.build_final_sm_boundary = project
     boundary_module.scalar_threshold_masses = lambda st: SimpleNamespace(masses_gev=(1100., 1000.))
-    monkeypatch.setitem(sys.modules, 'Numerical.running.ScalarThresholdBoundary', boundary_module)
+    monkeypatch.setitem(sys.modules, 'Numerical.Pipeline', boundary_module)
     model, tag = 'A_+0', 'A_p0'
     init = DummyState(mu_gev=stage.START)
     end = DummyState(mu_gev=stage.STOP)
@@ -218,7 +218,7 @@ def test_invalid_model_rejected(tmp_path):
 
 
 def test_stage35_source_uses_verified_existing_threshold():
-    source = (Path(__file__).resolve().parents[2]/'scripts/ScalarThresholdHandoff.py').read_text()
+    source = (Path(__file__).resolve().parents[2]/'research/running/legacy/ScalarThresholdHandoff.py').read_text()
     assert 'build_final_sm_boundary(final_state, matching_scale_gev=STOP)' in source
     assert 'scalar_threshold_masses(final_state)' in source
     assert 'IntermediateEFTRunning' in source

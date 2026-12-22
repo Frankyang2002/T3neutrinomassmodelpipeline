@@ -26,9 +26,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from RGE.running.intermediate.ScalarOnlyTensorAdapters import (
-    load_and_build_scalar_only_wilson_tensor,
-)
+from RGE.running.intermediate.tensors.WilsonTensorAdapter import load_and_build_scalar_only_wilson_tensor
 
 
 # ---------------------------------------------------------------------------

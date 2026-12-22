@@ -13,12 +13,12 @@
 ```text
 GENERAL LAGRANGIAN / RGBeta side                     EXISTING FITTED NUMERICAL side
 -------------------------------------------------   --------------------------------
-Lagrangian/RunFullGeneralScalarBuild.wl               local scripts/RunT3ThesisTwoModelPilot.py
-scripts/RunT3CompleteGeneralScalarSymbolic.py           -> Numerical/parallel_t3/background/runner.py
-  -> UV/EFT1 general quartic & quadratic betas         -> scripts/RunT3FHardTriangleBatch1.py
-scripts/RunT3FullScalarContinuous.py                     -> builder.Options(reduced_potential=True)
+Lagrangian/RunFullGeneralScalarBuild.wl               local studies/analysis/RunT3ThesisTwoModelPilot.py
+model/ScalarInventory.py           -> research/parallel_t3/background/runner.py
+  -> UV/EFT1 general quartic & quadratic betas         -> research/orchestration/benchmarks/RunT3FHardTriangleBatch1.py
+research/orchestration/benchmarks/RunT3FullScalarContinuous.py                     -> builder.Options(reduced_potential=True)
   -> candidate coupled renormalisable trajectories      -> analytic hard fermion triangle ONLY
-  -> NO F or S Wilson-threshold matching                -> scripts/RunT3StrictOneLoopBatch2.py
+  -> NO F or S Wilson-threshold matching                -> research/orchestration/benchmarks/RunT3StrictOneLoopBatch2.py
                                                           -> strict candidate EFT1 Wilson
 Separate full-general Matchete branches                  -> joint S scalar bubble ONLY
 Lagrangian/RunGeneralPhysicalMatching.wl                 -> SMEFT RGE -> masses/PMNS -> chi2
@@ -45,14 +45,14 @@ Lagrangian/RunGeneralT3FermionFirstEFT1OneLoop.wl
 
 - From the same registry: **5 additional quartic slots** and **1 allowed extra quadratic self-bilinear** for the neutral scalar S2. `T3RGBetaModel.wl` also permits **`y2Conj`** in the opt-in general Yukawa basis (`yF=-1/2`). The v3 thesis pilot sets extra conjugate Yukawa coefficients and permitted bilinears to **zero at its UV input**, and the matching tensor builder runs in reduced-potential mode.
 - The full general version needs a candidate scalar tensor/bilinear mass-basis handoff that does not silently discard allowed nonzero terms, plus the first- and second-threshold one-loop contributions. Zero input is permitted, but running-induced terms and any deliberate nonzero general benchmark must be treated consistently.
-- `scripts/RunT3GeneralMatcheteMatching.py` supports a **one-scale** self-bilinear mass-basis candidate for D(-2), but not the requested two-threshold Wilson trajectory.
+- `research/matching/workflows/RunT3GeneralMatcheteMatching.py` supports a **one-scale** self-bilinear mass-basis candidate for D(-2), but not the requested two-threshold Wilson trajectory.
 
 ## What is executable now without claiming full general one-loop
 
 - **Restricted thesis-point evaluator:** the user's reported `D_-2` baseline completed the existing UV + EFT1 + analytic hard triangle + scalar bubble + SMEFT calculation. Reported conditional masses: `0.0008061911`, `0.0150880588`, `0.0869668958` eV. Reported approximate five-observable chi-square: `85161.4086`. This is not a fitted or full-general result.
-- **Restricted fitting:** `scripts/RunT3ThesisTwoModelPilot.py --fit ...` does Sobol sampling of 18 real Yukawas and limited-parameter bounded SciPy least-squares on that same restricted evaluator. A low chi-square would not change the physical scope.
-- **General scalar renormalisable evolution in isolation:** `scripts/RunT3FullScalarContinuous.py` has a `--model` path for the candidate all-coupling scalar RG calculation when the required generated beta artifacts are present. It explicitly does not compute F/S Wilson threshold matching or the full sequential neutrino mass.
-- **Symbolic one-scale matching in isolation:** `scripts/RunT3GeneralMatcheteMatching.py --model A_-4` and `--model D_-2` name the two models; those one-scale Matchete outputs are **not** a drop-in replacement for fermion-first + scalar-second matching.
+- **Restricted fitting:** `studies/analysis/RunT3ThesisTwoModelPilot.py --fit ...` does Sobol sampling of 18 real Yukawas and limited-parameter bounded SciPy least-squares on that same restricted evaluator. A low chi-square would not change the physical scope.
+- **General scalar renormalisable evolution in isolation:** `research/orchestration/benchmarks/RunT3FullScalarContinuous.py` has a `--model` path for the candidate all-coupling scalar RG calculation when the required generated beta artifacts are present. It explicitly does not compute F/S Wilson threshold matching or the full sequential neutrino mass.
+- **Symbolic one-scale matching in isolation:** `research/matching/workflows/RunT3GeneralMatcheteMatching.py --model A_-4` and `--model D_-2` name the two models; those one-scale Matchete outputs are **not** a drop-in replacement for fermion-first + scalar-second matching.
 - **16-model Batch 8:** final deterministic *conditional* report across analytic and native/hypothesis prescriptions, using existing earlier saved sources; not full-general input regeneration.
 
 Do not infer new A(-4) fitted Yukawas, fitted D(-2) Yukawas, chi2, PMNS angles, or neutrino masses for a full-general one-loop evaluator: **none were generated by this audit**.
@@ -67,9 +67,9 @@ Only after that single point runs through F matching -> EFT1 coefficient evoluti
 
 - `Lagrangian/model/LagrangianBuilder.wl`, `Lagrangian/interactions/GeneralScalarOperators.wl`, `Lagrangian/RunFullGeneralScalarBuild.wl`
 - `RGE/running/rgbeta/T3RGBetaModel.wl`, `RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl`, `RGE/general/generated/general_rgbeta_quartic_registry.json`
-- `scripts/RunT3CompleteGeneralScalarSymbolic.py`, `scripts/RunT3FullScalarContinuous.py`
-- `Lagrangian/matching/RunMatching.wl`, `Lagrangian/RunGeneralPhysicalMatching.wl`, `scripts/RunT3GeneralMatcheteMatching.py`
-- `Lagrangian/RunGeneralT3FermionFirstEFT1OneLoop.wl`, `scripts/RunGeneralT3FermionFirstEFT1OneLoop.py`
-- `scripts/RunT3FHardTriangleBatch1.py`, `Numerical/parallel_t3/rough_inputs/builder.py`, `Numerical/parallel_t3/wilson/strict_one_loop_batch2.py`, `Numerical/parallel_t3/threshold/matching.py`
-- `Numerical/parallel_t3/wilson/native_pole_closure_batch7.py`, `Numerical/parallel_t3/wilson/final_repro_batch8.py`
-- Local v3 `scripts/RunT3ThesisTwoModelPilot.py` and `README_T3_THESIS_TWO_MODEL_PILOT.md` (separately supplied, not asserted to exist on `main`)
+- `model/ScalarInventory.py`, `research/orchestration/benchmarks/RunT3FullScalarContinuous.py`
+- `Lagrangian/matching/RunMatching.wl`, `Lagrangian/RunGeneralPhysicalMatching.wl`, `research/matching/workflows/RunT3GeneralMatcheteMatching.py`
+- `Lagrangian/RunGeneralT3FermionFirstEFT1OneLoop.wl`, `research/running/workflows/RunGeneralT3FermionFirstEFT1OneLoop.py`
+- `research/orchestration/benchmarks/RunT3FHardTriangleBatch1.py`, `research/parallel_t3/rough_inputs/builder.py`, `research/parallel_t3/wilson/strict_one_loop_batch2.py`, `research/parallel_t3/threshold/matching.py`
+- `research/parallel_t3/wilson/native_pole_closure_batch7.py`, `research/parallel_t3/wilson/final_repro_batch8.py`
+- Local v3 `studies/analysis/RunT3ThesisTwoModelPilot.py` and `README_T3_THESIS_TWO_MODEL_PILOT.md` (separately supplied, not asserted to exist on `main`)

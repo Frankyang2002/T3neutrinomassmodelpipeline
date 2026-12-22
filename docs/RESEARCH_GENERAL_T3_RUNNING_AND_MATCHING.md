@@ -109,11 +109,11 @@ Expand-Archive -LiteralPath .\T3_General_Scalar_Stage30_QuarticProjectionFix.zip
 python -m pytest -q tests\python\test_general_t3_coupled_a0_uv_running.py
 if ($LASTEXITCODE -ne 0) { throw "Stage 30 tests failed" }
 
-wolframscript -file .\scripts\ExportGeneralT3A0UVOneLoop.wl `
+wolframscript -file .\research\matching\native\ExportGeneralT3A0UVOneLoop.wl `
     output/general_t3_stage22/stage30_A_p0_full_uv_betas.json
 if ($LASTEXITCODE -ne 0) { throw "Stage 30 RGBeta export failed" }
 
-python -m scripts.CoupledA0UVRunning
+python -m research.running.legacy.CoupledA0UVRunning
 if ($LASTEXITCODE -ne 0) { throw "Stage 30 integration failed" }
 ```
 
@@ -253,7 +253,7 @@ Expand-Archive -LiteralPath .\T3_General_Scalar_Stage29_ConventionUVHandoff.zip 
 
 python -m pytest -q tests\python\test_general_t3_convention_uv_handoff.py
 
-python -m scripts.UVConventionHandoff --extra-quartic 0.01
+python -m research.running.legacy.UVConventionHandoff --extra-quartic 0.01
 ```
 
 Expected terminal summary, **conditional on current local evidence passing**:
@@ -325,8 +325,8 @@ documentation before executing commands reproduced below.
 
 ## Scope and verified source interfaces
 
-- Stage 30: `scripts/CoupledA0UVRunning.py` runs `A_+0` with five new complex quartic coordinates.
-- Stage 31: `scripts/CoupledUVRunning.py` runs the remaining 15 ordinary models, including B/C reused quartics and zero-extra cases.
+- Stage 30: `research/running/legacy/CoupledA0UVRunning.py` runs `A_+0` with five new complex quartic coordinates.
+- Stage 31: `research/running/legacy/CoupledUVRunning.py` runs the remaining 15 ordinary models, including B/C reused quartics and zero-extra cases.
 - Both output **compact** RGE trajectories, not the complete evolved UV state; the compact JSON is **insufficient to reconstruct** `y1`, `y2`, `MF`, scalar quadratic masses or the complete SM Yukawa matrices at the threshold.
 - Production `Numerical.running.FermionThresholdBoundary.fermion_threshold_masses` computes heavy-mass matrix singular values.
 - Production `Numerical.running.FermionThresholdBoundary.build_intermediate_scalar_boundary` removes the heavy-fermion renormalisable coordinates and projects the conventional UV state onto the existing scalar-only intermediate state. This explicitly introduces **no finite renormalisable threshold correction** and performs **no Wilson coefficient matching**.
@@ -354,7 +354,7 @@ The Matchete–RGBeta cross-package quartic map remains **UNCERTIFIED** and the 
 
 Extract the supplied ZIP into the repository root, preserving paths:
 
-- `scripts/FermionThresholdHandoff.py`
+- `research/running/legacy/FermionThresholdHandoff.py`
 - `tests/python/test_general_t3_fermion_threshold_handoff.py`
 - `docs/GENERAL_T3_FERMION_THRESHOLD_HANDOFF.md`
 
@@ -363,8 +363,8 @@ Extract the supplied ZIP into the repository root, preserving paths:
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Stage33_FermionThresholdHandoff.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_fermion_threshold_handoff.py
-python -m scripts.FermionThresholdHandoff --model A_+0
-python -m scripts.FermionThresholdHandoff --all
+python -m research.running.legacy.FermionThresholdHandoff --model A_+0
+python -m research.running.legacy.FermionThresholdHandoff --all
 ```
 
 The Stage 29 handoff, Stage 30 report and exports, Stage 31 reports and exports, and Stage 31 16-model summary **must already be present** in `output/general_t3_stage22`. The replay checks their original source hashes. If a source has changed, the script exits with an explicit failure rather than silently using a different integration.
@@ -411,13 +411,13 @@ models, ODE solvers, RGE definitions, or GitHub.
 
 ## Files (relative to repository root)
 
-- `scripts/ExportGeneralT3EFT1OneLoop.wl`: independent EFT1 full
+- `research/matching/native/ExportGeneralT3EFT1OneLoop.wl`: independent EFT1 full
   quartic-class projected `report_betas` export, with standard RGBeta metadata.
-- `scripts/IntermediateEFTRunning.py`: verifies Stage 33 handoff and
+- `research/running/legacy/IntermediateEFTRunning.py`: verifies Stage 33 handoff and
   SHA-256 lineage, deserialises the full scalar boundary, checks EFT1 inventory,
   evolves with `Numerical.running.IntermediateScalarRunner.run_intermediate_scalar_segment`,
   and writes one model report or the full summary.
-- `scripts/RunGeneralT3IntermediateEFTRunning.ps1`: orchestrates Wolfram and Python per model.
+- `research/running/workflows/RunGeneralT3IntermediateEFTRunning.ps1`: orchestrates Wolfram and Python per model.
 - `tests/python/test_general_t3_intermediate_eft_running.py`: regression
   tests, including metadata and sidecar verification.
 
@@ -439,8 +439,8 @@ coupling-key inventory must agree before the integration starts.
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Stage34_IntermediateEFTRunning.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_intermediate_eft_running.py
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3IntermediateEFTRunning.ps1 -Models 'A_+0'
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3IntermediateEFTRunning.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\research\running\workflows\RunGeneralT3IntermediateEFTRunning.ps1 -Models 'A_+0'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\research\running\workflows\RunGeneralT3IntermediateEFTRunning.ps1
 ```
 
 ## Outputs
@@ -504,8 +504,8 @@ Read-only source reference: `Frankyang2002/T3neutrinomassmodelpipeline`, public 
 - `Lagrangian/model/T3Fields.wl`, `Lagrangian/model/T3ModelCatalog.wl`
 - `Lagrangian/interactions/GeneralScalarOperators.wl`, `GeneralScalarVerifiedQuartics.wl`
 - `RGE/running/rgbeta/T3RGBetaModel.wl`, `RunGeneralT3RGBeta.wl`
-- `Numerical/experimental/GeneralT3ScalarRGState.py`, `GeneralT3ScalarQuadraticMasses.py`
-- `scripts/FermionThresholdHandoff.py`, `IntermediateEFTRunning.py`
+- `research/experimental/GeneralT3ScalarRGState.py`, `GeneralT3ScalarQuadraticMasses.py`
+- `research/running/legacy/FermionThresholdHandoff.py`, `IntermediateEFTRunning.py`
 - 16-model Stage29 registry and the Stage22–29 physical tensor-map documentation.
 
 The user separately reports a successful 16-model **full quartic EFT1** computation. This batch does not rerun/rebuild the original matching or numerical infrastructure, and it does not overwrite Stage34–36.
@@ -529,11 +529,11 @@ No extra bilinear appears in the other eight assignments.  **There are 8 model-s
 
 ## What this batch actually implements
 
-1. **Independent quadratic gauge-invariant inventory**: `scripts/AuditGeneralT3QuadraticBasis.py`, checks the original manifest without using it to generate the candidate list. Fail-closed 8/16 test.
-2. **Matchete audit, experimental**: `Lagrangian/RunGeneralQuadraticMatcheteAudit.wl`, builds the unchanged ordinary Lagrangian, all experimental quartics and the one allowed quadratic (if any), and validates individually and collectively using `CheckLagrangian`. `scripts/RunGeneralT3QuadraticMatcheteAudit.py` orchestrates 16 models. Requires live Matchete front end.
+1. **Independent quadratic gauge-invariant inventory**: `validation/lagrangian/AuditGeneralT3QuadraticBasis.py`, checks the original manifest without using it to generate the candidate list. Fail-closed 8/16 test.
+2. **Matchete audit, experimental**: `Lagrangian/RunGeneralQuadraticMatcheteAudit.wl`, builds the unchanged ordinary Lagrangian, all experimental quartics and the one allowed quadratic (if any), and validates individually and collectively using `CheckLagrangian`. `validation/lagrangian/RunGeneralT3QuadraticMatcheteAudit.py` orchestrates 16 models. Requires live Matchete front end.
 3. **RGBeta one-loop mass betas, experimental**: `RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl`, adds each model's quadratic directly via the documented `AddScalarMass[..., SelfConjugate -> False]` API, alongside all Stage29 general quartics; obtains `BetaTerm` for the **new complex quadratic coefficient and the two diagonal masses**, plus the full projected quartic beta class, for `UV` or `EFT1`. The script does not modify baseline models.
-4. **EFT1 coupled numerical mass/quartic RG flow, experimental**: `scripts/RunGeneralT3QuadraticEFT1.py` reconstructs the hashed Stage33 threshold boundary and Stage29 sidecars; evolves `mS1Sq`, `mS2Sq`, 38 new / 12 reused quartic slots across models, and **the 8 new complex mass coefficients** wherever allowed, subject to successful live beta export. It rejects missing beta keys and unsupported InputForm expressions. Optional `--also-export-uv` exports UV mass betas but does not integrate a generalized UV mass boundary.
-5. **Full replacement Hessian library**: `Numerical/experimental/GeneralT3ScalarQuadraticMasses.py`, preserves the existing function signatures and uses independent analytic spectra and the direct complex potential as checks. The chosen spherical SU(2) basis, including the neutral triplet bilinear metric, is explicit.
+4. **EFT1 coupled numerical mass/quartic RG flow, experimental**: `research/running/workflows/RunGeneralT3QuadraticEFT1.py` reconstructs the hashed Stage33 threshold boundary and Stage29 sidecars; evolves `mS1Sq`, `mS2Sq`, 38 new / 12 reused quartic slots across models, and **the 8 new complex mass coefficients** wherever allowed, subject to successful live beta export. It rejects missing beta keys and unsupported InputForm expressions. Optional `--also-export-uv` exports UV mass betas but does not integrate a generalized UV mass boundary.
+5. **Full replacement Hessian library**: `research/experimental/GeneralT3ScalarQuadraticMasses.py`, preserves the existing function signatures and uses independent analytic spectra and the direct complex potential as checks. The chosen spherical SU(2) basis, including the neutral triplet bilinear metric, is explicit.
 6. **Offline tests**: `tests/python/test_general_t3_quadratic_full_batch.py` tests 16 zero-limit models, all 8 complex quadratic sectors with three complex phases, spectra, Hessian contractions, tachyon flags and manifest checks. No Wolfram numerical result is claimed without a local live run.
 
 ## Physical convention and important limitation
@@ -554,32 +554,32 @@ Extract ZIP preserving paths into:
 
 `C:\thesistemp\T3neutrinomassmodelpipeline`
 
-No existing production file is replaced. The *existing experimental* `Numerical/experimental/GeneralT3ScalarQuadraticMasses.py` **is intentionally replaced in full** (same exported function names, additional checks).
+No existing production file is replaced. The *existing experimental* `research/experimental/GeneralT3ScalarQuadraticMasses.py` **is intentionally replaced in full** (same exported function names, additional checks).
 
 ```powershell
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_Quadratic_Generalisation_Batch.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_quadratic_full_batch.py
-python -m scripts.AuditGeneralT3QuadraticBasis
+python -m validation.lagrangian.AuditGeneralT3QuadraticBasis
 ```
 
 First *live RGBeta mass-beta + numerical EFT1* test:
 
 ```powershell
-python -m scripts.RunGeneralT3QuadraticEFT1 --model B_-1 --mu2-fraction 0.01
+python -m research.running.workflows.RunGeneralT3QuadraticEFT1 --model B_-1 --mu2-fraction 0.01
 ```
 
 Then all 16, optional UV mass beta exports:
 
 ```powershell
-python -m scripts.RunGeneralT3QuadraticEFT1 --all --mu2-fraction 0.01 --also-export-uv
+python -m research.running.workflows.RunGeneralT3QuadraticEFT1 --all --mu2-fraction 0.01 --also-export-uv
 ```
 
 Independent *live Matchete* candidate-Lagrangian test:
 
 ```powershell
-python -m scripts.RunGeneralT3QuadraticMatcheteAudit --model B_-1
-python -m scripts.RunGeneralT3QuadraticMatcheteAudit --all
+python -m validation.lagrangian.RunGeneralT3QuadraticMatcheteAudit --model B_-1
+python -m validation.lagrangian.RunGeneralT3QuadraticMatcheteAudit --all
 ```
 
 Output:
@@ -673,19 +673,19 @@ python -m pytest -q tests\python\test_general_t3_scalar_threshold_handoff.py
 Single model:
 
 ```powershell
-python -m scripts.ScalarThresholdHandoff --model A_+0
+python -m research.running.legacy.ScalarThresholdHandoff --model A_+0
 ```
 
 All models and summary:
 
 ```powershell
-python -m scripts.ScalarThresholdHandoff --all
+python -m research.running.legacy.ScalarThresholdHandoff --all
 ```
 
 Re-aggregate only:
 
 ```powershell
-python -m scripts.ScalarThresholdHandoff --summary
+python -m research.running.legacy.ScalarThresholdHandoff --summary
 ```
 
 ## Outputs
@@ -754,16 +754,16 @@ includes every extra quartic, even if individually rejected.
   coupling definition fails (previously a structure could be dropped silently).
 - **Full replacement** `Lagrangian/interactions/T3Topology.wl` — same opt-in
   `T3_EXPERIMENTAL_GENERAL_QUARTICS=1` production hook from first package.
-- `scripts/RunGeneralScalarTrial.ps1` — drives an audit of B(-1), B/C(-1),
+- `research/orchestration/benchmarks/RunGeneralScalarTrial.ps1` — drives an audit of B(-1), B/C(-1),
   or all 16 ordinary model points. Can separately run baseline and extended
   Matchete matching into isolated directories, with logs and JSON status.
-- `scripts/ReportGeneralScalarTrial.py` — checks observed audit JSON against
+- `Reports/studies/ReportGeneralScalarTrial.py` — checks observed audit JSON against
   the 16-model independently derived operator manifest.
-- `scripts/InspectGeneralScalarMatching.py` — compares *symbolic textual*
+- `validation/matching/InspectGeneralScalarMatching.py` — compares *symbolic textual*
   Weinberg artifacts from baseline and extended runs, reports occurrences
   of `lambdaT3Extra...` couplings. It **does not** prove numerical equality
   or physical completeness.
-- `Numerical/experimental/ScalarQuadraticPrototype.py` — isolated
+- `research/experimental/ScalarQuadraticPrototype.py` — isolated
   diagonalisation of the B/C(-1) complex-doublet mass matrix and splitting
   of Y=0 complex singlet/triplet into two real multiplets. This illustrates
   the quadratic-mixing extension **without wiring invalid non-diagonal
@@ -812,15 +812,15 @@ First run the corrected B/C(-1) Matchete validity checks, in separate
 `output/general_t3_trial` subfolders, with full logs:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralScalarTrial.ps1 -Scope BC -Phase Audit
-python scripts\ReportGeneralScalarTrial.py --root output\general_t3_trial
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralScalarTrial.ps1 -Scope BC -Phase Audit
+python Reports\studies\ReportGeneralScalarTrial.py --root output\general_t3_trial
 ```
 
 If those pass, run **all 16** ordinary supported cases:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralScalarTrial.ps1 -Scope All -Phase Audit
-python scripts\ReportGeneralScalarTrial.py --root output\general_t3_trial --all --require-complete --output output\general_scalar_audit_report.json
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralScalarTrial.ps1 -Scope All -Phase Audit
+python Reports\studies\ReportGeneralScalarTrial.py --root output\general_t3_trial --all --require-complete --output output\general_scalar_audit_report.json
 ```
 
 Some models have zero extra couplings. They still must pass the baseline and
@@ -833,8 +833,8 @@ To test symbolic one-loop matching **separately** for B(-1), first ensure
 its audit passed, then:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralScalarTrial.ps1 -Scope B -Phase Matching
-python scripts\InspectGeneralScalarMatching.py --root output\general_t3_trial --output output\general_matching_symbolic_report.json
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralScalarTrial.ps1 -Scope B -Phase Matching
+python validation\matching\InspectGeneralScalarMatching.py --root output\general_t3_trial --output output\general_matching_symbolic_report.json
 ```
 
 This runs original (flag OFF) and extended (flag ON) matching in different
@@ -848,7 +848,7 @@ into production numerical results.**
 ## Quadratic matrix prototype only
 
 ```powershell
-python -c "from Numerical.experimental.ScalarQuadraticPrototype import mixed_t3_bc_doublet_spectrum; s=mixed_t3_bc_doublet_spectrum(700**2,900**2,(200**2)+0j); print(s.mass_squared,s.mass)"
+python -c "from research.experimental.ScalarQuadraticPrototype import mixed_t3_bc_doublet_spectrum; s=mixed_t3_bc_doublet_spectrum(700**2,900**2,(200**2)+0j); print(s.mass_squared,s.mass)"
 ```
 
 For B/C(-1) the gauge-basis matrix used is
@@ -907,11 +907,11 @@ python -m pytest -q tests\python\test_general_scalar_trial.py tests\python\test_
 
 # One large run: audit all 16 representations; if a point passes, compare
 # baseline and extended symbolic one-loop matching for that point.
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralScalarTrial.ps1 -Scope All -Phase Both
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralScalarTrial.ps1 -Scope All -Phase Both
 
 # Summarise all 16, including failed/unrun points.
-python scripts\ReportGeneralScalarTrial.py --root output\general_t3_trial --all --output output\general_scalar_audit_report.json
-python scripts\InspectGeneralScalarMatching.py --root output\general_t3_trial --output output\general_matching_symbolic_report.json
+python Reports\studies\ReportGeneralScalarTrial.py --root output\general_t3_trial --all --output output\general_scalar_audit_report.json
+python validation\matching\InspectGeneralScalarMatching.py --root output\general_t3_trial --output output\general_matching_symbolic_report.json
 ```
 
 **Important:** `-Scope All -Phase Both` may initiate expensive one-loop symbolic
@@ -945,16 +945,16 @@ Install this full consolidated ZIP at your repository root and run:
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch4.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_scalar_trial.py tests\python\test_scalar_quadratic_prototype.py
-python scripts\GenerateGeneralScalarWLManifest.py --check
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralScalarTrial.ps1 -Scope Problems -Phase Both
-python scripts\ReportGeneralScalarTrial.py --root output\general_t3_trial --all --require-complete --output output\general_scalar_audit_report.json
-python scripts\InspectGeneralScalarMatching.py --root output\general_t3_trial --require-complete --output output\general_matching_symbolic_report.json
+python validation\lagrangian\GenerateGeneralScalarWLManifest.py --check
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralScalarTrial.ps1 -Scope Problems -Phase Both
+python Reports\studies\ReportGeneralScalarTrial.py --root output\general_t3_trial --all --require-complete --output output\general_scalar_audit_report.json
+python validation\matching\InspectGeneralScalarMatching.py --root output\general_t3_trial --require-complete --output output\general_matching_symbolic_report.json
 ```
 
 `-Scope Problems` selects only B/C(-3,+1). The other 12 completed audit/matching artifacts in the same output folder are retained. A successful aggregate report should read **16 passed / 0 failed**, if the new contractions pass Mathematica validation. Run the full 16-model audit as a further check if desired:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralScalarTrial.ps1 -Scope All -Phase Audit
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralScalarTrial.ps1 -Scope All -Phase Audit
 ```
 
 The PowerShell runner now independently gates matching on the manifest count, even when the Mathematica output mistakenly says `Status=Success`. The symbolic report also checks the number of extra interactions named in the extended matching logs and records text equality of baseline/extended `c5_coefficient.txt` after whitespace removal. **Text equality is not an algebraic equivalence test.**
@@ -987,7 +987,7 @@ formal regression tests are added below to verify the matching artifacts.
 ### Batch 5: ONE analysis command (reuses existing matching; no expensive reruns)
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3Analysis.ps1 -RequireProof
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3Analysis.ps1 -RequireProof
 ```
 
 It runs four analyses: verifies all 16 operator counts, inspects textual C5
@@ -1024,7 +1024,7 @@ Within each B/C(-1), one of the two independent mixed Higgs portal
 contractions is absent in RGBeta.
 
 This count is *structural* only; it does not verify CG tensor normalisation or
-beta functions. `scripts/CheckGeneralT3RGBetaCoverage.py` explicitly labels
+beta functions. `validation/rge/CheckGeneralT3RGBetaCoverage.py` explicitly labels
 these distinctions and checks that the six known special RGBeta coupling
 names are actually defined in the local source. This is the next needed
 input to a fully general RGE state extension. The quadratic scalar mixing
@@ -1041,7 +1041,7 @@ From the project root, after extracting the full Batch 6 ZIP:
 
 ```powershell
 python -m pytest -q tests\python\test_general_scalar_trial.py tests\python\test_scalar_quadratic_prototype.py tests\python\test_general_scalar_c5_proof.py tests\python\test_general_rgbeta_coverage.py tests\python\test_general_t3_scalar_quartic_response_audit.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ScalarQuarticResponseAudit.ps1
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3ScalarQuarticResponseAudit.ps1
 ```
 
 This uses the **existing**
@@ -1091,14 +1091,14 @@ See `docs/GENERAL_T3_MATCHETE_TENSOR_INITIALIZATION.md`. `LoadModel["SM"]` must 
 are defined. For a targeted rerun only:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ScalarQuarticResponseAudit.ps1 -TensorOnly
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3ScalarQuarticResponseAudit.ps1 -TensorOnly
 ```
 
 This does not claim that RGBeta's scalar coupling convention has yet been mapped.
 
 ## Stage 10 (experimental numerical pilots)
 
-See `docs/GENERAL_T3_MATCHING_RG_SOURCE_PILOTS.md` for the two independent numerical probes and their strict limitations. Run `scripts/RunGeneralT3MatchingRGSourcePilots.ps1` after the successful Stage 8/9 formal-C5, RGBeta and tensor diagnostics. Stage 10 adds no new production numerics or RGBeta-to-Matchete coupling identification.
+See `docs/GENERAL_T3_MATCHING_RG_SOURCE_PILOTS.md` for the two independent numerical probes and their strict limitations. Run `research/matching/workflows/RunGeneralT3MatchingRGSourcePilots.ps1` after the successful Stage 8/9 formal-C5, RGBeta and tensor diagnostics. Stage 10 adds no new production numerics or RGBeta-to-Matchete coupling identification.
 
 ## Stage 11 — finite scalar mass-ratio logarithms
 
@@ -1115,7 +1115,7 @@ reporting failure. No production RGE or matching code was changed.
 After the successful Stage 11 numerical pilots, run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ExtraC5PhaseResponse.ps1
+powershell -ExecutionPolicy Bypass -File .\research\matching\workflows\RunGeneralT3ExtraC5PhaseResponse.ps1
 ```
 
 This reuses the stored two-model Matchete `delta_c5` matrices and reports the additional contribution to `m_nu = -(v^2/2) C5`, the three extra-only Takagi singular values and a 16-point quartic phase scan. No further symbolic matching is performed. Full details and limitations: `docs/GENERAL_T3_EXTRA_C5_PHASE_RESPONSE.md`.
@@ -1127,7 +1127,7 @@ Stage 8 RGBeta-source proof have succeeded, run:
 
 ```powershell
 python -m pytest -q tests\python\test_general_t3_coupled_u_v_r_g_e.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3CoupledUVRGE.ps1
+powershell -ExecutionPolicy Bypass -File .\research\running\workflows\RunGeneralT3CoupledUVRGE.ps1
 ```
 
 This uses real one-loop coupled RGBeta beta functions for B/C(-1) **above the
@@ -1142,7 +1142,7 @@ couplings is asserted.
 
 See `docs/GENERAL_T3_CONDITIONAL_UV_TO_C5.md`. After Stage 11 and Stage 13
 outputs exist, use `python -m pytest -q tests\python\test_general_t3_conditional_u_v_to_c5.py`
-then `powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ConditionalUVToC5.ps1`.
+then `powershell -ExecutionPolicy Bypass -File .\research\matching\workflows\RunGeneralT3ConditionalUVToC5.ps1`.
 This uses hypothetical sign/conjugation maps, **not** a proven Matchete/RGBeta
 Lagrangian coupling conversion, and never modifies production files. One-loop
 RGE-generated quartics inserted into one-loop C5 are formally of order hbar^2.
@@ -1160,7 +1160,7 @@ calculation must reproduce Stage 14's `negative/negative` case.
 
 ```powershell
 python -m pytest -q tests\python\test_general_t3_quartic_convention_c5.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3QuarticConventionC5.ps1
+powershell -ExecutionPolicy Bypass -File .\research\matching\workflows\RunGeneralT3QuarticConventionC5.ps1
 ```
 
 Results are written under `output/general_t3_stage15/`; no production modules
@@ -1226,11 +1226,11 @@ or physical viability claim is included.
 
 ## Files and installation (repository root)
 
-- `scripts/ExportGeneralT3AllModelsUVOneLoop.wl`: generalised **per-model** RGBeta
+- `research/matching/native/ExportGeneralT3AllModelsUVOneLoop.wl`: generalised **per-model** RGBeta
   export with a fail-closed projector and full inventory checks.
-- `scripts/CoupledUVRunning.py`: single-model coupled UV integrator and
+- `research/running/legacy/CoupledUVRunning.py`: single-model coupled UV integrator and
   16-model summary validator.
-- `scripts/RunGeneralT3CoupledUVRunning.ps1`: sequential local driver, stops on failures
+- `research/running/workflows/RunGeneralT3CoupledUVRunning.ps1`: sequential local driver, stops on failures
   instead of reporting false completion.
 - `tests/python/test_general_t3_coupled_uv_running.py`: synthetic
   integration/inventory/provenance checks, not a native RGBeta substitute.
@@ -1239,13 +1239,13 @@ Run the local Stage 31 tests, then the entire 15-model batch:
 
 ```powershell
 python -m pytest -q tests\python\test_general_t3_coupled_uv_running.py
-.\scripts\RunGeneralT3CoupledUVRunning.ps1
+.\research\running\workflows\RunGeneralT3CoupledUVRunning.ps1
 ```
 
 To run only one model initially (recommended to check the native exporter):
 
 ```powershell
-.\scripts\RunGeneralT3CoupledUVRunning.ps1 -Models 'A_-2'
+.\research\running\workflows\RunGeneralT3CoupledUVRunning.ps1 -Models 'A_-2'
 ```
 
 Re-running all models overwrites only the isolated Stage 31 output JSON files.
@@ -1304,7 +1304,7 @@ package, so the failure's precise expression is not yet established.
 
 ## Implemented change
 
-- `Numerical/experimental/GeneralT3C5Pilot.py`: keeps finite logarithms of
+- `research/experimental/GeneralT3C5Pilot.py`: keeps finite logarithms of
   **known, positive physical scalar masses**, and substitutes the renormalisation
   squared scale `μbar2 = MF_r^2` separately for each positive fermion mass.
   It requires dimensionless log arguments, refuses unresolved unknown symbols,
@@ -1314,10 +1314,10 @@ package, so the failure's precise expression is not yet established.
   masses when omitted, with a consistency check if both are provided.
 - `docs/general_c5_toy_benchmark.json`: includes toy scalar masses
   `MS1=1350 GeV`, `MS2=1780 GeV`. These are *not* fitted model parameters.
-- `scripts/RunGeneralT3NumericalPilot.py`: writes a machine-readable
+- `research/orchestration/benchmarks/RunGeneralT3NumericalPilot.py`: writes a machine-readable
   `status=Blocked` diagnostic containing the actual response atoms if the
   real Matchete expression cannot be interpreted safely.
-- `scripts/RunGeneralT3MatchingRGSourcePilots.ps1`: executes both B/C hard-C5 pilots and
+- `research/matching/workflows/RunGeneralT3MatchingRGSourcePilots.ps1`: executes both B/C hard-C5 pilots and
   both independent RGBeta source pilots, aggregating errors at the end so
   one failure cannot hide the other three reports.
 - `tests/python/test_general_t3_matching_r_g_source_pilots.py`: tests mass-ratio logs, missing
@@ -1334,7 +1334,7 @@ mass mixing or RG-improved neutrino-mass calculation is claimed.
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch11.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_scalar_trial.py tests\python\test_scalar_quadratic_prototype.py tests\python\test_general_scalar_c5_proof.py tests\python\test_general_rgbeta_coverage.py tests\python\test_general_t3_scalar_quartic_response_audit.py tests\python\test_general_t3_matching_r_g_source_pilots.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3MatchingRGSourcePilots.ps1
+powershell -ExecutionPolicy Bypass -File .\research\matching\workflows\RunGeneralT3MatchingRGSourcePilots.ps1
 ```
 
 Outputs are unchanged:
@@ -1417,7 +1417,7 @@ as if it were an independently present atom, producing empty derivative rows.
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch7.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_scalar_trial.py tests\python\test_scalar_quadratic_prototype.py tests\python\test_general_scalar_c5_proof.py tests\python\test_general_rgbeta_coverage.py tests\python\test_general_t3_scalar_quartic_response_audit.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ScalarQuarticResponseAudit.ps1
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3ScalarQuarticResponseAudit.ps1
 ```
 
 Artifacts:
@@ -1468,7 +1468,7 @@ Stage 11 independently computed the extra Matchete hard-C5 response at toy
 couplings of order 10^-2. Stage 14 assesses the *size difference* without
 claiming the missing Lagrangian-level coupling conversion has been proven.
 
-`Numerical/experimental/GeneralT3ConditionalUVBridge.py` reads the actual
+`research/experimental/GeneralT3ConditionalUVBridge.py` reads the actual
 Stage 13 endpoint coupling **changes**, the four certified Stage 13 SU(2)
 tensor ratios, the two algebraically verified Matchete C5 response kernels,
 the original Stage 11 Matchete toy reference, and the original toy parameters.
@@ -1506,7 +1506,7 @@ continuous relative phases**. No production C5 or beta functions are changed.
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch14.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_conditional_u_v_to_c5.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ConditionalUVToC5.ps1
+powershell -ExecutionPolicy Bypass -File .\research\matching\workflows\RunGeneralT3ConditionalUVToC5.ps1
 ```
 
 Previous Stage 13 and Stage 11 outputs must exist:
@@ -1552,7 +1552,7 @@ This is an **experimental UV-only** extension. The original T3 pipeline is not m
 
 ## New physics calculation
 
-`Numerical/experimental/GeneralT3CoupledUV.py` calls the *existing production* `Numerical.running.UVRunner.run_uv_segment` with the complete `output/T3_{B,C}_alpha_m1/data/uv_rgbeta_rge.json` payload, evolved between the toy UV scale and a scale **above every initial heavy fermion mass**. The full state includes all six previously supported complex RG-closure quartics. For the two C5-active quartics it reports both (i) the coupled one-loop RGBeta solution and (ii) the first-order frozen-background leading-log estimate over the same interval.
+`research/experimental/GeneralT3CoupledUV.py` calls the *existing production* `Numerical.running.UVRunner.run_uv_segment` with the complete `output/T3_{B,C}_alpha_m1/data/uv_rgbeta_rge.json` payload, evolved between the toy UV scale and a scale **above every initial heavy fermion mass**. The full state includes all six previously supported complex RG-closure quartics. For the two C5-active quartics it reports both (i) the coupled one-loop RGBeta solution and (ii) the first-order frozen-background leading-log estimate over the same interval.
 
 The new code is **not** a separate partial beta-function implementation. It invokes the existing project beta evaluator and validates the complete beta/state key layout. It does not run below a heavy-particle threshold or compute the fully RG-improved neutrino mass.
 
@@ -1582,7 +1582,7 @@ From project root:
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch13.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_coupled_u_v_r_g_e.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3CoupledUVRGE.ps1
+powershell -ExecutionPolicy Bypass -File .\research\running\workflows\RunGeneralT3CoupledUVRGE.ps1
 ```
 
 Expected paths:
@@ -1649,17 +1649,17 @@ The Stage 11 user's log gives C5 Frobenius norms of 2.577247421905154e-17 GeV^-1
 
 ## Files
 
-- `Numerical/experimental/GeneralT3NeutrinoImpact.py`: checked C5/mass matrices, Takagi singular values, interference, phase scenarios.
-- `scripts/RunGeneralT3ExtraC5PhaseResponse.py`: CLI for both models, JSON + CSV.
-- `scripts/RunGeneralT3ExtraC5PhaseResponse.ps1`: PowerShell wrapper, reuses previous output.
+- `research/experimental/GeneralT3NeutrinoImpact.py`: checked C5/mass matrices, Takagi singular values, interference, phase scenarios.
+- `research/matching/workflows/RunGeneralT3ExtraC5PhaseResponse.py`: CLI for both models, JSON + CSV.
+- `research/matching/workflows/RunGeneralT3ExtraC5PhaseResponse.ps1`: PowerShell wrapper, reuses previous output.
 - `tests/python/test_general_t3_extra_c5_phase_response.py`: regression tests, including correct complex-conjugate phases and strict failures.
-- `Numerical/experimental/GeneralT3RGSourcePilot.py`: only converts NumPy scalar output fields to plain Python floats; physics unchanged.
+- `research/experimental/GeneralT3RGSourcePilot.py`: only converts NumPy scalar output fields to plain Python floats; physics unchanged.
 
 ## Commands (project root, PowerShell)
 
     Expand-Archive -LiteralPath .\T3_General_Scalar_Batch12.zip -DestinationPath . -Force
     python -m pytest -q tests\python\test_general_scalar_trial.py tests\python\test_scalar_quadratic_prototype.py tests\python\test_general_scalar_c5_proof.py tests\python\test_general_rgbeta_coverage.py tests\python\test_general_t3_scalar_quartic_response_audit.py tests\python\test_general_t3_matching_r_g_source_pilots.py tests\python\test_general_t3_extra_c5_phase_response.py
-    powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ExtraC5PhaseResponse.ps1
+    powershell -ExecutionPolicy Bypass -File .\research\matching\workflows\RunGeneralT3ExtraC5PhaseResponse.ps1
 
 No Matchete/RGBeta reruns are necessary. Results:
 
@@ -1704,8 +1704,8 @@ before using its old commands or provisional conclusions.
 
 ## Implemented in this package
 
-- `Numerical/experimental/GeneralT3C5Pilot.py`: reads the existing formal `delta_c5_atoms.json` for B/C(-1), parses the *actual Matchete derivative expressions* through `RGE.matching.MatcheteC5Parsing`, requires a single `conjugate(y1)^2` or `conjugate(y2)^2` flavour structure, substitutes the hard matching scale `μbar2=MF²`, refuses ultraviolet regulator poles, and evaluates a symmetric flavour response matrix for diagonal, positive heavy masses. Input extra couplings are **Matchete** coefficients, not RGBeta couplings. This is the **hard-boundary response only**, not the final `C5` after sequential running.
-- `Numerical/experimental/GeneralT3RGSourcePilot.py`: reads the independently verified RGBeta source expressions at vanishing six special quartics, evaluates one-loop `β` via the **existing** `RGBetaEvaluator.evaluate_inputform_expression`, and reports a frozen-background leading-log step, `δλ = β^(1)/(16π²) log(μIR/μUV)`. The input `rgbeta_lambdaT3` is an RGBeta coefficient.
+- `research/experimental/GeneralT3C5Pilot.py`: reads the existing formal `delta_c5_atoms.json` for B/C(-1), parses the *actual Matchete derivative expressions* through `RGE.matching.MatcheteC5Parsing`, requires a single `conjugate(y1)^2` or `conjugate(y2)^2` flavour structure, substitutes the hard matching scale `μbar2=MF²`, refuses ultraviolet regulator poles, and evaluates a symmetric flavour response matrix for diagonal, positive heavy masses. Input extra couplings are **Matchete** coefficients, not RGBeta couplings. This is the **hard-boundary response only**, not the final `C5` after sequential running.
+- `research/experimental/GeneralT3RGSourcePilot.py`: reads the independently verified RGBeta source expressions at vanishing six special quartics, evaluates one-loop `β` via the **existing** `RGBetaEvaluator.evaluate_inputform_expression`, and reports a frozen-background leading-log step, `δλ = β^(1)/(16π²) log(μIR/μUV)`. The input `rgbeta_lambdaT3` is an RGBeta coefficient.
 - Two CLI wrappers, one PowerShell multi-model runner, 10 new Python tests and a clearly marked **toy numerical input**.
 - No production matching, RGE or fitted-parameter code was modified by Stage 10. Existing experiment files are retained in the consolidated archive.
 
@@ -1716,7 +1716,7 @@ Place `T3_General_Scalar_Batch10.zip` in the repository root:
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch10.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_scalar_trial.py tests\python\test_scalar_quadratic_prototype.py tests\python\test_general_scalar_c5_proof.py tests\python\test_general_rgbeta_coverage.py tests\python\test_general_t3_scalar_quartic_response_audit.py tests\python\test_general_t3_matching_r_g_source_pilots.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3MatchingRGSourcePilots.ps1
+powershell -ExecutionPolicy Bypass -File .\research\matching\workflows\RunGeneralT3MatchingRGSourcePilots.ps1
 ```
 
 Inputs are the saved Batch 8 `output/general_t3_trial/{B_m1,C_m1}/general_c5_algebraic/delta_c5_atoms.json` and `output/general_rgbeta_source_proof.json`. The PowerShell command uses the synthetic `docs/general_c5_toy_benchmark.json` and writes:
@@ -1768,28 +1768,28 @@ before using its old commands or provisional conclusions.
 
 ## Observed failure
 
-The Batch 7 runner invoked `wolframscript -file scripts/CompareGeneralT3C5.wl --selftest`.
+The Batch 7 runner invoked `wolframscript -file validation/matching/CompareGeneralT3C5.wl --selftest`.
 On Windows, `wolframscript` consumed the dash-leading argument rather than forwarding it to the Mathematica script. The script received zero positional arguments, printed its usage and exited with code 64. Consequently **no formal response or RGBeta/tensor check was run in that invocation**. The earlier 16-model matching and Batch 5 zero-extra proof are unaffected.
 
 ## Correction
 
-Call `wolframscript -file scripts/CompareGeneralT3C5.wl SELFTEST` with a plain positional token. The Mathematica script now recognises the token and prints the received argument list if usage is wrong. A Python regression test guards the actual PowerShell invocation.
+Call `wolframscript -file validation/matching/CompareGeneralT3C5.wl SELFTEST` with a plain positional token. The Mathematica script now recognises the token and prints the received argument list if usage is wrong. A Python regression test guards the actual PowerShell invocation.
 
 ## Run
 
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch8.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_scalar_trial.py tests\python\test_scalar_quadratic_prototype.py tests\python\test_general_scalar_c5_proof.py tests\python\test_general_rgbeta_coverage.py tests\python\test_general_t3_scalar_quartic_response_audit.py
-wolframscript -file .\scripts\CompareGeneralT3C5.wl SELFTEST
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3ScalarQuarticResponseAudit.ps1
+wolframscript -file .\validation\matching\CompareGeneralT3C5.wl SELFTEST
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3ScalarQuarticResponseAudit.ps1
 ```
 
 The runner reuses your existing 16-model matching outputs and refreshes the formal response, then runs the RGBeta-source and Matchete-tensor checks. It does **not** enable a numerical general-T3 theory. If any step reports `ReviewRequired`, inspect the relevant JSON rather than assuming it passed.
 
 ## Changed files
 
-- `scripts/RunGeneralT3ScalarQuarticResponseAudit.ps1` — full replacement; pass positional `SELFTEST`.
-- `scripts/CompareGeneralT3C5.wl` — full replacement; recognise positional token and print usage diagnostics.
+- `research/orchestration/benchmarks/RunGeneralT3ScalarQuarticResponseAudit.ps1` — full replacement; pass positional `SELFTEST`.
+- `validation/matching/CompareGeneralT3C5.wl` — full replacement; recognise positional token and print usage diagnostics.
 - `tests/python/test_general_t3_scalar_quartic_response_audit.py` — full replacement; check CLI contract.
 - `docs/GENERAL_T3_WOLFRAMSCRIPT_SELFTEST_FIX.md` — new.
 

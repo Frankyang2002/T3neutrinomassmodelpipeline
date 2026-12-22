@@ -6,12 +6,12 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from Numerical.core.State import SMNumericalState, T3Representation, T3UVState
-from Numerical.core.StateVector import pack_uv_state
-from Numerical.running.UVRunner import run_uv_segment
-from Numerical.running.FermionThresholdBoundary import build_intermediate_scalar_boundary
-from Numerical.running.IntermediateScalarRunner import run_intermediate_scalar_segment
-from Numerical.running.IntermediateScalarStateVector import pack_intermediate_scalar_state
+from Numerical.State import SMNumericalState, T3Representation, T3UVState
+from Numerical.State import pack_uv_state
+from Numerical.running import run_uv_segment
+from Numerical.Pipeline import build_intermediate_scalar_boundary
+from Numerical.running import run_intermediate_scalar_segment
+from Numerical.State import pack_intermediate_scalar_state
 
 CONVENTION = '16*pi^2*dX/dln(mu); gauge BetaTerm divided by 2*g'
 Q = 'lambdaT3GeneralQ000004I1'

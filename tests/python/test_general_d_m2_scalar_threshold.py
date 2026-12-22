@@ -4,6 +4,7 @@ No local Mathematica kernel is assumed.  The live Matchete calculation is
 validated on the user's Wolfram installation, never claimed by these tests.
 """
 from __future__ import annotations
+from common.MatchingSource import matching_source, matching_source_digest
 
 import json
 import tempfile
@@ -11,7 +12,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.RunGeneralDMinus2ScalarThreshold import (
+from research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold import (
     WXF_FILES, make_command, make_profile_command, preflight, run,
     run_tree_profile, PROFILE_PROBES, PROFILE_SMOKE_PROBES, PROFILE_BSM_PROBES,
 )
@@ -168,7 +169,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe,
                     "status": "Inspected" if probe == "inspect" else "TimedOut"}
-        with patch("scripts.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl)
         self.assertEqual(result["status"], "TreeProfileRecorded")
@@ -182,7 +183,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         self.assertTrue((self.data / "general_d_m2_scalar_threshold/profile_tree/profile_tree_summary.json").exists())
 
     def test_failed_tree_inspection_blocks_other_probe_modes(self):
-        with patch("scripts.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    return_value={"probe": "inspect", "status": "WolframFailed"}) as mocked:
             result = run_tree_profile(self.matching, script=self.wl)
         self.assertEqual(result["status"], "ProfileInspectionFailed")
@@ -192,7 +193,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe,
                     "status": "Inspected" if probe == "inspect" else "MatchReturned"}
-        with patch("scripts.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe):
             result = run_tree_profile(self.matching, script=self.wl,
                                       include_full_tree=True)
@@ -207,7 +208,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
     def test_wolfram_profile_uses_original_eft1_and_no_one_loop_probe(self):
         actual = (Path(__file__).resolve().parents[2] /
                   "Lagrangian/matching/Thresholds.wl")
-        code = actual.read_text(encoding="utf-8")
+        code = matching_source(actual)
         self.assertIn("profileTree = Expand[currentTree]", code)
         self.assertIn("ReplaceEffectiveCouplings[transitionTree]", code)
         self.assertIn('"ExplicitMatchesExpandedCanonical" -> profileExactRepresentation', code)
@@ -222,7 +223,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
     def test_profile_does_not_split_canonical_eft1_as_one_giant_term(self):
         actual = (Path(__file__).resolve().parents[2] /
                   "Lagrangian/matching/Thresholds.wl")
-        code = actual.read_text(encoding="utf-8")
+        code = matching_source(actual)
         self.assertIn("profileCompactTree = Expand[transitionTree]", code)
         self.assertIn("profileTree = Expand[currentTree]", code)
         self.assertNotIn("profileTree = Expand[transitionTree];", code)
@@ -237,7 +238,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
                   "Lagrangian/matching/Thresholds.wl")
         if not actual.is_file():
             self.skipTest("Run from the generated project overlay")
-        code = actual.read_text()
+        code = matching_source(actual)
         self.assertIn("treeResult = UsingFrontEnd[RunT3Matching[transitionTree, 5, 0]]", code)
         self.assertIn("loopResult = UsingFrontEnd[RunT3Matching[transitionTree, 5, 1]]", code)
         self.assertIn("probeResult = UsingFrontEnd[RunT3Matching[transitionFullCanonical, 5, 0]]", code)
@@ -250,7 +251,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         # threshold must not run Match[] in a kernel without that wrapper.
         actual = (Path(__file__).resolve().parents[2] /
                   "Lagrangian/matching/Thresholds.wl")
-        code = actual.read_text(encoding="utf-8")
+        code = matching_source(actual)
         self.assertIn("UsingFrontEnd[\n        Match[profileInput, EFTOrder -> 5, LoopOrder -> 0]", code)
         self.assertIn("treeResult = UsingFrontEnd[RunT3Matching[transitionTree, 5, 0]]", code)
         self.assertIn("loopResult = UsingFrontEnd[RunT3Matching[transitionTree, 5, 1]]", code)
@@ -272,7 +273,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe,
                     "status": "Inspected" if probe == "inspect" else "MatchReturned"}
-        with patch("scripts.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl, bsm_only=True)
         self.assertEqual(result["status"], "BSMProfileRecorded")
@@ -287,7 +288,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe, "status": "Inspected" if probe == "inspect"
                     else "TimedOut" if probe == "bsm-general" else "MatchReturned"}
-        with patch("scripts.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl, bsm_only=True)
         self.assertEqual(result["status"], "BSMProfileRecorded")
@@ -296,8 +297,8 @@ class TestD2ScalarThreshold(unittest.TestCase):
         self.assertEqual(result["skipped_probes"], list(PROFILE_BSM_PROBES)[4:])
 
     def test_bsm_wolfram_inputs_constructed_without_standalone_lsm(self):
-        src = (Path(__file__).resolve().parents[2] /
-               "Lagrangian/matching/Thresholds.wl").read_text()
+        src = matching_source(Path(__file__).resolve().parents[2] /
+               "Lagrangian/matching/Thresholds.wl")
         self.assertIn('profileBSMFree = profileHeavyOnly;', src)
         self.assertIn('profileBSMStandard = RelabelIndices[Expand[', src)
         self.assertIn('profileBSMGeneral = RelabelIndices[Expand[', src)
@@ -320,7 +321,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe, "status": "Inspected" if probe == "inspect"
                     else "TimedOut" if probe == "sm-only" else "MatchReturned"}
-        with patch("scripts.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl,
                                       smoke_only=True)
@@ -333,7 +334,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
     def test_smoke_wolfram_sectors_do_not_modify_full_match(self):
         actual = (Path(__file__).resolve().parents[2] /
                   "Lagrangian/matching/Thresholds.wl")
-        code = actual.read_text(encoding="utf-8")
+        code = matching_source(actual)
         for probe in ("sm-only", "s2r-only", "s1-only", "heavy-only"):
             self.assertIn(f'"{probe}",', code)
         self.assertIn('profileSMOnly = CheckAbort[', code)
@@ -360,7 +361,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
             return {"probe": probe,
                     "status": "Inspected" if probe == "inspect" else (
                         "TimedOut" if probe == "scalar-standard" else "MatchReturned")}
-        with patch("scripts.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl)
         self.assertEqual(result["status"], "TreeProfileRecorded")
@@ -372,7 +373,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe,
                     "status": "Inspected" if probe == "inspect" else "MatchReturned"}
-        with patch("scripts.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl)
         self.assertEqual(result["status"], "TreeProfileRecorded")
@@ -382,7 +383,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
     def test_profile_strict_physical_scalar_sector_is_constructed_from_lsm_free(self):
         actual = (Path(__file__).resolve().parents[2] /
                   "Lagrangian/matching/Thresholds.wl")
-        code = actual.read_text(encoding="utf-8")
+        code = matching_source(actual)
         self.assertIn('uvBuild["LSM"] + FreeLag[NewScalar1, T3S2R, T3S2I]', code)
         self.assertIn('D2ProfileScalarDegree[term_]', code)
         self.assertIn('Power[Field[_, Scalar, ___], n_Integer?Positive]', code)

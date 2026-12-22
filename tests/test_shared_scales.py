@@ -1,6 +1,6 @@
 import pytest
 import numpy as np
-from Numerical.running.Scales import _validate_scales, _log_save_scales
+from Numerical.running import _validate_scales, _log_save_scales
 
 
 @pytest.mark.parametrize("end", [0, -1, 10, np.nan, np.inf])

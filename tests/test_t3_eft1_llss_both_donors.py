@@ -9,7 +9,7 @@ from argparse import Namespace
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts import RunT3EFT1LLSSBothDonors as both
+from research.running.workflows import RunT3EFT1LLSSBothDonors as both
 
 
 class TestBothDonorReplot(unittest.TestCase):

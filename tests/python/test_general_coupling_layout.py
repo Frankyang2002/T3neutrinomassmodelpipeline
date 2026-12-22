@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from Numerical.core.GeneralCouplingLayout import (
+from Numerical.State import (
     fermion_first_projection, layout_from_rgbeta, validate_general_values,
 )
 

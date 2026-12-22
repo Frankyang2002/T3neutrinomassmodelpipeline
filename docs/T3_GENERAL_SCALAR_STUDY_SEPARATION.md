@@ -81,7 +81,7 @@ From the local repository root after extracting the ZIP:
 ```powershell
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 python -m pytest -q tests\python\test_t3_saved_scalar_boundaries.py
-python -m scripts.AuditT3SavedStudyScalarBoundaries
+python -m validation.matching.AuditT3SavedStudyScalarBoundaries
 Get-Content -Encoding UTF8 output\studies\scalar_potential_boundary_audit\restricted_input_audit.md
 ```
 

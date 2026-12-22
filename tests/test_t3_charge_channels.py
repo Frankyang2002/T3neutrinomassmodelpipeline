@@ -1,4 +1,4 @@
-from Numerical.diagnostics.AuditT3ChargeChannels import audit, charge_channels
+from validation.diagnostics.AuditT3ChargeChannels import audit, charge_channels
 
 
 def case(f, s1, s2):

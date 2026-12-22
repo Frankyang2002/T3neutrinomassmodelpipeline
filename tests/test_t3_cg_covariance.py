@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from Numerical.diagnostics.VerifyT3CGCovariance import audit, generators, tensor_residual
+from validation.diagnostics.VerifyT3CGCovariance import audit, generators, tensor_residual
 
 DATA = Path(os.environ.get(
     "T3_MULTIPLICITY_INPUT_DIR",

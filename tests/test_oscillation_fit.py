@@ -7,13 +7,7 @@ import unittest
 
 import numpy as np
 
-from Numerical.fitting.OscillationFit import (
-    OSCILLATION_OBSERVABLES,
-    OscillationFitTarget,
-    evaluate_mass_matrix_fit,
-    evaluate_oscillation_fit,
-    prediction_from_mass_matrix,
-)
+from Numerical.observables.OscillationLikelihood import OSCILLATION_OBSERVABLES, OscillationFitTarget, evaluate_mass_matrix_fit, evaluate_oscillation_fit, prediction_from_mass_matrix
 
 
 def _mass_matrix() -> np.ndarray:

@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts import QuarticActionIdentity as ACTION
+from research.orchestration.benchmarks import QuarticActionIdentity as ACTION
 
 # Live Matchete CG inventory and cross-model consistency, with physical bridge gate.
 

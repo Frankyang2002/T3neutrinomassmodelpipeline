@@ -27,8 +27,8 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from Numerical.experimental.GeneralT3MixedScalarMassBasis import MixedDoubletMassBasis, evaluate_transported_tensor
-from Numerical.experimental.T3SelfBilinearMassBasis import parse_matchete_constant
+from Numerical.matching.mass_basis.ScalarMassBasis import MixedDoubletMassBasis, evaluate_transported_tensor
+from Numerical.matching.mass_basis.ScalarMassBasis import parse_matchete_constant
 
 # Read-only Workstream A UV closure stage for 16 ordinary T3 points.
 
@@ -304,8 +304,7 @@ def physical_self_benchmark(model: str, report: dict[str, Any]) -> dict[str, Any
 
 
 def generic_bc_benchmark(model: str) -> dict[str, Any]:
-    from Numerical.experimental.GeneralT3MixedScalarMassBasis import (
-        MixedDoubletMassBasis, verify_tensor_transport, quadratic_mass_tensor_transport)
+    from Numerical.matching.mass_basis.ScalarMassBasis import MixedDoubletMassBasis, verify_tensor_transport, quadratic_mass_tensor_transport
     token = model.replace('_m1', '_-1')
     basis = MixedDoubletMassBasis.build(token, 930.0**2, 1110.0**2,
                                        (82.0**2) * np.exp(0.41j))
@@ -528,7 +527,7 @@ def closure_self_test() -> None:
         trial = generic_self_transport(name, (80**2) * np.exp(.29j), trials=2)
         require(trial['maximum_relative_residual'] < 1e-11, 'Self operator transport failed')
     try:
-        import Numerical.experimental.GeneralT3MixedScalarMassBasis  # noqa: F401
+        import Numerical.matching.mass_basis.ScalarMassBasis  # noqa: F401
     except ImportError:
         print('NOTE: B/C repository source unavailable in this isolated test runtime')
     else:

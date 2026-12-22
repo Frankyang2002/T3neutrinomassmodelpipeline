@@ -1,5 +1,7 @@
 # Frozen 48-study final benchmark reports (reporting only)
 
+Historical instructions: some generators mentioned below have since been retired. See [the retirement ledger](NUMERICAL_RETIREMENTS.json). Existing saved outputs are unchanged.
+
 ## Scientific scope and source
 
 Source: `output/studies/general_scalar_extended/bulk_48/bulk48_v1/campaign_frozen.csv`
@@ -14,7 +16,7 @@ The campaign is *conditional general-quartic*, **not** a complete general-scalar
 
 ## Included files
 
-- `scripts/BuildGeneralScalar48FinalReports.py`: new full standalone benchmark reporting script. No modifications to existing physics scripts.
+- `Reports/studies/BuildGeneralScalar48FinalReports.py`: new full standalone benchmark reporting script. No modifications to existing physics scripts.
 - `scripts/mixed/BuildBCSixSavedRunning.py`: optional additional presentation-only export from the *already saved* six-fit B(-1)/C(-1) Batch18 validation trajectory CSV. No re-integration.
 - `docs/GENERAL_SCALAR_48_FINAL_REPORTING.md`: this instruction and source-accounting document.
 - `Reports/output/general_scalar_48_final/index.html`: offline interactive 16x3 status matrix, case filters, exact stored observables, and endpoint scatter.
@@ -34,8 +36,8 @@ The packaged PDF/HTML preview was built from the exact frozen CSV snapshot and r
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "C:\path\to\T3_GeneralScalar48_Final_Reporting.zip" -DestinationPath . -Force
 python -m pip install matplotlib reportlab
-python -m scripts.BuildGeneralScalar48FinalReports --verify-only
-python -m scripts.BuildGeneralScalar48FinalReports
+python -m Reports.studies.BuildGeneralScalar48FinalReports --verify-only
+python -m Reports.studies.BuildGeneralScalar48FinalReports
 # Optional: reuse the six existing validated B(-1)/C(-1) scalar RGE trajectory samples;
 # also export source-verified imported B/C and B(+1) accepted Yukawas.
 python -m scripts.mixed.BuildBCSixSavedRunning
@@ -70,4 +72,4 @@ These existing files **have not been recalculated** for the general-quartic camp
 
 To make legitimate new UV/EFT1/final-Weinberg **running curves**, one must separately export the numerical trajectories from the already accepted, frozen fitted configurations using the *implemented* candidate general-quartic RGE flow. This is a deterministic forward evaluation, not another fit, but it has **not** been executed by this report generator. Genuine benchmark sensitivity ovals additionally require saved parameter variations; the central points alone are insufficient.
 
-Do not call the legacy `Numerical.plotting.BuildDisplayResults` on `output/full` expecting general-quartic trajectories: that script reads older `output/full/comparison/*/running_diagnostics.json` and will rebuild historical plots.
+Do not call the legacy `Reports.plotting.BuildDisplayResults` on `output/full` expecting general-quartic trajectories: that script reads older `output/full/comparison/*/running_diagnostics.json` and will rebuild historical plots.

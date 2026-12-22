@@ -1,5 +1,7 @@
 # Numerical pipeline, fitting, diagnostics and reproducibility
 
+**Current paths:** see [phase 4 flat numerical layout](NUMERICAL_FINAL_LAYOUT.md). The following descriptions and source paths are historical.
+
 <!-- T3_CURRENT_SCOPE_BEGIN: 2026-11-10 -->
 
 **Document scope:** Historical reduced/frozen numerical methods; not the new full-general evaluator.
@@ -9,7 +11,7 @@
 <!-- T3_CURRENT_SCOPE_END -->
 **Historical scope:** ordinary T3 neutrino-mass studies, with emphasis on the completed reduced-scalar frozen-boundary campaign. This is the operational explanation; see [PHYSICS.md](PHYSICS.md) for the T3 EFT structure, [SCALAR_SECTOR.md](SCALAR_SECTOR.md) for the controlled scalar restriction and [RESULTS.md](RESULTS.md) for the numerical findings. Historical study instructions remain provenance, not competing current specifications.
 
-**Historical source status (29 October 2026):** verified against the read-only repository commit `f21d15d2d38f4f313a0f2214bc52f90e1469dce2`, including `scripts/RunT3ReducedScalarSobolComparison.py`, `scripts/BuildT3ReducedScalarFinalResults.py`, `scripts/BuildReducedScalarExistingInteractiveReports.py`, the established plotting modules and saved final reporting artifacts. The installed local `README.md` and new `docs/SCALAR_SECTOR.md` are uncommitted documentation changes and are **not** replaced here. The project user's Windows checkout is authoritative if its file contents differ from the inspected commit.
+**Historical source status (29 October 2026):** verified against the read-only repository commit `f21d15d2d38f4f313a0f2214bc52f90e1469dce2`, including `research/orchestration/fits/RunT3ReducedScalarSobolComparison.py`, `Reports/studies/BuildT3ReducedScalarFinalResults.py`, `Reports/studies/BuildReducedScalarExistingInteractiveReports.py`, the established plotting modules and saved final reporting artifacts. The installed local `README.md` and new `docs/SCALAR_SECTOR.md` are uncommitted documentation changes and are **not** replaced here. The project user's Windows checkout is authoritative if its file contents differ from the inspected commit.
 
 ## 1. Responsibility boundaries
 
@@ -17,12 +19,12 @@
 |---|---|
 | Model and input identity | `common/`, `model/`, `studies/`, `configs/` |
 | Invariant Lagrangian and symbolic matching | `Lagrangian/` and external Matchete/Wolfram stages |
-| Group factors, native beta exports, EFT and Weinberg matching | `RGE/group_factors/`, `RGE/running/`, `RGE/matching/` |
+| Group factors, native beta exports, EFT and Weinberg matching | `RGE/group_factors/`, `RGE/running/`, `Lagrangian/matching/` |
 | Numerical state, complex-vector packing, beta evaluation | `Numerical/core/` |
 | Scale evolution and threshold adapters | `Numerical/running/` |
 | Neutrino objective, scanning and local optimization | `Numerical/fitting/` plus study-specific `scripts/` |
 | Physical masses, mixing and oscillation observables | `physics/` |
-| Diagnostic calculation, visualization and orchestration | `Numerical/diagnostics/`, `Numerical/plotting/`, `Numerical/orchestration/`, `Reports/` |
+| Diagnostic calculation, visualization and orchestration | `validation/diagnostics/`, `Reports/plotting/`, `Numerical/orchestration/`, `Reports/` |
 | Verification | `tests/`, `validation/`, saved native-source manifests |
 
 Examples of core implementations include `Numerical/core/State.py`, `StateVector.py`, `RGBetaEvaluator.py` and `BetaVector.py`, and running components `UVRunner.py`, `FermionThresholdBoundary.py`, `IntermediateScalarRunner.py`, `ScalarThresholdBoundary.py` and `SMWeinbergEvolution.py`. **The numerical layer evaluates the source-mapped formulae; it should not silently substitute an independent C5 matching expression.** The original `pipeline.py` is the production entry point; individual `scripts/` commands may implement narrower experimental or reporting workflows.
@@ -69,7 +71,7 @@ The reduced-potential restriction keeps the scalar masses, ordinary Hermitian se
 
 ## 4. Reduced-scalar Yukawa fitting: what was actually optimised
 
-The completed frozen source is `output/studies/reduced_scalar_sobol/reduced_frozen_overnight_v2/`. Its owner is `scripts/RunT3ReducedScalarSobolComparison.py`; the historical `reduced_48_v1` run also supplies **exploratory running-UV diagnostic** inputs to the final reporter.
+The completed frozen source is `output/studies/reduced_scalar_sobol/reduced_frozen_overnight_v2/`. Its owner is `research/orchestration/fits/RunT3ReducedScalarSobolComparison.py`; the historical `reduced_48_v1` run also supplies **exploratory running-UV diagnostic** inputs to the final reporter.
 
 - The search varies two **real** 3×3 Yukawa matrices, i.e. 18 real parameters in the saved campaign, not 18 measured degrees of freedom. For each model/scenario it checks the seed, source/input identities, physical screens, saved beta inventory and model-specific matching artifact.
 - A scrambled Sobol initial search and bounded SciPy `least_squares` refinement are used. Invalid or mass-unsafe trials are classified explicitly rather than assigned fabricated chi-square values. `--max-nfev` constrains optimizer evaluations but is **not** a cap on internal physics calls made for finite-difference Jacobians.
@@ -120,7 +122,7 @@ The latter two UV-trajectory files are present when UV replay was enabled (as re
 
 ## 6. Interactive RGE and sensitivity diagnostics
 
-The two established rendering functions are `Numerical.plotting.InteractiveModelComparison.write_dashboard()` for RGE HTML, and `Numerical.plotting.BuildFittedModelEnvelopes.build()` for **descriptive sensitivity ovals**, not statistical confidence regions. The adapter `scripts.BuildReducedScalarExistingInteractiveReports` prepares the missing diagnostics from the completed frozen input states and then reuses these renderers unchanged.
+The two established rendering functions are `Reports.plotting.InteractiveModelComparison.write_dashboard()` for RGE HTML, and `Reports.plotting.BuildFittedModelEnvelopes.build()` for **descriptive sensitivity ovals**, not statistical confidence regions. The adapter `Reports.studies.BuildReducedScalarExistingInteractiveReports` prepares the missing diagnostics from the completed frozen input states and then reuses these renderers unchanged.
 
 The original frozen Sobol campaign saves **low-energy endpoints**, not intermediate gamma scans or 41-point SM+Weinberg trajectories. Therefore the adapter performs **forward diagnostic evolution, without new fits or new symbolic matching**:
 
@@ -164,26 +166,26 @@ python -X utf8 -m pytest -q tests/python/test_t3_reduced_scalar_final_reporting.
 python -X utf8 -m pytest -q tests/python/test_reduced_scalar_existing_interactive_reports.py
 
 # Inspect commands before launching optional physics calculations.
-python -m scripts.RunT3ReducedScalarSobolComparison --help
-python -m scripts.BuildT3ReducedScalarFinalResults --help
-python -m scripts.BuildReducedScalarExistingInteractiveReports --help
+python -m research.orchestration.fits.RunT3ReducedScalarSobolComparison --help
+python -m Reports.studies.BuildT3ReducedScalarFinalResults --help
+python -m Reports.studies.BuildReducedScalarExistingInteractiveReports --help
 ```
 
 If a **new** copy of the final static report is needed, use a fresh ID and omit unnecessary UV replay:
 
 ```powershell
-python -u -m scripts.BuildT3ReducedScalarFinalResults --run-id final_reduced_rebuild_v1 --skip-uv-replay
+python -u -m Reports.studies.BuildT3ReducedScalarFinalResults --run-id final_reduced_rebuild_v1 --skip-uv-replay
 ```
 
 This command **creates a new report directory** from saved source files; it does not alter the existing final report. Remove `--skip-uv-replay` only when the 16-model historical candidate UV ODE replay is specifically desired. Creating *new* sensitivity source diagnostics is costlier than rendering stored HTML; if needed, begin with a single-model pilot:
 
 ```powershell
-python -u -m scripts.BuildReducedScalarExistingInteractiveReports --case small_uv_frozen_5e-9 --mode optimised --model A_-2 --kind rge
+python -u -m Reports.studies.BuildReducedScalarExistingInteractiveReports --case small_uv_frozen_5e-9 --mode optimised --model A_-2 --kind rge
 ```
 
 Full gamma scans require additional forward numerical evaluations. Avoid `--force` unless the saved source-hash checks require recomputation. `python pipeline.py --full` may launch Matchete/RGBeta/Wolfram; it is **not** necessary for a documentation cleanup or to rebuild figures from saved data. `python pipeline.py --smoke` is a separate optional external symbolic regression when that toolchain is installed.
 
-For the earlier fixed-grid displays, the existing saved-data commands remain separate: `python -m Numerical.diagnostics.ExtractFullComparisonResults`, `python -m Numerical.plotting.BuildDisplayResults --output Reports/output/display`, and `python -m Numerical.orchestration.RunFittedSensitivityComparison --help`. Do **not** treat the old fixed-grid display builder as a reduced-scalar or general-quartic report writer.
+For the earlier fixed-grid displays, the existing saved-data commands remain separate: `python -m validation.diagnostics.ExtractFullComparisonResults`, `python -m Reports.plotting.BuildDisplayResults --output Reports/output/display`, and `python -m Numerical.orchestration.RunFittedSensitivityComparison --help`. Do **not** treat the old fixed-grid display builder as a reduced-scalar or general-quartic report writer.
 
 ## 8. Validation tiers and cleanup boundaries
 

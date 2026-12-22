@@ -50,9 +50,9 @@ SELF_PATHS = frozenset({
 REVIEW_NOTES = ('README_*.txt',)
 REVIEW_ROOT_ZIPS = ('T3_*.zip',)
 REVIEW_LAUNCHERS = (
-    'scripts/ArchiveSupersededFits.ps1',
-    'scripts/AuditAndPruneReportsFull.ps1',
-    'scripts/RetireOldStudyDisplays.ps1',
+    'tools/ArchiveSupersededFits.ps1',
+    'tools/AuditAndPruneReportsFull.ps1',
+    'tools/RetireOldStudyDisplays.ps1',
     'scripts/FullRunWithWithinModelReports.ps1',
 )
 

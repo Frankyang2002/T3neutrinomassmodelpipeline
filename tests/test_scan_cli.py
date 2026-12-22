@@ -7,14 +7,8 @@ import unittest
 
 import numpy as np
 
-from Numerical.fitting.ScanCLI import (
-    _set_bound_value,
-    _validate_rgbeta_payload_compatibility,
-    build_scan_points,
-    build_uv_state_from_config,
-    load_scan_config,
-)
-from Numerical.core.State import T3Representation
+from Numerical.optimisation.ScanConfig import _set_bound_value, _validate_rgbeta_payload_compatibility, build_scan_points, build_uv_state_from_config, load_scan_config
+from Numerical.State import T3Representation
 
 
 def _write_fixture_tree(root: Path) -> Path:

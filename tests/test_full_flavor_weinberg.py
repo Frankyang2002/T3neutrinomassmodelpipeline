@@ -8,18 +8,18 @@ import numpy as np
 from scipy.integrate import quad_vec, solve_ivp
 import sympy as sp
 
-from Numerical.running.SMWeinbergEvolution import (
+from Numerical.running.SMEFT import (
     LOOP,
     SMWeinbergInitialConditions,
     _beta,
     _pack,
     _unpack,
 )
-from Numerical.running.ScalarThresholdBoundary import (
+from Numerical.Pipeline import (
     FinalSMBoundaryState,
     build_sm_weinberg_initial_conditions,
 )
-from Numerical.core.State import SMNumericalState
+from Numerical.State import SMNumericalState
 from RGE.running.weinberg.WeinbergRGE import beta_weinberg_matrix
 from physics.NeutrinoMass import numerical_neutrino_mass_matrix
 from physics.NeutrinoTrajectory import charged_lepton_mass_basis_matrix
@@ -208,8 +208,8 @@ class FullFlavorWeinbergTests(unittest.TestCase):
         )
 
     def test_signed_a4_handoff_matches_diagonal_smeft_solution(self) -> None:
-        from Numerical.parallel_t3.background.general_batch1_api import decode_native
-        from scripts.RunT3A4DirectHardSoft import B1, _json, main
+        from research.parallel_t3.background.general_batch1_api import decode_native
+        from research.matching.aminus4.RunT3A4DirectHardSoft import B1, _json, main
 
         with TemporaryDirectory() as output:
             self.assertEqual(main(['--uv-cg-registry', '--llss-rg-check', '--scalar-threshold-check',
@@ -316,8 +316,8 @@ class FullFlavorWeinbergTests(unittest.TestCase):
         self.assertLess(result['takagi_relative_residual'], 1e-10)
 
     def test_scalar_threshold_rejects_an_unaccounted_cubic(self) -> None:
-        from Numerical.parallel_t3.complete.a4_direct_hard_soft import DirectBridgeError, scalar_threshold_operator_audit
-        from scripts.RunT3A4DirectHardSoft import A4, B1, UV_RGBETA, _json
+        from research.parallel_t3.complete.a4_direct_hard_soft import DirectBridgeError, scalar_threshold_operator_audit
+        from research.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, UV_RGBETA, _json
 
         tree = (A4/'A_EFT1_tree_contracted.txt').read_text(encoding='utf-8-sig')
         cubic = (' + Field[H, Scalar, {}, {}]*Field[NewScalar2, Scalar, {}, {}]'
@@ -327,10 +327,10 @@ class FullFlavorWeinbergTests(unittest.TestCase):
                                             _json(UV_RGBETA)['metadata'])
 
     def test_llss_audit_detects_changed_log_prefactor(self) -> None:
-        from Numerical.parallel_t3.complete.a4_direct_hard_soft import (
+        from research.parallel_t3.complete.a4_direct_hard_soft import (
             DirectBridgeError, audit_llss_first_threshold, split_matchete_sum,
         )
-        from scripts.RunT3A4DirectHardSoft import A4
+        from research.matching.aminus4.RunT3A4DirectHardSoft import A4
 
         source = (A4/'data/eft1_after_F_one_loop_inputform.txt').read_text(encoding='utf-8-sig')
         term = next(t for t in split_matchete_sum(source)
@@ -340,12 +340,12 @@ class FullFlavorWeinbergTests(unittest.TestCase):
             audit_llss_first_threshold(altered)
 
     def test_llss_log_check_with_complex_non_degenerate_flavour(self) -> None:
-        from Numerical.lo_certification.physical_normalisation.parallel_A_spinor.complex_three_models import native_tensor
-        from Numerical.parallel_t3.background.general_batch1_api import encode_native
-        from Numerical.parallel_t3.complete.a4_direct_hard_soft import (
+        from research.lo_certification.physical_normalisation.parallel_A_spinor.complex_three_models import native_tensor
+        from research.parallel_t3.background.general_batch1_api import encode_native
+        from research.parallel_t3.complete.a4_direct_hard_soft import (
             DirectBridgeError, llss_matching_log_check, split_matchete_sum,
         )
-        from scripts.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, UV_RGBETA, _json
+        from research.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, UV_RGBETA, _json
 
         source = (A4/'data/eft1_after_F_one_loop_inputform.txt').read_text(encoding='utf-8-sig')
         tree = _json(A4/'data/eft1_after_F_wilson_seed.json')
@@ -381,11 +381,12 @@ class FullFlavorWeinbergTests(unittest.TestCase):
             llss_matching_log_check(altered, tree, point, rge, norms)
 
     def test_master_beta_reduces_to_smeft_for_complex_dirac_yukawas(self) -> None:
-        from Numerical.parallel_t3.complete.two_model_master_wilson_batch13 import sm_yukawa_tensor
-        from Numerical.parallel_t3.wilson.coordinates import embed_c5, project_c5
-        from Numerical.running.Aminus4EFT1Couplings import FI, F_LABELS, gauge_generators, quartic_columns
-        from RGE.running.intermediate.GeneralEFT1SevenTermFlow import Couplings, TensorBasis
-        from RGE.running.intermediate.GeneralEFT1SixTermReferenceCandidate import six_term_beta_total
+        from research.parallel_t3.complete.two_model_master_wilson_batch13 import sm_yukawa_tensor
+        from research.parallel_t3.wilson.coordinates import embed_c5, project_c5
+        from research.running.Aminus4EFT1Couplings import FI, F_LABELS, gauge_generators, quartic_columns
+        from Numerical.running.WilsonBeta import Couplings
+        from Numerical.running.Wilson import TensorBasis
+        from Numerical.running.WilsonBeta import six_term_beta_total
 
         rng = np.random.default_rng(84)
         dirac_yukawas = [0.2*(rng.normal(size=(3, 3))+1j*rng.normal(size=(3, 3))) for _ in range(3)]

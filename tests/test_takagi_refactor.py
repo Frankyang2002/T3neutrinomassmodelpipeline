@@ -1,8 +1,8 @@
 """Majorana reconstruction, unitarity and charged-lepton basis checks."""
 import unittest
 import numpy as np
-from t3.observables import takagi_factorization, calculate_neutrino_observables
-from t3.observables import charged_lepton_mass_basis_matrix
+from Numerical.observables.Neutrinos import takagi_factorization, calculate_neutrino_observables
+from Numerical.observables.Neutrinos import charged_lepton_mass_basis_matrix
 
 
 class TakagiTests(unittest.TestCase):

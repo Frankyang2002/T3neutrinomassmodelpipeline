@@ -9,7 +9,7 @@
 The current source files are:
 
 - `Numerical/analysis/CompareUVFermionSensitivity.py` and `output/studies/fermion_start_lambda_comparison/uv_sensitivity_comparison/{summary.json,summary.csv,local_slopes_by_model.csv}`. Includes all 16 models × 3 rescaling directions × 5 observables × 2 fit modes = **480 slope records**. Paired in the sense of common model and direction; **not** paired at the same numerical Yukawa fit or same gamma grid.
-- `Numerical/orchestration/DiagnoseLambda5e10UV.py` and `output/studies/lambda_5e-10_refit/diagnostics/a_m2_exact_seed_uv_ablation/ablation.json`. One **same-seed** study of `000`, `100`, `110`, `111`. Baseline is T3-A(-2) at `lambdaT3=5e-10`; full-stage `chi2≈15715` is a poor fit.
+- `research/orchestration/DiagnoseLambda5e10UV.py` and `output/studies/lambda_5e-10_refit/diagnostics/a_m2_exact_seed_uv_ablation/ablation.json`. One **same-seed** study of `000`, `100`, `110`, `111`. Baseline is T3-A(-2) at `lambdaT3=5e-10`; full-stage `chi2≈15715` is a poor fit.
 - `Numerical/analysis/AnalyseUVScalingBreaking.py`, `DecomposeUVScalingBreaking.py`, and `CorrelateUVBreakingWithSensitivity.py` plus saved outputs under `output/studies/lambda_5e-9_refit/`. Instantaneous UV beta-function scaling-breaking diagnostic and correlations with sensitivity; correlations **do not establish causation**.
 - `output/studies/fermion_start_lambda_comparison/{5e-9,0p5}/comparison/{optimised,shared_a_m2}/summary.json`. Both cases contain all 16 model results. The `0p5` study has `lambdaT3=0.5` for A–D, **0.25 for E**; the `5e-9` study similarly uses `2.5e-9` for E.
 - `Reports/output/display_fermion_start/0p5/running/optimised/` and `/shared_a_m2/`, both with 16 saved EFT1 and Weinberg trajectories.

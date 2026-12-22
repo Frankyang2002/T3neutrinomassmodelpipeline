@@ -5,14 +5,7 @@ import unittest
 
 import numpy as np
 
-from Numerical.fitting.OscillationOptimizer import (
-    EvaluationRecorder,
-    OptimizerParameter,
-    estimate_local_sensitivities,
-    load_optimizer_best,
-    optimise_reduced_least_squares,
-    unit_vector_from_parameters,
-)
+from Numerical.optimisation.Fit import EvaluationRecorder, OptimizerParameter, estimate_local_sensitivities, load_optimizer_best, optimise_reduced_least_squares, unit_vector_from_parameters
 
 
 class _ToyFit:

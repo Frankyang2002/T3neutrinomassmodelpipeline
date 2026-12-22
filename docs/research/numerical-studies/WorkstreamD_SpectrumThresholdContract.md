@@ -2,7 +2,7 @@
 
 ## Scope and source status
 
-`Numerical/experimental/GeneralT3SpectrumThresholdAdapter.py` is a **new additive adapter**. It imports, rather than replaces:
+`research/experimental/GeneralT3SpectrumThresholdAdapter.py` is a **new additive adapter**. It imports, rather than replaces:
 
 - `GeneralT3ScalarQuadraticMasses`: the 16-model trial quadratic manifest, analytic spectra, and Cartesian-real Hessians.
 - `GeneralT3MixedScalarMassBasis`: the existing B(-1)/C(-1) complex 2×2 mass basis and `U` convention.

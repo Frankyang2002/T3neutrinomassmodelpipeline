@@ -18,7 +18,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 RUN = (ROOT / 'output/studies/general_scalar_extended/shared_a2_general16_reports'
        / 'shared_A2_general16_gamma08_12_v1')
-LEGACY = ROOT / 'Numerical/plotting/InteractiveModelComparison.py'
+LEGACY = ROOT / 'Reports/plotting/InteractiveModelComparison.py'
 OBSOLETE = ROOT / 'tools/RebuildSharedA2ClassicRGE.py'
 SCALES = dict(mu_uv=1e7, mu_fermion_threshold=1e5,
               mu_scalar_threshold=1e3, mu_low=100)

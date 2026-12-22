@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import numpy as np
-from t3 import matching as mt
-from t3.fixtures import make_fixture
-from t3.catalogue import ALL_MODELS
+from Numerical.matching import ScalarMatching as mt
+from examples.NumericalDemo import make_fixture
+from common.T3Model import ALL_MODELS
 
 
 def cases():

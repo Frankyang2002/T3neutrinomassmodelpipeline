@@ -10,7 +10,7 @@ import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from RGE.group_factors.validation.C12RepresentationGroupFactors import (
+from validation.group_factors.C12RepresentationGroupFactors import (
     derive_from_saved_data,
     project_c12_group_factors,
 )
@@ -69,7 +69,7 @@ def _derive_mocked_real_adapter_contract_and_paper_conversion(tmp_path, monkeypa
         'status':'Success','scan_mode':'L/eC one-loop closure',
         'metadata':{'dS1':2,'dS2':2},'betas':beta}))
     from types import ModuleType
-    fake_adapter = ModuleType('RGE.running.intermediate.ScalarOnlyTensorAdapters')
+    fake_adapter = ModuleType('RGE.running.intermediate.tensors.WilsonTensorAdapter')
     fake_adapter.load_and_build_eft1_wilson_tensor = lambda *args, **kwargs: SimpleNamespace(entries=entries)
     monkeypatch.setitem(sys.modules, fake_adapter.__name__, fake_adapter)
     derived = derive_from_saved_data(d)

@@ -4,17 +4,17 @@ import unittest
 
 import numpy as np
 
-from Numerical.core.BetaVector import (
+from Numerical.State import (
     LOOP_FACTOR,
     beta_values_to_derivative,
     validate_beta_keys,
 )
-from Numerical.core.State import (
+from Numerical.State import (
     SMNumericalState,
     SharedT3UVState,
     T3Representation,
 )
-from Numerical.core.StateVector import (
+from Numerical.State import (
     pack_uv_state,
 )
 

@@ -30,7 +30,7 @@ REPORT_DIRNAME = "thesis_repository_review"
 SELF = "tools/ThesisRepositoryAudit.py"
 SELF_TEST = "tests/python/test_thesis_repository_audit.py"
 IGNORED_INDEXES = frozenset({
-    "scripts/INDEX.md", "docs/research/INDEX.md", "tools/README.md",
+    "docs/WORKFLOW_INDEX.md", "docs/research/INDEX.md", "tools/README.md",
     "output/maintenance/research_organization_plan.json",
     "output/maintenance/research_organization_manifest.json",
     "tools/AuditScriptDependencies.py",  # its static preserve-list is not a call
@@ -60,10 +60,10 @@ ONE_TIME_TOOL_REVIEW = frozenset({
 # These were inspected individually, not selected by a generic Fix/Old/Batch pattern.
 ONE_TIME_SCRIPT_REVIEW = frozenset({
     "scripts/InstallT3RGBetaDoubletMassFix.py",
-    "scripts/RenameT3ModelFolders.py",
+    "tools/RenameT3ModelFolders.py",
     "scripts/RemoveOldGeneralScalarDisplay.ps1",
-    "scripts/RetireOldStudyDisplays.ps1",
-    "scripts/RetireSupersededT3HTMLGenerators.ps1",
+    "tools/RetireOldStudyDisplays.ps1",
+    "tools/RetireSupersededT3HTMLGenerators.ps1",
     "scripts/maintenance/Remove-LegacyReadmes.ps1",
 })
 
@@ -75,11 +75,11 @@ PROTECTED = frozenset({
     "tools/LabelSensitivityDirections.py", "tools/PlotDisplayWrapper.py",
     "tools/ConsolidateFittedBenchmarks.py",
     SELF,
-    "scripts/RunCoreTests.ps1", "scripts/RunBaselineTests.ps1",
-    "scripts/RunT3GeneralSymbolicStudy.py",
-    "scripts/RunT3ReducedScalarSobolComparison.py",
-    "scripts/RunT3GeneralScalar48Campaign.py",
-    "scripts/RunT3GeneralFermionThresholdScan.py",
+    "tools/RunTests.ps1", "tools/RunTests.ps1",
+    "model/SymbolicStudy.py",
+    "research/orchestration/fits/RunT3ReducedScalarSobolComparison.py",
+    "studies/analysis/RunT3GeneralScalar48Campaign.py",
+    "research/orchestration/fits/RunT3GeneralFermionThresholdScan.py",
     "scripts/maintenance/ApplyCuratedArchive.py",
     "scripts/maintenance/ArchiveGeneratedResults.py",  # may restore previous output archives
     "scripts/maintenance/CleanRepository.py",  # may restore previous archives

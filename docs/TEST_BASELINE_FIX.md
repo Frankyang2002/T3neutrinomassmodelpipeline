@@ -44,7 +44,7 @@ post-fix suite, which still needs to be executed in the user's Windows checkout.
   `sys.modules` and the `scripts` package attributes in synthetic test fixtures,
   because `from scripts import ...` can return the previously imported genuine
   module. The production same-checkout protection is kept unchanged.
-- `scripts/RunBaselineTests.ps1`: enable Python UTF-8 mode for Windows.
+- `tools/RunTests.ps1`: enable Python UTF-8 mode for Windows.
   This addresses the observed `cp932` fixture I/O failures without monkeypatches
   or changes to production Unicode files.
 
@@ -75,7 +75,7 @@ foreach ($path in $targets) {
     Copy-Item -LiteralPath $path -Destination $dest -Force
 }
 Expand-Archive -LiteralPath 'C:\path\to\T3_TestBaselineFix_aa4dd2.zip' -DestinationPath . -Force
-.\scripts\RunBaselineTests.ps1
+.\tools\RunTests.ps1 -Full
 ```
 
 Update the ZIP path to the downloaded archive. If Windows PowerShell's execution

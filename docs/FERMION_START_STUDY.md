@@ -1,6 +1,6 @@
 # Fermion-threshold-start T3 benchmark study
 
-**Project file:** `Numerical/orchestration/RunFermionStartLambdaStudy.py`
+**Project file:** `research/orchestration/RunFermionStartLambdaStudy.py`
 
 This is a **new** boundary-value study: the parameters taken from the 5e-9 fit (or rescaled for 5e-10) are **imposed at the fermion matching scale**. The UV RGEs are disabled; the fermion threshold is matched, the scalar-only EFT1 is run to the scalar threshold, the scalar threshold is matched, and the SM+Weinberg EFT is run to low energy. This must **not** be described as a full-UV RGE result.
 
@@ -13,21 +13,21 @@ Two benchmark quartics per study:
 Extract the ZIP at the repository root. Verify the installed module:
 
 ```powershell
-python -m Numerical.orchestration.RunFermionStartLambdaStudy --help
+python -m research.orchestration.RunFermionStartLambdaStudy --help
 ```
 
 Prepare both input sets (does not integrate):
 
 ```powershell
-python -m Numerical.orchestration.RunFermionStartLambdaStudy prepare --case 5e-9
-python -m Numerical.orchestration.RunFermionStartLambdaStudy prepare --case 5e-10
+python -m research.orchestration.RunFermionStartLambdaStudy prepare --case 5e-9
+python -m research.orchestration.RunFermionStartLambdaStudy prepare --case 5e-10
 ```
 
 Pilot using A(-2) with 64 Sobol points per case:
 
 ```powershell
-python -m Numerical.orchestration.RunFermionStartLambdaStudy fit --case 5e-9 --model T3-A-m2 --sobol-points 64 --resume
-python -m Numerical.orchestration.RunFermionStartLambdaStudy fit --case 5e-10 --model T3-A-m2 --sobol-points 64 --resume
+python -m research.orchestration.RunFermionStartLambdaStudy fit --case 5e-9 --model T3-A-m2 --sobol-points 64 --resume
+python -m research.orchestration.RunFermionStartLambdaStudy fit --case 5e-10 --model T3-A-m2 --sobol-points 64 --resume
 ```
 
 Inspect `output/studies/fermion_start_lambda_comparison/<case>/fits/T3_dS1_1_dS2_3_dF_2_alpha_m2.json` for `status` and `chi2_fit`. The shared donor benchmark requires status `Success` (chi2 <= 5.86).
@@ -35,8 +35,8 @@ Inspect `output/studies/fermion_start_lambda_comparison/<case>/fits/T3_dS1_1_dS2
 Fit all 16 models, **after pilot**, with 256 Sobol samples per model:
 
 ```powershell
-python -m Numerical.orchestration.RunFermionStartLambdaStudy fit --case 5e-9 --sobol-points 256
-python -m Numerical.orchestration.RunFermionStartLambdaStudy fit --case 5e-10 --sobol-points 256
+python -m research.orchestration.RunFermionStartLambdaStudy fit --case 5e-9 --sobol-points 256
+python -m research.orchestration.RunFermionStartLambdaStudy fit --case 5e-10 --sobol-points 256
 ```
 
 **Important:** Changing `--sobol-points` changes checkpoint identity. With `--resume`, incompatible checkpoints are refused. A 64-point pilot checkpoint for A(-2) must be backed up/moved before that model is rerun with 256. Other already successful models may be reused with `--resume` without using their Sobol checkpoint.
@@ -44,12 +44,12 @@ python -m Numerical.orchestration.RunFermionStartLambdaStudy fit --case 5e-10 --
 For completed fitted sets:
 
 ```powershell
-python -m Numerical.orchestration.RunFermionStartLambdaStudy compare --case 5e-9 --mode optimised
-python -m Numerical.orchestration.RunFermionStartLambdaStudy compare --case 5e-9 --mode shared
-python -m Numerical.orchestration.RunFermionStartLambdaStudy compare --case 5e-10 --mode optimised
-python -m Numerical.orchestration.RunFermionStartLambdaStudy compare --case 5e-10 --mode shared
-python -m Numerical.orchestration.RunFermionStartLambdaStudy display --case 5e-9
-python -m Numerical.orchestration.RunFermionStartLambdaStudy display --case 5e-10
+python -m research.orchestration.RunFermionStartLambdaStudy compare --case 5e-9 --mode optimised
+python -m research.orchestration.RunFermionStartLambdaStudy compare --case 5e-9 --mode shared
+python -m research.orchestration.RunFermionStartLambdaStudy compare --case 5e-10 --mode optimised
+python -m research.orchestration.RunFermionStartLambdaStudy compare --case 5e-10 --mode shared
+python -m research.orchestration.RunFermionStartLambdaStudy display --case 5e-9
+python -m research.orchestration.RunFermionStartLambdaStudy display --case 5e-10
 Start-Process 'Reports/output/display_fermion_start/5e-9/index.html'
 Start-Process 'Reports/output/display_fermion_start/5e-10/index.html'
 ```

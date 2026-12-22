@@ -1,4 +1,4 @@
-"""Tests for scripts/RunT3EFT1LLSSThesisHeatmap.py (no expensive physics)."""
+"""Tests for Reports/studies/RunT3EFT1LLSSThesisHeatmap.py (no expensive physics)."""
 from __future__ import annotations
 import csv
 import importlib.util
@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-FILE = Path(__file__).resolve().parents[1] / "scripts/RunT3EFT1LLSSThesisHeatmap.py"
+FILE = Path(__file__).resolve().parents[1] / "Reports/studies/RunT3EFT1LLSSThesisHeatmap.py"
 spec = importlib.util.spec_from_file_location("t3_thesis_llss", FILE)
 module = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = module

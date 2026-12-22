@@ -21,7 +21,7 @@ The intended production sequence is UV â†’ integrate all heavy fermions at MF â†
 
 The existing Python entry points (including tree vs one-loop runners, ordinary scalar batch scripts, B/C diagnostics, and `pipeline.py`) retain their commands. Their internal calls select the merged Wolfram modes. The separate scalar diagnostic retains the source-defined canonical-reassembly and exact native CG checks. It explicitly refuses to fall through to Y matching from residual or fresh-X modes.
 
-The generated `Lagrangian/RunT3BCYOnlyMatching.experimental.wl` is now untracked/ignored; the existing strict generator in `Numerical/experimental/T3BCYOnlyMatcheteBuilder.py` recreates its exact original text. The general scalar-threshold source and generator are retained.
+The generated `Lagrangian/RunT3BCYOnlyMatching.experimental.wl` is now untracked/ignored; the existing strict generator in `research/experimental/T3BCYOnlyMatcheteBuilder.py` recreates its exact original text. The general scalar-threshold source and generator are retained.
 
 ## Retired one-off diagnostics
 
@@ -153,9 +153,9 @@ report. None of the C5 modes re-match the theory.
 
 Call modes using the common Python entry point:
 ```powershell
-python -X utf8 -m scripts.RunGeneralDMinus2SequentialMatching --help
-python -X utf8 -m scripts.RunGeneralDMinus2SequentialMatching --stage benchmark --inspect-only
-python -X utf8 -m scripts.RunGeneralDMinus2SequentialMatching --stage benchmark
+python -X utf8 -m research.matching.self_bilinear.RunGeneralDMinus2SequentialMatching --help
+python -X utf8 -m research.matching.self_bilinear.RunGeneralDMinus2SequentialMatching --stage benchmark --inspect-only
+python -X utf8 -m research.matching.self_bilinear.RunGeneralDMinus2SequentialMatching --stage benchmark
 ```
 The manual mode allows the old diagnostic/provisional statuses; the sequential
 pipeline retains its stricter report gates. The summary marks physical
@@ -176,7 +176,7 @@ Additional native validation:
   `NativeSpinorValidation.wl bc-majorana OUTPUT.json`. Shared native load;
   the original model-specific abstract algebra checks and certification
   limits remain. The isolated four-doublet CG diagnostic stays separate.
-- `Numerical/orchestration/FastC5.py` is the implementation for both refits;
+- `research/orchestration/FastC5.py` is the implementation for both refits;
   the two identical FastLambda compatibility imports are retired.
 
 Native kernels have not been available for the cleanup verification. Source
@@ -215,7 +215,7 @@ scalar registry code is factored. The experimental Y-only source generator
 reproduces the former standalone program byte for byte; it is not a
 production threshold. Five orphaned/manual audit studies are retired.
 The ordinary hard-scalar launchers are merged into
-`scripts/RunT3GeneralOrdinaryScalarHard.py` with batch choices baseline,
+`research/orchestration/benchmarks/RunT3GeneralOrdinaryScalarHard.py` with batch choices baseline,
 extended, and all. Exact-hash UV sources used by certification gates are
 left intact.
 
@@ -229,9 +229,9 @@ new source when needed.
 From the repository root:
 
 ```powershell
-python -X utf8 -m scripts.RunT3GeneralFThresholdBatch --all --loop-order 1 --preflight
-python -X utf8 -m scripts.RunT3GeneralOrdinaryScalarHard --batch all --preflight-only
-python -X utf8 -m scripts.RunGeneralDMinus2SequentialMatching --help
+python -X utf8 -m research.matching.workflows.RunT3GeneralFThresholdBatch --all --loop-order 1 --preflight
+python -X utf8 -m research.orchestration.benchmarks.RunT3GeneralOrdinaryScalarHard --batch all --preflight-only
+python -X utf8 -m research.matching.self_bilinear.RunGeneralDMinus2SequentialMatching --help
 python -X utf8 -m validation.lagrangian.UVScalarValidation closure --self-test
 ```
 
@@ -285,8 +285,8 @@ evidence and its hashes are not altered. Live native matching was not
 executed in the cleanup environment; reproduce current evidence locally.
 
 ```powershell
-python -X utf8 -m scripts.RunT3GeneralFThresholdBatch --all --loop-order 1 --preflight
-python -X utf8 -m scripts.RunT3GeneralMatcheteMatching --help
+python -X utf8 -m research.matching.workflows.RunT3GeneralFThresholdBatch --all --loop-order 1 --preflight
+python -X utf8 -m research.matching.workflows.RunT3GeneralMatcheteMatching --help
 python -X utf8 -m pytest -q tests
 ```
 
@@ -414,7 +414,7 @@ No physical completion is inferred from consolidation.
 Validation commands:
 
 ```powershell
-python scripts/GenerateGeneralScalarWLManifest.py --check
+python validation/lagrangian/GenerateGeneralScalarWLManifest.py --check
 python -X utf8 -m validation.lagrangian.UVScalarValidation closure --self-test
 wolframscript -file validation/lagrangian/CheckScalarOperatorEnumeration.wl
 python -X utf8 -m pytest -q tests/test_lagrangian_consolidation.py tests/test_main_layout.py tests/test_t3_scalar_physical_threshold_static.py

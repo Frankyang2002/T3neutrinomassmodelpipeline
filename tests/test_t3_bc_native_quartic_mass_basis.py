@@ -8,8 +8,8 @@ from copy import deepcopy
 import numpy as np
 import pytest
 
-from Numerical.experimental.GeneralT3MixedScalarMassBasis import MixedDoubletMassBasis
-from scripts.AuditT3BCNativeQuarticMassBasis import (
+from Numerical.matching.mass_basis.ScalarMassBasis import MixedDoubletMassBasis
+from validation.rge.AuditT3BCNativeQuarticMassBasis import (
     EXPECTED, MASS_BASIS, NATIVE, load_basis, native_tensors, read_json,
     rotate_tensor, shared_independent_block, verify_polynomial,
 )

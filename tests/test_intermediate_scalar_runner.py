@@ -4,9 +4,9 @@ import unittest
 
 import numpy as np
 
-from Numerical.running.IntermediateScalarRunner import run_intermediate_scalar_segment
-from Numerical.running.IntermediateScalarState import T3IntermediateScalarState
-from Numerical.core.State import (
+from Numerical.running import run_intermediate_scalar_segment
+from Numerical.State import T3IntermediateScalarState
+from Numerical.State import (
     SMNumericalState,
     T3Representation,
 )

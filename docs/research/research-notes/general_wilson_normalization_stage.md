@@ -5,7 +5,7 @@
 Source inspection establishes a classification inconsistency:
 
 - `Lagrangian/matching/RunMatching.wl` labels native `Proj[-1]` as `PL` and `Proj[1]` as `PR`.
-- The original `Numerical/running/GeneralT3MixedWilsonTensor.py` had these labels reversed.
+- The original `research/running/GeneralT3MixedWilsonTensor.py` had these labels reversed.
 - Actual synchronized B_-1 (20 terms) and C_-1 (24 terms) contain *both* projectors, with `Proj[-1]` acting on `Transp[Field[l]] ... Field[l]` and `Proj[1]` acting on barred lepton fields.
 
 Therefore earlier v3 mixed `PL` projections were projections of the conjugate source sector. The totals `16/16`, `0 blocked` are not sufficient to certify the *holomorphic PL* selection. All 14 ordinary sources use `Proj[-1]` as expected.

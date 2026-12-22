@@ -61,9 +61,9 @@ Separately, the second-stage Wolfram code wrapped `CheckLagrangian` inside `Quie
 ## Changes
 
 - `Lagrangian/RunGeneralT3FermionFirstEFT1Tree.wl` (full replacement): additionally exports `matchingResult["EOMEFT"]` as `*_eft1_transition_eom.inputform.txt` and certifies its type. Keeps existing expanded `MatchedEFT` and LLSS diagnostics unchanged.
-- `scripts/RunGeneralT3FermionFirstEFT1Tree.py` (full replacement): validates the new canonical EOMEFT certificate and artifact; cleans stale transition artifacts before a run.
+- `research/running/workflows/RunGeneralT3FermionFirstEFT1Tree.py` (full replacement): validates the new canonical EOMEFT certificate and artifact; cleans stale transition artifacts before a run.
 - `Lagrangian/RunGeneralT3EFT1ScalarThresholdProbe.wl` (full replacement): no longer marks message-emitting successful Matchete checks as `$Failed`. Logs detailed failures and **still fails closed** unless ordinary `CheckLagrangian` and detailed `HeavyMassBasis` checks pass.
-- `scripts/RunGeneralT3EFT1ScalarThresholdProbe.py` (full replacement): reads the newly exported canonical EOMEFT from the validated first-stage **tree-only** run; rejects missing/stale transition files. Prior one-loop fermion-threshold outputs remain independently validated and are not rerun.
+- `research/running/workflows/RunGeneralT3EFT1ScalarThresholdProbe.py` (full replacement): reads the newly exported canonical EOMEFT from the validated first-stage **tree-only** run; rejects missing/stale transition files. Prior one-loop fermion-threshold outputs remain independently validated and are not rerun.
 - Both corresponding `tests/python/test_*.py` are full replacements with canonical handoff regression tests.
 
 The root `Lagrangian/matching/RunMatching.wl` and all Matchete CGs/couplings are untouched. No GitHub changes. The one-loop hard pole/log/finite export and the numerical C5 benchmark code are untouched.
@@ -79,9 +79,9 @@ python -m pytest -q tests\python\test_general_t3_fermion_first_eft1_tree.py test
 # Preserve existing successful tree-EFT1 outputs before re-running only its cheap tree match:
 Copy-Item -Path "output\general_t3_mass_eigen_matchete\eft1_fermion_first_tree" -Destination "output\general_t3_mass_eigen_matchete\eft1_fermion_first_tree_pre_eom_backup" -Recurse -Force
 
-python -m scripts.RunGeneralT3FermionFirstEFT1Tree --all
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1
+python -m research.running.workflows.RunGeneralT3FermionFirstEFT1Tree --all
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1
 ```
 
 The backup command assumes `eft1_fermion_first_tree_pre_eom_backup` does not already exist; give it another name if necessary. **Do not rerun** `RunGeneralT3FermionFirstEFT1OneLoop` unless its prior outputs were removed, since the loop outputs are independent of the EOMEFT export addition.
@@ -142,7 +142,7 @@ before attempting further EFT1 integration. This patch is not a verified live re
 ## Full replacement files
 
 - `Lagrangian/RunGeneralT3EFT1ScalarThresholdProbe.wl`
-- `scripts/RunGeneralT3EFT1ScalarThresholdProbe.py`
+- `research/running/workflows/RunGeneralT3EFT1ScalarThresholdProbe.py`
 - `tests/python/test_general_t3_eft1_scalar_threshold_probe.py`
 - `docs/T3_GENERAL_EFT1_HERMITICITY_SECOND_THRESHOLD.md`
 
@@ -152,8 +152,8 @@ before attempting further EFT1 integration. This patch is not a verified live re
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_General_EFT1_Hermiticity_Recovery.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_eft1_scalar_threshold_probe.py
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1
 ```
 
 No need to rerun either fermion-first threshold; this batch consumes existing
@@ -212,7 +212,7 @@ physical `C5`, or a complete EFT1 RGE.
 ## Full replacement paths
 
 - `Lagrangian/RunGeneralT3EFT1ScalarThresholdProbe.wl`
-- `scripts/RunGeneralT3EFT1ScalarThresholdProbe.py`
+- `research/running/workflows/RunGeneralT3EFT1ScalarThresholdProbe.py`
 - `tests/python/test_general_t3_eft1_scalar_threshold_probe.py`
 
 New document:
@@ -225,8 +225,8 @@ New document:
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_General_EFT1_Hermiticity_Sector_Isolation.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_eft1_scalar_threshold_probe.py
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1
 ```
 
 On a genuine Hermiticity failure inspect:
@@ -295,8 +295,8 @@ There is **no** automatic fallback to a restricted theory.
 ```powershell
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 python -m pytest -q tests\python\test_general_t3_eft1_c5_relevant_sector.py tests\python\test_general_t3_eft1_scalar_threshold_probe.py
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1 --c5-relevant-only
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1 --c5-relevant-only
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1 --c5-relevant-only
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1 --c5-relevant-only
 ```
 
 Results are saved under
@@ -364,7 +364,7 @@ This is a power-counting-aware mass/free-Lagrangian handoff attempt. It is **not
 
 **Full replacements**
 - `Lagrangian/RunGeneralT3EFT1ScalarThresholdProbe.wl`
-- `scripts/RunGeneralT3EFT1ScalarThresholdProbe.py`
+- `research/running/workflows/RunGeneralT3EFT1ScalarThresholdProbe.py`
 
 **New files**
 - `tests/python/test_general_t3_eft1_heavy_free_rebase.py`
@@ -376,8 +376,8 @@ This is a power-counting-aware mass/free-Lagrangian handoff attempt. It is **not
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "C:\path\to\T3_General_EFT1_Scalar_Heavy_Free_Rebase.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_eft1_heavy_free_rebase.py tests\python\test_general_t3_eft1_c5_relevant_sector.py tests\python\test_general_t3_eft1_scalar_threshold_probe.py
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1 --c5-relevant-only
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1 --c5-relevant-only
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1 --c5-relevant-only
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1 --c5-relevant-only
 ```
 
 Outputs remain under `output/general_t3_mass_eigen_matchete/eft1_scalar_threshold_probe/`, with independent `_c5_relevant` stems. New diagnostics per model:
@@ -433,8 +433,8 @@ On failure, the runner partitions all terms exactly as before and additionally g
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_General_EFT1_Verified_Reconstruction_Fix.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_eft1_scalar_threshold_probe.py
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1
 ```
 
 Rerunning fermion-first tree/one-loop, prior hard-pole audit and earlier numerical results is unnecessary.
@@ -518,8 +518,8 @@ Extract `T3_General_Fermion_First_EFT1_OneLoop_Probe.zip` **into the repository 
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "C:\path\to\T3_General_Fermion_First_EFT1_OneLoop_Probe.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_fermion_first_eft1_one_loop.py
-python -m scripts.RunGeneralT3FermionFirstEFT1OneLoop --model B_-1
-python -m scripts.RunGeneralT3FermionFirstEFT1OneLoop --model C_-1
+python -m research.running.workflows.RunGeneralT3FermionFirstEFT1OneLoop --model B_-1
+python -m research.running.workflows.RunGeneralT3FermionFirstEFT1OneLoop --model C_-1
 ```
 
 The run uses local tree-stage and HeavyMassBasis certificates from previous successful runs. Use `--all` only after `B_-1` has completed. The new one-loop run may take longer than tree matching; `--timeout-sec` controls the external process timeout (default 7200 seconds), without modifying an existing session.
@@ -597,7 +597,7 @@ The intended tree-level EFT1 Wilson sector has two lepton fields and two **survi
 ## Files in this package
 
 - `Lagrangian/RunGeneralT3FermionFirstEFT1Tree.wl` (new full Wolfram source)
-- `scripts/RunGeneralT3FermionFirstEFT1Tree.py` (new full CLI)
+- `research/running/workflows/RunGeneralT3FermionFirstEFT1Tree.py` (new full CLI)
 - `tests/python/test_general_t3_fermion_first_eft1_tree.py` (new offline tests)
 - `docs/T3_GENERAL_FERMION_FIRST_EFT1_TREE_BOUNDARY.md` (this file)
 
@@ -607,8 +607,8 @@ The intended tree-level EFT1 Wilson sector has two lepton fields and two **survi
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "C:\path\to\T3_General_Fermion_First_EFT1_Tree_Probe.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_fermion_first_eft1_tree.py
-python -m scripts.RunGeneralT3FermionFirstEFT1Tree --model B_-1
-python -m scripts.RunGeneralT3FermionFirstEFT1Tree --model C_-1
+python -m research.running.workflows.RunGeneralT3FermionFirstEFT1Tree --model B_-1
+python -m research.running.workflows.RunGeneralT3FermionFirstEFT1Tree --model C_-1
 ```
 
 Saved output:
@@ -710,8 +710,8 @@ values above as the model's viability.
 
 ```powershell
 python -m pytest -q tests\python\test_general_t3_numerical_c5.py
-python -m scripts.RunGeneralT3NumericalC5 --all
-python -m scripts.RunGeneralT3NumericalC5 --model B_-1 --config configs\general_t3\c5_illustrative.json
+python -m research.matching.mixed.RunGeneralT3NumericalC5 --all
+python -m research.matching.mixed.RunGeneralT3NumericalC5 --model B_-1 --config configs\general_t3\c5_illustrative.json
 ```
 
 The required matched coefficient files must be located in:
@@ -817,7 +817,7 @@ Run from the repository root in PowerShell:
 
 ```powershell
 python -m pytest -q tests\python\test_general_t3_eft1_hard_pole_audit.py
-python -m scripts.RunGeneralT3EFT1HardPoleAudit --all
+python -m validation.matching.RunGeneralT3EFT1HardPoleAudit --all
 ```
 
 Outputs:
@@ -894,7 +894,7 @@ This is **not** the full fermion-first sequential EFT calculation. In particular
 New source files, installed at repository root:
 
 - `Lagrangian/RunGeneralT3EFT1ScalarThresholdProbe.wl`
-- `scripts/RunGeneralT3EFT1ScalarThresholdProbe.py`
+- `research/running/workflows/RunGeneralT3EFT1ScalarThresholdProbe.py`
 - `tests/python/test_general_t3_eft1_scalar_threshold_probe.py`
 - `docs/T3_GENERAL_T3_EFT1_SCALAR_THRESHOLD_PROBE.md`
 
@@ -910,8 +910,8 @@ Per model it contains `*.json`, `*.progress.json`, `*.log`, `*_sm_tree.inputform
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "C:\path\to\T3_General_EFT1_Scalar_Threshold_Probe.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_eft1_scalar_threshold_probe.py
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1
-python -m scripts.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model B_-1
+python -m research.running.workflows.RunGeneralT3EFT1ScalarThresholdProbe --model C_-1
 ```
 
 This needs the successful previous `RunGeneralT3FermionFirstEFT1Tree` and `RunGeneralT3FermionFirstEFT1OneLoop` results in their original output locations, the same mass-eigenstate input parameters, and your working local Matchete + `wolframscript`. A Matchete failure is expected to be diagnosed using `last_stage` in the `.progress.json` and the final `.log`; do not claim success from offline unit tests.
@@ -992,11 +992,11 @@ The updated CLI reports both quantities by their unambiguous names.
 
 Extract the ZIP at the repository root. Changed file paths:
 
-- `scripts/RunGeneralT3NumericalC5.py` — FULL replacement; supports a
+- `research/matching/mixed/RunGeneralT3NumericalC5.py` — FULL replacement; supports a
   nondegenerate `fermion_masses_gev` list as well as the original common MF.
 - `tests/python/test_general_t3_numerical_c5.py` — FULL replacement (retains
   existing tests).
-- `scripts/RunGeneralT3ReferenceC5.py` — NEW frozen-reference transfer CLI.
+- `research/matching/workflows/RunGeneralT3ReferenceC5.py` — NEW frozen-reference transfer CLI.
 - `tests/python/test_general_t3_reference_c5.py` — NEW regression tests.
 - `docs/T3_GENERAL_T3_FROZEN_REFERENCE_YUKAWA_TRANSFER.md` — NEW note.
 
@@ -1008,13 +1008,13 @@ original files, RGBeta exports, or Matchete model builder.
 ```powershell
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 python -m pytest -q tests\python\test_general_t3_reference_c5.py tests\python\test_general_t3_numerical_c5.py
-python -m scripts.RunGeneralT3ReferenceC5 --all
+python -m research.matching.workflows.RunGeneralT3ReferenceC5 --all
 ```
 
 To reproduce the earlier illustrative run with clarified labels:
 
 ```powershell
-python -m scripts.RunGeneralT3NumericalC5 --all
+python -m research.matching.mixed.RunGeneralT3NumericalC5 --all
 ```
 
 The transfer reads:
@@ -1105,8 +1105,8 @@ This ZIP contains **full files**, not diffs:
 
 | Relative project path | Action |
 |---|---|
-| `scripts/RunGeneralT3NumericalC5.py` | Full replacement; adds strictly validated scalar-basis override |
-| `scripts/RunGeneralT3FrozenScalarC5.py` | New scenario runner |
+| `research/matching/mixed/RunGeneralT3NumericalC5.py` | Full replacement; adds strictly validated scalar-basis override |
+| `research/matching/workflows/RunGeneralT3FrozenScalarC5.py` | New scenario runner |
 | `tests/python/test_general_t3_frozen_scalar_c5.py` | New integration and fail-closed tests |
 | `docs/T3_GENERAL_T3_FROZEN_SCALAR_ALIGNED_ONE_SCALE.md` | New documentation |
 
@@ -1118,13 +1118,13 @@ validator, or frozen fitted reference configurations.
 ```powershell
 Expand-Archive -LiteralPath "C:\path\to\T3_General_Frozen_Scalar_Aligned_C5.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_frozen_scalar_c5.py tests\python\test_general_t3_reference_c5.py tests\python\test_general_t3_numerical_c5.py
-python -m scripts.RunGeneralT3FrozenScalarC5 --all
+python -m research.matching.workflows.RunGeneralT3FrozenScalarC5 --all
 ```
 
 Optional *independent* mixing scenario, replacing the `mu2 = 0` default:
 
 ```powershell
-python -m scripts.RunGeneralT3FrozenScalarC5 --all --mu2-real-gev2 10000 --mu2-imag-gev2 0
+python -m research.matching.workflows.RunGeneralT3FrozenScalarC5 --all --mu2-real-gev2 10000 --mu2-imag-gev2 0
 ```
 
 Using any specified `mu2` does **not** imply it was fitted or fixed by
@@ -1190,7 +1190,7 @@ documentation before executing commands reproduced below.
 Two **new** project files introduce a symbolic exploratory diagnostic while leaving `RunGeneralT3MassEigenMatchete.wl`, the validated heavy-basis checker, unchanged.
 
 - `Lagrangian/RunGeneralT3MassEigenOneLoop.wl`: forks the verified eigenfield construction in a fresh Wolfram process, rechecks `HeavyMassBasis`, calls the existing `Lagrangian/matching/RunMatching.wl` entry point `RunT3Matching[lag,5,1]`, exports the matched EFT in raw `InputForm`, and invokes `ExtractWeinbergCoefficient[matchedEFT]`. If a holomorphic dimension-five Weinberg term is found, saves the **ordered**, raw Matchete coefficient in `InputForm`. The built-in optional display canonicalizer assumes `MS1/MS2`, so it is not certified for `MSX/MSY` and is deliberately not used for a numerical C5.
-- `scripts/RunGeneralT3MassEigenOneLoop.py`: requires the previous successful local native heavy-basis result, rechecks the numerical mixing input/provenance, executes the symbolic probe, and validates the status and exported artifacts. Failures report the `*.progress.json` stage and full `*.log`.
+- `research/orchestration/benchmarks/RunGeneralT3MassEigenOneLoop.py`: requires the previous successful local native heavy-basis result, rechecks the numerical mixing input/provenance, executes the symbolic probe, and validates the status and exported artifacts. Failures report the `*.progress.json` stage and full `*.log`.
 - `tests/python/test_general_t3_mass_eigen_one_loop.py`: offline interface and fail-closed checks. They do not constitute a live Matchete one-loop matching test.
 
 The probe integrates out all heavy species **in one step at a common symbolic matching point**; it does **not** follow the project's production UV -> F -> EFT1 -> S -> Weinberg threshold sequence, does not choose a numerical matching scale and does not evaluate a numerical 3x3 C5 matrix. It therefore **does not establish physical neutrino masses or finish the general 16-model calculation.**
@@ -1201,8 +1201,8 @@ The probe integrates out all heavy species **in one step at a common symbolic ma
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_General_One_Loop_Matching_Probe.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_one_loop.py tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenOneLoop --model B_-1
-python -m scripts.RunGeneralT3MassEigenOneLoop --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenOneLoop --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenOneLoop --model C_-1
 ```
 
 ### Output files
@@ -1261,7 +1261,7 @@ oscillation result and must not be labelled as such.
 
 ## Project files
 
-- `scripts/studies/RunGeneralT3LowScaleOneScale.py` (new)
+- `studies/analysis/RunGeneralT3LowScaleOneScale.py` (new)
 - `tests/python/test_general_t3_low_scale_one_scale.py` (new)
 - `docs/T3_GENERAL_T3_ONE_SCALE_SM_WEINBERG_ENDPOINT.md` (new)
 
@@ -1277,13 +1277,13 @@ From repository root:
 ```powershell
 Expand-Archive -LiteralPath "C:\path\to\T3_General_OneScale_SM_Weinberg_Endpoint.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_low_scale_one_scale.py
-python -m scripts.studies.RunGeneralT3LowScaleOneScale --all
+python -m studies.analysis.RunGeneralT3LowScaleOneScale --all
 ```
 
 Prerequisite:
 
 ```powershell
-python -m scripts.RunGeneralT3FrozenScalarC5 --all
+python -m research.matching.workflows.RunGeneralT3FrozenScalarC5 --all
 ```
 
 Expected outputs:
@@ -1329,7 +1329,7 @@ Input files, per model (`B_m1_final` / `C_m1_final`):
 
 - `output/general_t3_mass_eigen_matchete/two_threshold_operator_assembly/<stem>_two_threshold_raw_llhh_audit.json`
 - `output/general_t3_mass_eigen_matchete/two_threshold_operator_assembly/<stem>_two_threshold_raw_llhh_fixed_muF_unprojected.inputform.txt`
-- Optional, for `--numeric`: `output/general_t3_numerical_c5_frozen_scalar_scenario/<stem>_numerical_c5.json`, generated by `python -m scripts.RunGeneralT3FrozenScalarC5 --all` using *explicit* zero scalar quadratic mixing unless a nonzero scenario is requested.
+- Optional, for `--numeric`: `output/general_t3_numerical_c5_frozen_scalar_scenario/<stem>_numerical_c5.json`, generated by `python -m research.matching.workflows.RunGeneralT3FrozenScalarC5 --all` using *explicit* zero scalar quadratic mixing unless a nonzero scenario is requested.
 
 The projection fails closed if the prior 68/68 cancellation certificate, scoped exclusion or input operator patterns differ.
 
@@ -1355,13 +1355,13 @@ The 3x3 matrices sum over the fermion-generation index (three diagonal MF values
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 
 # Only needed if you do not already have the frozen scalar-aligned outputs:
-python -m scripts.RunGeneralT3FrozenScalarC5 --all
+python -m research.matching.workflows.RunGeneralT3FrozenScalarC5 --all
 
 # Project the already verified source operator (no Matchete run):
-python -m scripts.matching.RunGeneralT3TwoThresholdNumericalC5 --all
+python -m research.matching.workflows.RunGeneralT3TwoThresholdNumericalC5 --all
 
 # Then numerically evaluate using the already computed, compatible frozen scenario:
-python -m scripts.matching.RunGeneralT3TwoThresholdNumericalC5 --all --numeric
+python -m research.matching.workflows.RunGeneralT3TwoThresholdNumericalC5 --all --numeric
 
 # Focused checks:
 python -m pytest -q tests\python\test_general_t3_two_threshold_numerical_c5.py
@@ -1453,7 +1453,7 @@ Run the script from the project root:
 
 ```powershell
 python -m pytest -q tests\python\test_general_t3_two_threshold_pole_assembly.py
-python -m scripts.RunGeneralT3TwoThresholdPoleAssembly --all
+python -m research.matching.workflows.RunGeneralT3TwoThresholdPoleAssembly --all
 ```
 
 All output files are under
@@ -1505,7 +1505,7 @@ These are potentially significant logarithms, indicating why intermediate-EFT le
 
 ## Implementation provenance
 
-New source: `scripts/RunGeneralT3TwoThresholdPoleAssembly.py`.
+New source: `research/matching/workflows/RunGeneralT3TwoThresholdPoleAssembly.py`.
 
 New tests: `tests/python/test_general_t3_two_threshold_pole_assembly.py`.
 
@@ -1553,7 +1553,7 @@ PowerShell from project root:
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch17.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_e_f_t1_scalar_pair_mixing.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3EFT1ScalarPairMixing.ps1
+powershell -ExecutionPolicy Bypass -File .\research\running\workflows\RunGeneralT3EFT1ScalarPairMixing.ps1
 ```
 
 Reports: `output/general_t3_stage17/{B_m1,C_m1}_extra_eft1_scalar_pair_beta.json` and `stage17_summary.json`.
@@ -1615,13 +1615,13 @@ We retain the Stage16 grouped mass hierarchy and its finite-order approximation,
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch18.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_e_f_t1_wilson_source_transport.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3EFT1WilsonSourceTransport.ps1
+powershell -ExecutionPolicy Bypass -File .\research\running\workflows\RunGeneralT3EFT1WilsonSourceTransport.ps1
 ```
 
 Optional numerical consistency scan, uses more sampled points:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3EFT1WilsonSourceTransport.ps1 -Samples 33
+powershell -ExecutionPolicy Bypass -File .\research\running\workflows\RunGeneralT3EFT1WilsonSourceTransport.ps1 -Samples 33
 ```
 
 ## Output files
@@ -1678,13 +1678,13 @@ In the repository root:
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch16.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_fermion_first_thresholds.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3FermionFirstThresholds.ps1
+powershell -ExecutionPolicy Bypass -File .\research\matching\workflows\RunGeneralT3FermionFirstThresholds.ps1
 ```
 
 For the two renormalisable segments only (no baseline matching):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3FermionFirstThresholds.ps1 -RenormalisableOnly
+powershell -ExecutionPolicy Bypass -File .\research\matching\workflows\RunGeneralT3FermionFirstThresholds.ps1 -RenormalisableOnly
 ```
 
 Requires existing `output/T3_{B,C}_alpha_m1/data/{uv_rgbeta_rge.json,eft1_rgbeta_rge.json,final_weinberg_coefficient.json}`. Outputs `output/general_t3_stage16/{B_m1,C_m1}_hierarchical_trajectory.json` and `stage16_summary.json`.
@@ -1744,7 +1744,7 @@ This uses the existing `evaluate_symbolic_c5` parser and *does not* reproduce th
 
 ## Files / project paths
 
-- `scripts/FinalWeinbergRunning.py` — new complete runner.
+- `research/running/legacy/FinalWeinbergRunning.py` — new complete runner.
 - `tests/python/test_general_t3_final_weinberg.py` — new offline regression tests.
 - `docs/GENERAL_T3_FINAL_C5_AND_WEINBERG_RUNNING.md` — this document.
 
@@ -1767,19 +1767,19 @@ python -m pytest -q tests\python\test_general_t3_final_weinberg.py
 First model (hierarchical C5):
 
 ```powershell
-python -m scripts.FinalWeinbergRunning --model A_+0
+python -m research.running.legacy.FinalWeinbergRunning --model A_+0
 ```
 
 Run all 16 **with explicit opt-in for the four legacy approximations**:
 
 ```powershell
-python -m scripts.FinalWeinbergRunning --all --allow-legacy
+python -m research.running.legacy.FinalWeinbergRunning --all --allow-legacy
 ```
 
 Regenerate/check the combined summary without rerunning:
 
 ```powershell
-python -m scripts.FinalWeinbergRunning --summary
+python -m research.running.legacy.FinalWeinbergRunning --summary
 ```
 
 ## Output
@@ -1858,17 +1858,17 @@ for polynomial `kappa*(nu*H0 - e*H+)^2` and tensor `C=(1/4) fourth derivative`. 
 ```powershell
 Expand-Archive -LiteralPath .\T3_General_Scalar_Batch19.zip -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_weinberg_source_transport.py
-powershell -ExecutionPolicy Bypass -File .\scripts\RunGeneralT3WeinbergSourceTransport.ps1
+powershell -ExecutionPolicy Bypass -File .\research\orchestration\benchmarks\RunGeneralT3WeinbergSourceTransport.ps1
 ```
 
 Stage 19 uses existing Stage 17/18 user-generated reports and the *production* Matchete/RGBeta exports under `output/T3_B_alpha_m1/data/` and `output/T3_C_alpha_m1/data/`; no fresh symbolic matching or Stage 18 quadrature is required. It reruns two short renormalisable RGBeta numerical segments to recover the current consistent SM matching boundary.
 
 ## New files
 
-- `Numerical/experimental/GeneralT3WeinbergProjection.py`
-- `Numerical/experimental/GeneralT3ExtraLowEnergyTransport.py`
-- `scripts/RunGeneralT3WeinbergSourceTransport.py`
-- `scripts/RunGeneralT3WeinbergSourceTransport.ps1`
+- `research/experimental/GeneralT3WeinbergProjection.py`
+- `research/experimental/GeneralT3ExtraLowEnergyTransport.py`
+- `research/orchestration/benchmarks/RunGeneralT3WeinbergSourceTransport.py`
+- `research/orchestration/benchmarks/RunGeneralT3WeinbergSourceTransport.ps1`
 - `tests/python/test_general_t3_weinberg_source_transport.py`
 - `docs/GENERAL_T3_WEINBERG_SOURCE_TRANSPORT.md`
 

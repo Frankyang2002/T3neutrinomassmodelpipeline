@@ -60,7 +60,7 @@ python -X utf8 full16_symbolic.py --help
 python -X utf8 -m Numerical.fitting.ScanCLI path\to\existing_scan.json --dry-run
 
 # Core regression checks.
-.\scripts\RunCoreTests.ps1
+.\tools\RunTests.ps1
 ```
 
 New symbolic calculations require Wolfram Language, Matchete and RGBeta; consult [Installation](INSTALLATION.md). Symbolic expressions, saved-source numerical calculations and complete physical matching must not be treated as interchangeable guarantees of accuracy.

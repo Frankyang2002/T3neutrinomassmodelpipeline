@@ -57,7 +57,7 @@ The other 50 **model-slots** of extra quartics come from the existing
   handling: do not discard a gauge-allowed but mass-basis-blocked bilinear.
 - `Lagrangian/RunFullGeneralScalarBuild.wl` — **new** standalone Lagrangian
   export (not a matching computation).
-- `scripts/RunT3CompleteGeneralScalarSymbolic.py` — **new** symbolic driver.
+- `model/ScalarInventory.py` — **new** symbolic driver.
 - `tests/test_t3_complete_general_scalar_symbolic.py` — **new** pure-Python tests.
 - `docs/T3_COMPLETE_GENERAL_SCALAR_SYMBOLIC.md` — these instructions.
 
@@ -75,9 +75,9 @@ Copy-Item Lagrangian\model\LagrangianBuilder.wl Lagrangian\model\LagrangianBuild
 Expand-Archive -LiteralPath 'C:\path\to\T3_full_general_scalar_symbolic.zip' -DestinationPath . -Force
 
 python -X utf8 -m pytest -q tests/test_t3_complete_general_scalar_symbolic.py
-python -X utf8 -m scripts.RunT3CompleteGeneralScalarSymbolic
-python -u -X utf8 -m scripts.RunT3CompleteGeneralScalarSymbolic --model A_-2 --run --run-id a_m2_v1
-python -u -X utf8 -m scripts.RunT3CompleteGeneralScalarSymbolic --all --run --run-id all16_v1
+python -X utf8 -m model.ScalarInventory
+python -u -X utf8 -m model.ScalarInventory --model A_-2 --run --run-id a_m2_v1
+python -u -X utf8 -m model.ScalarInventory --all --run --run-id all16_v1
 ```
 
 **Requirements:** working Mathematica/Wolfram FrontEnd + Matchete and RGBeta,

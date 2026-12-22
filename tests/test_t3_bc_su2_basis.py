@@ -6,7 +6,7 @@ import copy
 import numpy as np
 import pytest
 
-from scripts import VerifyT3BCSU2Basis as s
+from validation.rge import VerifyT3BCSU2Basis as s
 
 
 def rotated():
@@ -119,17 +119,17 @@ def test_malformed_generator_report_rejected():
 
 
 def test_full_synthetic_audit_requires_prior_certificate_and_preserves_phase_flag(monkeypatch):
-    from scripts import VerifyT3BCMixedBilinearMap as prior
+    from validation.matching import VerifyT3BCMixedBilinearMap as prior
     monkeypatch.setattr(prior, "check_source", lambda _: {
         "Lagrangian/interactions/ScalarPotential.wl": "sha_m",
-        "RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl": "sha_r",
+        "RGE/running/rgbeta/RunBetaFunctions.wl": "sha_r",
         "RGE/running/rgbeta/T3RGBetaModel.wl": "sha_g",
     })
     mock_mat = {"format":prior.MAT_FORMAT, "physical_mapping_certified":False,
         "source_sha256":{"Lagrangian/interactions/ScalarPotential.wl":"sha_m"},"models":{}}
     mock_rgb = {"format":prior.RGB_FORMAT,"physical_mapping_certified":False,
         "source_sha256":{
-            "RGE/running/rgbeta/RunGeneralT3QuadraticRGBeta.wl":"sha_r",
+            "RGE/running/rgbeta/RunBetaFunctions.wl":"sha_r",
             "RGE/running/rgbeta/T3RGBetaModel.wl":"sha_g"},"models":{}}
     for model in s.MODELS:
         mock_mat["models"][model] = {

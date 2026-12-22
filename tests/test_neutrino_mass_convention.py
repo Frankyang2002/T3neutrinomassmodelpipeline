@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 import sympy as sp
-from t3.observables import numerical_neutrino_mass_matrix as solver_mass
+from Numerical.observables.Neutrinos import numerical_neutrino_mass_matrix as solver_mass
 
 from physics.NeutrinoMass import (
     build_neutrino_mass_matrix,

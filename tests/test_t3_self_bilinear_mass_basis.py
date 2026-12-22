@@ -2,10 +2,7 @@
 import numpy as np
 import pytest
 
-from Numerical.experimental.T3SelfBilinearMassBasis import (
-    SelfBilinearMassBasis, invariant_metric, real_intertwiner,
-    rotate_component_tensor, evaluate_tensor,
-)
+from Numerical.matching.mass_basis.ScalarMassBasis import SelfBilinearMassBasis, invariant_metric, real_intertwiner, rotate_component_tensor, evaluate_tensor
 
 
 @pytest.mark.parametrize('dim',[1,3])
@@ -100,13 +97,13 @@ def test_vertex_transport_rejects_missing_selected_fields():
     ('-(1/Sqrt[2])',-1/np.sqrt(2)),
 ])
 def test_saved_stage22_matchete_numeric_inputform(text,expected):
-    from Numerical.experimental.T3SelfBilinearMassBasis import parse_matchete_constant
+    from Numerical.matching.mass_basis.ScalarMassBasis import parse_matchete_constant
     assert np.isclose(parse_matchete_constant(text),expected,rtol=3e-14)
 
 
 def test_native_extra_tensor_catalogue_transport(tmp_path):
     import json
-    from Numerical.experimental.T3SelfBilinearMassBasis import native_tensors_for_model
+    from Numerical.matching.mass_basis.ScalarMassBasis import native_tensors_for_model
     # Synthetic A(+0) catalogue with the same field dimensions and number
     # of independent quartic slots as the saved Stage22 source.
     tensor={'symbol':'lambdaT3ExtraQ021010I1',

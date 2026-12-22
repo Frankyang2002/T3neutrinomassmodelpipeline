@@ -6,18 +6,14 @@ from unittest.mock import patch
 
 import numpy as np
 
-from Numerical.running.FinalC5TrajectoryAdapter import (
-    FinalC5TrajectoryBuilder,
-    _heavy_mass_basis_data,
-    evaluate_final_c5_from_trajectory,
-    final_c5_inputs_from_trajectory,
-)
-from Numerical.core.State import (
+from Numerical.sources.CoefficientEvaluation import FinalC5TrajectoryBuilder, evaluate_final_c5_from_trajectory, final_c5_inputs_from_trajectory
+from Numerical.matching.mass_basis.FermionMassBasis import _heavy_mass_basis_data
+from Numerical.State import (
     SMNumericalState,
     T3Representation,
     T3UVState,
 )
-from Numerical.running.T3Trajectory import (
+from Numerical.Pipeline import (
     run_renormalisable_t3_trajectory,
 )
 
@@ -459,7 +455,7 @@ class FinalC5BridgeTests(unittest.TestCase):
         expected = np.eye(3, dtype=complex) * 1.0e-14
 
         with patch(
-            "Numerical.running.FinalC5TrajectoryAdapter.evaluate_final_weinberg_json",
+            "Numerical.sources.CoefficientEvaluation.evaluate_final_weinberg_json",
             return_value=expected,
         ) as mocked:
             result = evaluate_final_c5_from_trajectory(
@@ -485,7 +481,7 @@ class FinalC5BridgeTests(unittest.TestCase):
         )
 
         with patch(
-            "Numerical.running.FinalC5TrajectoryAdapter.evaluate_final_c5_on_trajectory",
+            "Numerical.sources.CoefficientEvaluation.evaluate_final_c5_on_trajectory",
             return_value=expected,
         ):
             result = builder(

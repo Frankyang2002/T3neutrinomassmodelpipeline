@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 import numpy as np
 
-SOURCE=Path(__file__).resolve().parents[1]/'Numerical/experimental/T3BCScalarBubbleThreshold.py'
+SOURCE=Path(__file__).resolve().parents[1]/'research/experimental/T3BCScalarBubbleThreshold.py'
 spec=importlib.util.spec_from_file_location('T3BCScalarBubbleThresholdTest',SOURCE)
 mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
 

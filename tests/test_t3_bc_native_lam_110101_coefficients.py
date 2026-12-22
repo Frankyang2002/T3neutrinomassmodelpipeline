@@ -5,7 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 import pytest
 
-from scripts.VerifyT3BCNativeLam110101Coefficients import (
+from validation.matching.VerifyT3BCNativeLam110101Coefficients import (
     FORMAT, MODELS, STATUS, SYMBOLS, verify,
 )
 
@@ -74,7 +74,7 @@ def test_reject_bad_or_overclaimed_evidence(change):
 
 def test_script_uses_live_lambda_and_component_checks():
     root=Path(__file__).resolve().parents[1]
-    path=root/'scripts'/'ProbeT3BCNativeLam110101Coefficients.wl'
+    path=root/'validation/matching/ProbeT3BCNativeLam110101Coefficients.wl'
     script=path.read_text(encoding='utf-8')
     for text in ('RGBeta`PackageScope`Lam','T3BCSelectCoupling',
                  'Extract[array,positions[[slot]]]','T3BCComponent',
@@ -85,8 +85,7 @@ def test_script_uses_live_lambda_and_component_checks():
 
 
 def test_source_runtime_extraction_v2_is_fail_closed_and_saves_diagnostics():
-    script=(Path(__file__).resolve().parents[1]/'scripts'/
-            'ProbeT3BCNativeLam110101Coefficients.wl').read_text(encoding='utf-8')
+    script=(Path(__file__).resolve().parents[1]/'validation/matching/ProbeT3BCNativeLam110101Coefficients.wl').read_text(encoding='utf-8')
     assert 'T3BCLookupDiagnostic' in script
     assert '"requested_entry_inputform"->T3BCTruncate[entry,4000]' in script
     assert '"coupling_bearing_sparse_rules_excerpt"' in script
@@ -103,8 +102,7 @@ def test_source_runtime_extraction_v2_is_fail_closed_and_saves_diagnostics():
 
 
 def test_source_extracts_live_bare_coefficients_and_enforces_hc():
-    script=(Path(__file__).resolve().parents[1]/'scripts'/
-            'ProbeT3BCNativeLam110101Coefficients.wl').read_text(encoding='utf-8')
+    script=(Path(__file__).resolve().parents[1]/'validation/matching/ProbeT3BCNativeLam110101Coefficients.wl').read_text(encoding='utf-8')
     assert 'Coefficient[Expand[expression],#,1]' in script
     assert '{Bar[target],Conjugate[target]}' in script
     assert 'Length[which] =!= 1' in script
@@ -116,8 +114,7 @@ def test_source_extracts_live_bare_coefficients_and_enforces_hc():
 def test_wolfram_outer_do_iterator_is_an_argument_not_separate_statement():
     """Catch the actual v3 failure: `; {slot,1,2}` leaves slot$ unbound."""
     import re
-    script=(Path(__file__).resolve().parents[1]/'scripts'/
-            'ProbeT3BCNativeLam110101Coefficients.wl').read_text(encoding='utf-8')
+    script=(Path(__file__).resolve().parents[1]/'validation/matching/ProbeT3BCNativeLam110101Coefficients.wl').read_text(encoding='utf-8')
     assert 'Do[\n    conjFlag=(slot==2);' in script
     assert re.search(r'\]\],\s*\{slot,1,2\}\]',script), (
         'The outer Do body MUST end in a comma before its iterator. '

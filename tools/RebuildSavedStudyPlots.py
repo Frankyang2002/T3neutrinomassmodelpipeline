@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from Numerical.plotting.FermionThresholdVariationFigures import (
+from Reports.plotting.FermionThresholdVariationFigures import (
     load_rows, stage_switch_off_plots, weinberg_running_plots,
 )
 

@@ -1,9 +1,9 @@
 """Batch 2: native general-RGBeta payload acceptance by the existing UV evaluator."""
 import numpy as np
 import pytest
-from Numerical.core.State import SMNumericalState, T3Representation, T3UVState
-from Numerical.core.StateVector import pack_uv_state
-from Numerical.core.RGBetaEvaluator import evaluate_rgbeta_payload, derivative_from_rgbeta_payload
+from Numerical.State import SMNumericalState, T3Representation, T3UVState
+from Numerical.State import pack_uv_state
+from Numerical.running import evaluate_rgbeta_payload, derivative_from_rgbeta_payload
 
 
 def state():

@@ -4,13 +4,13 @@ import unittest
 
 import numpy as np
 
-from Numerical.core.State import (
+from Numerical.State import (
     SMNumericalState,
     SharedT3UVState,
     T3Representation,
     T3UVState,
 )
-from Numerical.core.StateVector import (
+from Numerical.State import (
     pack_uv_state,
     unpack_uv_state,
 )

@@ -13,11 +13,11 @@ if ((git rev-parse --short=7 HEAD).Trim() -ne $expected) {
     throw 'Local HEAD differs from b3ae6d1. Inspect latest local files before installation.'
 }
 $targets = @(
-    'Numerical/plotting/FermionThresholdVariationFigures.py',
-    'Numerical/plotting/DisplayModelLabels.py',
+    'Reports/plotting/FermionThresholdVariationFigures.py',
+    'Reports/plotting/DisplayModelLabels.py',
     'tools/RebuildCurrentReports.py',
     'tools/PlotDisplayWrapper.py',
-    'scripts/RetireOldStudyDisplays.ps1',
+    'tools/RetireOldStudyDisplays.ps1',
     'docs/REGENERATE_CURRENT_REPORTS.md'
 )
 if (git status --porcelain -- $targets) {
@@ -67,14 +67,14 @@ For each observable at the final low-energy endpoint, the plotted incremental pe
 
 Matching remains in both compared calculations; no percentages are energy derivatives. The separate Weinberg scan compares evolved with frozen `C5` in the final EFT; the separately fitted fermion-scale scan compares against the same model's mass-factor-one benchmark, **not** against frozen RGEs.
 
-Legend labels follow `Numerical/orchestration/ModelNames.py`: e.g. `T3A-m2`, `T3B-m1`, `T3E-p0`. The original keys, scan data, file/directory names and numerical array values are unchanged. Other static figures rebuilt through `tools.RebuildCurrentReports` have plot **text artists only** relabelled on save (also in the separate fitted sensitivity thesis plotting subprocess). Fitted and common-input envelope HTML plot selectors are also normalised to the same short spelling without modifying their numerical payload keys. Other HTML dashboards already have readable model names.
+Legend labels follow `research/orchestration/ModelNames.py`: e.g. `T3A-m2`, `T3B-m1`, `T3E-p0`. The original keys, scan data, file/directory names and numerical array values are unchanged. Other static figures rebuilt through `tools.RebuildCurrentReports` have plot **text artists only** relabelled on save (also in the separate fitted sensitivity thesis plotting subprocess). Fitted and common-input envelope HTML plot selectors are also normalised to the same short spelling without modifying their numerical payload keys. Other HTML dashboards already have readable model names.
 
 ## Preview, apply and verify retirement
 
 ```powershell
-.\scripts\RetireOldStudyDisplays.ps1
-.\scripts\RetireOldStudyDisplays.ps1 -Apply -WhatIf
-.\scripts\RetireOldStudyDisplays.ps1 -Apply
+.\tools\RetireOldStudyDisplays.ps1
+.\tools\RetireOldStudyDisplays.ps1 -Apply -WhatIf
+.\tools\RetireOldStudyDisplays.ps1 -Apply
 
 # Confirm new outputs and check that removed files stay retired
 Get-ChildItem .\Reports\output\display\fermion_threshold_variation\smallY_smallL\*.png

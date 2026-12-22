@@ -39,7 +39,7 @@ ParseThresholdPlanCLI[args_List] := Module[{token, payload, groups},
   ];
 
   If[MissingQ[token],
-    Return[{{"F", "S1", "S2"}}]
+    Return[{{"F"}, {"S1", "S2"}}]
   ];
 
   payload = StringDrop[token, StringLength["THRESHOLDS="]];
@@ -313,7 +313,7 @@ projectRoot = DirectoryName[lagrangianDir];
 
 (* Get modules and helpers from these files *)
 physicsNotationFile =
-    FileNameJoin[{lagrangianDir, "matching", "PhysicsNotation.wl"}];
+    FileNameJoin[{projectRoot, "Reports", "PhysicsNotation.wl"}];
 
 modelCatalogFile =
     FileNameJoin[{lagrangianDir, "model", "T3ModelCatalog.wl"}];

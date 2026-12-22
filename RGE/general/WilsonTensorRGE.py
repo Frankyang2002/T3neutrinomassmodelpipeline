@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import sympy as sp
 
 from RGE.general.GaugeGenerators import GaugeSector
-from RGE.general.ScalarBasis import ScalarBasis
+from RGE.general.FieldBasis import ScalarBasis
 
 # Shared symbolic definitions and validation helpers for the general RGE.
 HALF = sp.Rational(1, 2)

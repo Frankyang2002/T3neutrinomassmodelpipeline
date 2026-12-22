@@ -1,7 +1,7 @@
 """Isolated tests for Yukawa grouping, without running the physics pipeline."""
 import numpy as np
 
-from Numerical.fitting.YukawaSimilarity import group_collection, make_candidate, pair_distance
+from studies.analysis.YukawaGrouping import group_collection, make_candidate, pair_distance
 
 
 def _case(name, x):

@@ -3,6 +3,7 @@
 These static checks do not certify live Matchete matching. The optional numeric
 Wolfram evaluator regression runs without Matchete when wolframscript exists.
 """
+from common.MatchingSource import matching_source, matching_source_digest
 from pathlib import Path
 import json
 import shutil
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LAG = ROOT / "Lagrangian" / "matching"
 
 def test_merged_native_sources_have_distinct_modes():
-    mixed = (LAG / "Thresholds.wl").read_text(encoding="utf-8") + (LAG / "MassBasis.wl").read_text(encoding="utf-8")
+    mixed = matching_source(LAG / "Thresholds.wl") + (LAG / "MassBasis.wl").read_text(encoding="utf-8")
     assert 'fermionFirst = MemberQ[{"fermion-tree","fermion-loop"}, matchingMode];' in mixed
     assert mixed.count("T3MEPerform[] := Module[") == 1
     assert mixed.count("T3MEBuildNativeTopology[] := Module[") == 1
@@ -37,17 +38,17 @@ def test_merged_native_sources_have_distinct_modes():
 def test_unified_fresh_child_gate():
     # The old pilot-specific source gate was retired with that study.
     # Keep the generic fresh-kernel transport and contraction checks.
-    launcher = (LAG / "RunMatching.wl").read_text(encoding="utf-8")
+    launcher = matching_source(LAG / "RunMatching.wl")
     assert launcher.count('RunFreshThresholdStage[\n') >= 1
-    child = (LAG / "RunThresholdStage.wl").read_text(encoding="utf-8")
+    child = matching_source(LAG / "RunThresholdStage.wl")
     assert child.count('DefineCoupling[T3EFT1W12, Indices -> {Flavor, Flavor}') == 1
     assert 'If[contractedWilsonMode,' in child
     assert 'T3ContractTreeWilson[expr_,extraSpecies_Integer,fail_]' in launcher
     assert '$T3MatchingSourceDirectory' in launcher
 
 def test_generated_y_only_source_is_reproducible():
-    from Numerical.experimental.T3BCYOnlyMatcheteBuilder import adapt
-    source = (LAG / "Thresholds.wl").read_text(encoding="utf-8-sig")
+    from research.experimental.T3BCYOnlyMatcheteBuilder import adapt
+    source = matching_source(LAG / "Thresholds.wl")
     generated = adapt(source, (LAG / "MassBasis.wl").read_text(encoding="utf-8"))
     import hashlib
     # The tracked generated copy was byte-identical before retirement.
@@ -67,7 +68,7 @@ def test_single_c5_evaluator_both_modes(tmp_path):
         inp = tmp_path / f"{mode}.json"
         out = tmp_path / f"{mode}_result.json"
         inp.write_text(json.dumps({"points": points, "hbar_value": 1.0, "evaluation_mode": mode}))
-        proc = subprocess.run(["wolframscript", "-file", str(ROOT / "Numerical" / "matching" / "EvaluateC5.wl"),
+        proc = subprocess.run(["wolframscript", "-file", str(ROOT / "Numerical" / "sources" / "EvaluateC5.wl"),
                                str(expr), str(inp), str(out)], capture_output=True, text=True,
                               timeout=120, cwd=ROOT)
         assert proc.returncode == 0, proc.stdout + proc.stderr
@@ -80,7 +81,7 @@ def test_single_c5_evaluator_both_modes(tmp_path):
 def test_common_mass_and_wilson_algebra(tmp_path):
     """Use inert native-style heads to test the extracted Wolfram rules."""
     basis = (LAG / "MassBasis.wl").read_text(encoding="utf-8")
-    source = (LAG / "RunMatching.wl").read_text(encoding="utf-8")
+    source = matching_source(LAG / "RunMatching.wl")
     helper = source[source.index("(* Common exact tree-level indexed-F flavour contraction."):]
     script = tmp_path / "common_algebra.wl"
     script.write_text(basis + "\n" + helper + r'''
@@ -104,7 +105,7 @@ Print["Common native-style inert algebra passed"];Exit[0];
 
 def test_common_scalar_threshold_reconstruction_contracts():
     helper = (LAG / "MassBasis.wl").read_text(encoding="utf-8")
-    threshold = (LAG / "Thresholds.wl").read_text(encoding="utf-8")
+    threshold = matching_source(LAG / "Thresholds.wl")
     full = threshold.split("(* BEGIN_NATIVE_SOFT_DRIVER *)",1)[1].split("(* END_NATIVE_SOFT_DRIVER *)",1)[0]
     threshold = threshold.replace(full,"")
     assert helper.count("T3RestoreScalarThresholdRegistry[mdl_Association") == 1

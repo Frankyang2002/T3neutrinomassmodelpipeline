@@ -9,7 +9,7 @@ import unittest
 import sympy as sp
 
 ROOT = Path(__file__).resolve().parents[2]
-MODULE = ROOT / "RGE/running/intermediate/GeneralDMinus2RealTensor.py"
+MODULE = ROOT / "research/rge/preliminary/GeneralDMinus2RealTensor.py"
 spec = importlib.util.spec_from_file_location("D2RealAdapterTest", MODULE)
 assert spec and spec.loader
 adapter = importlib.util.module_from_spec(spec)
@@ -85,7 +85,7 @@ class D2RealTensorGrammarTests(unittest.TestCase):
             adapter.scalar_prefactor('T3S2Phase[]')
 
     def test_extra_quartic_names_inventory(self):
-        runner=ROOT/'scripts/RunGeneralDMinus2RealEFT1RGE.py'
+        runner=ROOT/'research/matching/self_bilinear/RunGeneralDMinus2RealEFT1RGE.py'
         source=runner.read_text(encoding='utf-8')
         for name in ('lambdaT3ExtraQ000004I1', 'lambdaT3ExtraQ000013I1',
                      'lambdaT3ExtraQ001102I1', 'lambdaT3ExtraQ020101I1',

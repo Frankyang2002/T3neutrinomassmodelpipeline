@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from scripts import RunT3FullScalarContinuous as run
+from research.orchestration.benchmarks import RunT3FullScalarContinuous as run
 
 
 def _fixture(kind='mixed'):

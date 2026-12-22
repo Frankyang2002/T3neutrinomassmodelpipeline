@@ -4,7 +4,7 @@ from __future__ import annotations
 from fractions import Fraction as F
 import pytest
 
-from scripts.T3GeneralGroupFactorProjection import (
+from validation.group_factors.T3GeneralGroupFactorProjection import (
     C2, T2, ProjectionError, field_data,
     expected_gauge_betas, expected_scalar_gauge_factors,
     expected_yukawa_gauge_factors, project_native_beta,

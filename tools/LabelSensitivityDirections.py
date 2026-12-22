@@ -7,7 +7,7 @@ From the project root:
     python -m tools.LabelSensitivityDirections --file Reports/output/display/fitted_model_envelopes_all.html
 
 Presentation only: edits generated HTML in place; no numerical calculation.
-Definitions match Numerical/fitting/BenchmarkSensitivity.py.
+Definitions match studies/analysis/BenchmarkSensitivity.py.
 This script can also be invoked by tools/RebuildCurrentReports.py after rebuilding
 fitted and common-input envelope dashboards.
 """
@@ -26,7 +26,7 @@ TARGET_FILENAMES = (
 )
 MARKER = "t3-uv-direction-labels-v1"
 
-# The saved sensitivity definition is in Numerical/fitting/BenchmarkSensitivity.py:
+# The saved sensitivity definition is in studies/analysis/BenchmarkSensitivity.py:
 # T1: lambdaT3 -> gamma*lambdaT3; y1,y2 -> gamma**(-1/2)*(y1,y2)
 # T2: lambdaT3 -> gamma*lambdaT3; y2 -> gamma**(-1)*y2
 # T3: y1 -> gamma*y1; y2 -> gamma**(-1)*y2

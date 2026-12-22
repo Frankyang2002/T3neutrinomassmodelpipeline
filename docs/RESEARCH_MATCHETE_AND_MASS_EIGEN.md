@@ -81,9 +81,9 @@ SHA-256 input provenance checks remain unchanged.
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_MassEigen_Coupling_Head_Fix.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --all
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --all
 ```
 
 Offline tests check source contracts and Python computations; a standalone
@@ -169,10 +169,10 @@ The script fails if original scalar fields remain, any source vertex is absent,
 ```powershell
 Expand-Archive -LiteralPath "C:\path\to\T3_Native_Mass_Eigen_Matchete_Batch.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py
-python -m scripts.RunGeneralT3MassEigenMatchete --all --prepare-only
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --all
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --all --prepare-only
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --all
 ```
 
 Output directory: `output/general_t3_mass_eigen_matchete/`.
@@ -231,9 +231,9 @@ valid. The diagnostic checkpoint runner and Python provenance guard are kept.
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_MassEigen_Matchete_SM_u_Symbol_Fix.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --all
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --all
 ```
 
 If another live error appears, inspect `output/general_t3_mass_eigen_matchete/B_m1_final_matchete.progress.json`
@@ -260,9 +260,9 @@ documentation before executing commands reproduced below.
 
 ## Cause
 
-`scripts/RunGeneralT3MixedScalarMassBasis.py` originally serialized provenance
+`research/matching/mixed/RunGeneralT3MixedScalarMassBasis.py` originally serialized provenance
 keys via `str(p.relative_to(ROOT))`. On Windows this produced backslash-separated
-keys, whereas `scripts/RunGeneralT3MassEigenMatchete.py` looked up fixed
+keys, whereas `research/orchestration/benchmarks/RunGeneralT3MassEigenMatchete.py` looked up fixed
 forward-slash keys and falsely reported a changed registry.
 
 ## Fix
@@ -281,10 +281,10 @@ All files in this archive are complete source files, not patches.
 
 ```powershell
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenMatchete --all --prepare-only
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --all
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --all --prepare-only
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --all
 ```
 
 This only fixes provenance; live Matchete heavy-basis validation and Wilson
@@ -323,7 +323,7 @@ The provenance mismatch and the numerical mass rotation are already solved.
   full. It writes a separate stage-progress JSON before each high-risk step
   and emits `T3ME_STAGE: ...` in stdout. `UncaughtMatcheteError` now includes
   the last stage, a short stage history, the kernel result and message list.
-- The existing `scripts/RunGeneralT3MassEigenMatchete.py` is replaced in full.
+- The existing `research/orchestration/benchmarks/RunGeneralT3MassEigenMatchete.py` is replaced in full.
   It deletes stale progress files and reports the checkpoint and most recent
   output when live Wolfram exits unsuccessfully. SHA-256 provenance checks
   are unchanged and Windows/POSIX key normalization is preserved.
@@ -342,7 +342,7 @@ fix a yet-unidentified native Matchete issue; it exposes where it fails.
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "C:\path\to\T3_MassEigen_Wolfram_Stage_Diagnostics.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
 ```
 
 `--all` is **not necessary** while `B_-1` fails. After a failure, inspect:
@@ -439,7 +439,7 @@ matched in the original non-diagonal heavy mass basis.
 ## Files in the ZIP
 
 - `Lagrangian/RunGeneralQuadraticMatcheteAudit.wl` — full replacement
-- `scripts/RunGeneralT3QuadraticMatcheteAudit.py` — full replacement
+- `validation/lagrangian/RunGeneralT3QuadraticMatcheteAudit.py` — full replacement
 - `tests/python/test_general_t3_matchete_mass_basis.py` — full replacement
 - `docs/T3_MATCHETE_DETAILED_MASS_BASIS_AUDIT.md` — this full replacement
 
@@ -452,10 +452,10 @@ From `C:\thesistemp\T3neutrinomassmodelpipeline`:
 ```powershell
 Expand-Archive -LiteralPath "C:\path\to\T3_Matchete_Baseline_Anchored_Audit_Fix.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_matchete_mass_basis.py
-python -m scripts.RunGeneralT3QuadraticMatcheteAudit --model A_+0
-python -m scripts.RunGeneralT3QuadraticMatcheteAudit --model B_-1
-python -m scripts.RunGeneralT3QuadraticMatcheteAudit --model C_-1
-python -m scripts.RunGeneralT3QuadraticMatcheteAudit --all
+python -m validation.lagrangian.RunGeneralT3QuadraticMatcheteAudit --model A_+0
+python -m validation.lagrangian.RunGeneralT3QuadraticMatcheteAudit --model B_-1
+python -m validation.lagrangian.RunGeneralT3QuadraticMatcheteAudit --model C_-1
+python -m validation.lagrangian.RunGeneralT3QuadraticMatcheteAudit --all
 ```
 
 Generated diagnostics are written to
@@ -529,8 +529,8 @@ No change to the Python Matchete runner, numerical mass rotation, RGEs, producti
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_Matchete_Eigenfield_Index_and_Isolation_Fix.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
 ```
 
 Expected diagnostic destinations:
@@ -611,8 +611,8 @@ Do not disable source-inventory or heavy-mass-basis checks.
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_Matchete_Internal_Objects_Fix.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
 ```
 
 Generated run logs and progress files remain under
@@ -671,7 +671,7 @@ The success JSON now includes `native_H2_portal_epsilon_tensors` and the Python 
 ## Full replacement project paths
 
 - `Lagrangian/RunGeneralT3MassEigenMatchete.wl`
-- `scripts/RunGeneralT3MassEigenMatchete.py`
+- `research/orchestration/benchmarks/RunGeneralT3MassEigenMatchete.py`
 - `tests/python/test_general_t3_mass_eigen_matchete.py`
 - `docs/T3_MATCHETE_NATIVE_H2_PORTAL_CG_FIX.md` (new)
 
@@ -681,8 +681,8 @@ The success JSON now includes `native_H2_portal_epsilon_tensors` and the Python 
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath "C:\path\to\T3_Matchete_Native_H2_Portal_CG_Fix.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
 ```
 
 </details>
@@ -709,7 +709,7 @@ Experimental `B_-1` and `C_-1` native Matchete mass-eigenbasis validation.
 This package replaces only the following full project files:
 
 - `Lagrangian/RunGeneralT3MassEigenMatchete.wl`
-- `scripts/RunGeneralT3MassEigenMatchete.py`
+- `research/orchestration/benchmarks/RunGeneralT3MassEigenMatchete.py`
 - `tests/python/test_general_t3_mass_eigen_matchete.py`
 
 This document is new at `docs/T3_MATCHETE_NATIVE_S2_SCALAR_QUARTICS.md`.
@@ -745,8 +745,8 @@ From the repository root (PowerShell):
 ```powershell
 Expand-Archive -LiteralPath "C:\path\to\T3_Matchete_Native_S2_Scalar_Quartics_Fix.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
 ```
 
 For a failure, the runner prints the first failing isolated operator. The corresponding full log is in `output/general_t3_mass_eigen_matchete`.
@@ -817,8 +817,8 @@ The same environment **cannot run the complete `CheckLagrangian`**: its Matchete
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_Matchete_Native_Topology_CG_Fix.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
 ```
 
 Results/logs: `output/general_t3_mass_eigen_matchete/`. This is a diagnostic mass-basis validation, **not matching**.
@@ -880,8 +880,8 @@ The SU(2) rank/epsilon checks are mathematical group-tensor tests only; these do
 ```powershell
 Expand-Archive -LiteralPath "C:\path\to\T3_Matchete_Native_Y1_And_Extra_Quartics.zip" -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
 ```
 
 The next run must report both ordinary `CheckLagrangian=True` and detailed `HeavyMassBasis=True` to pass. No threshold Wilson coefficients are computed and neither numerical EFT1 data nor numerical mass rotation needs regeneration.
@@ -936,7 +936,7 @@ rotation; it is checked by the existing per-operator validator.
 ## Project paths
 
 - `Lagrangian/RunGeneralT3MassEigenMatchete.wl` (replacement)
-- `scripts/RunGeneralT3MassEigenMatchete.py` (replacement)
+- `research/orchestration/benchmarks/RunGeneralT3MassEigenMatchete.py` (replacement)
 - `tests/python/test_general_t3_mass_eigen_matchete.py` (replacement)
 - `docs/T3_MATCHETE_NATIVE_YUKAWA2_CG_FIX.md` (new)
 
@@ -1011,7 +1011,7 @@ content changed, and no cross-package physical tensor normalization certified.
 Full replacements:
 
 - `Lagrangian/RunGeneralT3MassEigenMatchete.wl`
-- `scripts/RunGeneralT3MassEigenMatchete.py`
+- `research/orchestration/benchmarks/RunGeneralT3MassEigenMatchete.py`
 - `tests/python/test_general_t3_mass_eigen_matchete.py`
 
 New document:
@@ -1026,9 +1026,9 @@ Expand-Archive -LiteralPath 'C:\path\to\T3_Matchete_Symbolic_Mixing_CG_Check.zip
 
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
 
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --all
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --all
 ```
 
 If there is still a failure:
@@ -1103,8 +1103,8 @@ and test file; no production source or numerical outputs are changed.
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_Matchete_Typed_Bridge_Indices_Fix.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_mass_eigen_matchete.py tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MassEigenMatchete --model B_-1
-python -m scripts.RunGeneralT3MassEigenMatchete --model C_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model B_-1
+python -m research.orchestration.benchmarks.RunGeneralT3MassEigenMatchete --model C_-1
 ```
 
 If a new live check fails, the progress JSON and execution log in
@@ -1161,7 +1161,7 @@ quadratic Lagrangian and consistently rotate all Yukawa and quartic vertices.
 **Complete replacement** of:
 
 - `Lagrangian/RunGeneralQuadraticMatcheteAudit.wl`
-- `scripts/RunGeneralT3QuadraticMatcheteAudit.py`
+- `validation/lagrangian/RunGeneralT3QuadraticMatcheteAudit.py`
 
 **New**:
 
@@ -1194,9 +1194,9 @@ explicit failure, not a reinterpreted success.
 cd C:\thesistemp\T3neutrinomassmodelpipeline
 Expand-Archive -LiteralPath 'C:\path\to\T3_Matchete_Mixed_Mass_Basis_Fix.zip' -DestinationPath . -Force
 python -m pytest -q tests\python\test_general_t3_matchete_mass_basis.py
-python -m scripts.RunGeneralT3QuadraticMatcheteAudit --model B_-1
-python -m scripts.RunGeneralT3QuadraticMatcheteAudit --model C_-1
-python -m scripts.RunGeneralT3QuadraticMatcheteAudit --all
+python -m validation.lagrangian.RunGeneralT3QuadraticMatcheteAudit --model B_-1
+python -m validation.lagrangian.RunGeneralT3QuadraticMatcheteAudit --model C_-1
+python -m validation.lagrangian.RunGeneralT3QuadraticMatcheteAudit --all
 ```
 
 Results: `output/general_t3_quadratic_eft1/matchete/`; combined audit
@@ -1251,9 +1251,9 @@ Inspected repository `main` definitions:
 - `RGE/general/generated/{B,C}_-1_extra_quartics.wl`: a seventh, independent
   RGBeta candidate `lambdaT3GeneralQ110101I1`, alongside the pre-existing
   `lambdaHHdagS1barS2barCross` contraction of the same field content.
-- `Numerical/experimental/GeneralT3ScalarQuadraticMasses.py`: existing
+- `research/experimental/GeneralT3ScalarQuadraticMasses.py`: existing
   eight-real-mode Hessian in a specified SU(2) spherical convention.
-- `scripts/RunGeneralT3QuadraticEFT1.py`: recorded Stage EFT1 data at
+- `research/running/workflows/RunGeneralT3QuadraticEFT1.py`: recorded Stage EFT1 data at
   `output/general_t3_quadratic_eft1/{B,C}m1_eft1_quadratic_running.json`.
 
 No production files are overwritten. No GitHub changes. The two new Python
@@ -1331,8 +1331,8 @@ squared repeated four times as a real eigenvalue).
 
 Expand the ZIP into `C:\thesistemp\T3neutrinomassmodelpipeline`. The files go to:
 
-- `Numerical/experimental/GeneralT3MixedScalarMassBasis.py` (new)
-- `scripts/RunGeneralT3MixedScalarMassBasis.py` (new)
+- `research/experimental/GeneralT3MixedScalarMassBasis.py` (new)
+- `research/matching/mixed/RunGeneralT3MixedScalarMassBasis.py` (new)
 - `tests/python/test_general_t3_mixed_scalar_mass_basis.py` (new)
 - `docs/T3_MIXED_SCALAR_MASS_BASIS_BATCH.md` (new)
 
@@ -1340,16 +1340,16 @@ Expand the ZIP into `C:\thesistemp\T3neutrinomassmodelpipeline`. The files go to
 
 ```powershell
 python -m pytest -q tests\python\test_general_t3_mixed_scalar_mass_basis.py
-python -m scripts.RunGeneralT3MixedScalarMassBasis --model B_-1
-python -m scripts.RunGeneralT3MixedScalarMassBasis --model C_-1
-python -m scripts.RunGeneralT3MixedScalarMassBasis --all
+python -m research.matching.mixed.RunGeneralT3MixedScalarMassBasis --model B_-1
+python -m research.matching.mixed.RunGeneralT3MixedScalarMassBasis --model C_-1
+python -m research.matching.mixed.RunGeneralT3MixedScalarMassBasis --all
 
 # Optional: check the boundary immediately below the fermion threshold
-python -m scripts.RunGeneralT3MixedScalarMassBasis --all --which initial
+python -m research.matching.mixed.RunGeneralT3MixedScalarMassBasis --all --which initial
 ```
 
 If the existing EFT1 inputs are absent, first run the already-installed
-`python -m scripts.RunGeneralT3QuadraticEFT1 --all --mu2-fraction 0.01`.
+`python -m research.running.workflows.RunGeneralT3QuadraticEFT1 --all --mu2-fraction 0.01`.
 
 Outputs (one for each model and endpoint):
 

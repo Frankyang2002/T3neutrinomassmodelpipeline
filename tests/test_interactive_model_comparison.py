@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from Numerical.plotting import InteractiveModelComparison as dashboard
-from Numerical.plotting.WeinbergMatchedContinuation import (
+from Reports.plotting import InteractiveModelComparison as dashboard
+from Reports.plotting.WeinbergMatchedContinuation import (
     reconstruct_matched_continuation,
 )
 

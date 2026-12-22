@@ -13,7 +13,7 @@ from collections import defaultdict
 
 import sympy as sp
 
-from RGE.group_factors.validation.C12RepresentationGroupFactors import derive_from_saved_data
+from validation.group_factors.C12RepresentationGroupFactors import derive_from_saved_data
 
 BEGIN = "% BEGIN REPRESENTATION-SPECIFIC C12 GROUP FACTORS (generated)"
 END = "% END REPRESENTATION-SPECIFIC C12 GROUP FACTORS (generated)"
@@ -207,7 +207,7 @@ def _forward_mixing_factor(item: dict) -> sp.Expr | None:
     """Existing analytic R_W for C12 -> C5; does not rederive that factor."""
     if item["status"] != "Projected":
         return None
-    from RGE.group_factors.validation.ValidateDirectWeinbergGroupFactors import (
+    from validation.group_factors.ValidateDirectWeinbergGroupFactors import (
         direct_weinberg_group_factor,
     )
     rep = item["representation"]
@@ -225,7 +225,7 @@ def _reverse_mixing_factor(item: dict) -> sp.Expr | None:
     """
     if item["status"] != "Projected":
         return None
-    from RGE.group_factors.validation.C12ReverseMixingGroupFactors import (
+    from validation.group_factors.C12ReverseMixingGroupFactors import (
         validate_cached_projection,
     )
     rep = item["representation"]
@@ -392,7 +392,7 @@ def refresh_stage_group_factor_pdfs(records: Iterable[object],
 
 def _discover_models(source: Path) -> list[tuple[str, Path]]:
     """Recover all saved representations from the usual analytical study data."""
-    from scripts.BuildCombinedAnalyticalReports import reconstruct_records
+    from Reports.BuildCombinedAnalyticalReports import reconstruct_records
     records = reconstruct_records(Path(source))
     return [(record.name, Path(record.output_dir) / "data") for record in records]
 

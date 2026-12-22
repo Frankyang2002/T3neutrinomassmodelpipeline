@@ -4,12 +4,12 @@ import unittest
 
 import numpy as np
 
-from Numerical.core.State import (
+from Numerical.State import (
     SMNumericalState,
     T3Representation,
     T3UVState,
 )
-from Numerical.running.T3Trajectory import (
+from Numerical.Pipeline import (
     continue_with_weinberg_running,
     run_renormalisable_t3_trajectory,
 )

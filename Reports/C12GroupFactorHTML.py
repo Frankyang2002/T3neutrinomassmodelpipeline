@@ -19,7 +19,7 @@ import re
 import sympy as sp
 from sympy.printing.mathml import mathml
 
-from RGE.group_factors.validation.C12RepresentationGroupFactors import (
+from validation.group_factors.C12RepresentationGroupFactors import (
     derive_from_saved_data,
 )
 

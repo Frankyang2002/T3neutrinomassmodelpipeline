@@ -12,7 +12,7 @@ Both chiral sectors of the four-component Majorana spinor rotate with `U` and `U
 
 ## Scope and limitations
 
-The same-U result is **conditional on choosing a shared left-Weyl Yukawa convention** and does not establish an absolute Matchete↔RGBeta coupling map, group-theory tensor signs or normalization. Therefore it is not enough by itself to edit `Numerical/experimental/T3BCRunningOneScaleTriangle.py` or certify C5. Neither source nor production outputs are modified.
+The same-U result is **conditional on choosing a shared left-Weyl Yukawa convention** and does not establish an absolute Matchete↔RGBeta coupling map, group-theory tensor signs or normalization. Therefore it is not enough by itself to edit `research/experimental/T3BCRunningOneScaleTriangle.py` or certify C5. Neither source nor production outputs are modified.
 
 The batch can consume `output/studies/t3_bc_majorana_chiral_rotation_v1/native_matchete.json` to check the observed native six-check evidence and preserve its uncertified status.
 

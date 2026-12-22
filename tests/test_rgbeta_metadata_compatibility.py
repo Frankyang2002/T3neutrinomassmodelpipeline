@@ -4,12 +4,12 @@ import unittest
 
 import numpy as np
 
-from Numerical.running.IntermediateScalarRGBetaEvaluator import (
+from Numerical.running import (
     _validate_intermediate_scalar_metadata,
 )
-from Numerical.core.RGBetaEvaluator import _validate_payload_metadata
-from Numerical.running.IntermediateScalarState import T3IntermediateScalarState
-from Numerical.core.State import (
+from Numerical.running import _validate_payload_metadata
+from Numerical.State import T3IntermediateScalarState
+from Numerical.State import (
     SMNumericalState,
     T3Representation,
     T3UVState,

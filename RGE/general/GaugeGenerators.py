@@ -6,7 +6,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import sympy as sp
 
-from RGE.general.ScalarBasis import ScalarBasis
+from RGE.general.FieldBasis import ScalarBasis, FermionBasis, WeylFermion
 
 g1, g2, g3 = sp.symbols("g1 g2 g3") # Symbolic gauge couplings
 
@@ -185,3 +185,82 @@ def quadratic_casimir_matrix(
         result += generator * generator
 
     return sp.simplify(result)
+
+
+def _fermion_local_su2_generators(
+    fermion: WeylFermion,
+) -> tuple[sp.Matrix, sp.Matrix, sp.Matrix]:
+    """Return generators for the requested Weyl representation."""
+
+    generators = su2_complex_generators(fermion.su2_dimension)
+
+    if fermion.conjugated_representation:
+        generators = tuple(
+            -generator.conjugate()
+            for generator in generators
+        )
+
+    return generators
+
+
+def fermion_global_su2_generators(
+    basis: FermionBasis,
+) -> tuple[sp.Matrix, sp.Matrix, sp.Matrix]:
+    """Embed SU(2)_L generators into the full Weyl-fermion basis.
+    We get a block diagonal of generators for each field"""
+
+    result = [sp.zeros(basis.dimension) for _ in range(3)]
+
+    for block in basis.blocks:
+        local = _fermion_local_su2_generators(block.fermion)
+        offset = block.first - 1
+
+        for generator_number in range(3):
+            for row in range(block.fermion.su2_dimension):
+                for column in range(block.fermion.su2_dimension):
+                    result[generator_number][
+                        offset + row,
+                        offset + column,
+                    ] = local[generator_number][row, column]
+
+    return tuple(sp.simplify(generator) for generator in result)
+
+
+def fermion_global_u1_generator(basis: FermionBasis) -> sp.Matrix:
+    """Return the U(1)_Y generator in the global Weyl-fermion basis."""
+
+    result = sp.zeros(basis.dimension)
+
+    for block in basis.blocks:
+        hypercharge = sp.sympify(block.fermion.hypercharge)
+        if block.fermion.conjugated_representation:
+            hypercharge = -hypercharge
+
+        for index in block.indices:
+            result[index - 1, index - 1] = hypercharge
+
+    return result
+
+
+def build_gauge_sectors(
+    scalar_model: ScalarBasis,
+    fermion_basis: FermionBasis,
+) -> tuple[GaugeSector, GaugeSector]:
+    """Build the SU(2)_L and U(1)_Y sectors required by the master RGE."""
+
+    return (
+        GaugeSector(
+            coupling=g2,
+            scalar_generators=global_su2_generators(scalar_model),
+            fermion_generators=fermion_global_su2_generators(
+                fermion_basis
+            ),
+        ),
+        GaugeSector(
+            coupling=g1,
+            scalar_generators=(global_u1_generator(scalar_model),),
+            fermion_generators=(
+                fermion_global_u1_generator(fermion_basis),
+            ),
+        ),
+    )

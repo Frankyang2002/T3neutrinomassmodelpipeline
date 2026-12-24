@@ -11,7 +11,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from research.running.legacy import FinalWeinbergRunning as stage
+from validation.rge.legacy import FinalWeinbergRunning as stage
 
 
 def _source_file(root, model, legacy=False):
@@ -165,11 +165,10 @@ def test_rge_uses_existing_services_with_correct_c5_source(tmp_path, monkeypatch
                     build_sm_weinberg_initial_conditions=build)
     _install_module(monkeypatch, 'Numerical.running.SMEFT',
                     evolve_sm_weinberg=evolve)
-    _install_module(monkeypatch, 'physics.NeutrinoMass',
+    _install_module(monkeypatch, 'Numerical.observables.NeutrinoMass',
                     numerical_neutrino_mass_matrix=convert)
-    _install_module(monkeypatch, 'physics.NeutrinoTrajectory',
-                    charged_lepton_mass_basis_matrix=rotate)
-    _install_module(monkeypatch, 'physics.NeutrinoObservables',
+    _install_module(monkeypatch, 'Numerical.observables.Neutrinos',
+                    charged_lepton_mass_basis_matrix=rotate,
                     calculate_neutrino_observables=observables)
     result = stage.run_model(model, folder=tmp_path, root=tmp_path, allow_legacy=True)
     assert result['status'] == stage.STATUS

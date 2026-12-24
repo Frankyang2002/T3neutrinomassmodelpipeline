@@ -6,7 +6,7 @@
 
 This intentionally does not call the restricted sequential-matching pipeline.
 """
-from model.SymbolicStudy import main
+from Lagrangian.model.SymbolicStudy import main
 
 if __name__ == "__main__":
     raise SystemExit(main())

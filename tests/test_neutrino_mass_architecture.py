@@ -13,8 +13,8 @@ RGE_STAGE = (
     / "weinberg"
     / "FullFlavorWeinbergStage.py"
 )
-MASS_PHYSICS = PROJECT_ROOT / "physics" / "NeutrinoMass.py"
-LOW_ENERGY = PROJECT_ROOT / "physics" / "LowEnergyNeutrino.py"
+MASS_PHYSICS = PROJECT_ROOT / "Numerical" / "observables" / "NeutrinoMass.py"
+LOW_ENERGY = PROJECT_ROOT / "Numerical" / "observables" / "LowEnergyNeutrino.py"
 
 
 def _source(path: Path) -> str:
@@ -26,7 +26,7 @@ def test_full_flavor_rge_stage_contains_only_c5_rge_implementation() -> None:
 
     assert "def run_full_flavor_weinberg_stage(" in source
     assert "beta_weinberg_matrix" in source
-    assert "physics.NeutrinoMass" not in source
+    assert "Numerical.observables.NeutrinoMass" not in source
     assert "def build_neutrino_mass_matrix(" not in source
     assert "def run_symbolic_neutrino_mass_stage(" not in source
     assert "neutrino_mass_matrix.txt" not in source
@@ -57,7 +57,7 @@ def test_symbolic_neutrino_mass_physics_owns_c5_to_mass_conversion() -> None:
 def test_low_energy_facade_uses_physics_neutrino_mass_stage() -> None:
     source = _source(LOW_ENERGY)
 
-    assert "from physics.NeutrinoMass import" in source
+    assert "from Numerical.observables.NeutrinoMass import" in source
     assert (
         "run_symbolic_neutrino_mass_stage as _run_symbolic_neutrino_mass_stage"
         in source

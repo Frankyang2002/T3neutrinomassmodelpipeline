@@ -12,12 +12,12 @@ from pathlib import Path
 import numpy as np
 import sympy as sp
 
-from research.parallel_t3.background.general_batch1_api import read_json
-from research.parallel_t3.complete.a4_direct_hard_soft import (
+from validation.matching.background.general_batch1_api import read_json
+from validation.matching.conditional.a4_direct_hard_soft import (
     _direct_uv_integrals, split_matchete_sum,
 )
 from Numerical.matching.ScalarMatching import b0bar
-from research.parallel_t3.wilson.coordinates import symmetrize
+from validation.rge.wilson.coordinates import symmetrize
 from Numerical.sources.OperatorBasis import project_ordered_term
 from RGE.running.intermediate.tensors.QuarticTensorAdapter import build_eft1_quartic_tensor
 from validation.matching.RunT3D2NativeLLSSAudit import COUPLING, HBAR, INDEX, ROOT, insist, relative, sha

@@ -4,9 +4,9 @@ import math
 import unittest
 import numpy as np
 from tests.python.test_t3_quartic_wilson_bridge import fixture
-from research.running.T3ExtendedSimultaneousEFT1 import (
+from validation.rge.T3ExtendedSimultaneousEFT1 import (
     JointEFT1Adapter, integrate_extended_eft1)
-from research.running.T3RunningQuarticTensor import QuarticEvidenceError
+from validation.rge.T3RunningQuarticTensor import QuarticEvidenceError
 
 
 def setup(evolving=True):

@@ -14,8 +14,8 @@ from RGE.group_factors.core.QuarticTensorAlgebra import (
     build_cross_tensor, project_onto_direction,
 )
 from RGE.running.intermediate.tensors.QuarticTensorAdapter import SparseQuarticTensor
-from research.orchestration.benchmarks.RunGeneralT3GeneralQuarticRGBeta import general_rgbeta_command
-from research.running.workflows.RunGeneralT3QuadraticEFT1 import command as quadratic_command
+from validation.rge.workflows.RunGeneralT3GeneralQuarticRGBeta import general_rgbeta_command
+from validation.rge.workflows.RunGeneralT3QuadraticEFT1 import command as quadratic_command
 from RGE.general.GenerateGeneralT3RGBetaBasis import generate, MANIFEST, wl_model, quartic_declaration_source
 import hashlib
 from validation.matching.VerifyA2BilinearNormalization import validate_source_conventions

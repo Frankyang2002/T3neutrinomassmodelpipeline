@@ -2,7 +2,7 @@
 
 The central ``pipeline.py`` must show the physical order of the low-energy
 calculation, while detailed C5/RGE/file bookkeeping belongs in
-``physics/LowEnergyNeutrino.py``.  These tests intentionally avoid numerical
+``Numerical/observables/LowEnergyNeutrino.py``.  These tests intentionally avoid numerical
 physics changes; they protect the refactor boundary and existing output keys.
 """
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PIPELINE_PATH = PROJECT_ROOT / "pipeline.py"
-LOW_ENERGY_PATH = PROJECT_ROOT / "physics" / "LowEnergyNeutrino.py"
+LOW_ENERGY_PATH = PROJECT_ROOT / "Numerical" / "observables" / "LowEnergyNeutrino.py"
 
 
 def _source(path: Path) -> str:
@@ -40,7 +40,7 @@ def test_pipeline_imports_named_low_energy_physics_stages() -> None:
         node
         for node in _tree(PIPELINE_PATH).body
         if isinstance(node, ast.ImportFrom)
-        and node.module == "physics.LowEnergyNeutrino"
+        and node.module == "Numerical.observables.LowEnergyNeutrino"
     ]
 
     assert len(imports) == 1

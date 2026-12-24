@@ -92,8 +92,8 @@ class NumericalRetirementTests(unittest.TestCase):
                 if replacement:
                     from tests.test_workflow_layout import assert_current_destination
                     assert_current_destination(replacement)
-        full=(root/'research/orchestration/benchmarks/RunT3FullStackOvernight.py').read_text()
-        self.assertNotIn('def run_legacy_sequential(',full)
+        from tests.test_workflow_layout import assert_current_destination
+        self.assertIsNone(assert_current_destination('studies/analysis/benchmarks/RunT3FullStackOvernight.py'))
 
 
 if __name__=='__main__':

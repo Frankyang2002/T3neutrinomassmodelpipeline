@@ -291,10 +291,10 @@ def exploratory_mass_comparison(fixed_c5, candidate_c5, ye_at_ms, *, vev_gev=246
     This reuses production C5-to-mass conventions, but does NOT validate
     the exploratory Wilson RGE or propagate the result down to low energy.
     """
-    from physics.NeutrinoTrajectory import (
+    from Numerical.observables.Neutrinos import (
         neutrino_mass_from_c5, charged_lepton_mass_basis_matrix,
     )
-    from physics.NeutrinoObservables import takagi_factorization
+    from Numerical.observables.Neutrinos import takagi_factorization
 
     result = {}
     for name, c5 in (("fixed_order", fixed_c5), ("exploratory", candidate_c5)):

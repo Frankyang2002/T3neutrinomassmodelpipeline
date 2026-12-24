@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from Numerical.running import evaluate_inputform_expression
-from research.running.Aminus4EFT1Couplings import real_scalar_generator, su2_generators
+from validation.rge.Aminus4EFT1Couplings import real_scalar_generator, su2_generators
 from Numerical.running.Wilson import gauge_ward_residual
 from Numerical.running.WilsonBeta import Couplings, six_term_beta_total
 from validation.rge.RunT3BCMajoranaLLSSQuarticAudit import (

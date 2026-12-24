@@ -1,7 +1,7 @@
 import unittest
 from types import SimpleNamespace
 import numpy as np
-from research.running.T3ScalarRunningSourceBridge import (
+from validation.rge.T3ScalarRunningSourceBridge import (
  source_quadratic_tensor,mass_affine,build_from_cached_context,compare_masses)
 
 class WorkerBSourceTests(unittest.TestCase):

@@ -108,7 +108,7 @@ def native_tensor(d):
 def load_inputs(root, mid, native_dir, source_only):
     cls, alpha, dF, suf = MODELS[mid]
     stem = f"T3_dS1_2_dS2_2_dF_{dF}_alpha_{suf}"
-    bpath = root / "benchmarks/fitted_reference" / (stem + ".json")
+    bpath = root / "configs/benchmarks/fitted_reference" / (stem + ".json")
     cr = root / "output/general_observable/lo_direct_one_loop/source_cg_all16" / stem / "uv_cg_registry.json"
     pr = root / "output/general_observable/lo_direct_one_loop/source_portal_cg_all16" / stem / "native_higgs_portal_registry.json"
     paths = [bpath, cr, pr] + [root / p for p in SOURCE_PATHS]

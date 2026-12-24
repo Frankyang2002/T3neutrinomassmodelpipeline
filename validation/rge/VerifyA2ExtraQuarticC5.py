@@ -181,7 +181,7 @@ def lift_flavour(unit_weights: np.ndarray, y1: np.ndarray, y2: np.ndarray) -> np
 
 
 def verify_native_tensors(root: Path) -> dict:
-    from research.experimental.T3SelfBilinearAnomalousKernel import tensor_ratio
+    from validation.provisional.T3SelfBilinearAnomalousKernel import tensor_ratio
     stage=root/'output/general_t3_stage22/matchete_tensors.json'
     group=root/'output/group_factors/T3_A_uv_cg_registry.json'
     obj=tensor_ratio(read(stage),read(group),MODEL,1,3)
@@ -213,7 +213,7 @@ def verify_quartic_source_contract(root: Path) -> dict:
     require('"Expression" -> PlusHc[contribution]' in a and
             'contribution = coupling[] product' in a,
             'native Matchete quartic sign changed')
-    rgb_logic=root/'research/experimental/GeneralT3LagrangianConvention.py'
+    rgb_logic=root/'validation/provisional/GeneralT3LagrangianConvention.py'
     b=rgb_logic.read_text(encoding='utf-8')
     require('RGBETA_MBL_EQUATION' in b and 'L contains - sum_couplings' in b,
             'RGBeta potential/Lagrangian convention provenance unavailable')
@@ -271,7 +271,7 @@ def main() -> int:
     old,mu,eigen=verify_prerequisite(prerequisite)
     tensor=verify_native_tensors(ROOT)
     contract=verify_quartic_source_contract(ROOT)
-    cfg=ROOT/'benchmarks/fitted_reference/T3_dS1_1_dS2_3_dF_2_alpha_m2.json'
+    cfg=ROOT/'configs/benchmarks/fitted_reference/T3_dS1_1_dS2_3_dF_2_alpha_m2.json'
     ordinary=read(cfg)['base_state']['ordinary']
     MF=decode_complex(ordinary['MF'],(3,3))
     require(np.allclose(MF,np.diag(np.diag(MF)),rtol=0,atol=1e-10) and

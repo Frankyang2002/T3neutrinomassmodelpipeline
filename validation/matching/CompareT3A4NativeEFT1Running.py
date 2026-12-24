@@ -9,17 +9,17 @@ from pathlib import Path
 
 import numpy as np
 
-from research.parallel_t3.background.general_batch1_api import decode_native, encode_native, read_json
-from research.parallel_t3.complete.a4_direct_hard_soft import (
+from validation.matching.background.general_batch1_api import decode_native, encode_native, read_json
+from validation.matching.conditional.a4_direct_hard_soft import (
     digest_file, evolve_topology, portal_coordinate_map,
 )
 from Numerical.matching.ScalarMatching import match_scalar_threshold
-from research.running.T3A4NativeWilsonBridge import formal_tree_master, three_flavour_wbar
+from validation.rge.T3A4NativeWilsonBridge import formal_tree_master, three_flavour_wbar
 from validation.matching.CheckT3A4NativeSMEFTHandoff import ANGLES, MZ_GEV, SPLITTINGS, evolve
 from validation.matching.CheckT3A4NativeSMEFTHandoff import run as check_fixed_order_handoff
 from validation.matching.CheckT3A4NativeWeinbergNumerics import matrix_comparison, require
-from research.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, _matches_text_digest
-from research.matching.aminus4.RunT3A4WilsonMixing import build_running_context
+from validation.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, _matches_text_digest
+from validation.matching.aminus4.RunT3A4WilsonMixing import build_running_context
 
 FIXED_PIECES = ('fermion_finite', 'scalar_eft_log', 'scalar_finite', 'sequential_total')
 

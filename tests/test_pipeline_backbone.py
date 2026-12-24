@@ -177,7 +177,7 @@ def test_full_study_orchestration_is_outside_the_single_study_backbone() -> None
     imports = [
         node
         for node in tree.body
-        if isinstance(node, ast.ImportFrom) and node.module == "model.FullStudy"
+        if isinstance(node, ast.ImportFrom) and node.module == "Numerical.optimisation.FullStudy"
     ]
     assert len(imports) == 1
     assert {(item.name, item.asname) for item in imports[0].names} == {

@@ -6,7 +6,7 @@ All paths below are relative to `C:\thesistemp\T3neutrinomassmodelpipeline`. No 
 
 ```powershell
 Set-Location C:\thesistemp\T3neutrinomassmodelpipeline
-python -m unittest discover -s scripts/worker3_normalisation -p 'test_*.py' -v
+python -B -m unittest tests.python.test_normalisation_audit -v
 python validation/normalisation/audit.py --root . --output output/audits/worker3_normalisation
 ```
 

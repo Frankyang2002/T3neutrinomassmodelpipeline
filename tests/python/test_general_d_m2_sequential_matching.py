@@ -13,7 +13,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-SCRIPT = Path(__file__).resolve().parents[2] / "research/matching/self_bilinear/RunGeneralDMinus2SequentialMatching.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "validation/matching/self_bilinear/RunGeneralDMinus2SequentialMatching.py"
 SPEC = importlib.util.spec_from_file_location("general_d2_seq", SCRIPT)
 assert SPEC and SPEC.loader
 m = importlib.util.module_from_spec(SPEC)

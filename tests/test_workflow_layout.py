@@ -12,7 +12,54 @@ from tests.test_matching_layout import balanced_wolfram
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = json.loads((ROOT / "docs/WORKFLOW_MOVES.json").read_text())
 RETIRED = json.loads((ROOT / "docs/STREAMLINE_RETIREMENTS.json").read_text())
+RESEARCH_RETIRED = json.loads((ROOT / "docs/RESEARCH_CLEANUP_RETIREMENTS.json").read_text())
+assert not RETIRED.keys() & RESEARCH_RETIRED.keys()
+RETIRED.update(RESEARCH_RETIRED)
+SUBSYSTEM_RETIRED = json.loads((ROOT / "docs/SUBSYSTEM_RETIREMENTS.json").read_text())
+assert not RETIRED.keys() & SUBSYSTEM_RETIRED.keys()
+RETIRED.update(SUBSYSTEM_RETIRED)
 CURRENT_MOVES = json.loads((ROOT / "docs/STREAMLINE_MOVES.json").read_text())
+FORMER_RESEARCH = json.loads((ROOT / "docs/FORMER_RESEARCH_SOURCES.json").read_text())
+for old, record in FORMER_RESEARCH.items():
+    if record["replacement"] is None:
+        assert old not in RETIRED
+        RETIRED[old] = record
+    else:
+        assert old not in CURRENT_MOVES
+        CURRENT_MOVES[old] = record["replacement"]
+
+CORE_STUDY = json.loads((ROOT / "docs/CORE_STUDY_RETIREMENTS.json").read_text())
+for old, record in CORE_STUDY.items():
+    assert old not in RETIRED and old not in CURRENT_MOVES, old
+    if record["replacement"] is None:
+        RETIRED[old] = record
+    else:
+        CURRENT_MOVES[old] = record["replacement"]
+
+INPUT_MAINTENANCE = json.loads((ROOT / "docs/INPUT_MAINTENANCE_RETIREMENTS.json").read_text())
+for old, record in INPUT_MAINTENANCE.items():
+    assert old not in RETIRED and old not in CURRENT_MOVES, old
+    if record["replacement"] is None:
+        RETIRED[old] = record
+    else:
+        CURRENT_MOVES[old] = record["replacement"]
+
+VALIDATION_STUDY = json.loads((ROOT / "docs/VALIDATION_STUDY_RETIREMENTS.json").read_text())
+for old, row in VALIDATION_STUDY.items():
+    assert old not in RETIRED and old not in CURRENT_MOVES, old
+    if row["replacement"] is None:
+        RETIRED[old] = row
+    else:
+        CURRENT_MOVES[old] = row["replacement"]
+
+
+PHYSICS_VALIDATION = json.loads((ROOT / "docs/PHYSICS_VALIDATION_RETIREMENTS.json").read_text())
+for old, row in PHYSICS_VALIDATION.items():
+    assert old not in RETIRED and old not in CURRENT_MOVES, old
+    if row["replacement"] is None:
+        RETIRED[old] = row
+    else:
+        CURRENT_MOVES[old] = row["replacement"]
 
 
 def current_destination(path):
@@ -33,6 +80,11 @@ def assert_current_destination(path):
     current = current_destination(path)
     if current is None:
         original = LEDGER["moves"].get(path, path)
+        seen = set()
+        while original in CURRENT_MOVES:
+            assert original not in seen
+            seen.add(original)
+            original = CURRENT_MOVES[original]
         assert original in RETIRED and not (ROOT/original).exists(), path
     else:
         assert (ROOT/current).is_file(), (path,current)
@@ -85,17 +137,91 @@ class WorkflowLayoutTests(unittest.TestCase):
 
     def test_common_compiler(self):
         from Numerical.sources.NativeCoefficients import compile_coefficient
-        from research.matching.mixed.RunGeneralT3NumericalC5 import compile_coefficient as old
+        from validation.matching.mixed.RunGeneralT3NumericalC5 import compile_coefficient as old
         self.assertIs(compile_coefficient, old)
         self.assertEqual(eval(compile_coefficient("Coupling[MF, {}, 0]^2"), {"__builtins__": {}}, {"MF": 3}), 9)
         with self.assertRaises(ValueError):
             compile_coefficient("__import__(os)")
 
     def test_native_capture(self):
-        from studies.analysis.RunT3ThesisFinalOneBatch import _run_native_captured
-        with patch("studies.analysis.RunT3ThesisFinalOneBatch.subprocess.run", return_value=subprocess.CompletedProcess(["native"], 17, b"ok\xff", b"error")) as call:
+        from Lagrangian.matching.Runner import _run_native_captured
+        with patch("Lagrangian.matching.Runner.subprocess.run", return_value=subprocess.CompletedProcess(["native"], 17, b"ok\xff", b"error")) as call:
             result = _run_native_captured(["native"], capture_output=True, timeout=10, check=False)
         self.assertEqual(result.returncode, 17)
         self.assertEqual(result.stdout, "ok\\xff")
         self.assertEqual(result.stderr, "error")
         call.assert_called_once_with(["native"], capture_output=True, timeout=10, check=False)
+
+    def test_conditional_reference_kernel_selection_and_flavour(self):
+        """Synthetic inputs only: exercise the retained artifact gate and matrix formula."""
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        import numpy as np
+        import sympy as sp
+        from validation.matching.conditional import reference_kernels as kernels
+
+        y1 = np.array([[1,2j,3],[2,0,1j],[3j,1,2]], dtype=complex) * 1e-4
+        y2 = np.array([[2j,1,0],[1,3,2],[0,1j,1]], dtype=complex) * 1e-4
+        args = dict(MF=[1.,2.,4.], MS1=3., MS2=5., MS=1e3, lambdaT3=0.2, hbar=0.01)
+        inputs = SimpleNamespace(y1=y1, y2=y2, as_config=lambda: {"t3":args})
+        mf = sp.Symbol('MF')
+        expected = (y1.conj() / np.array(args['MF'])) @ y2.conj().T
+        expected = expected + expected.T
+        with TemporaryDirectory() as tmp:
+            with patch.object(kernels, "ROOT", Path(tmp)):
+                with self.assertRaisesRegex(ValueError, "neither own hierarchical"):
+                    kernels.matching("A_-4")
+                path = Path(tmp)/"output/full/hypercharge/T3_A_alpha_m4/data/final_weinberg_coefficient.json"
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps({"status":"Failed"}))
+                with self.assertRaisesRegex(ValueError, "not validated"):
+                    kernels.matching("A_-4")
+                path.write_text(json.dumps({"status":"Success","scheme":"fixed_order_one_loop_MSbar_hierarchical",
+                    "renormalized_hard_threshold":{"status":"Success"},
+                    "combined":{"ready_for_physical_majorana_numerics":True},
+                    "direct_running_contribution":{"manifestly_symmetric_under_pq":True}}))
+                with patch("Lagrangian.matching.coefficients.WeinbergCoefficient.load_hierarchical_majorana_c5",
+                           return_value={"hard_kernel":1/mf,"running_kernel":sp.Integer(0)}), \
+                     patch("Numerical.sources.CoefficientEvaluation.extract_final_c5_inputs", return_value=inputs):
+                    obj, selected, kind = kernels.matching("A_-4")
+                    self.assertIsInstance(obj, kernels.MatchedKernel)
+                    self.assertEqual(selected, path)
+                    self.assertEqual(kind, "hierarchical-hard-plus-direct")
+                    np.testing.assert_allclose(obj.evaluate(None,None),expected,rtol=1e-15,atol=1e-22)
+                path.unlink()
+                legacy = Path(tmp)/"output/hypercharge/T3_A_alpha_m4/data/c5_coefficient.txt"
+                legacy.parent.mkdir(parents=True)
+                legacy.write_text("synthetic")
+                with patch("Lagrangian.matching.coefficients.WeinbergCoefficient.parse_matchete_c5", return_value=1/mf), \
+                     patch("Lagrangian.matching.coefficients.WeinbergCoefficient.extract_one_generation_loop_kernel", return_value=1/mf), \
+                     patch("Numerical.sources.CoefficientEvaluation.extract_final_c5_inputs", return_value=inputs):
+                    obj, selected, kind = kernels.matching("A_-4")
+                    self.assertIsInstance(obj, kernels.LegacyKernel)
+                    self.assertEqual(selected, legacy)
+                    self.assertEqual(kind, "legacy-common-scale")
+                    np.testing.assert_allclose(obj.evaluate(None,None),expected,rtol=1e-15,atol=1e-22)
+
+    def test_merged_exact_four_spinor_witness(self):
+        from validation.normalisation.spinor.spinors import four_spinor_probe
+        evidence = ROOT / "validation/normalisation/physical_normalisation/parallel_A_spinor/evidence/exact_weyl_algebra.json"
+        result = four_spinor_probe()
+        self.assertEqual(result, json.loads(evidence.read_text(encoding="utf-8")))
+        self.assertFalse(result["physical_source_certified"])
+
+    def test_conditional_d2_rotation_and_frozen_wilson(self):
+        import numpy as np
+        from validation.matching.self_bilinear.RunDMinus2CorrectedEFT1 import triplet_rotation, corrected_portal
+        from validation.rge.workflows.RunT3EFT1LLSSIsolation import _frozen_wilson_beta
+        from validation.rge.wilson.adm import SYMMETRIC_TERMS
+        r = triplet_rotation()
+        np.testing.assert_allclose(r.T @ r, np.eye(8), atol=1e-14)
+        q = corrected_portal(12)
+        self.assertGreater(np.linalg.norm(q), 0)
+        for k in (1, 2, 3):
+            np.testing.assert_allclose(q, q.swapaxes(0,k), atol=1e-14)
+        c = np.ones((2,2,2,2), dtype=complex)
+        terms, status = _frozen_wilson_beta(c, None, None)
+        self.assertEqual(set(terms), set(SYMMETRIC_TERMS))
+        self.assertEqual(status, "exactly_frozen_EFT1_Wilson_beta")
+        for value in terms.values():
+            np.testing.assert_array_equal(value, np.zeros_like(c))

@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import sympy as sp
 
-from research.orchestration.benchmarks.BCQuarticRemainderCovariance import (
+from validation.group_factors.BCQuarticRemainderCovariance import (
     OLD, PROPOSED, FIELDS, MODELS, covariance, components, calculate,
     group_blocks, global_doublet_scan, run,
 )
@@ -77,7 +77,7 @@ def test_synthetic_post_110101_evidence_has_eight_exact_candidate_matches(tmp_pa
     """Only a pre-Stage24 native export can exercise this historical witness."""
     import hashlib
     import json
-    from research.orchestration.benchmarks.RGBetaAlignedGeometry import analyze
+    from validation.group_factors.RGBetaAlignedGeometry import analyze
     from validation.rge.QuarticPrefactorAudit import INPUTS, CORRECTED, CORRECTED_FUNCTION
     from validation.rge.QuarticPrefactorAudit import compact
     src = Path('output/general_t3_stage22')

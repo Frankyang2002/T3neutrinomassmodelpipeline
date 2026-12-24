@@ -13,19 +13,19 @@ import numpy as np
 from scipy.integrate import quad
 
 from Numerical.running import evaluate_inputform_expression
-from research.parallel_t3.complete.native_triplet_basis_batch15 import (
+from validation.matching.conditional.native_triplet_basis_batch15 import (
     fundamental, generators_from_cg, heavy_source_from_reference, relative_operator_ward,
     triplet_cg_from_seed,
 )
-from research.parallel_t3.complete.two_model_master_wilson_batch13 import (
+from validation.matching.conditional.two_model_master_wilson_batch13 import (
     gauge_sectors, source_to_master,
 )
-from research.running.Aminus4EFT1Couplings import F_LABELS
+from validation.rge.Aminus4EFT1Couplings import F_LABELS
 from Numerical.matching.mass_basis.FermionMassBasis import _heavy_mass_basis_data
-from research.running.GeneralT3DynamicFermionWilson import nonmixed_boundary, uv_from_json
+from validation.rge.GeneralT3DynamicFermionWilson import nonmixed_boundary, uv_from_json
 from Numerical.running.WilsonBeta import Couplings
 from Numerical.running.WilsonBeta import six_term_beta_total
-from research.matching.self_bilinear.RunT3D2LLSSPortalHandoff import snapshot, source_scalar_projection
+from validation.matching.self_bilinear.RunT3D2LLSSPortalHandoff import snapshot, source_scalar_projection
 from validation.matching.RunT3D2NativeLLSSAudit import (
     B1_SUBDIR, B2_SUBDIR, HBAR, MODEL, QUARTICS, ROOT, SECTORS, TOL,
     encode_native, insist, native_split_scalar_squared_masses, project, read_json,

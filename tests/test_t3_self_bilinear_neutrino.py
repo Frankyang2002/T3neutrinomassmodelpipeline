@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from research.matching.self_bilinear import RunT3SelfBilinearNeutrino as stage
+from validation.matching.self_bilinear import RunT3SelfBilinearNeutrino as stage
 from Numerical.matching.mass_basis.ScalarMassBasis import SelfBilinearMassBasis
 
 

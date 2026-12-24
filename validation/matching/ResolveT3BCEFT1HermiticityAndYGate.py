@@ -31,7 +31,7 @@ import zipfile
 
 import sympy as sp
 
-from research.matching.mixed.T3BCSU2ComponentEquivalence import Evidence, Parser, audit_model
+from validation.matching.mixed.T3BCSU2ComponentEquivalence import Evidence, Parser, audit_model
 
 MODELS = {'B_m1': 'B_-1', 'C_m1': 'C_-1'}
 FORMAT = 't3-bc-eft1-component-hermiticity-y-handoff-v1'

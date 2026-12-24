@@ -6,7 +6,7 @@ import numpy as np
 import sympy as sp
 from Numerical.observables.Neutrinos import numerical_neutrino_mass_matrix as solver_mass
 
-from physics.NeutrinoMass import (
+from Numerical.observables.NeutrinoMass import (
     build_neutrino_mass_matrix,
     numerical_neutrino_mass_matrix,
 )

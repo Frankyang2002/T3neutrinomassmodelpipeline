@@ -20,8 +20,8 @@ import tempfile
 from pathlib import Path
 import numpy as np
 from Numerical.running.SMEFT import SMWeinbergInitialConditions, evolve_sm_weinberg
-from physics.NeutrinoMass import numerical_neutrino_mass_matrix
-from physics.NeutrinoObservables import calculate_neutrino_observables
+from Numerical.observables.NeutrinoMass import numerical_neutrino_mass_matrix
+from Numerical.observables.Neutrinos import calculate_neutrino_observables
 
 # Ordered B/C Matchete coefficient compiler (shared with direct reference studies).
 ALLOWED_COUPLINGS = {'MF','MSX','MSY','T3MEU11','T3MEU12','T3MEU21','T3MEU22',

@@ -15,9 +15,9 @@ import numpy as np
 # Real project imports its authoritative Aminus4EFT1Couplings. This minimal
 # fallback exists only for running these tests in a source-file-only environment.
 try:
-    from research.running.Aminus4EFT1Couplings import su2_generators
+    from validation.rge.Aminus4EFT1Couplings import su2_generators
 except ModuleNotFoundError:
-    fake_su2=types.ModuleType('research.running.Aminus4EFT1Couplings')
+    fake_su2=types.ModuleType('validation.rge.Aminus4EFT1Couplings')
     def su2_generators(dim):
         spin=(dim-1)/2; ms=[spin-i for i in range(dim)]
         plus=np.zeros((dim,dim),complex)
@@ -27,14 +27,14 @@ except ModuleNotFoundError:
         minus=plus.conj().T
         return ((plus+minus)/2,(plus-minus)/(2j),np.diag(ms).astype(complex))
     fake_su2.su2_generators=su2_generators
-    sys.modules['research.running.Aminus4EFT1Couplings']=fake_su2
+    sys.modules['validation.rge.Aminus4EFT1Couplings']=fake_su2
 
-from research.running.T3A4NativeWilsonBridge import (
+from validation.rge.T3A4NativeWilsonBridge import (
     NativeWilsonBridgeError, _SOURCE_CG, derive_triplet_map,
     formal_tree_master, source_cg_from_seed, source_validation,
     spherical_cg, verify_su2_singlet_cg, three_flavour_wbar,
 )
-from research.parallel_t3.background.general_batch1_api import decode_native, encode_native
+from validation.matching.background.general_batch1_api import decode_native, encode_native
 
 
 def seed() -> dict:
@@ -140,11 +140,11 @@ class NativeCGBridgeTests(unittest.TestCase):
             three_flavour_wbar(first_boundary(np.diag([1e5, 1.1e5, 0.])))
 
     def test_a4_matching_is_covariant_under_two_complex_heavy_rotations(self):
-        from research.parallel_t3.complete.a4_direct_hard_soft import (
+        from validation.matching.conditional.a4_direct_hard_soft import (
             fixed_order_same_point, formal_numeric_direct_remainder, llss_cross_portal_matching,
             llss_matching_log_check, strict_scalar_threshold_check,
         )
-        from research.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, SPINOR_ACTION, UV_RGBETA, _json
+        from validation.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, SPINOR_ACTION, UV_RGBETA, _json
 
         fermion = _json(B1/'fermion_matching_input.json')
         scalar = _json(B1/'scalar_matching_input.json')
@@ -228,16 +228,16 @@ class NativeCGBridgeTests(unittest.TestCase):
     def test_existing_B1_RG_adapter_without_reintegration(self):
         # Interface-level test: use solved, labelled Batch1 arrays instead of
         # starting a new renormalizable RGBeta calculation.
-        from research.matching.aminus4.RunT3A4WilsonMixing import build_running_context
-        from research.running.Aminus4EFT1Couplings import su2_generators as su2
+        from validation.matching.aminus4.RunT3A4WilsonMixing import build_running_context
+        from validation.rge.Aminus4EFT1Couplings import su2_generators as su2
         from types import SimpleNamespace
         names=('g2','g3','gY','lambda12','lambdaH','lambdaH1','lambdaH2',
                'lambdaH2Adj','lambdaS1','lambdaS2','lambdaS2Adj','lambdaT3',
                'mS1Sq','mS2Sq','yd','ye','yu')
         manifest={'model':'A_-4','coupling_order':{'eft1':list(names)}}
-        fake_native=types.ModuleType('research.parallel_t3.background.general_batch1_api')
+        fake_native=types.ModuleType('validation.matching.background.general_batch1_api')
         fake_native.NativeBatch1Trajectory=SimpleNamespace(load=lambda _:SimpleNamespace(manifest=manifest))
-        basis=types.ModuleType('research.running.Aminus4EFT1Couplings')
+        basis=types.ModuleType('validation.rge.Aminus4EFT1Couplings')
         basis.BETA_NAMES=frozenset(names)
         basis.F_LABELS=tuple('f'+str(i) for i in range(45))
         basis.S_LABELS=tuple('s'+str(i) for i in range(12))
@@ -251,7 +251,7 @@ class NativeCGBridgeTests(unittest.TestCase):
             return {k:{'fermion':(np.zeros((45,45)),),
                        'scalar':(np.zeros((12,12)),)} for k in ('SU2','U1','SU3')}
         basis.gauge_generators=generators
-        parent=types.ModuleType('research.running.T3EFT1WilsonODETransport')
+        parent=types.ModuleType('validation.rge.T3EFT1WilsonODETransport')
         parent.Aminus4Trajectory=lambda *args:SimpleNamespace(mu=args[1],
               t=args[0],y=args[2],quartic=args[3],
               fermion_labels=args[4],scalar_labels=args[5],
@@ -266,9 +266,9 @@ class NativeCGBridgeTests(unittest.TestCase):
                     arrays['eft1__'+key]=np.array([.5,.6,.7],complex)
             np.savez(folder/'trajectories.npz',**arrays)
             with patch.dict(sys.modules,{
-                'research.parallel_t3.background.general_batch1_api':fake_native,
-                'research.running.Aminus4EFT1Couplings':basis,
-                'research.running.T3EFT1WilsonODETransport':parent}):
+                'validation.matching.background.general_batch1_api':fake_native,
+                'validation.rge.Aminus4EFT1Couplings':basis,
+                'validation.rge.T3EFT1WilsonODETransport':parent}):
                 tr=build_running_context(folder,1e5,1e3)
             np.testing.assert_array_equal(tr.mu,mu[::-1])
             self.assertEqual(tr.y.shape,(3,45,45,12))
@@ -277,7 +277,7 @@ class NativeCGBridgeTests(unittest.TestCase):
 
     def test_full_tree_master_orbits_and_polynomial(self):
         names=tuple(f'L[{p},{i}]' for p in (1,2,3) for i in (1,2))
-        fake=types.ModuleType('research.running.Aminus4EFT1Couplings')
+        fake=types.ModuleType('validation.rge.Aminus4EFT1Couplings')
         fake.F_LABELS = names + tuple(f'x{k}' for k in range(39))
         fake.FI = {x:i for i,x in enumerate(fake.F_LABELS)}
         fake.su2_generators = su2_generators
@@ -285,7 +285,7 @@ class NativeCGBridgeTests(unittest.TestCase):
             'S1[1,R]','S1[1,I]') + tuple(f'S2[{m},{ri}]'
                 for m in (1,2,3) for ri in ('R','I'))
         w,_=three_flavour_wbar(first_boundary())
-        with patch.dict(sys.modules,{'research.running.Aminus4EFT1Couplings':fake}):
+        with patch.dict(sys.modules,{'validation.rge.Aminus4EFT1Couplings':fake}):
             C=formal_tree_master(w,derive_triplet_map(seed()))
         self.assertEqual(C.shape,(45,45,12,12))
         self.assertTrue(np.allclose(C,C.swapaxes(0,1),atol=1e-26))

@@ -31,8 +31,8 @@ if str(ROOT) not in sys.path:
 
 from RGE.general.GenerateGeneralT3RGBetaBasis import quartic_declaration_source
 
-from research.running import Aminus4EFT1Couplings as eft
-from research.running import Aminus4EFT1Audit as audit
+from validation.rge import Aminus4EFT1Couplings as eft
+from validation.rge import Aminus4EFT1Audit as audit
 
 QUARTICS = frozenset({
     'lambdaH', 'lambdaS1', 'lambdaS2', 'lambdaS2Adj',

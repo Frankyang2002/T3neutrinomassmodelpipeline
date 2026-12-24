@@ -17,8 +17,8 @@ if __name__ == "__main__" and len(sys.argv) > 1:
     import runpy
     routes = {
         "solve": "solve",
-        "symbolic": "model.SymbolicStudy",
-        "inventory": "model.ScalarInventory",
+        "symbolic": "Lagrangian.model.SymbolicStudy",
+        "inventory": "Lagrangian.model.ScalarInventory",
         "fit": "Numerical.optimisation.Fit",
         "scan": "Numerical.optimisation.Scan",
     }
@@ -33,7 +33,7 @@ if __name__ == "__main__" and len(sys.argv) > 1:
 import argparse
 from pathlib import Path
 
-from model.FullStudy import run_full_study
+from Numerical.optimisation.FullStudy import run_full_study
 from RGE.running.IntermediateEFTRunning import (
     mark_intermediate_running_not_applicable,
     run_intermediate_eft_interval,
@@ -56,14 +56,14 @@ from Reports.NumericalResults import (
     is_pipeline_numerical_results_config,
     run_pipeline_numerical_results,
 )
-from physics.LowEnergyNeutrino import (
+from Numerical.observables.LowEnergyNeutrino import (
     build_symbolic_neutrino_mass,
     organise_matched_weinberg_coefficient,
     run_full_flavor_weinberg_rge,
     run_numerical_neutrino_observables,
     run_smeft_weinberg_rge,
 )
-from model.T3Study import select_study_models as _select_study_models
+from common.T3Study import select_study_models as _select_study_models
 from Lagrangian.matching.Runner import (
     build_and_match_t3_models as _build_and_match_t3_models,
 )
@@ -242,7 +242,7 @@ def _use_general_symbolic(args: argparse.Namespace, parser: argparse.ArgumentPar
 
 def _run_general_symbolic(args: argparse.Namespace) -> int:
     """Delegate to the already-working 16-model symbolic/report workflow."""
-    from model.SymbolicStudy import main as run_general
+    from Lagrangian.model.SymbolicStudy import main as run_general
 
     argv = ["--study", args.study or "full16_general_symbolic"]
     if args.reports_only:

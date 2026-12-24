@@ -24,7 +24,7 @@ import re
 import shutil
 import traceback
 
-from research.running.GeneralT3MatcheteLogCoefficientAudit import (
+from validation.rge.GeneralT3MatcheteLogCoefficientAudit import (
     MODELS,MIXED,FORMAT,require,read_json,sha256_file,
     saved_case_input,replace_common_mass_logs,analyse_one_model,
 )
@@ -45,7 +45,7 @@ def coefficient_path(model: str) -> Path:
         return MIXED_SOURCE / ({'B_-1':'B_m1_final',
                     'C_-1':'C_m1_final'}[model]+
                     '_one_loop_probe_weinberg_ordered_coefficient.inputform.txt')
-    from research.orchestration.benchmarks import RunT3GeneralAll16FromReference as general
+    from validation.matching.conditional import RunT3GeneralAll16FromReference as general
     return general.general_coefficient_path(model)
 
 

@@ -13,7 +13,7 @@ from common.PipelinePlan import PipelinePlan
 from Lagrangian.matching.Runner import native_scalar_basis, native_threshold_route
 from common.T3Model import ALL_MODELS
 from Numerical.matching.ScalarMatching import b0bar, master_weinberg_template
-from research.joint_scalar_matching.core import b0bar as reference_b0bar, weinberg_tensor
+from validation.matching.joint_scalar.core import b0bar as reference_b0bar, weinberg_tensor
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = json.loads((ROOT / "docs/MATCHING_SOURCE_PARITY.json").read_text())
@@ -113,8 +113,11 @@ class MatchingLayoutTests(unittest.TestCase):
                     "RunIntegratedEFT1JointScalarBridge.py","RunT3All16UVToSMEFT.py","RunT3GeneralScalarThreshold.py"}
         self.assertFalse((ROOT/"scripts").exists())
         moves = json.loads((ROOT/"docs/WORKFLOW_MOVES.json").read_text())["moves"]
+        from tests.test_workflow_layout import current_destination
         for name in expected:
-            self.assertTrue((ROOT/moves["scripts/matching/"+name]).is_file(), name)
+            destination = current_destination(moves["scripts/matching/"+name])
+            self.assertIsNotNone(destination, name)
+            self.assertTrue((ROOT/destination).is_file(), name)
 
 if __name__ == "__main__":
     unittest.main()

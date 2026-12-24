@@ -14,7 +14,7 @@ from Numerical.Pipeline import build_intermediate_scalar_boundary, build_final_s
 from Numerical.optimisation.ScanConfig import build_uv_state_from_config
 from Numerical.running import integrate_log_ivp
 from tests.test_numerical_consolidation import make_payload
-from model.FullStudy import _load_models
+from Numerical.optimisation.FullStudy import _load_models
 
 
 class UnifiedNumericalTests(unittest.TestCase):

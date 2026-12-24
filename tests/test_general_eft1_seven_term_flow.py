@@ -134,13 +134,13 @@ def slow_terms(c,p):
 class ContractionTests(unittest.TestCase):
     def test_a4_portal_coordinates_match_the_signed_scalar_eft_log(self):
         from Numerical.running import evaluate_inputform_expression
-        from research.parallel_t3.background.general_batch1_api import decode_native
-        from research.parallel_t3.complete.a4_direct_hard_soft import portal_coordinate_map
-        from research.running.Aminus4EFT1Couplings import BETA_NAMES, one_loop_scalar_higgs_coefficients
-        from research.running.T3A4NativeWilsonBridge import formal_tree_master, three_flavour_wbar
+        from validation.matching.background.general_batch1_api import decode_native
+        from validation.matching.conditional.a4_direct_hard_soft import portal_coordinate_map
+        from validation.rge.Aminus4EFT1Couplings import BETA_NAMES, one_loop_scalar_higgs_coefficients
+        from validation.rge.T3A4NativeWilsonBridge import formal_tree_master, three_flavour_wbar
         from Numerical.running.WilsonBeta import six_term_beta_total
-        from research.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, SPINOR_ACTION, _json, fixed_order_same_point
-        from research.matching.aminus4.RunT3A4WilsonMixing import build_running_context
+        from validation.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, SPINOR_ACTION, _json, fixed_order_same_point
+        from validation.matching.aminus4.RunT3A4WilsonMixing import build_running_context
 
         tree_seed, quartic_seed = (_json(A4/'data'/name) for name in (
             'eft1_after_F_wilson_seed.json', 'eft1_after_F_scalar_quartic_seed.json'))
@@ -257,17 +257,17 @@ class ContractionTests(unittest.TestCase):
                     self.assertLess(gauge_ward_residual(coeff,t,theta),5e-13,name)
 
     def test_a_minus4_published_self_mixing_and_complex_covariance(self):
-        from research.parallel_t3.complete.two_model_master_wilson_batch13 import (
+        from validation.matching.conditional.two_model_master_wilson_batch13 import (
             gauge_sectors, sm_yukawa_tensor,
         )
-        from research.parallel_t3.complete.two_model_scalar_coordinate_batch16 import ROOT_B13
-        from research.running.Aminus4EFT1Couplings import F_LABELS
+        from validation.matching.conditional.two_model_scalar_coordinate_batch16 import ROOT_B13
+        from validation.rge.Aminus4EFT1Couplings import F_LABELS
         from Numerical.running.WilsonBeta import crossed_candidate
         from validation.rge.GeneralEFT1IndependentOneLoopReference import (
             equation22_gauge, equation22_gaugeless, sum_reference,
         )
         from Numerical.running.WilsonBeta import six_term_beta_total
-        from research.matching.aminus4.RunT3A4DirectHardSoft import B1, _json
+        from validation.matching.aminus4.RunT3A4DirectHardSoft import B1, _json
 
         root = Path(__file__).resolve().parents[1]
         model = 'A_-4'

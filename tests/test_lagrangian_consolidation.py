@@ -47,7 +47,7 @@ def test_unified_fresh_child_gate():
     assert '$T3MatchingSourceDirectory' in launcher
 
 def test_generated_y_only_source_is_reproducible():
-    from research.experimental.T3BCYOnlyMatcheteBuilder import adapt
+    from validation.provisional.T3BCYOnlyMatcheteBuilder import adapt
     source = matching_source(LAG / "Thresholds.wl")
     generated = adapt(source, (LAG / "MassBasis.wl").read_text(encoding="utf-8"))
     import hashlib

@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from research.running.T3EFT1WilsonODETransport import (
+from validation.rge.T3EFT1WilsonODETransport import (
     LOOP, SourceBridgeError, integrate_master_tensor,
 )
 

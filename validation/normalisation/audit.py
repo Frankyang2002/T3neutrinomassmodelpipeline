@@ -23,12 +23,12 @@ OUTPUT = Path('output/audits/worker3_normalisation')
 SOURCES = {
  'master': 'RGE/running/intermediate/GeneralEFT1C5Mixing.py',
  'general': 'RGE/general/WilsonTensorRGE.py',
- 'polynomial': 'research/running/GeneralT3WilsonNormalizationAudit.py',
- 'b1': 'research/lo_certification/physical_normalisation/B1_MATCHETE_WEYL_DERIVATION.md',
- 'b1py': 'research/lo_certification/physical_normalisation/b1_matchete_weyl.py',
+ 'polynomial': 'validation/rge/GeneralT3WilsonNormalizationAudit.py',
+ 'b1': 'validation/normalisation/physical_normalisation/B1_MATCHETE_WEYL_DERIVATION.md',
+ 'b1py': 'validation/normalisation/physical_normalisation/b1_matchete_weyl.py',
  'tree': 'Lagrangian/MixedMassBasis.wl',
  'hierarchy': 'Lagrangian/RunT3EFT1WilsonHierarchyNative.wl',
- 'coupled': 'research/orchestration/T3BIntegratedCoupledPipeline.py',
+ 'coupled': 'validation/provisional/T3BIntegratedCoupledPipeline.py',
 }
 # Source blob hashes observed using the read-only GitHub connector, 2026-11-12.
 BLOBS = {

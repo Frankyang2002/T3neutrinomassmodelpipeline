@@ -9,11 +9,11 @@ from unittest.mock import patch
 import numpy as np
 import sympy as sp
 
-from research.running.GeneralT3MixedWilsonTensor import (
+from validation.rge.GeneralT3MixedWilsonTensor import (
     split_matchete_sum, factorise_matched_term, build_mixed_source_terms,
     project_mixed_terms, _cg_used,
 )
-from research.matching.mixed.RunT3GeneralMixedWilsonTensor import instrument_source, CG_STAGE_ANCHOR
+from validation.matching.mixed.RunT3GeneralMixedWilsonTensor import instrument_source, CG_STAGE_ANCHOR
 
 
 class MixedWilsonTests(unittest.TestCase):
@@ -40,13 +40,13 @@ class MixedWilsonTests(unittest.TestCase):
             project_mixed_terms('B_-1',terms,{'format':'bad','model':'B_-1','CGRegistry':[]})
 
     def test_barred_spurion_recognition(self):
-        from research.running.GeneralT3MixedWilsonTensor import _SPURION
+        from validation.rge.GeneralT3MixedWilsonTensor import _SPURION
         z=complex(0.18,0.24)
         self.assertEqual(_SPURION.findall('Bar[Coupling[T3MEU21, {}, 0]]'), [('Bar[','T3MEU21',']')])
         self.assertAlmostEqual(abs(z),0.3)
 
     def test_source_chirality_matches_native_runmatching_convention(self):
-        from research.running.GeneralT3MixedWilsonTensor import factorise_matched_term
+        from validation.rge.GeneralT3MixedWilsonTensor import factorise_matched_term
         bare = ("Bar[Coupling[y1, {Index[d$$1, Flavor], Index[d$$9, NFlavor]}, 0]]"
                 "*Bar[Coupling[y2, {Index[d$$2, Flavor], Index[d$$9, NFlavor]}, 0]]"
                 "*NCM[Transp[Field[l, Fermion, {}, {}]],"

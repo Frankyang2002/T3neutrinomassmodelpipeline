@@ -1,5 +1,11 @@
 # T3 research pipeline
 
+Current validation ownership: [physics validation consolidation](docs/PHYSICS_VALIDATION_LAYOUT.md). Historical campaigns are archived; remaining conditional physics references are not promoted to production.
+
+Current input and maintenance layout: [configuration and output organisation](docs/INPUT_MAINTENANCE_LAYOUT.md).
+
+Current repository consolidation: [core ownership and historical study retirement](docs/CORE_STUDY_LAYOUT.md). The redundant `model/`, `physics/` and `t3/` packages are removed. Historical thesis campaign commands are archived separately; retained validation dependencies remain available.
+
 RGE cleanup and source ownership: [RGE phases 1–3](docs/RGE_PHASE_1_3.md).
 
 Current numerical architecture: [organised numerical package](docs/NUMERICAL_ORGANISED_LAYOUT.md). All numerical running uses one log-scale IVP backend. The two matching thresholds, source conventions, benchmark data and independent checks retain their explicit boundaries. Apply the cumulative local cleanup installer rather than overlaying files; it also removes stale project bytecode caches and empty project directories. For standalone imports/tests, set `$env:PYTHONDONTWRITEBYTECODE = "1"` in PowerShell.
@@ -8,9 +14,9 @@ For the current two-phase source consolidation (105 → 65 Lagrangian source fil
 
 This cleanup is based on main 423ed2f4ebb3bfde2d7c0efff262f9afeacbc198. Install the cumulative replacement bundle into the existing local checkout using its preview/apply installer. A simple overlay would leave obsolete paths in place. See audit/README.md for the historical distribution record; the current file layout is documented above.
 
-The former standalone `scripts/` tree has been removed. Workflows now live with their responsible domain; see [workflow layout](docs/WORKFLOW_LAYOUT.md) and [command index](docs/WORKFLOW_INDEX.md). Historical research and validation are not part of the default numerical pipeline.
+The former standalone `scripts/` tree has been removed. Workflows now live with their responsible domain; see [workflow layout](docs/WORKFLOW_LAYOUT.md) and [command index](docs/WORKFLOW_INDEX.md). Historical research sources have been archived or moved into functional validation/reference and study directories; they are not part of the default numerical pipeline.
 
-Latest source cleanup: [streamline layout and verification](docs/STREAMLINE_LAYOUT.md). Historical benchmark-only commands and superseded validation launchers are retired; use the current workflow index for retained commands.
+Latest source cleanup: [removal of the research directory](docs/FORMER_RESEARCH.md), following [subsystem consolidation](docs/SUBSYSTEM_CONSOLIDATION.md), following the [research and validation consolidation](docs/RESEARCH_CLEANUP.md), following the [streamline layout and verification](docs/STREAMLINE_LAYOUT.md). Historical benchmark-only commands and superseded validation launchers are retired; use the current workflow index for retained commands.
 
 ## Start here
 
@@ -36,7 +42,7 @@ wolframscript -code 'Needs["Matchete`"]; Needs["RGBeta`"]; Print[$Version]'
 
 The first native run builds general UV and EFT1 renormalisable interactions and RGEs. Omit --model and choose a new study and run ID for the catalogue. B_-1 and C_-1 retain a mixed mass basis limitation in Matchete. The second run uses restricted matching. Its default CLI order is now UV → remove F at MF → remove all scalars at MS → SMEFT. Explicit threshold groups remain available for legacy studies. Native products go under output/ and Reports/output/. There is no automatic general-symbolic to general-numerical matching bridge.
 
-Use pipeline.py scan --help and pipeline.py fit --help for the original scan and bounded optimiser. A real fit needs a compatible scan configuration with parameter bounds, generated trajectory inputs and a successful seed result. The frozen reference configs are inputs under benchmarks/fitted_reference/. The optimiser unit test uses a toy residual. It does not reproduce a physics fit.
+Use pipeline.py scan --help and pipeline.py fit --help for the original scan and bounded optimiser. A real fit needs a compatible scan configuration with parameter bounds, generated trajectory inputs and a successful seed result. The frozen reference configs are inputs under configs/benchmarks/fitted_reference/. The optimiser unit test uses a toy residual. It does not reproduce a physics fit.
 
 To regenerate the scalar definitions from the included manifest, run in a clean working copy. These commands rewrite tracked source files.
 
@@ -87,7 +93,7 @@ python solve.py --build-app T3.pyz
 python T3.pyz --uv-demo all --compare --summary-only --out runs/portable
 ```
 
-The numerical solver and its portable build use only NumPy and SciPy. Keep the native research modules for regeneration and fitting.
+The numerical solver and its portable build use only NumPy and SciPy. Native exporters and optional validation/study modules remain for regeneration. Archived historical campaigns require the original source checkout.
 
 ## Earlier entry points
 
@@ -105,7 +111,7 @@ python solve.py --wilson runs/demo/A_-4/inputs/wilson.json --background runs/dem
 python -m pytest -q tests
 ```
 
-Use --demo B_-1 for one model. The demo saves paired examples under each model's inputs folder. Each JSON specifies a sibling NPZ with numerical arrays. The replay above remains synthetic. For an actual calculation supply both manifests from the same model, seed, matching context, source and scales with their corresponding NPZ files. Use a fixed common MS below MF. The scalar rotation must map the background coordinates to the supplied Wilson basis. See the input checks in t3/pipeline.py.
+Use --demo B_-1 for one model. The demo saves paired examples under each model's inputs folder. Each JSON specifies a sibling NPZ with numerical arrays. The replay above remains synthetic. For an actual calculation supply both manifests from the same model, seed, matching context, source and scales with their corresponding NPZ files. Use a fixed common MS below MF. The scalar rotation must map the background coordinates to the supplied Wilson basis. See the input checks in Numerical/Pipeline.py.
 
 ## Calculation
 

@@ -13,10 +13,10 @@ import sys
 from Numerical.running.Wilson import (
     MODELS, tag, verify_batch, read_json, save_json, digest,
 )
-from research.running.GeneralT3WilsonNormalizationAudit import (
+from validation.rge.GeneralT3WilsonNormalizationAudit import (
     FORMAT, STATUS, audit_model, master_evidence,
 )
-from research.running.workflows.RunT3GeneralWilsonPolynomialBatch import verified_source_path
+from validation.rge.workflows.RunT3GeneralWilsonPolynomialBatch import verified_source_path
 
 ROOT=Path(__file__).resolve().parents[2]
 DEFAULT_BOUNDARY=Path('output/general_observable/ordered_wilson_tensor_v4')

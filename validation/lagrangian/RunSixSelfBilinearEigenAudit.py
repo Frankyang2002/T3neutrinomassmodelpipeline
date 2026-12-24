@@ -29,7 +29,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 # When invoked as `python validation\lagrangian\RunSixSelfBilinearEigenAudit.py`, sys.path[0]
 # is Lagrangian rather than the repository root.  Add the repository root
-# explicitly so the existing research.experimental package is importable.
+# explicitly so the existing validation.provisional package is importable.
 # This changes only this runner process; no production code or PYTHONPATH.
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))

@@ -6,7 +6,7 @@ import numpy as np
 
 from Numerical.running.SMEFT import SMWeinbergInitialConditions
 from Numerical.running.SMEFT import run_weinberg_trajectory
-from physics.NeutrinoTrajectory import (
+from Numerical.observables.Neutrinos import (
     neutrino_mass_from_c5,
     scale_dependent_neutrino_observables,
 )

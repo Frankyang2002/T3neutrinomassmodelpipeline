@@ -17,7 +17,8 @@ from Numerical.optimisation.BenchmarkParameters import _parameters_from_config, 
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-GENERATED_NUMERICAL_CONFIG_DIR = PROJECT_ROOT / "configs" / "numerical_generated"
+GENERATED_NUMERICAL_CONFIG_DIR = PROJECT_ROOT / "output" / "configs" / "numerical_generated"
+
 
 
 def _load_json_object(path: Path) -> dict[str, Any]:
@@ -76,6 +77,31 @@ def prepare_model_numerical_config(
         flush=True,
     )
     return generated_path
+
+
+def write_effective_numerical_config(record: RunRecord, payload: dict[str, Any]) -> Path:
+    """Save the actual resolved numerical input with this run, not in source configs.
+
+    Disable benchmark search on the replay copy: its parameters already contain
+    the selected point. Preserve the original payload and sensitivity settings.
+    """
+    snapshot = deepcopy(payload)
+    if isinstance(snapshot.get("benchmark_search"), dict):
+        snapshot["benchmark_search"]["enabled"] = False
+    # Canonicalise only the old repository-relative target names on the replay
+    # copy (never mutate the source config or a frozen reference).
+    from Numerical.observables.OscillationLikelihood import resolve_oscillation_target_path
+    for section_name in ("benchmark_search", "sensitivity"):
+        section = snapshot.get(section_name)
+        if isinstance(section, dict) and "oscillation_target" in section:
+            raw = Path(str(section["oscillation_target"]))
+            if raw.as_posix() in {"configs/nufit_6_1_ic24_no.json", "configs/nufit_6_1_ic24_io.json"}:
+                resolved = resolve_oscillation_target_path(raw, PROJECT_ROOT)
+                if resolved.is_file():
+                    section["oscillation_target"] = resolved.relative_to(PROJECT_ROOT).as_posix()
+    path = record.output_dir / "data" / "effective_numerical_config.json"
+    _atomic_write_json(path, snapshot)
+    return path
 
 
 def freeze_resolved_benchmark_config(

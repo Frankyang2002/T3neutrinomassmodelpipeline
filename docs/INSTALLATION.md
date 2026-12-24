@@ -34,7 +34,7 @@ python -X utf8 -m model.SymbolicStudy --self-test
 .\tools\RunTests.ps1
 ```
 
-The core test selection is defined in `tools/RunTests.ps1`. The most recent user-reported local execution passed **189 tests** on 8 November 2026. That is a recorded baseline, **not** a fresh verification of every future checkout.
+The core test selection is defined in `tests/RunTests.ps1`. The most recent user-reported local execution passed **189 tests** on 8 November 2026. That is a recorded baseline, **not** a fresh verification of every future checkout.
 
 For the broader retained test suite:
 

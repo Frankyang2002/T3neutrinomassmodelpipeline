@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 import sympy as sp
 
-from research.matching.mixed import RunT3BCExtraWilsonSequential as new
+from validation.matching.mixed import RunT3BCExtraWilsonSequential as new
 
 
 TEMPLATE = {(1,3):-sp.Rational(1,4),(1,4):-sp.I/4,
@@ -54,7 +54,7 @@ def source_fixture(model='B_-1'):
 
 @pytest.fixture
 def projection_stubs(monkeypatch):
-    mod=ModuleType('research.experimental.GeneralT3WeinbergProjection')
+    mod=ModuleType('validation.provisional.GeneralT3WeinbergProjection')
     mod._analytic_mixed_template=lambda: {key:complex(v) for key,v in TEMPLATE.items()}
     mod.verify_production_c5_normalization=lambda wilson,match: {
        'status':'ProductionDirectC5NormalizationVerified',
@@ -123,8 +123,8 @@ def test_source_paths_are_BC_only():
 
 
 def test_frozen_selected_source_has_negative_log_sign(monkeypatch):
-    from research.experimental import GeneralT3ExtraWilsonTransport as trans
-    from research.experimental import GeneralT3WeinbergProjection as proj
+    from validation.provisional import GeneralT3ExtraWilsonTransport as trans
+    from validation.provisional import GeneralT3WeinbergProjection as proj
     class Comp:
         def __init__(self,key):self.higgs_pair=key
         def evaluate(self,l2,l1,f1,f2):return complex(TEMPLATE[self.higgs_pair])*(2*(np.conj(l1)*f1+np.conj(l2)*f2))
@@ -141,8 +141,8 @@ def test_frozen_selected_source_has_negative_log_sign(monkeypatch):
 
 
 def test_frozen_selected_source_vanishes_at_zero_portal(monkeypatch):
-    from research.experimental import GeneralT3ExtraWilsonTransport as trans
-    from research.experimental import GeneralT3WeinbergProjection as proj
+    from validation.provisional import GeneralT3ExtraWilsonTransport as trans
+    from validation.provisional import GeneralT3WeinbergProjection as proj
     class Comp:
         def __init__(self,key):self.higgs_pair=key
         def evaluate(self,l2,l1,f1,f2):return complex(TEMPLATE[self.higgs_pair])*(l1*f1+l2*f2)
@@ -196,7 +196,7 @@ def test_repository_source_artifacts_if_present(model):
     ps=new.sources(model)
     if any(not ps[k].is_file() for k in ('stage17','stage19','seed','wilson_rge','matching')):
         pytest.skip('full repository source artifacts not present in isolated environment')
-    from research.experimental.GeneralT3WeinbergProjection import (
+    from validation.provisional.GeneralT3WeinbergProjection import (
         verify_production_c5_normalization,)
     objects={key:json.loads(ps[key].read_text(encoding='utf-8-sig'))
              for key in ('stage17','stage19','seed','wilson_rge','matching')}

@@ -16,7 +16,7 @@ from pathlib import Path
 from itertools import product
 import sympy as sp
 from validation.group_factors.RGBetaTensorAlgebra import exact
-from research.orchestration.benchmarks.BCQuarticRemainderCovariance import PROPOSED, OLD, MODELS, components, run as run_python
+from validation.group_factors.BCQuarticRemainderCovariance import PROPOSED, OLD, MODELS, components, run as run_python
 
 DEFAULT=Path('output/general_t3_stage22')
 

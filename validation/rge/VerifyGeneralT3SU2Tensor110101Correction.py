@@ -15,7 +15,7 @@ if __name__ == "__main__" and not __package__:
 import argparse
 import json
 from pathlib import Path
-from research.orchestration.benchmarks.RGBeta110101Covariance import covariance, ORIGINAL_FIRST, ORIGINAL_REUSED, EXPECTED, PROPOSED, components, INDEX_GRID
+from validation.group_factors.RGBeta110101Covariance import covariance, ORIGINAL_FIRST, ORIGINAL_REUSED, EXPECTED, PROPOSED, components, INDEX_GRID
 
 
 def check(data: dict) -> dict:

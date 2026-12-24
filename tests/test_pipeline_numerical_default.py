@@ -11,7 +11,7 @@ from Reports.NumericalResults import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = (
-    PROJECT_ROOT / "configs" / "t3_numerical_default_B_alpha_m1.json"
+    PROJECT_ROOT / "configs" / "defaults" / "t3_numerical_default_B_alpha_m1.json"
 )
 
 

@@ -10,7 +10,7 @@ import numpy as np
 
 from Numerical.matching.mass_basis.ScalarMassBasis import REP, load_manifest, quadratic_kind, quadratic_mass_hessian
 from Numerical.matching.mass_basis.ScalarMassBasis import MixedDoubletMassBasis
-from research.experimental.GeneralT3SpectrumThresholdAdapter import (
+from validation.provisional.GeneralT3SpectrumThresholdAdapter import (
     DEFAULT_MANIFEST, RunningMassSample, scalar_spectrum,
     ordered_mass_events, find_mass_crossings,
 )

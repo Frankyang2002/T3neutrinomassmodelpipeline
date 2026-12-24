@@ -2,7 +2,7 @@
 
 import unittest
 import numpy as np
-from research.running.T3RunningQuarticTensor import (
+from validation.rge.T3RunningQuarticTensor import (
     RunningQuarticBasis, QuarticEvidenceError
 )
 

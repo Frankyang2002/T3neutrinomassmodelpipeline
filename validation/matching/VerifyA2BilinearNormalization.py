@@ -250,7 +250,7 @@ def main() -> int:
     folder=SYM_ROOT/args.symbolic_run_id/'A_m2'
     beta=verify_symbolic_export(folder)
     conventions=validate_source_conventions()
-    config=read(ROOT/'benchmarks/fitted_reference/T3_dS1_1_dS2_3_dF_2_alpha_m2.json')
+    config=read(ROOT/'configs/benchmarks/fitted_reference/T3_dS1_1_dS2_3_dF_2_alpha_m2.json')
     ordinary=config['base_state']['ordinary']
     m2=float(ordinary['mS2Sq'])
     mu_rgb=complex(args.mu2_fraction*m2*math.cos(args.mu2_phase),

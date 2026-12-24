@@ -10,11 +10,11 @@ from pathlib import Path
 
 import pytest
 
-from research.orchestration.ModelNames import shorten
+from common.T3Model import shorten
 from Reports.plotting.RunningTrajectoryData import SCENARIOS, discover_saved_runs
 from Reports.plotting.WithinModelComparison import LABELS
-from research.orchestration.archive_candidates.BuildComparisonReports import build_reports
-from model.FullStudy import COMPARISON_SCENARIOS, LAMBDA_T3_NORMALISATION
+from Reports.plotting.BuildComparisonReports import build_reports
+from Numerical.optimisation.FullStudy import COMPARISON_SCENARIOS, LAMBDA_T3_NORMALISATION
 
 
 def test_scenario_values_are_current() -> None:

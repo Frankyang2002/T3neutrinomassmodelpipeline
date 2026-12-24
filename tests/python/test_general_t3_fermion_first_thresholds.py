@@ -9,8 +9,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from research.experimental.GeneralT3CoupledUV import construct_uv_state, ALL_COMPLEX
-from research.experimental.GeneralT3HierarchicalTrajectory import (
+from validation.provisional.GeneralT3CoupledUV import construct_uv_state, ALL_COMPLEX
+from validation.provisional.GeneralT3HierarchicalTrajectory import (
     _threshold_scales, _guard_running_hierarchy, _validate_payload,
     _transport_summary, _matrix_json, _complex_json, ThresholdScales,
 )

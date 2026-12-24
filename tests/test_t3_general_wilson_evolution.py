@@ -14,7 +14,7 @@ from Numerical.running.Wilson import (
     FORMAT, STATUS, MODELS, GAMMA_FORMAT, tag, boundary_coordinates, digest,
     save_json, verify_batch, extend_to_gamma_basis, aggregate_source_coordinates, evolve_given_gamma,
 )
-from research.running.workflows.RunT3GeneralWilsonEvolution import main
+from validation.rge.workflows.RunT3GeneralWilsonEvolution import main
 
 
 def fake_tensor(model, source_index=1):

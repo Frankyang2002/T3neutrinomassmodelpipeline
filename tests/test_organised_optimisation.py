@@ -11,16 +11,16 @@ import numpy as np
 from Numerical import Pipeline
 from Numerical.optimisation import Fit, Scan, ScanConfig
 from Numerical.observables.OscillationLikelihood import OscillationFitTarget, evaluate_mass_matrix_fit
-from physics.NeutrinoTrajectory import neutrino_mass_from_c5, charged_lepton_mass_basis_matrix
-from model.FullStudy import _load_models
-from studies.analysis.BenchmarkSensitivity import gamma_grid, leading_prefactor_scale
+from Numerical.observables.Neutrinos import neutrino_mass_from_c5, charged_lepton_mass_basis_matrix
+from Numerical.optimisation.FullStudy import _load_models
+from Numerical.optimisation.BenchmarkSensitivity import gamma_grid, leading_prefactor_scale
 from tests.test_numerical_consolidation import make_payload, ROOT
 from tests import test_sobol_benchmark_search as sobol
 
 
 class OrganisedOptimisationTests(unittest.TestCase):
     def test_all16_point_evaluators_match_old_sequence(self):
-        target = OscillationFitTarget.from_json(ROOT / 'configs/nufit_6_1_ic24_no.json')
+        target = OscillationFitTarget.from_json(ROOT / 'configs/targets/nufit_6_1_ic24_no.json')
         families = {(1,3,2):'A',(2,2,1):'B',(2,2,3):'C',(3,1,2):'D',(3,3,2):'E'}
         # Synthetic physical-dimension coefficient, not a claim of native matching.
         c5 = 1e-15 * np.array([[1, 0.2j, 0.1], [0.2j, 2, 0.3], [0.1, 0.3, 3]])

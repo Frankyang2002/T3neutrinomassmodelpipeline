@@ -5,10 +5,10 @@ import unittest
 from dataclasses import replace
 import numpy as np
 
-from research.running.T3RunningQuarticTensor import (
+from validation.rge.T3RunningQuarticTensor import (
     RunningQuarticBasis, QuarticEvidenceError,
 )
-from research.running.T3QuarticWilsonBridge import (
+from validation.rge.T3QuarticWilsonBridge import (
     running_context, running_seven_term_beta,
 )
 from Numerical.sources.MasterBoundary import Context

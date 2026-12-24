@@ -66,7 +66,7 @@ def test_delegation_uses_same_study_name(monkeypatch):
     # The real pipeline delegates to both symbolic generation and PDF rendering.
     # Mock BOTH dependencies: the old test intercepted only the symbolic stage
     # and incorrectly invoked a real adapter with an incomplete fake module.
-    symbolic = ModuleType('model.SymbolicStudy')
+    symbolic = ModuleType('Lagrangian.model.SymbolicStudy')
     reports = ModuleType('Reports.GeneralSymbolicAdapter')
     calls = []
     symbolic.main = lambda argv: calls.append(('symbolic', argv)) or 0

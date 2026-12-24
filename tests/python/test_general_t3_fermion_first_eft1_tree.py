@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import pytest
 
-from research.running.workflows import RunGeneralT3FermionFirstEFT1Tree as task
+from validation.rge.workflows import RunGeneralT3FermionFirstEFT1Tree as task
 
 
 def certified(model='B_-1', stem='B_m1_final_eft1_fermion_first_tree'):

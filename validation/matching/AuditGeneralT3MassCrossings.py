@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from Numerical.matching.mass_basis.ScalarMassBasis import load_manifest
-from research.experimental.GeneralT3SpectrumThresholdAdapter import (
+from validation.provisional.GeneralT3SpectrumThresholdAdapter import (
     DEFAULT_MANIFEST, RunningMassSample, scalar_spectrum,
     ordered_mass_events, find_mass_crossings,
 )

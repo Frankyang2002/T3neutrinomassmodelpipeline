@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 import re
 from Reports.ReportGeneration import latex_escape_text
-from model.SymbolicStudy import ROOT
+from Lagrangian.model.SymbolicStudy import ROOT
 
 # Reuse the already implemented saved-expression TeXForm functions.
 from Reports.GeneralSymbolicAdapterLegacyConversions import matchete_terms, obtain_beta_latex
@@ -51,7 +51,7 @@ def _codes():
 
     # Capture couplings present only in native Matchete output, including
     # aliases not listed as *new* RGBeta vertices. Bounded to saved model files.
-    from model.SymbolicStudy import DEFAULT_DATA_ROOT
+    from Lagrangian.model.SymbolicStudy import DEFAULT_DATA_ROOT
     data_root = DEFAULT_DATA_ROOT
     if data_root.is_dir():
         for run_dir in sorted(data_root.iterdir()):

@@ -12,7 +12,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from research.running.legacy import ScalarThresholdHandoff as stage
+from validation.rge.legacy import ScalarThresholdHandoff as stage
 
 
 @dataclass
@@ -218,7 +218,7 @@ def test_invalid_model_rejected(tmp_path):
 
 
 def test_stage35_source_uses_verified_existing_threshold():
-    source = (Path(__file__).resolve().parents[2]/'research/running/legacy/ScalarThresholdHandoff.py').read_text()
+    source = (Path(__file__).resolve().parents[2]/'validation/rge/legacy/ScalarThresholdHandoff.py').read_text()
     assert 'build_final_sm_boundary(final_state, matching_scale_gev=STOP)' in source
     assert 'scalar_threshold_masses(final_state)' in source
     assert 'IntermediateEFTRunning' in source

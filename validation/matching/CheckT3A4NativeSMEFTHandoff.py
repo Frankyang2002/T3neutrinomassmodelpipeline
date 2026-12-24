@@ -10,15 +10,15 @@ from pathlib import Path
 import numpy as np
 
 from validation.diagnostics.RunningDiagnostics import mixing_angles_from_pmns_abs
-from research.parallel_t3.background.general_batch1_api import decode_native, read_json
-from research.parallel_t3.complete.a4_direct_hard_soft import digest_file
+from validation.matching.background.general_batch1_api import decode_native, read_json
+from validation.matching.conditional.a4_direct_hard_soft import digest_file
 from validation.matching.CheckT3A4NativeWeinbergNumerics import (
     ATOL_FRACTION,
     RTOL,
     matrix_comparison,
     require,
 )
-from research.matching.aminus4.RunT3A4DirectHardSoft import B1, _matches_text_digest, _run_smeft
+from validation.matching.aminus4.RunT3A4DirectHardSoft import B1, _matches_text_digest, _run_smeft
 
 MZ_GEV = 91.1876
 NATIVE_BOUNDARY = 'comparisons.sequential_total.actual_GeVinv'

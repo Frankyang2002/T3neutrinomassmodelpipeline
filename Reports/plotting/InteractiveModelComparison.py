@@ -26,7 +26,7 @@ import math
 import shutil
 from pathlib import Path
 from typing import Any
-from research.orchestration.ModelNames import shorten
+from common.T3Model import shorten
 import numpy as np
 
 from Reports.plotting.WeinbergMatchedContinuation import (

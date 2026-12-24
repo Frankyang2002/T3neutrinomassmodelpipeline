@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import sympy as sp
 
-from research.experimental.T3BCCoupledWilsonTensor import (
+from validation.provisional.T3BCCoupledWilsonTensor import (
  PAIRS, flavor_pairs, independent_tensor, rhs_master, interpolate_kernels,
  integrate_coupled, flavor_to_matrix, _symmetric_lookup, _sympy_expression_lambdas,
  weinberg_projection, matchete_from_rgbeta,
@@ -251,7 +251,7 @@ def test_context_source_paths_if_repo_present():
     f=root/'output/general_t3_stage22/matchete_tensors.json'
     if not f.is_file():pytest.skip('full public repository not available in isolated container')
     import json
-    from research.experimental.T3BCCoupledWilsonTensor import extra_matchete_templates
+    from validation.provisional.T3BCCoupledWilsonTensor import extra_matchete_templates
     data=json.loads(f.read_text(encoding='utf-8'))
     for model in ('B_-1','C_-1'):
         templates=extra_matchete_templates(data,model)

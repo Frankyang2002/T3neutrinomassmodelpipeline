@@ -240,7 +240,7 @@ def main(argv=None):
     parser.add_argument('--output', type=Path,
                         default=PROJECT_ROOT / 'Reports/output/display/interactive_correlations.html')
     parser.add_argument('--target-config', type=Path,
-                        default=PROJECT_ROOT / 'configs/nufit_6_1_ic24_no.json')
+                        default=PROJECT_ROOT / 'configs/targets/nufit_6_1_ic24_no.json')
     args = parser.parse_args(argv)
     build(args.source, args.output, args.target_config if args.target_config.is_file() else None)
     return 0

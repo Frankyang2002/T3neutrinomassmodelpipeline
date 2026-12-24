@@ -12,7 +12,7 @@ from typing import Any
 
 import numpy as np
 
-from research.orchestration.ModelNames import is_model, shorten
+from common.T3Model import is_model, shorten
 
 # Retained for consumers that import the historical pattern.
 MODEL_PATTERN = re.compile(r'T3_dS1_(\d+)_dS2_(\d+)_dF_(\d+)_alpha_[mp]\d+')

@@ -1,9 +1,9 @@
 from pathlib import Path
 from types import SimpleNamespace
 from common.PipelineCLI import build_argument_parser, resolve_pipeline_plan
-from model.FullStudy import _load_models
+from Numerical.optimisation.FullStudy import _load_models
 from Numerical.optimisation import Fit as opt
-from model import SymbolicStudy as symbolic
+from Lagrangian.model import SymbolicStudy as symbolic
 from RGE.general import GenerateGeneralT3RGBetaBasis as basis
 from validation.lagrangian import GenerateGeneralScalarWLManifest as manifest
 import json

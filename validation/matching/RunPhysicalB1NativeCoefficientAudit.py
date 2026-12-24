@@ -16,10 +16,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from research.lo_certification.physical_normalisation.b1_native_action_contract import (  # noqa E402
+from validation.normalisation.physical_normalisation.b1_native_action_contract import (  # noqa E402
     ActionContractError, require, verify_record,
 )
-from research.lo_certification.physical_normalisation.b1_matchete_weyl import (  # noqa E402
+from validation.normalisation.physical_normalisation.b1_matchete_weyl import (  # noqa E402
     four_spinor_witness, spurion_charge, model_specs,
 )
 from validation.matching.RunPhysicalB1WeylAudit import guard_source, git_revision  # noqa E402

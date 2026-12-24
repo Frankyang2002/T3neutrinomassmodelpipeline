@@ -15,12 +15,12 @@ import types
 import numpy as np
 import pytest
 
-from research.running.legacy.CoupledUVRunning import (
+from validation.rge.legacy.CoupledUVRunning import (
     MODELS, START, STOP, BETA_CONVENTION, COMPLEX_REUSED,
     inventories, stage29_values, config_path, prepare_state,
     validate_export, summarize,
 )
-from research.running.legacy.CoupledA0UVRunning import integrate_vector
+from validation.rge.legacy.CoupledA0UVRunning import integrate_vector
 
 COUNTS = {'A_-2': (5, 0), 'A_-4': (0, 0), 'B_+1': (1, 0),
           'B_-1': (1, 6), 'B_-3': (1, 0), 'C_+1': (1, 0),
@@ -159,7 +159,7 @@ def test_reject_corrupt_live_rgbeta_export(field,change):
 
 
 def test_both_reused_benchmark_values_are_overwritten_in_memory(monkeypatch):
-    import research.running.legacy.CoupledUVRunning as module
+    import validation.rge.legacy.CoupledUVRunning as module
     entry,new,reused=inventories(make_registry(),'B_-1')
     original={'representation':{'d_s1':2,'d_s2':2,'d_f':1,'alpha':-1,'shared_scalar':False},
               'base_state':{'mu_gev':START,'ordinary':{
@@ -191,7 +191,7 @@ def test_backward_integrator_for_zero_and_six_new_complex_slots():
 
 
 def test_wolfram_export_uses_projected_native_quartic_betas_without_headless_check():
-    path=Path(__file__).resolve().parents[2]/'research/matching/native/ExportGeneralT3AllModelsUVOneLoop.wl'
+    path=Path(__file__).resolve().parents[2]/'Lagrangian/matching/native/ExportGeneralT3AllModelsUVOneLoop.wl'
     s=path.read_text(encoding='utf-8')
     assert s.index('Needs["RGBeta`"]') < s.index('T3S31Export[] :=')
     assert 'BetaTerm[Quartic,1]' in s
@@ -203,7 +203,7 @@ def test_wolfram_export_uses_projected_native_quartic_betas_without_headless_che
 
 def test_runner_only_targets_15_and_summary_does_not_fake_completion():
     root=Path(__file__).resolve().parents[2]
-    s=(root/'research/running/workflows/RunGeneralT3CoupledUVRunning.ps1').read_text(encoding='utf-8')
+    s=(root/'validation/rge/workflows/RunGeneralT3CoupledUVRunning.ps1').read_text(encoding='utf-8')
     assert 'ExportGeneralT3AllModelsUVOneLoop.wl' in s
     assert 'CoupledUVRunning --model' in s
     assert 'CoupledUVRunning --summary' in s
@@ -211,7 +211,7 @@ def test_runner_only_targets_15_and_summary_does_not_fake_completion():
 
 
 def test_summary_fails_closed_without_saved_results(tmp_path,monkeypatch):
-    from research.running.legacy import CoupledUVRunning as module
+    from validation.rge.legacy import CoupledUVRunning as module
     reg=make_registry()
     fake_registry=tmp_path/'registry.json'
     fake_registry.write_text(json.dumps(reg),encoding='utf-8')
@@ -237,7 +237,7 @@ def test_wolfram_registry_empty_symbol_lists_preserved():
     Class A_-2 has five new couplings but no reused couplings; A_-4 has
     neither. Both symbol lists must be mapped record-by-record.
     """
-    path = Path(__file__).resolve().parents[2] / 'research/matching/native/ExportGeneralT3AllModelsUVOneLoop.wl'
+    path = Path(__file__).resolve().parents[2] / 'Lagrangian/matching/native/ExportGeneralT3AllModelsUVOneLoop.wl'
     source = path.read_text(encoding='utf-8')
     assert 'newRows=Lookup[entry,"new_rgbeta_symbols",Missing["new_rgbeta_symbols"]]' in source
     assert 'reusedRows=Lookup[entry,"preexisting_rgbeta_symbols",Missing["preexisting_rgbeta_symbols"]]' in source

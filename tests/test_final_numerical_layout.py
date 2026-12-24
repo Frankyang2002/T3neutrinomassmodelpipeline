@@ -10,7 +10,7 @@ from Numerical import Pipeline, running as Running, Config
 from Numerical.optimisation import BenchmarkSearch
 from Numerical.matching import FermionMatching
 from Numerical.running import Wilson
-from model.FullStudy import _load_models
+from Numerical.optimisation.FullStudy import _load_models
 from examples.NumericalDemo import example
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +29,9 @@ class FinalNumericalLayoutTests(unittest.TestCase):
                     'optimisation/Scan.py', 'State.py', 'running/Wilson.py',
                     'optimisation/__init__.py', 'optimisation/ScanConfig.py',
                     'optimisation/BenchmarkParameters.py', 'optimisation/BenchmarkSearch.py',
-                    'observables/OscillationLikelihood.py'}
+                    'observables/OscillationLikelihood.py', 'observables/NeutrinoMass.py',
+                    'observables/LowEnergyNeutrino.py', 'optimisation/FullStudy.py',
+                    'optimisation/BenchmarkSensitivity.py', 'optimisation/YukawaGrouping.py'}
         actual = {p.relative_to(ROOT/'Numerical').as_posix() for p in (ROOT/'Numerical').rglob('*')
                   if p.is_file() and '__pycache__' not in p.parts}
         self.assertEqual(actual, expected)
@@ -37,7 +39,8 @@ class FinalNumericalLayoutTests(unittest.TestCase):
         for old, rec in ledger.items():
             self.assertFalse((ROOT/old).exists(), old)
             if rec['replacement']:
-                self.assertTrue((ROOT/rec['replacement']).is_file(), old)
+                from tests.test_workflow_layout import assert_current_destination
+                assert_current_destination(rec['replacement'])
 
     def test_single_ivp_backend_and_workflow_ownership(self):
         # Only IVP imports the SciPy IVP backend. Other modules call it.
@@ -51,14 +54,14 @@ class FinalNumericalLayoutTests(unittest.TestCase):
         self.assertEqual(FermionMatching.assemble_fermion_boundary.__module__, 'Numerical.matching.FermionMatching')
 
     def test_preserved_frozen_inputs_and_project_paths(self):
-        manifest = json.loads((ROOT/'benchmarks/fitted_reference/benchmark_manifest.json').read_text())
+        manifest = json.loads((ROOT/'configs/benchmarks/fitted_reference/benchmark_manifest.json').read_text())
         rows = _load_models()
         self.assertEqual({f"{identify_t3_class(*dims[:3])}_{dims[3]:+d}" for _, dims, _ in rows}, set(ALL_MODELS))
         for row in manifest['models']:
             p = ROOT/row['config_path']
             self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(), row['sha256'])
-        self.assertEqual(Config.GENERATED_NUMERICAL_CONFIG_DIR, ROOT/'configs/numerical_generated')
-        self.assertEqual(BenchmarkSearch._resolve_target_path({}), ROOT/'configs/nufit_6_1_ic24_no.json')
+        self.assertEqual(Config.GENERATED_NUMERICAL_CONFIG_DIR, ROOT/'output/configs/numerical_generated')
+        self.assertEqual(BenchmarkSearch._resolve_target_path({}), ROOT/'configs/targets/nufit_6_1_ic24_no.json')
 
 
 if __name__ == '__main__':

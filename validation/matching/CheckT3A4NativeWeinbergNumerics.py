@@ -12,10 +12,10 @@ import numpy as np
 import sympy as sp
 from sympy.parsing.mathematica import parse_mathematica
 
-from research.parallel_t3.background.general_batch1_api import decode_native, encode_native, read_json
-from research.parallel_t3.complete.a4_direct_hard_soft import digest_file, split_matchete_sum
-from research.running.T3A4NativeWilsonBridge import native_fermion_mass_basis
-from research.matching.aminus4.RunT3A4DirectHardSoft import B1, _matches_text_digest
+from validation.matching.background.general_batch1_api import decode_native, encode_native, read_json
+from validation.matching.conditional.a4_direct_hard_soft import digest_file, split_matchete_sum
+from validation.rge.T3A4NativeWilsonBridge import native_fermion_mass_basis
+from validation.matching.aminus4.RunT3A4DirectHardSoft import B1, _matches_text_digest
 
 Bar, CG, Coupling, DiracProduct, Field, Index, NCM, Proj, SU2L, Transp, eps = map(
     sp.Function, 'Bar CG Coupling DiracProduct Field Index NCM Proj SU2L Transp eps'.split()

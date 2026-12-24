@@ -16,7 +16,7 @@ from typing import Any
 
 from Reports.plotting.InteractiveModelComparison import write_dashboard
 from Reports.plotting.RunningResultFigures import generate_running_result_figures
-from model.FullStudy import LAMBDA_T3_NORMALISATION
+from Numerical.optimisation.FullStudy import LAMBDA_T3_NORMALISATION
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATA_INPUT = PROJECT_ROOT / 'output' / 'full'

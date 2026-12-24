@@ -8,7 +8,7 @@ import unittest
 
 import numpy as np
 
-from model.FullStudy import _load_models
+from Numerical.optimisation.FullStudy import _load_models
 from Numerical.optimisation.ScanConfig import build_uv_state_from_config
 from Numerical.State import pack_uv_state, pack_intermediate_scalar_state
 from Numerical.running import run_uv_segment, run_intermediate_scalar_segment

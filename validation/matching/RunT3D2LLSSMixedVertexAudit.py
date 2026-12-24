@@ -10,11 +10,11 @@ from pathlib import Path
 import numpy as np
 from scipy.integrate import quad
 
-from research.parallel_t3.complete.hard_llhh_source import extract_inventory
+from validation.matching.conditional.hard_llhh_source import extract_inventory
 from Numerical.matching.mass_basis.FermionMassBasis import _heavy_mass_basis_data
-from research.running.GeneralT3DynamicFermionWilson import uv_from_json
-from research.matching.self_bilinear.RunT3D2LLSSPortalHandoff import check_scalar_source, snapshot, source_scalar_projection
-from research.matching.self_bilinear.RunT3D2LLSSRunningBenchmark import EXTRA_HIGGS, independent_uv
+from validation.rge.GeneralT3DynamicFermionWilson import uv_from_json
+from validation.matching.self_bilinear.RunT3D2LLSSPortalHandoff import check_scalar_source, snapshot, source_scalar_projection
+from validation.matching.self_bilinear.RunT3D2LLSSRunningBenchmark import EXTRA_HIGGS, independent_uv
 from validation.matching.RunT3D2NativeLLSSAudit import (
     B2_SUBDIR, HBAR, MODEL, QUARTICS, ROOT, SECTORS, TOL, encode_native, insist,
     native_split_scalar_squared_masses, project, read_json, read_terms, relative, sha,

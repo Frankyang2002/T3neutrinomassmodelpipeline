@@ -219,7 +219,7 @@ def calculate(data):
             'native_rgbeta_coupling_functions_checked': 50,
             'native_rgbeta_unique_arrangements_checked': 50,
             'upstream_rgbeta_source': 'aethomsen/RGBeta Package/FieldsAndCouplings.m lines 751-787, 931-941, 1035-1046',
-            'matchete_source': 'research/rge/native/ExportGeneralT3ScalarTensorMatchete.wl and Lagrangian/interactions/ScalarPotential.wl',
+            'matchete_source': 'RGE/general/wolfram/ExportGeneralT3ScalarTensorMatchete.wl and Lagrangian/interactions/ScalarPotential.wl',
         },
         'conditional_assumptions': [
             'The physical Matchete interaction uses +lambda_M multiplied by the exported invariant in the Lagrangian',

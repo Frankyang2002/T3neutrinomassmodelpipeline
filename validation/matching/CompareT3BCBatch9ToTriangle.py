@@ -252,7 +252,7 @@ def input_gates(root: Path,model: str):
             model+': inherited raw-pole/common-scale checks not passed')
     validate_direct_report(read_json(pj),model,pd)
     # Reuse the project's numerical input decoder; never re-evaluate Match.
-    from research.running.T3MixedBatch6Numerics import numerical_inputs
+    from validation.rge.T3MixedBatch6Numerics import numerical_inputs
     inp=numerical_inputs(model,read_json(pr),read_json(pp),conditional_quartic_map=True)
     require(set(inp['couplings'])==Q_NAMES,'Native quartic set changed')
     identical(inp['mf'],np.asarray(b8['fermion_mass_eigenvalues_gev'],float),'MF')
@@ -301,7 +301,7 @@ def compare_model(root:Path, model:str, v22, tolerance:float, sample_base:float)
     pass_gate=all(x<=tolerance for x in (leading_residual,convergence,
                                          slope_convergence,slope_residual))
     hashes={name:source_record(root,path) for name,path in paths.items()}
-    extra_script=root/'research/experimental/mixed/DirectVsSequentialOneLoop.experimental.py'
+    extra_script=root/'validation/provisional/mixed/DirectVsSequentialOneLoop.experimental.py'
     hashes['direct_parser']=source_record(root,extra_script)
     hashes['batch10_comparator']=source_record(root,root/'validation/matching/CompareT3BCBatch9ToTriangle.py')
     return {
@@ -376,10 +376,10 @@ def self_test(root: Path) -> None:
     require(relative_frobenius(a,2*a)>.4,'Incorrect factor-of-two accepted')
     # Run existing v22 safe Matchete parser and v17 triangle/quadrature tests;
     # these do NOT require any missing v14--v17 audit JSON files.
-    v22=import_source(root/'research/experimental/mixed/DirectVsSequentialOneLoop.experimental.py',
+    v22=import_source(root/'validation/provisional/mixed/DirectVsSequentialOneLoop.experimental.py',
                       't3_batch10_v3_direct_selftest')
     v22.self_test()
-    v17=import_source(root/'research/experimental/mixed/CompareT3BCFiniteEnvelopeToTriangle.experimental.py',
+    v17=import_source(root/'validation/provisional/mixed/CompareT3BCFiniteEnvelopeToTriangle.experimental.py',
                       't3_batch10_v3_master_selftest')
     v17.check_three_mass_integral()
     print('PASS: Batch 10 v3 four-point power/log extraction, direct parser, independent triangle integral')
@@ -402,7 +402,7 @@ def main(argv: list[str]|None=None) -> int:
             'Invalid relative matrix tolerance')
     out=root/OUTPUT_BASE/a.run_id
     require(not out.exists(),'Refusing to overwrite prior run: '+str(out))
-    v22=import_source(root/'research/experimental/mixed/DirectVsSequentialOneLoop.experimental.py',
+    v22=import_source(root/'validation/provisional/mixed/DirectVsSequentialOneLoop.experimental.py',
                       't3_batch10_v3_native_direct')
     models={}; errors={}
     for model in STEMS:

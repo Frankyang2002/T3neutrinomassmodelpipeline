@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from research.orchestration.benchmarks import RunT3FullScalarNeutrino as m
+from validation.matching.workflows import RunT3FullScalarNeutrino as m
 
 
 def test_classification_is_exhaustive():

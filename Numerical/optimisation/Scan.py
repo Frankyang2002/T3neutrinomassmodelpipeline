@@ -13,7 +13,7 @@ from Numerical.sources.CoefficientEvaluation import FinalC5TrajectoryEvaluator
 from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
-from physics.NeutrinoTrajectory import charged_lepton_mass_basis_matrix, neutrino_mass_from_c5
+from Numerical.observables.Neutrinos import charged_lepton_mass_basis_matrix, neutrino_mass_from_c5
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 UVState = T3UVState | SharedT3UVState

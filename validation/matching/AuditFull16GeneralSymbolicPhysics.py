@@ -23,8 +23,8 @@ from pathlib import Path
 import re
 from typing import Any
 
-from model import SymbolicStudy as general
-from model import ScalarInventory as scalar
+from Lagrangian.model import SymbolicStudy as general
+from Lagrangian.model import ScalarInventory as scalar
 from validation.lagrangian.AuditGeneralT3QuadraticBasis import audit as quadratic_audit
 from Numerical.matching.mass_basis.ScalarMassBasis import REP, load_manifest, quadratic_kind
 

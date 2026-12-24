@@ -1,4 +1,4 @@
-"""Algebraic unit tests for research/running/workflows/RunT3EFT1LLSSIsolation.py.
+"""Algebraic unit tests for validation/rge/workflows/RunT3EFT1LLSSIsolation.py.
 
 Synthetic tensor tests only; not end-to-end physical 16-model integration.
 """
@@ -6,11 +6,14 @@ import unittest
 from types import SimpleNamespace
 import numpy as np
 
-from research.running.workflows.RunT3EFT1LLSSIsolation import (
+from validation.rge.workflows.RunT3EFT1LLSSIsolation import (
     llss_to_llhh_quartic_source, make_llss_off_beta, summarize_model, CASES,
-    OBSERVABLES, _build_heatmap_matrix, _rederive_heatmap_percentages, _render_heatmaps,
     make_cached_batch1_verifier, ALLOWED_CACHED_BATCH1_SOURCE_MISMATCH,
-    _write_donor_report, _plot_style)
+)
+from Reports.plotting.LLSSIsolationReport import (
+    OBSERVABLES, _build_heatmap_matrix, _rederive_heatmap_percentages, _render_heatmaps,
+    _write_donor_report, _plot_style,
+)
 
 
 class TestSourceIsolation(unittest.TestCase):

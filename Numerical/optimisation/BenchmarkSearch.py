@@ -5,7 +5,7 @@ import hashlib
 import json
 import math
 import numpy as np
-from Numerical.observables.OscillationLikelihood import OscillationFitTarget
+from Numerical.observables.OscillationLikelihood import OscillationFitTarget, resolve_oscillation_target_path
 from Numerical.optimisation.BenchmarkParameters import BenchmarkParameter, _parameters_from_config, _representation_payload, apply_benchmark_parameters, generate_sobol_parameter_points, model_benchmark_key, retarget_payload_to_record
 from Numerical.optimisation.Fit import EvaluationRecorder, OptimizerParameter, estimate_local_sensitivities, optimise_reduced_least_squares, unit_vector_from_parameters
 from Numerical.optimisation.Scan import make_t3_point_evaluator
@@ -65,11 +65,9 @@ def _resolve_target_path(
 
     raw = search.get(
         "oscillation_target",
-        "configs/nufit_6_1_ic24_no.json",
+        "configs/targets/nufit_6_1_ic24_no.json",
     )
-    path = Path(str(raw))
-    if not path.is_absolute():
-        path = PROJECT_ROOT / path
+    path = resolve_oscillation_target_path(str(raw), PROJECT_ROOT)
 
     if not path.is_file():
         raise FileNotFoundError(

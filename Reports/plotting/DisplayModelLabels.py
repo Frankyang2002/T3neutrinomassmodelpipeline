@@ -12,7 +12,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 import re
 
-from research.orchestration.ModelNames import model_label, shorten
+from common.T3Model import model_label, shorten
 
 _LONG_ID = re.compile(r'(?<![\w])T3_dS1_\d+_dS2_\d+_dF_\d+_alpha_[mp]\d+(?!\w)')
 _SHORT_ID = re.compile(r'(?<![\w])T3-[A-E]-[mp]\d+(?!\w)')

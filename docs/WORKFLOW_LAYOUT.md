@@ -1,6 +1,6 @@
 # Workflows without a separate scripts tree
 
-The table below records the earlier relocation. For subsequent removals, current ownership and regression results, see [streamline layout](STREAMLINE_LAYOUT.md).
+The table below records the earlier relocation. For subsequent removals, current ownership and regression results, see [former research directory removal](FORMER_RESEARCH.md) and [streamline layout](STREAMLINE_LAYOUT.md). The table is historical, not the current directory structure.
 
 The former top-level `scripts/` directory has been removed. Use the root
 `pipeline.py` / `solve.py` commands for ordinary calculations. The physical

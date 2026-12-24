@@ -19,7 +19,7 @@ import sympy as sp
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from research.lo_certification.physical_normalisation.b1_matchete_weyl import (
+from validation.normalisation.physical_normalisation.b1_matchete_weyl import (
     B1Error,model_specs,complex_array,construct_components,four_spinor_witness,
     spurion_charge,relative,require,encode)
 
@@ -28,7 +28,7 @@ COMPONENT=Path('Reports/output/full/multiplicity/component_support_audit.json')
 GENERATOR=Path('Reports/output/full/multiplicity/matchete_generator_analysis.json')
 COVARIANCE=Path('Reports/output/full/multiplicity/cg_covariance_audit.json')
 FROZEN=Path('output/general_observable/lo_direct_one_loop/provisional_inputs')
-BENCHMARK=Path('benchmarks/fitted_reference')
+BENCHMARK=Path('configs/benchmarks/fitted_reference')
 # GitHub main at commit 0b210f18... fetched read-only on 2026-11-03.
 # Git blob IDs protect against silently assuming different local source rules.
 SOURCE_GIT_BLOBS={
@@ -36,7 +36,7 @@ SOURCE_GIT_BLOBS={
  'Lagrangian/model/T3Fields.wl':'65467ede6ef06a7743e3ca2878debf777dc94507',
  'Lagrangian/model/LagrangianBuilder.wl':'98d549cda503b751380dc10c4a56212e5312ccd8',
  'Lagrangian/model/SU2Invariants.wl':'dbe0cd490204dec363fcf4278f079b58c8ddcefc',
- 'research/orchestration/benchmarks/BuildT3DirectOneLoopInputs.py':'976a5c6303c637b7d1e45942a8dfa06f7e780ac7',
+ 'validation/direct_one_loop/BuildT3DirectOneLoopInputs.py':'976a5c6303c637b7d1e45942a8dfa06f7e780ac7',
  'validation/direct_one_loop/core.py':'abbf261fbf2ca2561482d3e53b84452d1654610e',
  'RGE/running/rgbeta/T3RGBetaModel.wl':'7af7a4ddf99a7e38210543a21b3b1cda203eaf02',
 }

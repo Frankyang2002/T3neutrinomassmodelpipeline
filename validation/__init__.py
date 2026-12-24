@@ -1,5 +1,5 @@
-"""Independent physics-validation entry points for the T3 pipeline.
+"""Independent checks, diagnostics and clearly labelled conditional reference calculations.
 
-Validation modules may consume production outputs, but production matching and
-running modules must not import this package.
+The production pipeline may invoke validation gates and reporting diagnostics;
+conditional reference workflows never become authoritative production matching.
 """

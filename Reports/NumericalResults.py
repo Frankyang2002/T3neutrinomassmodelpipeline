@@ -36,13 +36,13 @@ from Reports.plotting.RunningResultFigures import generate_running_result_figure
 from validation.diagnostics.IntermediateWeinbergDiagnostics import sample_intermediate_direct_weinberg
 from Numerical.optimisation.BenchmarkSearch import resolve_model_benchmark
 from validation.diagnostics.FinalC5ContributionDiagnostics import evaluate_final_c5_contributions
-from studies.analysis.BenchmarkSensitivity import run_t3_sensitivity_scan
+from Numerical.optimisation.BenchmarkSensitivity import run_t3_sensitivity_scan
 from Numerical.Pipeline import build_sm_weinberg_initial_conditions
 from Numerical.optimisation.ScanConfig import build_uv_state_from_config
 from Numerical.Pipeline import run_renormalisable_t3_trajectory
 from Numerical.running.SMEFT import run_weinberg_trajectory
-from physics.NeutrinoObservables import calculate_neutrino_observables
-from physics.NeutrinoTrajectory import (
+from Numerical.observables.Neutrinos import calculate_neutrino_observables
+from Numerical.observables.Neutrinos import (
     charged_lepton_mass_basis_matrix,
     neutrino_mass_from_c5,
     scale_dependent_neutrino_observables,
@@ -312,6 +312,8 @@ def _run_and_build_payload(
         final_weinberg_path=final_weinberg_path,
     )
     payload = benchmark.payload
+    from Numerical.Config import write_effective_numerical_config
+    effective_config = write_effective_numerical_config(record, payload)
 
     uv_payload = load_rgbeta_payload(uv_rgbeta_path)
     intermediate_payload = load_rgbeta_payload(intermediate_rgbeta_path)
@@ -459,11 +461,10 @@ def _run_and_build_payload(
     if isinstance(sensitivity_cfg, dict) and sensitivity_cfg.get("enabled", False):
         target_value = sensitivity_cfg.get(
             "oscillation_target",
-            "configs/nufit_6_1_ic24_no.json",
+            "configs/targets/nufit_6_1_ic24_no.json",
         )
-        target_path = Path(target_value)
-        if not target_path.is_absolute():
-            target_path = Path(__file__).resolve().parents[1] / target_path
+        from Numerical.observables.OscillationLikelihood import resolve_oscillation_target_path
+        target_path = resolve_oscillation_target_path(target_value, PROJECT_ROOT)
 
         sensitivity_payload = run_t3_sensitivity_scan(
             base_payload=payload,
@@ -477,6 +478,7 @@ def _run_and_build_payload(
         "status": "Success",
         "source": "PipelineNumericalResults",
         "numerical_config": str(Path(config_path).resolve()),
+        "effective_numerical_config": effective_config.relative_to(record.output_dir).as_posix(),
         "ordering": low_observables.ordering,
         "vev_gev": vev,
         "scales_gev": {

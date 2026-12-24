@@ -7,11 +7,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from research.orchestration.ModelNames import shorten
+from common.T3Model import shorten
 from Reports.plotting.RunningTrajectoryData import (
     SCENARIOS, discover_saved_runs, extract_trajectory,
 )
-from research.orchestration.archive_candidates.BuildComparisonReports import build_reports
+from Reports.plotting.BuildComparisonReports import build_reports
 
 MODEL = "T3_dS1_3_dS2_3_dF_2_alpha_m2"
 SHORT_MODEL = shorten(MODEL)

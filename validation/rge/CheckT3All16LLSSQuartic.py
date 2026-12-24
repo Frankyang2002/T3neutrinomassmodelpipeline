@@ -10,10 +10,10 @@ from pathlib import Path
 
 import numpy as np
 
-from research.parallel_t3.complete.a4_direct_hard_soft import _direct_uv_integrals
+from validation.matching.conditional.a4_direct_hard_soft import _direct_uv_integrals
 from Numerical.matching.ScalarMatching import b0bar
-from research.running.All16ConditionalFullWilsonTrial import original_scalar_generators
-from research.running.Aminus4EFT1Couplings import su2_generators
+from validation.rge.All16ConditionalFullWilsonTrial import original_scalar_generators
+from validation.rge.Aminus4EFT1Couplings import su2_generators
 from Numerical.running.Wilson import gauge_ward_residual
 from Numerical.running.WilsonBeta import Couplings, six_term_beta_total
 from validation.matching.CheckT3All16SignedBaselinePortal import (

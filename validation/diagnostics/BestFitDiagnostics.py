@@ -17,7 +17,7 @@ It produces:
 
 No matching formula or oscillation observable definition is duplicated here.
 The module reuses FinalC5TrajectoryAdapter, ScanCLI, T3Trajectory,
-WeinbergTrajectory and physics.NeutrinoObservables.
+WeinbergTrajectory and Numerical.observables.Neutrinos.
 """
 
 from __future__ import annotations
@@ -272,10 +272,10 @@ def run_best_fit_diagnostics(
     from Numerical.optimisation.ScanConfig import build_uv_state_from_config, load_scan_config, validate_scan_inputs
     from Numerical.Pipeline import run_renormalisable_t3_trajectory
     from Numerical.running.SMEFT import run_weinberg_trajectory
-    from physics.NeutrinoObservables import (
+    from Numerical.observables.Neutrinos import (
         calculate_neutrino_observables,
     )
-    from physics.NeutrinoTrajectory import (
+    from Numerical.observables.Neutrinos import (
         charged_lepton_mass_basis_matrix,
         neutrino_mass_from_c5,
         scale_dependent_neutrino_observables,

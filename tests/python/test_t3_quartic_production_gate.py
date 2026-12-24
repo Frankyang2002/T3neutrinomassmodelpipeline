@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from research.running.T3QuarticProductionGate import audit_gate
-from research.running.T3RunningQuarticTensor import QuarticEvidenceError
+from validation.rge.T3QuarticProductionGate import audit_gate
+from validation.rge.T3RunningQuarticTensor import QuarticEvidenceError
 import numpy as np
 
 

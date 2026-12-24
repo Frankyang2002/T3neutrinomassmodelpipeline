@@ -1,74 +1,22 @@
-# Repository layout after cleanup
+# Repository layout
 
-## Supported entry points
+The maintained calculation follows UV → integrate out all BSM fermions → scalar EFT → integrate out all BSM scalars → SMEFT. The supported entry points are `pipeline.py`, `solve.py` and `full16_symbolic.py`.
 
-Run from the repository root. Primary interfaces are `pipeline.py`,
-`solve.py`, and `full16_symbolic.py`. The matching workflow remains
-UV -> integrate out all BSM fermions -> scalar EFT -> integrate out all BSM
-scalars -> SMEFT. See [Lagrangian cleanup](LAGRANGIAN_REFACTOR.md) for
-consolidated modes and retired scripts.
-
-| Domain | Project directory |
+| Domain | Owner |
 | --- | --- |
-| UV Lagrangian | Lagrangian/model, Lagrangian/interactions |
-| Physical matching and mass bases | Lagrangian/matching |
-| D(-2) sequential matching | Lagrangian/matching (Thresholds.wl) |
-| Renormalization group | RGE |
-| Numerical running, matching, fits | Numerical |
-| Numerical diagnostics | validation/diagnostics |
-| Numerical research analysis and LO patterns | studies/analysis, studies/lo_patterns_16 |
-| Numerical plots and report generation | Reports/plotting, Reports/ |
-| Supported general commands and shared launchers | scripts/ |
-| A(-4), D(-2), B/C and mixed research | scripts/aminus4, scripts/dminus2, scripts/mixed |
-| Matching and running studies | scripts/matching, scripts/running |
-| Leading-order and parallel studies | scripts/leading_order, scripts/parallel |
-| Native Lagrangian validation | validation/lagrangian/ |
-| Validation and numerical fits | scripts/validation, scripts/fitting |
-| Reports, plots and study-specific drivers | scripts/reporting, scripts/studies |
-| Tests | tests/ |
-| Saved results and historical evidence | output/, Reports/, audit/ |
+| Field content, interactions, model inventory and symbolic study | Lagrangian/model, Lagrangian/interactions |
+| Matching and scalar mass bases | Lagrangian/matching |
+| Beta functions and symbolic RGE derivation | RGE |
+| Numerical matching, IVPs, optimisation and observables | Numerical |
+| Model identities and common orchestration | common |
+| Scientific diagnostics and independent conditional checks | validation |
+| Conditional research references (not production) | validation/matching/conditional, validation/provisional |
+| General plotting and reporting | Reports |
+| Test entry point | tests/RunTests.ps1 |
+| Tests | tests |
+| Inputs and examples | configs/defaults, configs/targets, configs/benchmarks, validation/inputs, examples |
+| Documentation and saved results | docs, output |
 
-162 standalone Python scripts were moved from scripts/ into the domain
-folders. Each was checked for direct executable references from other
-repository sources and configuration files, relative imports, sibling
-imports, and ambiguous use of __file__. The repository root calculation
-is adjusted by one parent. This is a static audit, not proof of executing
-all research programs. Direct callers and dynamically coupled or
-provenance-linked sources are left at their existing paths.
+See [core and study consolidation](CORE_STUDY_LAYOUT.md) and [current workflow index](WORKFLOW_INDEX.md). Former historical layouts are documented in the migration ledgers. The `t3`, `model`, `physics`, `research`, `scripts`, `Reports/studies` and `studies/lo_patterns_16` trees no longer exist in maintained source. The standalone tools, audit, benchmarks and studies trees have also been retired or consolidated. See [input and maintenance layout](INPUT_MAINTENANCE_LAYOUT.md).
 
-The exact mapping of old to new paths is [SCRIPT_MOVES.json](SCRIPT_MOVES.json).
-For example, instead of the former root-level command, run:
-
-```powershell
-python -X utf8 -m research.lo_certification.workflows.RunLOSpinorHardThreshold --help
-python -X utf8 -m validation.matching.VerifySixT3SelfBilinearBatch --help
-```
-
-The code is retained as editable Python and Wolfram source. There are no
-bytecode replacements or new compatibility wrapper files. Historical data,
-output hashes, benchmark configurations and one-off archived evidence
-remain in the repository. Regenerate current-source fingerprints when
-rerunning native certificates; do not alter archived reports to match new
-paths or hashes. A historical report may therefore mention a retired
-entry point or an old source path. Use the move map and mode table to
-locate the replacement.
-
-The Lagrangian tree now has 14 Python/Wolfram source files (105 before
-cleanup, 54 after Phase 3, 24 after Phase 4 and 18 after Phase 6). The
-model/, interactions/ and matching/ directories contain 4, 3 and 7 files
-respectively. No loose sources remain at the Lagrangian root.
-The independent scalar reference fixture and mixed scalar diagnostics
-are in validation/lagrangian/. All scalar generation is in ScalarPotential.wl,
-all basis transport is in MassBasis.wl, and native threshold workflows
-dispatch through Thresholds.wl. See the final 14-file map in
-[LAGRANGIAN_REFACTOR.md](LAGRANGIAN_REFACTOR.md#phases-710-final-lagrangian-consolidation-14-sources).
-
-The objective is to eliminate verified duplicates and obsolete study
-entry points, not merge physically different boundary contracts merely
-to reach a file-count target.
-
-Phase 6 shares the scalar-threshold registry, mass-label and RawJSON CG
-reconstruction inside MassBasis.wl, retaining separate boundary protocols.
-See [Lagrangian cleanup](LAGRANGIAN_REFACTOR.md#phase-6-model-derived-scalar-threshold-reconstruction).
-
-See [Numerical consolidation](NUMERICAL_REFACTOR.md) and [full file inventory](NUMERICAL_FILE_AUDIT.csv) for the numerical cleanup.
+See [physics validation consolidation](PHYSICS_VALIDATION_LAYOUT.md) for the current validation responsibilities and optional historical archive.

@@ -8,7 +8,7 @@ from __future__ import annotations
 # runs the final SM + Weinberg EFT numerically, and writes the established
 # machine-readable outputs. The RGE equations live under ``RGE/``; numerical
 # substitution and integration live here under ``Numerical/``. Physical C5 -> m_nu
-# conversion is delegated to ``physics.NeutrinoMass``.
+# conversion is delegated to ``Numerical.observables.NeutrinoMass``.
 import json
 from pathlib import Path
 
@@ -19,7 +19,7 @@ from Numerical.running.SMEFT import (
     SMWeinbergInitialConditions,
     evolve_sm_weinberg,
 )
-from physics.NeutrinoMass import numerical_neutrino_mass_matrix
+from Numerical.observables.NeutrinoMass import numerical_neutrino_mass_matrix
 from Lagrangian.matching.coefficients.WeinbergCoefficient import is_hierarchical_final_c5, load_hierarchical_majorana_c5
 from Lagrangian.matching.coefficients.WeinbergCoefficient import extract_one_generation_loop_kernel
 from Lagrangian.matching.coefficients.WeinbergCoefficient import parse_matchete_c5

@@ -8,11 +8,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from research.running.GeneralT3WilsonNormalizationAudit import (
+from validation.rge.GeneralT3WilsonNormalizationAudit import (
     STATUS, identify_chirality, verify_native_convention,
     verify_source_chiralities, verify_saved_polynomial, audit_model,
 )
-from research.running.GeneralT3WilsonPolynomialBatch import build_polynomial_bridge
+from validation.rge.GeneralT3WilsonPolynomialBatch import build_polynomial_bridge
 from Numerical.running.Wilson import MODELS, tag, digest
 from validation.matching.RunT3GeneralWilsonNormalizationAudit import main
 from tests.test_t3_general_wilson_polynomial_batch import fixture

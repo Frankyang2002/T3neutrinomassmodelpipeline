@@ -17,7 +17,7 @@ from common.PipelinePlan import PipelinePlan
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_NUMERICAL_CONFIG = (
-    PROJECT_ROOT / "configs" / "t3_numerical_default_B_alpha_m1.json"
+    PROJECT_ROOT / "configs" / "defaults" / "t3_numerical_default_B_alpha_m1.json"
 )
 
 
@@ -100,7 +100,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
         "--reset-numerical-configs",
         action="store_true",
         help=(
-            "regenerate model-specific configs under configs/generated_models "
+            "regenerate model-specific configs under output/configs/numerical_generated "
             "from the supplied --numerical template, replacing saved generated "
             "configs before numerical running"
         ),

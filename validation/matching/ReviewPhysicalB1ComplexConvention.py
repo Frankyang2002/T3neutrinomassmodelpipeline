@@ -28,9 +28,9 @@ import numpy as np
 
 REL_BASE = Path('output/general_observable/physical_normalisation')
 MODEL_FILES = {
- 'A_p0':'benchmarks/fitted_reference/T3_dS1_1_dS2_3_dF_2_alpha_p0.json',
- 'B_m1':'benchmarks/fitted_reference/T3_dS1_2_dS2_2_dF_1_alpha_m1.json',
- 'C_m1':'benchmarks/fitted_reference/T3_dS1_2_dS2_2_dF_3_alpha_m1.json',
+ 'A_p0':'configs/benchmarks/fitted_reference/T3_dS1_1_dS2_3_dF_2_alpha_p0.json',
+ 'B_m1':'configs/benchmarks/fitted_reference/T3_dS1_2_dS2_2_dF_1_alpha_m1.json',
+ 'C_m1':'configs/benchmarks/fitted_reference/T3_dS1_2_dS2_2_dF_3_alpha_m1.json',
 }
 WITNESS_FORMATS={
  'A_p0':'t3-b1-a0-live-native-scalar-quadratic-v1',

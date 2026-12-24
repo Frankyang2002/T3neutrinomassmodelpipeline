@@ -16,8 +16,8 @@ import re
 
 import sympy as sp
 
-from research.lo_certification.spinor.raw_llhh import _close_square
-from research.lo_certification.spinor.spinors import G, wedge
+from validation.normalisation.spinor.raw_llhh import _close_square
+from validation.normalisation.spinor.spinors import G, wedge
 
 CHAINS = {
     "y1": {

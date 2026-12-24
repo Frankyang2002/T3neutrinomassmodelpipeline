@@ -21,7 +21,7 @@ from Numerical.sources.OperatorBasis import scalar_basis, ScalarLeg, scalar_legs
 from Numerical.running.Wilson import (
     validate_gamma, evolve_explicit_gamma, LOOP,
 )
-from research.running.workflows import RunT3GeneralOrderedWilsonTensor as run
+from validation.rge.workflows import RunT3GeneralOrderedWilsonTensor as run
 
 
 def example_gamma(coords, value=2.0):

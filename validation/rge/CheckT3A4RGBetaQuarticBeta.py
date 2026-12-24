@@ -15,13 +15,13 @@ from pathlib import Path
 import numpy as np
 
 from Numerical.running import evaluate_inputform_expression
-from research.running import Aminus4EFT1Couplings as eft
-from research.running.Aminus4EFT1Audit import (
+from validation.rge import Aminus4EFT1Couplings as eft
+from validation.rge.Aminus4EFT1Audit import (
     SCALAR_NAMES, _scalar_coordinate_columns, scalar_beta_tensor,
 )
-from research.running.Aminus4QuarticHessianIdentities import beta_monomials_exact
-from research.matching.aminus4.RunAminus4FreshIndexCausalBatch import inspect_polynomial
-from research.matching.aminus4.RunAminus4FreshIndexProductionBatch import compatible_native
+from validation.rge.Aminus4QuarticHessianIdentities import beta_monomials_exact
+from validation.matching.aminus4.RunAminus4FreshIndexCausalBatch import inspect_polynomial
+from validation.matching.aminus4.RunAminus4FreshIndexProductionBatch import compatible_native
 from validation.rge.VerifyAminus4GlobalQuarticProjection import unit_point
 
 GAUGES = {"g2": "SU2", "gY": "U1", "g3": "SU3"}

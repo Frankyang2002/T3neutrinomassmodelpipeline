@@ -15,7 +15,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from research.matching.mixed import RunGeneralT3NumericalC5 as num
+from validation.matching.mixed import RunGeneralT3NumericalC5 as num
 
 
 def basic_expr():
@@ -58,7 +58,7 @@ def test_example_schema_and_results_if_present(tmp_path):
     params = ROOT / 'output/general_t3_mass_eigen_matchete'
     if not (source / 'B_m1_final_one_loop_probe.json').is_file():
         pytest.skip('Real Matchete coefficient files not installed')
-    config = num.read_json(ROOT / 'configs/general_t3/c5_illustrative.json')
+    config = num.read_json(ROOT / 'validation/inputs/c5_illustrative.json')
     for model in ('B_-1', 'C_-1'):
         result, out = num.numerical_model(model, config, source, params, tmp_path)
         assert out.is_file()

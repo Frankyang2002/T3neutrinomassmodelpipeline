@@ -11,7 +11,7 @@ import unittest
 
 import numpy as np
 
-from research.orchestration.benchmarks import RunGeneralT3Observable as m
+from validation.matching.workflows import RunGeneralT3Observable as m
 
 
 class GeneralObservableHelperTests(unittest.TestCase):

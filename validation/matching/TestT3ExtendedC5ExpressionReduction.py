@@ -9,7 +9,7 @@ from zipfile import ZipFile,ZIP_DEFLATED
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from research.experimental.T3ExtendedC5ExpressionReduction import MODELS,SECTORS,C5SourceError,verify_model,self_test
+from validation.provisional.T3ExtendedC5ExpressionReduction import MODELS,SECTORS,C5SourceError,verify_model,self_test
 
 
 def must_reject(fn, name):

@@ -14,7 +14,7 @@ from itertools import product
 from pathlib import Path
 import sympy as sp
 
-from research.orchestration.benchmarks.BCQuarticRemainderCovariance import (
+from validation.group_factors.BCQuarticRemainderCovariance import (
     PROPOSED, FIELDS, MODELS, components, group_blocks,
 )
 from validation.group_factors.RGBetaTensorAlgebra import solve_basis, exact

@@ -15,13 +15,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from research.matching.mixed import RunGeneralT3NumericalC5 as num
-from research.matching.workflows import RunGeneralT3ReferenceC5 as ref
+from validation.matching.mixed import RunGeneralT3NumericalC5 as num
+from validation.matching.workflows import RunGeneralT3ReferenceC5 as ref
 
 
 def test_manifest_extract_and_mismatch(tmp_path):
     slug = ref.REFERENCE_ID['B_-1'][0]
-    folder = tmp_path/'benchmarks/fitted_reference'
+    folder = tmp_path/'configs/benchmarks/fitted_reference'
     folder.mkdir(parents=True)
     z = lambda value: {'real':value,'imag':0.}
     y = lambda value: {
@@ -50,7 +50,7 @@ def test_manifest_extract_and_mismatch(tmp_path):
     digest = sha256(path.read_bytes()).hexdigest()
     entries = [{
         'model':slug,'sha256':digest,
-        'config_path':'benchmarks/fitted_reference/'+slug+'.json',
+        'config_path':'configs/benchmarks/fitted_reference/'+slug+'.json',
     }]
     entries.extend({'model':f'other_{i}'} for i in range(15))
     manifest = {'models': entries}
@@ -89,7 +89,7 @@ def test_exploratory_original_masses_and_labels(tmp_path):
     params = ROOT/'output/general_t3_mass_eigen_matchete'
     if not (source/'B_m1_final_one_loop_probe.json').is_file():
         pytest.skip('Actual Matchete coefficient exports not installed')
-    config = num.read_json(ROOT/'configs/general_t3/c5_illustrative.json')
+    config = num.read_json(ROOT/'validation/inputs/c5_illustrative.json')
     result, _ = num.numerical_model('B_-1', config, source, params, tmp_path)
     assert result['fermion_masses_gev'] == [100000]
     assert result['max_abs_mnu_eV'] > 0
@@ -107,7 +107,7 @@ def test_multiple_fermion_mass_flavours_are_independently_evaluated(tmp_path):
     params = ROOT/'output/general_t3_mass_eigen_matchete'
     if not (source/'B_m1_final_one_loop_probe.json').is_file():
         pytest.skip('Actual Matchete coefficient exports not installed')
-    base = num.read_json(ROOT/'configs/general_t3/c5_illustrative.json')
+    base = num.read_json(ROOT/'validation/inputs/c5_illustrative.json')
     config = copy.deepcopy(base)
     for key in ('y1','y2'):
         for row in config[key]:

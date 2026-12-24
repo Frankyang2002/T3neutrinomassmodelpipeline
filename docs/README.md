@@ -2,6 +2,15 @@
 
 The documentation is arranged by scientific question: model definition, calculation, numerical evaluation and results. Start with the physics and then consult implementation details as needed.
 
+## Current source ownership
+
+- [Physics validation consolidation](PHYSICS_VALIDATION_LAYOUT.md): active checks, historical campaigns and reference kernels.
+- [Validation and study ownership](VALIDATION_STUDY_LAYOUT.md): retained independent checks and conditional references.
+
+- [Input and maintenance consolidation](INPUT_MAINTENANCE_LAYOUT.md): frozen benchmarks, generated runtime configs, and retired tools.
+
+- [Core and study consolidation](CORE_STUDY_LAYOUT.md): current folder responsibilities and retired campaigns.
+
 ## Theory
 
 - [T3 neutrino-mass physics](PHYSICS.md): model motivation, one-loop mechanism and representations.

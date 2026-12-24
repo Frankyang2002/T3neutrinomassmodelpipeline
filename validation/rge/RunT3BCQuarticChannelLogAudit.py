@@ -16,11 +16,11 @@ from pathlib import Path
 import re
 import traceback
 
-from research.running.GeneralT3BCQuarticChannelLogAudit import (
+from validation.rge.GeneralT3BCQuarticChannelLogAudit import (
     MODELS, CHANNELS, FORMAT, require, run_channel_comparison,
     validate_source_inventory,
 )
-from research.running.GeneralT3MatcheteLogCoefficientAudit import (
+from validation.rge.GeneralT3MatcheteLogCoefficientAudit import (
     read_json, sha256_file, decode_matrix, replace_common_mass_logs,
     _mixed_running_endpoint,
 )
@@ -132,7 +132,7 @@ def main(argv=None) -> int:
             result={'model':model,'status':'Blocked','error':'; '.join(chk['errors'])}
         else:
             try:
-                from research.orchestration.fits import RunT3GeneralScalarBCExploratoryFit as bc
+                from validation.matching.conditional import RunT3GeneralScalarBCExploratoryFit as bc
                 from Numerical.sources.NativeCoefficients import compile_coefficient
                 fit=chk['paths']['fit_result'].parent
                 case=read_json(chk['paths']['signed_cases'])['cases']['1111']

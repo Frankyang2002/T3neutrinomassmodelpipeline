@@ -44,7 +44,7 @@ HISTORICAL_EXPORT_PROVENANCE = (
     'Lagrangian/interactions/ScalarPotential.wl'
 )
 RENAMED_EXPORT_PROVENANCE = (
-    'research/rge/native/ExportGeneralT3ScalarTensorMatchete.wl and '
+    'RGE/general/wolfram/ExportGeneralT3ScalarTensorMatchete.wl and '
     'Lagrangian/interactions/ScalarPotential.wl'
 )
 

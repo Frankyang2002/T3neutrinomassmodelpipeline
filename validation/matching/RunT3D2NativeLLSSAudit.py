@@ -14,21 +14,21 @@ import re
 
 import numpy as np
 
-from research.parallel_t3.background.general_batch1_api import (
+from validation.matching.background.general_batch1_api import (
     decode_native, encode_native, read_json,
 )
-from research.parallel_t3.complete.a4_direct_hard_soft import (
+from validation.matching.conditional.a4_direct_hard_soft import (
     _direct_uv_integrals, split_matchete_sum,
 )
-from research.parallel_t3.complete.two_model_joint_scalar_batch9 import (
+from validation.matching.conditional.two_model_joint_scalar_batch9 import (
     B1_SUBDIR, B2_SUBDIR, insist, quartic_source_path, sha,
 )
-from research.parallel_t3.complete.two_model_physical_closure_batch14 import (
+from validation.matching.conditional.two_model_physical_closure_batch14 import (
     _baseline_reference_columns, numeric_quartic_source_channel,
 )
 from Numerical.matching.ScalarMatching import b0bar
 from Numerical.matching.mass_basis.FermionMassBasis import _heavy_mass_basis_data
-from research.running.GeneralT3DynamicFermionWilson import uv_from_json
+from validation.rge.GeneralT3DynamicFermionWilson import uv_from_json
 
 
 MODEL = "D_-2"

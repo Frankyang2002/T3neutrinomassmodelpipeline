@@ -10,7 +10,7 @@ RUNNING = PROJECT_ROOT / "Numerical" / "running"
 EVOLUTION = PROJECT_ROOT / "Numerical" / "running" / "SMEFT.py"
 STAGE = PROJECT_ROOT / "Numerical" / "sources" / "CoefficientEvaluation.py"
 TRAJECTORY = EVOLUTION
-LOW_ENERGY = PROJECT_ROOT / "physics" / "LowEnergyNeutrino.py"
+LOW_ENERGY = PROJECT_ROOT / "Numerical" / "observables" / "LowEnergyNeutrino.py"
 
 
 def _source(path: Path) -> str:

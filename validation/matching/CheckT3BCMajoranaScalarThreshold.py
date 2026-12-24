@@ -14,9 +14,9 @@ import numpy as np
 import sympy as sp
 from scipy.linalg import expm
 
-from research.parallel_t3.complete.a4_direct_hard_soft import _direct_uv_integrals, split_matchete_sum
+from validation.matching.conditional.a4_direct_hard_soft import _direct_uv_integrals, split_matchete_sum
 from Numerical.matching.ScalarMatching import bubble_amplitude, project_master
-from research.parallel_t3.wilson.coordinates import symmetrize
+from validation.rge.wilson.coordinates import symmetrize
 from Numerical.running.WilsonBeta import Couplings, master_beta
 from RGE.running.intermediate.tensors.QuarticTensorAdapter import build_eft1_quartic_tensor
 from validation.matching.CheckT3BCMajoranaIndexedLLSS import combine, load_archive, load_live, project

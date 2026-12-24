@@ -81,7 +81,7 @@ def verify_source_inventory(
     Prevents accidental acceptance of 16 duplicated/wrong-alpha outputs, even
     if the upstream audit reported 16 records and no parse failures.
     """
-    benchmark_dir = project_root / "benchmarks" / "fitted_reference"
+    benchmark_dir = project_root / "configs" / "benchmarks" / "fitted_reference"
     benchmarks = sorted(benchmark_dir.glob("T3_*.json"))
     if len(benchmarks) != EXPECTED_COUNT:
         raise ValueError(f"Expected 16 frozen benchmarks, found {len(benchmarks)}")

@@ -8,7 +8,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from research.matching.self_bilinear.RunGeneralDMinus2FullFlavorRunning import (
+from validation.matching.self_bilinear.RunGeneralDMinus2FullFlavorRunning import (
     beta_pair_coefficients, pl_pair_inventory, wolfram_insertion,
     wolfram_kernel, format_kernel, calculate
 )

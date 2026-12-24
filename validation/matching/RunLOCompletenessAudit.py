@@ -14,8 +14,8 @@ import json
 from pathlib import Path
 import sys
 import numpy as np
-from research.lo_certification.completeness.inventory import build_ledger,ALL_MODELS
-from research.lo_certification.completeness.hard_matching import evaluate_hard_scalar_channel
+from validation.normalisation.completeness.inventory import build_ledger,ALL_MODELS
+from validation.normalisation.completeness.hard_matching import evaluate_hard_scalar_channel
 
 ROOT=Path(__file__).resolve().parents[2]
 OUTPUT_PREFIX=Path('output/general_observable/lo_certification_completeness')

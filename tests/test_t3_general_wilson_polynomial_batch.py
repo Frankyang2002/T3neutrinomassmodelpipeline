@@ -10,12 +10,12 @@ import numpy as np
 
 from Numerical.sources.OperatorBasis import scalar_basis
 from Numerical.running.Wilson import MODELS, tag, digest
-from research.running.GeneralT3WilsonPolynomialBatch import (
+from validation.rge.GeneralT3WilsonPolynomialBatch import (
     canonical_key, distinct_orbit, canonical_polynomial, polynomial_identity,
     source_term_alignment, ordered_aligned_components, build_polynomial_bridge,
     master_weinberg_polynomial_check,
 )
-from research.running.workflows.RunT3GeneralWilsonPolynomialBatch import main
+from validation.rge.workflows.RunT3GeneralWilsonPolynomialBatch import main
 
 
 def mat(where: dict[tuple[int,int], complex]):

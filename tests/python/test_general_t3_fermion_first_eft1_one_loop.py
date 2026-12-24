@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from research.running.workflows import RunGeneralT3FermionFirstEFT1OneLoop as task
+from validation.rge.workflows import RunGeneralT3FermionFirstEFT1OneLoop as task
 
 
 def certificate(model='B_-1', stem='B_m1_final_eft1_fermion_first_oneloop', n=2):

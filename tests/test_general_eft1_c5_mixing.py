@@ -10,7 +10,7 @@ import numpy as np
 
 from Numerical.sources.MasterBoundary import BoundaryError, CERTIFICATES, MODELS, load_boundary
 from validation.rge.FixedOrderWilsonReference import LOOP, _collinear, _weinberg_template, calculate_master_beta, project_c5, solve_boundary
-from research.running.workflows.BuildSyntheticGeneralEFT1Fixtures import fixture
+from validation.rge.workflows.BuildSyntheticGeneralEFT1Fixtures import fixture
 
 
 class SchemaTests(unittest.TestCase):
@@ -112,7 +112,7 @@ class SchemaTests(unittest.TestCase):
         from tempfile import TemporaryDirectory
         from pathlib import Path
         import json
-        from research.running.workflows.RunGeneralEFT1C5Mixing import main as run
+        from validation.rge.workflows.RunGeneralEFT1C5Mixing import main as run
         with TemporaryDirectory() as td:
             root = Path(td)
             inp = root / "input" / "A_m4" / "boundary.json"

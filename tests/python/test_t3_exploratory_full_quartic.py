@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 import numpy as np
-from research.running.T3ExploratoryFullQuartic import build_overlay, ExploratoryQuarticError
+from validation.rge.T3ExploratoryFullQuartic import build_overlay, ExploratoryQuarticError
 
 class TestOverlay(unittest.TestCase):
     def setUp(self):

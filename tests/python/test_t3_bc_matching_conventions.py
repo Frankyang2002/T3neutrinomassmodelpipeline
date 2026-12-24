@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from research.matching.mixed import AnalyzeT3BCMatchingConventions as m
-from research.orchestration.benchmarks import RunT3ZeroExtraBoundaryBenchmark as b7
+from validation.matching.mixed import AnalyzeT3BCMatchingConventions as m
+from validation.matching.conditional import RunT3ZeroExtraBoundaryBenchmark as b7
 
 
 def evidence(*,wrong_sign=False, certified=False):
@@ -237,7 +237,7 @@ def test_one_scale_eval_uses_actual_complex_mass_rotation(tmp_path, monkeypatch)
 
     top=types.ModuleType('Numerical')
     top.__path__=[]
-    exp=types.ModuleType('research.experimental')
+    exp=types.ModuleType('validation.provisional')
     exp.__path__=[]
     module=types.ModuleType('Numerical.matching.mass_basis.ScalarMassBasis')
 
@@ -249,12 +249,12 @@ def test_one_scale_eval_uses_actual_complex_mass_rotation(tmp_path, monkeypatch)
             return SimpleNamespace(eigenvalues_sq=eig,U=U,degenerate=False)
 
     module.MixedDoubletMassBasis=FakeMassBasis
-    cp=types.ModuleType('research.matching.mixed.RunGeneralT3NumericalC5')
+    cp=types.ModuleType('validation.matching.mixed.RunGeneralT3NumericalC5')
     cp.compile_coefficient=lambda expression:compile(expression,'<test symbolic>','eval')
     monkeypatch.setitem(sys.modules,'Numerical',top)
-    monkeypatch.setitem(sys.modules,'research.experimental',exp)
+    monkeypatch.setitem(sys.modules,'validation.provisional',exp)
     monkeypatch.setitem(sys.modules,'Numerical.matching.mass_basis.ScalarMassBasis',module)
-    monkeypatch.setitem(sys.modules,'research.matching.mixed.RunGeneralT3NumericalC5',cp)
+    monkeypatch.setitem(sys.modules,'validation.matching.mixed.RunGeneralT3NumericalC5',cp)
     coeff=tmp_path/'synthetic_coefficient.inputform.txt'
     coeff.write_text(
         'hbar*(y1a*y2b+y1b*y2a)*(lambdaT3 + '

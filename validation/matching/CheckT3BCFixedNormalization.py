@@ -16,10 +16,10 @@ from pathlib import Path
 
 import numpy as np
 
-from research.running.GeneralT3ConditionalBCQuarticNormalization import (
+from validation.rge.GeneralT3ConditionalBCQuarticNormalization import (
     CHANNEL_FACTORS,
 )
-from research.running.GeneralT3MatcheteLogCoefficientAudit import (
+from validation.rge.GeneralT3MatcheteLogCoefficientAudit import (
     read_json, decode_matrix,
 )
 

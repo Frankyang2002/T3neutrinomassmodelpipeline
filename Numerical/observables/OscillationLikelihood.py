@@ -5,7 +5,7 @@ import json
 import numpy as np
 from dataclasses import dataclass
 from pathlib import Path
-from physics.NeutrinoObservables import calculate_neutrino_observables
+from Numerical.observables.Neutrinos import calculate_neutrino_observables
 from typing import Mapping, Sequence
 
 OSCILLATION_OBSERVABLES: tuple[str, ...] = (
@@ -15,6 +15,20 @@ OSCILLATION_OBSERVABLES: tuple[str, ...] = (
     "sin2_theta13",
     "sin2_theta23",
 )
+
+
+def resolve_oscillation_target_path(value: str | Path, root: Path) -> Path:
+    """Resolve a target, retaining compatibility with the two old NuFIT paths.
+
+    Explicit existing paths take priority. Only the two known repository-relative
+    locations are redirected; arbitrary missing or absolute user paths still fail.
+    """
+    raw = Path(value)
+    path = raw if raw.is_absolute() else root / raw
+    if not path.is_file() and not raw.is_absolute():
+        if raw.as_posix() in {"configs/nufit_6_1_ic24_no.json", "configs/nufit_6_1_ic24_io.json"}:
+            path = root / "configs" / "targets" / raw.name
+    return path
 
 
 @dataclass(frozen=True)

@@ -11,12 +11,12 @@ import numpy as np
 
 from Numerical.running import evaluate_inputform_expression
 from Numerical.matching.mass_basis.ScalarMassBasis import REP
-from research.parallel_t3.rough_inputs.builder import _product
-from research.running.BCScalarEFTBackground import beta, gauge_tensors, three_pairings
+from validation.matching.rough_inputs.builder import _product
+from validation.rge.BCScalarEFTBackground import beta, gauge_tensors, three_pairings
 from validation.matching.CheckT3All16SignedBaselinePortal import ALL_MODELS, TOL, insist, read_json, relative, sha
-from research.running.workflows.RunT3All16CoupledLLSS import indexed_checksum_matches
-from research.orchestration.benchmarks.RunT3All16GeneralUV import MANIFEST, QUARTIC_REGISTRY, UV_ARCHIVE, checked_export
-from research.orchestration.benchmarks.RunT3All16GeneralFixedOrder import field_maps
+from validation.rge.workflows.RunT3All16CoupledLLSS import indexed_checksum_matches
+from validation.rge.workflows.RunT3All16GeneralUV import MANIFEST, QUARTIC_REGISTRY, UV_ARCHIVE, checked_export
+from validation.matching.workflows.RunT3All16GeneralFixedOrder import field_maps
 
 TRIPLET_MODELS = tuple(model for model in ALL_MODELS if 3 in REP[model[0]][:2])
 

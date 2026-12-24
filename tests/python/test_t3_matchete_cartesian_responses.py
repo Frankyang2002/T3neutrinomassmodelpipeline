@@ -2,7 +2,7 @@
 
 import unittest
 import sympy as sp
-from research.running.T3MatcheteCartesianResponses import (
+from validation.rge.T3MatcheteCartesianResponses import (
     convert_record, CartesianConversionError,
 )
 

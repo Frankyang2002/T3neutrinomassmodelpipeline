@@ -18,7 +18,7 @@ import json
 import math
 from pathlib import Path
 
-from research.orchestration.ModelNames import shorten
+from common.T3Model import shorten
 
 ROOT = Path(__file__).resolve().parents[2]
 OBSERVABLES = (

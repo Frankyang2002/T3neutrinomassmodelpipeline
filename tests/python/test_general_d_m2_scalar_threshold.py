@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold import (
+from validation.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold import (
     WXF_FILES, make_command, make_profile_command, preflight, run,
     run_tree_profile, PROFILE_PROBES, PROFILE_SMOKE_PROBES, PROFILE_BSM_PROBES,
 )
@@ -169,7 +169,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe,
                     "status": "Inspected" if probe == "inspect" else "TimedOut"}
-        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("validation.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl)
         self.assertEqual(result["status"], "TreeProfileRecorded")
@@ -183,7 +183,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         self.assertTrue((self.data / "general_d_m2_scalar_threshold/profile_tree/profile_tree_summary.json").exists())
 
     def test_failed_tree_inspection_blocks_other_probe_modes(self):
-        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("validation.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    return_value={"probe": "inspect", "status": "WolframFailed"}) as mocked:
             result = run_tree_profile(self.matching, script=self.wl)
         self.assertEqual(result["status"], "ProfileInspectionFailed")
@@ -193,7 +193,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe,
                     "status": "Inspected" if probe == "inspect" else "MatchReturned"}
-        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("validation.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe):
             result = run_tree_profile(self.matching, script=self.wl,
                                       include_full_tree=True)
@@ -273,7 +273,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe,
                     "status": "Inspected" if probe == "inspect" else "MatchReturned"}
-        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("validation.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl, bsm_only=True)
         self.assertEqual(result["status"], "BSMProfileRecorded")
@@ -288,7 +288,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe, "status": "Inspected" if probe == "inspect"
                     else "TimedOut" if probe == "bsm-general" else "MatchReturned"}
-        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("validation.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl, bsm_only=True)
         self.assertEqual(result["status"], "BSMProfileRecorded")
@@ -321,7 +321,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe, "status": "Inspected" if probe == "inspect"
                     else "TimedOut" if probe == "sm-only" else "MatchReturned"}
-        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("validation.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl,
                                       smoke_only=True)
@@ -361,7 +361,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
             return {"probe": probe,
                     "status": "Inspected" if probe == "inspect" else (
                         "TimedOut" if probe == "scalar-standard" else "MatchReturned")}
-        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("validation.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl)
         self.assertEqual(result["status"], "TreeProfileRecorded")
@@ -373,7 +373,7 @@ class TestD2ScalarThreshold(unittest.TestCase):
         def fake_probe(matching_dir, insertion, probe, *args):
             return {"probe": probe,
                     "status": "Inspected" if probe == "inspect" else "MatchReturned"}
-        with patch("research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
+        with patch("validation.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold._execute_profile_probe",
                    side_effect=fake_probe) as mocked:
             result = run_tree_profile(self.matching, script=self.wl)
         self.assertEqual(result["status"], "TreeProfileRecorded")

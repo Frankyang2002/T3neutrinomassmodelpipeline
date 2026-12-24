@@ -17,7 +17,7 @@ from pathlib import Path
 
 import sympy as sp
 
-from research.orchestration.benchmarks.TripletIntertwiner import ALL, EPS, run as stage27_run, zero
+from validation.group_factors.TripletIntertwiner import ALL, EPS, run as stage27_run, zero
 
 DATA = Path('output/general_t3_stage22')
 EXPECTED = {

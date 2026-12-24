@@ -8,7 +8,7 @@ import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from research.experimental.GeneralT3ExtraWilsonTransport import (
+from validation.provisional.GeneralT3ExtraWilsonTransport import (
     compile_stage17_sources, frozen_seed_flavor_contractions,
     integrate_source_over_eft1, run_stage18_model,
 )

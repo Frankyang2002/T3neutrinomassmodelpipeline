@@ -10,7 +10,7 @@ import unittest
 
 import numpy as np
 
-from research.running.T3OrdinaryHardFlavor import (
+from validation.rge.T3OrdinaryHardFlavor import (
     HardFlavorError, compare_archived_v6, decode_complex, evaluate,
     mass_kernel, running_parameters, source_pole_matrix, verify_hard_stage,
 )
@@ -174,7 +174,7 @@ class T3HardFlavorTests(unittest.TestCase):
                          'SourceBackedLLSSKernelMismatch')
 
     def test_cli_end_to_end_and_resume(self):
-        from research.orchestration.benchmarks.RunT3OrdinaryHardFlavorBatch import main
+        from validation.matching.conditional.RunT3OrdinaryHardFlavorBatch import main
         hard=self.root/'hard'
         running=self.root/'running'/'D_p2'
         running.mkdir(parents=True)

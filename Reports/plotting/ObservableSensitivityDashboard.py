@@ -41,7 +41,7 @@ SCENARIO_COLORS = {
 
 def load_nufit(ordering: str, root: Path = ROOT) -> dict:
     name = f"nufit_6_1_ic24_{ordering.lower()}.json"
-    payload = json.loads((root / "configs" / name).read_text(encoding="utf-8"))
+    payload = json.loads((root / "configs" / "targets" / name).read_text(encoding="utf-8"))
     if payload.get("ordering") != ordering:
         raise ValueError(f"NuFIT ordering mismatch in {name}")
     for key in OBS:

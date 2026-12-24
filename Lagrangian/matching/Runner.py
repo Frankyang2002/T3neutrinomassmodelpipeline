@@ -13,7 +13,7 @@ from typing import Iterable, TYPE_CHECKING
 from common.PipelinePlan import PipelinePlan
 
 if TYPE_CHECKING:
-    from model.T3Study import T3ModelRequest
+    from common.T3Study import T3ModelRequest
 import json
 import shutil
 import subprocess
@@ -818,3 +818,13 @@ def native_threshold_command(root: Path, model: str, stage: str, arguments: Iter
             raise ValueError("Scalar-only CLI model does not agree with the route")
     source = Path(driver) if driver is not None else root / route.driver
     return [executable, "-file", str(source), route.mode, *values]
+
+
+def _run_native_captured(command, **kwargs):
+    """Capture native bytes then decode losslessly enough for diagnostic logs."""
+    result = subprocess.run(command, **kwargs)
+    def decode(value):
+        return value.decode("utf-8", errors="backslashreplace") if isinstance(value, bytes) else (value or "")
+    return subprocess.CompletedProcess(result.args, result.returncode,
+                                       decode(result.stdout), decode(result.stderr))
+

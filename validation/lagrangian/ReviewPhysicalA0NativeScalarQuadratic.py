@@ -27,7 +27,7 @@ import sys
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-BENCHMARK = Path('benchmarks/fitted_reference/T3_dS1_1_dS2_3_dF_2_alpha_p0.json')
+BENCHMARK = Path('configs/benchmarks/fitted_reference/T3_dS1_1_dS2_3_dF_2_alpha_p0.json')
 FROZEN = Path('output/general_observable/lo_direct_one_loop/provisional/A_+0_direct_one_loop.json')
 NATIVE_STATUS = 'NativeA0QuadraticActionAndRegisteredCGExtracted_IndependentLoopPending'
 

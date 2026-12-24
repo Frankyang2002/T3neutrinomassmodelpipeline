@@ -193,8 +193,8 @@ def load_canonical_general_exports(model: str, run_id: str, *,
     conjugate Yukawa, exact RGBeta keys, and source fingerprints. It does not
     establish the physical Matchete <-> RGBeta parameter dictionary.
     """
-    from model import SymbolicStudy as canonical
-    from model import ScalarInventory as scalar
+    from Lagrangian.model import SymbolicStudy as canonical
+    from Lagrangian.model import ScalarInventory as scalar
     from validation.lagrangian.AuditGeneralT3QuadraticBasis import audit
     from Numerical.matching.mass_basis.ScalarMassBasis import load_manifest, quadratic_kind
 
@@ -421,10 +421,10 @@ def construct_c5_from_kernels(
 
 def explicit_matching_main(argv: list[str] | None = None) -> int:
     from Numerical.Pipeline import FinalSMBoundaryState, run_matched_smeft
-    from physics.NeutrinoTrajectory import (
+    from Numerical.observables.Neutrinos import (
         neutrino_mass_from_c5, charged_lepton_mass_basis_matrix,
     )
-    from physics.NeutrinoObservables import calculate_neutrino_observables
+    from Numerical.observables.Neutrinos import calculate_neutrino_observables
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)

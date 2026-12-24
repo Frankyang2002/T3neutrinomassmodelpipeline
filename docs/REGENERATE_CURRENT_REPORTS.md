@@ -1,3 +1,5 @@
+> Historical instructions: the thesis-specific report rebuild command is now in the optional retired-studies archive. These commands are not part of the maintained workflow. See [current layout](CORE_STUDY_LAYOUT.md).
+
 # T3 saved-data report rebuild — 20 October 2026
 
 Source inspected: GitHub `main` at `b3ae6d1ca812554a16a1fd450f01a0c895e9b90e`. This package is for **local installation only**; it does not change GitHub. Inspect local edits with `git status`/`git diff` before overwriting local files.
@@ -67,7 +69,7 @@ For each observable at the final low-energy endpoint, the plotted incremental pe
 
 Matching remains in both compared calculations; no percentages are energy derivatives. The separate Weinberg scan compares evolved with frozen `C5` in the final EFT; the separately fitted fermion-scale scan compares against the same model's mass-factor-one benchmark, **not** against frozen RGEs.
 
-Legend labels follow `research/orchestration/ModelNames.py`: e.g. `T3A-m2`, `T3B-m1`, `T3E-p0`. The original keys, scan data, file/directory names and numerical array values are unchanged. Other static figures rebuilt through `tools.RebuildCurrentReports` have plot **text artists only** relabelled on save (also in the separate fitted sensitivity thesis plotting subprocess). Fitted and common-input envelope HTML plot selectors are also normalised to the same short spelling without modifying their numerical payload keys. Other HTML dashboards already have readable model names.
+Legend labels follow `common/T3Model.py`: e.g. `T3A-m2`, `T3B-m1`, `T3E-p0`. The original keys, scan data, file/directory names and numerical array values are unchanged. Other static figures rebuilt through `tools.RebuildCurrentReports` have plot **text artists only** relabelled on save (also in the separate fitted sensitivity thesis plotting subprocess). Fitted and common-input envelope HTML plot selectors are also normalised to the same short spelling without modifying their numerical payload keys. Other HTML dashboards already have readable model names.
 
 ## Preview, apply and verify retirement
 

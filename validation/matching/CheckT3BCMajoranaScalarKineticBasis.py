@@ -11,8 +11,8 @@ import numpy as np
 from scipy.linalg import expm
 
 from Numerical.matching.ScalarMatching import b0bar, mass_eigenbasis
-from research.parallel_t3.wilson.coordinates import symmetrize
-from research.running.Aminus4EFT1Couplings import su2_generators
+from validation.rge.wilson.coordinates import symmetrize
+from validation.rge.Aminus4EFT1Couplings import su2_generators
 from validation.matching.CheckT3BCMajoranaIndexedLLSS import load_archive, load_live, parse_term, project
 from validation.matching.RunT3BCMajoranaLLSSGaugeYukawaAudit import (
     CHIRAL, HBAR, M_COMMON, M_SPLIT, MU, tree_derivative, uv_betas,

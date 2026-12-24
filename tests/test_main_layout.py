@@ -29,9 +29,9 @@ def test_saved_aligned_geometry_hashes():
 
 
 def test_dminus2_launch_targets():
-    from research.matching.self_bilinear.RunGeneralDMinus2SequentialMatching import native_stage_command
-    from research.matching.self_bilinear.RunGeneralDMinus2Stage1 import WOLFRAM_SCRIPT
-    from research.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold import SCRIPT, make_command
+    from validation.matching.self_bilinear.RunGeneralDMinus2SequentialMatching import native_stage_command
+    from validation.matching.self_bilinear.RunGeneralDMinus2Stage1 import WOLFRAM_SCRIPT
+    from validation.matching.self_bilinear.RunGeneralDMinus2ScalarThreshold import SCRIPT, make_command
     assert SCRIPT == WOLFRAM_SCRIPT == ROOT / "Lagrangian/matching/Thresholds.wl"
     assert native_stage_command("scalar_hard_one_loop", ["out", "running", "90"], "wolframscript")[3] == "scalar-real-singlet"
     assert make_command(ROOT, ROOT / "insertion.wl")[3] == "scalar-real-singlet-profile"

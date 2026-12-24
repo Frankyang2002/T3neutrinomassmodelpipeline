@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 import numpy as np
-from research.parallel_t3.wilson.rough_stream2 import load_canonical
+from validation.rge.wilson.rough_stream2 import load_canonical
 
 
 def ward(c, f, t):

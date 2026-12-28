@@ -19,9 +19,7 @@ from validation.matching.CheckT3All16SignedBaselinePortal import (
     ALL_MODELS, HBAR, MASSES, MU_F, MU_S, read_json, relative, sha,
 )
 from validation.rge.workflows.RunT3All16CoupledLLSS import indexed_checksum_matches
-from validation.matching.workflows.RunT3All16GeneralFixedOrder import (
-    BASE_YUKAWA_SCALE, EXTRA_YUKAWA_SCALE, MANIFEST, PROBE_SEED, ROOT,
-)
+from validation.matching.workflows.fixed_order_references import BASE_YUKAWA_SCALE, EXTRA_YUKAWA_SCALE, runt3_all16_general_fixed_order_MANIFEST as MANIFEST, PROBE_SEED, runt3_all16_general_fixed_order_ROOT as ROOT
 
 UV_ARCHIVE = Path("output/studies/general_scalar_extended/complete_scalar_symbolic/full16_general_v1")
 QUARTIC_REGISTRY = ROOT / "RGE/general/generated/general_rgbeta_quartic_registry.json"

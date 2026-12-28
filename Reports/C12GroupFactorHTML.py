@@ -19,9 +19,7 @@ import re
 import sympy as sp
 from sympy.printing.mathml import mathml
 
-from validation.group_factors.C12RepresentationGroupFactors import (
-    derive_from_saved_data,
-)
+from validation.conventions.group_factors.c12_group_factors import derive_from_saved_data
 
 BEGIN = "<!-- T3-C12-REPRESENTATION-GROUP-FACTORS:BEGIN -->"
 END = "<!-- T3-C12-REPRESENTATION-GROUP-FACTORS:END -->"

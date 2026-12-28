@@ -304,8 +304,8 @@ def audit(mat:dict,rgb:dict,v6:dict,v8:dict,*,samples:int=5)->dict:
             'unexpected v8 native numerical S2 certification')
     count=0;sector_count=0;anti=0;triplets=0;max_error=0.;models={}
     # Import source-validated CG decoder only here (Windows repository).
-    from validation.rge.wilson.portal_tensor_audit import _component_tensor
-    from validation.rge.wilson.portal_orientation_v6 import _projected_portals
+    from validation.rge.wilson.portal_projector_geometry import portal_tensor_audit_component_tensor as _component_tensor
+    from validation.rge.wilson.portal_projector_geometry import _projected_portals
     for tag in sorted(EXPECTED_MODELS):
         d1,d2,df=DIMENSIONS[tag[0]]
         require(mat['models'][tag].get('dimensions')==[d1,d2,df] and
@@ -361,9 +361,7 @@ def audit_from_paths(mat_path:Path,rgb_path:Path,v5_path:Path,
                      native_v8_path:Path,v8_path:Path,root:Path,
                      *,samples:int=5)->dict:
     """Re-run prior native source contracts and compare saved v8 row evidence."""
-    from validation.rge.wilson.s2_spectral_v8 import (
-        audit_from_paths as v8_recheck,STATUS_REDUCED,
-    )
+    from validation.rge.wilson.candidate_s2_geometry import s2_spectral_v8_audit_from_paths as v8_recheck, STATUS_REDUCED
     require(1<=samples<=15,'invalid sample count')
     actual_v8=v8_recheck(mat_path,rgb_path,v5_path,fierz_path,v6_path,
                          v7_path,native_v8_path,root)

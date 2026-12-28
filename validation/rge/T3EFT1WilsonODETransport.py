@@ -46,7 +46,7 @@ class Aminus4Trajectory:
             raise SourceBridgeError('Expected A(-4) EFT1 with both heavy scalars present')
         if doc.get('matchete_scalar_and_Wilson_basis_map_certified') is not False:
             raise SourceBridgeError('Unexpected change to native basis certification: re-audit')
-        from validation.rge.Aminus4EFT1Couplings import F_LABELS, S_LABELS
+        from RGE.running.intermediate.Aminus4EFT1Couplings import F_LABELS, S_LABELS
         flabels = tuple(doc.get('fermion_basis', []))
         slabels = tuple(doc.get('real_scalar_basis', []))
         if flabels != F_LABELS or slabels != S_LABELS:

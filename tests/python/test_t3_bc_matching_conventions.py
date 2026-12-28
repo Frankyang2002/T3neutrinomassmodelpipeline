@@ -237,8 +237,6 @@ def test_one_scale_eval_uses_actual_complex_mass_rotation(tmp_path, monkeypatch)
 
     top=types.ModuleType('Numerical')
     top.__path__=[]
-    exp=types.ModuleType('validation.provisional')
-    exp.__path__=[]
     module=types.ModuleType('Numerical.matching.mass_basis.ScalarMassBasis')
 
     class FakeMassBasis:
@@ -252,7 +250,6 @@ def test_one_scale_eval_uses_actual_complex_mass_rotation(tmp_path, monkeypatch)
     cp=types.ModuleType('validation.matching.mixed.RunGeneralT3NumericalC5')
     cp.compile_coefficient=lambda expression:compile(expression,'<test symbolic>','eval')
     monkeypatch.setitem(sys.modules,'Numerical',top)
-    monkeypatch.setitem(sys.modules,'validation.provisional',exp)
     monkeypatch.setitem(sys.modules,'Numerical.matching.mass_basis.ScalarMassBasis',module)
     monkeypatch.setitem(sys.modules,'validation.matching.mixed.RunGeneralT3NumericalC5',cp)
     coeff=tmp_path/'synthetic_coefficient.inputform.txt'

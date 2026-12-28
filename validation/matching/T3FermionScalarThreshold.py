@@ -12,12 +12,8 @@ from validation.rge.wilson.coordinates import symmetrize
 from validation.rge.All16ConditionalFullWilsonTrial import hhss_full_quartic
 from RGE.running.intermediate.tensors.WilsonTensorAdapter import load_wilson_cg_registry
 from validation.matching.CheckT3All16SignedBaselinePortal import HBAR, REPRESENTATIONS, read_json, relative, sha
-from validation.matching.CheckT3BCMajoranaScalarKineticBasis import (
-    mixed_kinetic_bases, scalar_pair_action, trace_gram,
-)
-from validation.matching.mixed.RunT3BCMajoranaRenormalisableFermionMatch import (
-    charged_lepton_vertex, higgs_portal_shift, lepton_kinetic, potential_shift, quartic_leg_shift,
-)
+from validation.matching.bc_majorana_scalar import checkt3bc_majorana_scalar_kinetic_basis_mixed_kinetic_bases as mixed_kinetic_bases, checkt3bc_majorana_scalar_kinetic_basis_scalar_pair_action as scalar_pair_action, checkt3bc_majorana_scalar_kinetic_basis_trace_gram as trace_gram
+from validation.matching.mixed.majorana_renormalisable_matching import charged_lepton_vertex, higgs_portal_shift, lepton_kinetic, potential_shift, quartic_leg_shift
 
 MAJORANA = {"B_-1", "C_-1"}
 NATIVE_A4 = "output/parallel_t3/a4_live_native/uv_cg_registry.json"

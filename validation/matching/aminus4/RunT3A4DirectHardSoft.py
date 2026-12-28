@@ -22,12 +22,8 @@ ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from validation.matching.conditional.a4_direct_hard_soft import (
-    DirectBridgeError, audit_direct_sources, audit_llss_first_threshold, digest_file,
-    evolve_topology, fixed_order_same_point, formal_numeric_direct_remainder,
-    llss_cross_portal_matching, llss_matching_log_check, portal_coordinate_map,
-    scalar_potential_dictionary, strict_scalar_threshold_check,
-)
+from validation.matching.NativeExpressionChecks import DirectBridgeError, digest_file
+from validation.matching.conditional.a4_direct_hard_soft import audit_direct_sources, audit_llss_first_threshold, evolve_topology, fixed_order_same_point, formal_numeric_direct_remainder, llss_cross_portal_matching, llss_matching_log_check, portal_coordinate_map, scalar_potential_dictionary, strict_scalar_threshold_check
 from validation.matching.background.general_batch1_api import decode_native, encode_native
 from Numerical.running.SMEFT import (
     SMWeinbergInitialConditions, evolve_sm_weinberg,

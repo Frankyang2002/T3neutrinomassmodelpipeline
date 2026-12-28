@@ -15,8 +15,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from validation.matching.self_bilinear.RunDMinus2CorrectedEFT1 import prepare
-from validation.matching.self_bilinear.RunDMinus2CorrectedEFT1 import DEFAULT, ward, llhh
+from validation.matching.self_bilinear.d2_corrected_running import prepare
+from validation.matching.self_bilinear.d2_corrected_running import DEFAULT, ward, llhh
 from validation.rge.wilson.workflow import run_wilson
 from Numerical.matching.ScalarMatching import project_master
 

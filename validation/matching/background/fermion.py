@@ -145,7 +145,7 @@ def evaluate_mixed_native_candidate(model: str, uv_at_mf: Any, eft1_at_mf: Any,
     if abs(mf-1e5) > 1e-9:
         raise ContractError(f'{model}: archived mixed Matchete source hardcodes '
                             'MF=1e5 GeV; regenerate exact source for other MF')
-    from validation.rge.GeneralT3MixedExactFermionWilson import mixed_exact_boundary
+    from validation.rge.mixed_wilson_tensors import mixed_exact_boundary
     from Numerical.running import (
         intermediate_scalar_state_environment)
     scalars = intermediate_scalar_state_environment(eft1_at_mf)

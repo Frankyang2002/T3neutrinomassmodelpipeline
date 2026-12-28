@@ -4,8 +4,8 @@
 
 - `configs/defaults/`: general numerical pipeline configuration.
 - `configs/targets/`: immutable NuFIT NO and IO targets.
-- `configs/benchmarks/fitted_reference/`: 16 frozen model configurations and manifest.
-- `validation/inputs/`: retained conditional/specialised validation inputs.
+- `configs/benchmarks/`: 16 frozen model configurations, manifest and README.
+- Validation inputs live beside their owning workflows under `validation/matching/`. See BENCHMARK_LAYOUT.md.
 - `examples/`: synthetic demo and example scan, not physical certificates.
 - `output/configs/numerical_generated/`: mutable per-model cache. The previous reuse/reset behaviour is unchanged.
 - Each numerical run also records `data/effective_numerical_config.json`, with benchmark search disabled on the replay copy and the actual resolved parameters retained.

@@ -15,7 +15,7 @@ root=DirectoryName[ExpandFileName[$InputFileName], 3];
 loaded=CheckAbort[Check[Needs["RGBeta`"]; True,$Failed],$Aborted];
 If[loaded =!= True, Print["RGBeta not available"];Exit[3]];
 Get[FileNameJoin[{root,"RGE","running","rgbeta","T3RGBetaModel.wl"}]];
-Get[FileNameJoin[{root,"validation", "rge", "RGBetaNativeAccess.wl"}]];
+Get[FileNameJoin[{root,"RGE", "general", "wolfram", "RGBetaNativeAccess.wl"}]];
 
 lamName="RGBeta`PackageScope`Lam";
 mapName="RGBeta`PackageScope`$fieldIndexMap";

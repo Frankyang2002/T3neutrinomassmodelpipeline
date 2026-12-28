@@ -14,6 +14,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -274,3 +275,21 @@ def finish_smeft(evidence: ExistingEvidence, c5: np.ndarray, *,
         'physical_normalization_independently_certified':False,
         'source_contract': evidence.sources_sha256,
     }
+
+
+# Explicit signed source-sector conversion (not a physical normalisation).
+BENCHMARK = Path('validation/matching/rough_inputs/t3_thesis_A4_Dm2_pilot.json')
+
+def _require_declared_source_factor(ok: bool, reason: str) -> None:
+    if not ok:
+        raise ValueError('Batch12: '+reason)
+
+def candidate_c5_as_smeft(c5: np.ndarray, signed_factor: float) -> np.ndarray:
+    _require_declared_source_factor(not isinstance(signed_factor,bool) and
+            math.isfinite(float(signed_factor)) and float(signed_factor)!=0,
+            'Signed GammaCC->Weyl convention factor must be explicit, finite, nonzero')
+    c=np.asarray(c5,complex)
+    _require_declared_source_factor(c.shape==(3,3) and np.isfinite(c).all() and
+            np.allclose(c,c.T,rtol=1e-10,atol=1e-24),
+            'Candidate 3x3 source sector must be complex symmetric')
+    return float(signed_factor)*c

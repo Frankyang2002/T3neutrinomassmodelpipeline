@@ -10,10 +10,7 @@ import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from validation.group_factors.C12RepresentationGroupFactors import (
-    derive_from_saved_data,
-    project_c12_group_factors,
-)
+from validation.conventions.group_factors.c12_group_factors import derive_from_saved_data, project_c12_group_factors
 from Reports.C12GroupFactorHTML import (
     BEGIN, END, insert_c12_into_existing_html, render_c12_section,
     replace_existing_section,

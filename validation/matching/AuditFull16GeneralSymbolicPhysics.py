@@ -24,8 +24,7 @@ import re
 from typing import Any
 
 from Lagrangian.model import SymbolicStudy as general
-from Lagrangian.model import ScalarInventory as scalar
-from validation.lagrangian.AuditGeneralT3QuadraticBasis import audit as quadratic_audit
+from Lagrangian.model.SymbolicStudy import audit as quadratic_audit
 from Numerical.matching.mass_basis.ScalarMassBasis import REP, load_manifest, quadratic_kind
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -472,9 +471,9 @@ def main(argv: list[str] | None = None) -> int:
     # Cross-check the production-source and manifest inventory *without* running Wolfram.
     basis = quadratic_audit()
     require(set(basis["models"]) == set(general_models()), "Quadratic audit catalogue changed")
-    registry = read(scalar.REGISTRY)
-    manifest = load_manifest(scalar.MANIFEST)
-    scalar.check_sources(names, registry, manifest, basis)
+    registry = read(general.REGISTRY)
+    manifest = load_manifest(general.MANIFEST)
+    general.check_sources(names, registry, manifest, basis)
     current_sources = general.fingerprint()
     run_dir = general.DEFAULT_DATA_ROOT / args.run_id
     group_csv = ROOT / "Reports/output" / args.study / "GeneralSymbolic/group_invariants.csv"

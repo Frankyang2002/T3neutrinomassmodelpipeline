@@ -16,12 +16,10 @@ from validation.rge.wilson.portal_real_action_v9 import (
     EXPECTED_MODELS, DIMENSIONS, TOL, fundamental_fierz,
     spectral_triplet_adjoint, identity, relative,
 )
-from validation.rge.wilson.portal_tensor_audit import (
-    SOURCE_MAT, _sha_files, _component_tensor,
-)
-from validation.rge.wilson.portal_orientation_v6 import _projected_portals
+from validation.rge.wilson.portal_projector_geometry import SOURCE_MAT, _sha_files, portal_tensor_audit_component_tensor as _component_tensor
+from validation.rge.wilson.portal_projector_geometry import _projected_portals
 from validation.rge.wilson.matchete_rgbeta_dictionary import matchete_number
-from validation.rge.wilson.s2_intertwiner_v7 import pauli_half
+from validation.rge.wilson.candidate_s2_geometry import pauli_half
 
 MAT_FORMAT = 't3-parallel-a-native-matchete-nonportal-cg-v16'
 FORMAT = 't3-parallel-a-nonportal-76-conditional-dictionary-v16'

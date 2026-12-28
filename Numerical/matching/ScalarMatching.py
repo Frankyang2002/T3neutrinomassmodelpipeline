@@ -75,11 +75,50 @@ def b0bar(ma2: float, mb2: float, mu: float) -> float:
     a,b,mu=float(ma2),float(mb2),float(mu)
     if not np.isfinite([a,b,mu]).all() or min(a,b,mu)<=0:
         raise ValueError('Scalar eigenmass^2 and matching scale must be finite positive')
-    c=(a+b)/2; d=(a-b)/(a+b)
-    if abs(d)<1e-3:
+    # Work in logarithms: avoid overflowing a+b, mu**2 or a/mu**2.
+    lo,hi=sorted((a,b))
+    gap=math.log(hi)-math.log(lo)
+    if gap<1e-3:
+        # d=(hi-lo)/(hi+lo) without overflow; c=(hi+lo)/2.
+        d=(hi-lo)/hi/(1+lo/hi)
         t=d*d
-        return -math.log(c/mu**2)+t/6+t*t/20+t**3/42+t**4/72
-    return 1.-(a*math.log(a/mu**2)-b*math.log(b/mu**2))/(a-b)
+        log_c=math.log(hi)+math.log1p(lo/hi)-math.log(2.)
+        return 2*math.log(mu)-log_c+t/6+t*t/20+t**3/42+t**4/72
+    return 1+2*math.log(mu)-math.log(hi)-gap*math.exp(-gap)/(-math.expm1(-gap))
+
+
+def scalar_potential_threshold(full_quartic, mass2, mu_s):
+    """Heavy real-scalar Coleman-Weinberg matching of Higgs m² and lambdaH.
+
+    V(H)=mH² H†H + lambdaH (H†H)²/2. For H=(0,h/sqrt(2)),
+    M²(h)=M²+h² Q[2,2,:,:]/2. Expand Tr f(M²(h)) with
+    f(x)=x²(log(x/mu²)-3/2) and the first divided difference of f'.
+    Includes all real heavy eigenstates, including noncommuting portals.
+    Zero external momentum effective potential only; no field redefinitions
+    or gauge threshold correction inferred.
+    """
+    m,u=mass_eigenbasis(mass2)
+    q=check_quartic(full_quartic,len(m))
+    scale=float(mu_s)
+    if not np.isfinite(scale) or scale<=0: raise ValueError('Invalid scalar matching scale')
+    logs=np.log(m)-2*np.log(scale)
+    b=np.array([[b0bar(i,j,scale) for j in m] for i in m])
+    # Gauge invariance requires the same shift along every Higgs direction.
+    # Test all four real axes rather than assume an invariant input.
+    shifts=[]
+    for A in range(4):
+        k=u.T@q[A,A,4:,4:]@u
+        dm=float(np.dot(m*(logs-1),np.diag(k))/(2*LOOP))
+        dl=float(-np.einsum('ab,ab,ab->',k,k,b)/(2*LOOP))
+        shifts.append((dm,dl))
+    shifts=np.asarray(shifts)
+    err=np.max(abs(shifts-shifts[2]),axis=0)
+    denom=np.maximum(np.max(abs(shifts),axis=0),1e-100)
+    return {'delta_higgs_mass2_gev2':float(shifts[2,0]),
+            'delta_lambdaH':float(shifts[2,1]),
+            'higgs_axis_relative_residual':(err/denom).tolist(),
+            'scope':'scalar_Coleman_Weinberg_potential_only',
+            'complete_renormalisable_threshold_certified':False}
 
 
 def mass_eigenbasis(mass2: np.ndarray) -> tuple[np.ndarray,np.ndarray]:

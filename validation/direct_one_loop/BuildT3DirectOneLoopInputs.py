@@ -230,7 +230,7 @@ def main():
     problems=[]
     for short,key in models():
         dims=CLASSES[short[0]][:3]+(int(short[2:]),)
-        bench=proj/"configs" / "benchmarks" / "fitted_reference"/(key+'.json')
+        bench=proj/"configs" / "benchmarks"/(key+'.json')
         try:
             case=lookup[dims]
             base=json.loads(bench.read_text(encoding='utf-8-sig'))

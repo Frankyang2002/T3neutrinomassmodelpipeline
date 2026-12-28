@@ -21,9 +21,7 @@ from validation.rge.source_response.ProvisionalSourceKernel import (
 )
 from Numerical.sources.MasterBoundary import FORMAT as MASTER_FORMAT, CERTIFICATES, BoundaryError, encode_matrix, load_boundary
 from validation.rge.FixedOrderWilsonReference import TERMS, LOOP, calculate_master_beta, solve_boundary, project_c5
-from validation.rge.source_response.FullSU2SourceResponse import (
-    weinberg_template, project_weinberg,
-)
+from validation.rge.source_response.full_su2_response import weinberg_template, project_weinberg
 
 FORMAT = 't3-eft1-source-backed-seven-term-diagnostic-v1'
 COUPLING_FORMAT = 't3-eft1-explicit-master-couplings-diagnostic-v1'

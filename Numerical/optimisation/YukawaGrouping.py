@@ -134,7 +134,7 @@ from pathlib import Path
 # Defined in this module.
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_MANIFEST = PROJECT_ROOT / "configs" / "benchmarks" / "fitted_reference" / "benchmark_manifest.json"
+DEFAULT_MANIFEST = PROJECT_ROOT / "configs" / "benchmarks" / "benchmark_manifest.json"
 DEFAULT_OUTPUT = PROJECT_ROOT / "Reports" / "output" / "full" / "yukawa_grouping"
 
 

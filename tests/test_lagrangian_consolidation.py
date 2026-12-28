@@ -43,19 +43,11 @@ def test_unified_fresh_child_gate():
     child = matching_source(LAG / "RunThresholdStage.wl")
     assert child.count('DefineCoupling[T3EFT1W12, Indices -> {Flavor, Flavor}') == 1
     assert 'If[contractedWilsonMode,' in child
-    assert 'T3ContractTreeWilson[expr_,extraSpecies_Integer,fail_]' in launcher
+    assert 'T3ContractTreeWilson[expr_,extraSpecies_Integer,fail_]' not in launcher
+    diag = (ROOT / 'validation/matching/self_bilinear/PartialHardSoftMatching.wl').read_text()
+    assert 'T3ContractTreeWilson[expr_,extraSpecies_Integer,fail_]' in diag
     assert '$T3MatchingSourceDirectory' in launcher
 
-def test_generated_y_only_source_is_reproducible():
-    from validation.provisional.T3BCYOnlyMatcheteBuilder import adapt
-    source = matching_source(LAG / "Thresholds.wl")
-    generated = adapt(source, (LAG / "MassBasis.wl").read_text(encoding="utf-8"))
-    import hashlib
-    # The tracked generated copy was byte-identical before retirement.
-    assert generated.count('{scriptDir,"..", "model"') == 2
-    archived = generated.replace('{scriptDir,"..", "model"', '{scriptDir,"model"')
-    assert hashlib.sha256(archived.encode("utf-8")).hexdigest() == "f0364a59b73b4f6cefc5e737f611b167946650367ac8e771a999e11d66dd3ead"
-    assert 'Mass->{Light,MSX}' in generated and 'Mass->{Heavy,MSY}' in generated
 
 @pytest.mark.skipif(shutil.which("wolframscript") is None, reason="Wolfram kernel unavailable")
 def test_single_c5_evaluator_both_modes(tmp_path):
@@ -81,8 +73,9 @@ def test_single_c5_evaluator_both_modes(tmp_path):
 def test_common_mass_and_wilson_algebra(tmp_path):
     """Use inert native-style heads to test the extracted Wolfram rules."""
     basis = (LAG / "MassBasis.wl").read_text(encoding="utf-8")
-    source = matching_source(LAG / "RunMatching.wl")
-    helper = source[source.index("(* Common exact tree-level indexed-F flavour contraction."):]
+    source = (ROOT / "validation/matching/self_bilinear/PartialHardSoftMatching.wl").read_text()
+    helper = source.split("(* Common exact tree-level indexed-F flavour contraction.",1)[1].split("(* END_TREE_WILSON_CONTRACTION *)",1)[0]
+    helper = "(* Common exact tree-level indexed-F flavour contraction." + helper
     script = tmp_path / "common_algebra.wl"
     script.write_text(basis + "\n" + helper + r'''
 r=Index[r0,NFlavor]; p=Index[p0,Flavor]; q=Index[q0,Flavor];
@@ -96,6 +89,14 @@ old=Field[NewScalar2,Scalar,{Index[i,T3BSMd3]},{}];
 expectedRotation=(Field[T3Scalar2Minus,Scalar,{Index[i,T3BSMd3]},{}]+
  I Field[T3Scalar2Plus,Scalar,{Index[i,T3BSMd3]},{}])/Sqrt[2];
 If[(old /. T3SelfBasisRotationRules[2]) =!= expectedRotation,Exit[5]];
+part=T3MESeparateSourceInteractions[2 y1[]+3 y2[]+4 z[],{y1,y2}];
+If[part["Selected"]=!=2 y1[]+3 y2[] || part["RemainingInteractions"]=!=4 z[] || part["SourceTermCount"]=!=2,Exit[6]];
+If[T3MESeparateSourceInteractions[2 y1[],{y1,y2}]=!=$Failed,Exit[7]];
+If[T3MESeparateSourceInteractions[2 y1[],{y1},True]=!=$Failed,Exit[8]];
+project=T3MEExactTensorProjection[{{0,2},{-2,0}},{{0,1},{-1,0}}];
+If[project["Factor"]=!=2 || !TrueQ[project["Exact"]],Exit[9]];
+If[T3MEExactTensorProjection[{{1,0},{0,1}},{{0,0},{0,0}}]=!=$Failed,Exit[10]];
+If[TrueQ[T3MEExactTensorProjection[{{1,0},{0,1}},{{0,1},{-1,0}}]["Exact"]],Exit[11]];
 Print["Common native-style inert algebra passed"];Exit[0];
 ''', encoding="utf-8")
     proc = subprocess.run(["wolframscript", "-file", str(script)],
@@ -112,7 +113,7 @@ def test_common_scalar_threshold_reconstruction_contracts():
     assert helper.count("T3ScalarMassOrder[expr_,masses_List") == 1
     assert 'T3RestoreRealSingletRegistry[' not in threshold
     assert threshold.count('T3RestoreScalarThresholdRegistry[model,"phase-resolved-singlet"') == 2
-    assert threshold.count('T3RestoreScalarThresholdRegistry[model,"ordinary"') == 1
+    assert threshold.count('T3RestoreScalarThresholdRegistry[model,basisKind') == 1
     assert full.count('T3RestoreScalarThresholdRegistry[') == 2
     assert full.count('T3RestoreSeedCGs[') == 1
     assert threshold.count('T3RestoreSeedCGs[') == 3
@@ -241,7 +242,8 @@ def test_scalar_multiplicity_shifted_polynomial_all16():
     potential = (ROOT / "Lagrangian/interactions/ScalarPotential.wl").read_text()
     assert 'Coefficient[poly,z,shift]-Coefficient[poly,z,shift+2]' in potential
     assert 'GeneralScalarVerifiedQuartics.wl' not in potential
-    assert len([p for p in (ROOT/"Lagrangian").rglob("*") if p.suffix in {".wl",".py"}]) == 14
+    assert not any((ROOT/"Lagrangian").rglob("GeneralScalarVerifiedQuartics.wl"))
+    assert not any((ROOT/"Lagrangian").rglob("GeneralScalarOperators.wl"))
 
 
 @pytest.mark.skipif(shutil.which("wolframscript") is None, reason="Wolfram kernel unavailable")

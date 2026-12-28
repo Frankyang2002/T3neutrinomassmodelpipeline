@@ -17,12 +17,8 @@ import numpy as np
 from validation.matching.background.general_batch1_api import (
     decode_native, encode_native, read_json,
 )
-from validation.matching.conditional.a4_direct_hard_soft import (
-    _direct_uv_integrals, split_matchete_sum,
-)
-from validation.matching.conditional.two_model_joint_scalar_batch9 import (
-    B1_SUBDIR, B2_SUBDIR, insist, quartic_source_path, sha,
-)
+from validation.matching.NativeExpressionChecks import _direct_uv_integrals, split_matchete_sum
+from validation.matching.conditional.joint_scalar_source import two_model_joint_scalar_batch9_B1_SUBDIR as B1_SUBDIR, two_model_joint_scalar_batch9_B2_SUBDIR as B2_SUBDIR, two_model_joint_scalar_batch9_insist as insist, quartic_source_path, sha
 from validation.matching.conditional.two_model_physical_closure_batch14 import (
     _baseline_reference_columns, numeric_quartic_source_channel,
 )

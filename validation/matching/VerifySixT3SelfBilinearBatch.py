@@ -147,7 +147,7 @@ def verify_convention_sources(model: str) -> dict:
     field = "S1" if alpha == 0 else "S2"
     pattern = r"AddScalarMass\[" + symbol + r",\{Bar @ " + field + r",Bar @ " + field + r"\}"
     require(re.search(pattern, rt) is not None, "RGBeta holomorphic mass registration changed")
-    source = ROOT / "validation/provisional/GeneralT3LagrangianConvention.py"
+    source = ROOT / "validation/matching/conditional/GeneralT3LagrangianConvention.py"
     require("RGBETA_MBL_EQUATION" in source.read_text(encoding="utf-8"),
             "missing RGBeta Lagrangian sign source")
     registry = load_json(REGISTRY)["models"][model]
@@ -353,7 +353,7 @@ def reference_data(model: str) -> dict:
     family,alpha_s=model.split('_')
     alpha=int(alpha_s); d1,d2,df=REP[family]
     token=('m' if alpha<0 else 'p')+str(abs(alpha))
-    path=ROOT/f'configs/benchmarks/fitted_reference/T3_dS1_{d1}_dS2_{d2}_dF_{df}_alpha_{token}.json'
+    path=ROOT/f'configs/benchmarks/T3_dS1_{d1}_dS2_{d2}_dF_{df}_alpha_{token}.json'
     obj=load_json(path)
     rep=obj.get('representation',{})
     require((rep.get('d_s1'),rep.get('d_s2'),rep.get('d_f'),rep.get('alpha'))==(d1,d2,df,alpha),
@@ -387,9 +387,9 @@ def native_tensor_extract(model: str, out: Path, *, exe: str) -> dict:
 def run_one(model: str, dest: Path, symbolic_run: Path, *, exe: str,
             mu_fraction: float, mu_phase: float, extra: complex,
             continuous_run: Path | None = None) -> dict:
-    from validation.provisional.T3SelfBilinearAnomalousKernel import tensor_ratio
+    from validation.rge.conditional.T3SelfBilinearAnomalousKernel import tensor_ratio
     from Numerical.matching.mass_basis.ScalarMassBasis import SelfBilinearMassBasis
-    from validation.provisional.T3SelfBilinearMassDependentKernel import source_path
+    from validation.matching.conditional.T3SelfBilinearMassDependentKernel import source_path
     model_dir=dest/tag(model)
     model_dir.mkdir()
     alpha=int(model.split('_')[1]);d1,d2,_=REP[model[0]]

@@ -34,7 +34,7 @@ from scipy.integrate import solve_ivp
 
 from validation.rge.legacy import FermionThresholdHandoff as s33
 from validation.rge.legacy import IntermediateEFTRunning as s34
-from validation.provisional.GeneralT3ScalarRGState import (
+from Numerical.running.conditional.GeneralT3ScalarRGState import (
     GeneralT3ScalarRGState, load_registry, pack_general_scalar_state,
     unpack_general_scalar_state, registry_model,
 )

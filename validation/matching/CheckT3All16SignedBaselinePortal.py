@@ -14,13 +14,13 @@ import sympy as sp
 
 from validation.matching.joint_scalar.adapter import ALL_MODELS
 from validation.matching.background.general_batch1_api import read_json
-from validation.matching.conditional.a4_direct_hard_soft import _direct_uv_integrals, split_matchete_sum
+from validation.matching.NativeExpressionChecks import _direct_uv_integrals, split_matchete_sum
 from Numerical.matching.ScalarMatching import b0bar, project_master
 from validation.rge.wilson.coordinates import symmetrize
 from Numerical.sources.OperatorBasis import REPRESENTATIONS, RealScalarBasis, project_ordered_term
 from Numerical.running.WilsonBeta import Couplings, master_beta
 from RGE.running.intermediate.tensors.QuarticTensorAdapter import build_eft1_quartic_tensor
-from validation.matching.CheckT3BCMajoranaIndexedLLSS import LEPTON
+from validation.matching.bc_majorana_llss import LEPTON
 from validation.rge.RunT3BCMajoranaLLSSQuarticAudit import (
     COUPLING, EPSILON, HBAR, INDEX, ROOT, insist, relative, select_part, sha, stripped,
 )

@@ -7,7 +7,7 @@ import unittest
 import json
 import numpy as np
 
-from validation.matching.mixed import RunT3ExploratoryNonmixedWithQuartics as batch
+from Numerical.optimisation.conditional import RunT3ExploratoryNonmixedWithQuartics as batch
 
 
 class FakeResponse:

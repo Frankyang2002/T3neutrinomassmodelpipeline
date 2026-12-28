@@ -17,7 +17,7 @@ import math
 
 import numpy as np
 
-from validation.rge import Aminus4EFT1Couplings as eft
+from RGE.running.intermediate import Aminus4EFT1Couplings as eft
 
 F_OUTPUT = 'A_m4_eft1_tensors.npz'
 B_OUTPUT = 'A_m4_eft1_tensor_basis.json'
@@ -177,7 +177,7 @@ def _gauge_ward_residual(Y: np.ndarray, lam:np.ndarray, generators:Mapping) -> d
 
 def _state_from_export(mu:float,couplings:dict):
     """Reuse the already checked Batch-2 native-state constructor."""
-    from Lagrangian.matching.native.ExportAminus4EFT1Couplings import make_state
+    from validation.rge.native_reference.ExportAminus4EFT1Couplings import make_state
     sm_keys=('gY','g2','g3','lambdaH','yu','yd','ye')
     obj={'mu_gev':float(mu),'sm':{k:couplings[k] for k in sm_keys}}
     obj.update({k:v for k,v in couplings.items() if k not in sm_keys})

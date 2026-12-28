@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from validation.provisional.GeneralT3RunningFermionThresholds import (
+from Numerical.matching.conditional.GeneralT3RunningFermionThresholds import (
     mass_matrix_from_vector, singular_masses, locate_fermion_crossings,
 )
 

@@ -1,6 +1,6 @@
 # Matching consolidation (phases 1–5)
 
-Latest cumulative layout after the Lagrangian, Numerical and RGE refactors.
+Historical matching consolidation description. For the current stage layout, see [Lagrangian architecture](LAGRANGIAN_ARCHITECTURE_LAYOUT.md).
 Production default is UV → integrate out all F at MF → scalar EFT →
 integrate out all S at MS → SMEFT. Explicit common-scale matching is a
 fixed-order comparison, not the default. The command-line pipeline was already
@@ -26,7 +26,7 @@ The common threshold remains representable and explicitly selectable.
 - native/SequentialMatching.wl: sequential orchestration and fresh-child
   handoff, SM comparison. Larger raw line count mostly reflects blank lines.
 - native/EFTExport.wl: EFT inventories and exports.
-- native/TreeWilsonContraction.wl: indexed tree-level F contractions.
+- The native-soft validation workflow owns its indexed tree-level F contraction.
 - native/ThresholdRegistry.wl: restore the saved stage, couplings and CGs.
 - native/FixedOrderMatching.wl: tree, new local loop, inherited tree
   propagation and separately carried direct Weinberg contribution.

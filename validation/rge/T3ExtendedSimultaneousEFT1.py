@@ -14,9 +14,8 @@ from typing import Callable, Mapping, Any
 import math
 import numpy as np
 from Numerical.running import integrate_log_ivp as solve_ivp
-from validation.rge.T3RunningQuarticTensor import (
-    RunningQuarticBasis, QuarticEvidenceError)
-from validation.rge.T3QuarticWilsonBridge import running_seven_term_beta
+from validation.rge.quartic_beta_reference import RunningQuarticBasis, QuarticEvidenceError
+from validation.rge.quartic_response import running_seven_term_beta
 
 
 @dataclass(frozen=True)

@@ -3,7 +3,7 @@
 The maintained physics ordering is unchanged: UV → all BSM fermions out → scalar EFT → all BSM scalars out → SMEFT.
 
 ## Ownership
-- `Lagrangian/model/ScalarInventory.py` and `SymbolicStudy.py`: symbolic model inventory and verification.
+- `Lagrangian/model/SymbolicStudy.py`: symbolic model inventory and verification.
 - `Numerical/optimisation/FullStudy.py`, `BenchmarkSensitivity.py`, `YukawaGrouping.py`: frozen fitted references and retained generic sensitivity/grouping routines.
 - `common/T3Study.py`: model selection and study request construction.
 - `Numerical/observables/NeutrinoMass.py`: symbolic C5-to-mass conversion; `LowEnergyNeutrino.py`: explicit low-energy preparation; `Neutrinos.py`: shared numerical observable calculation, trajectory and JSON output stage.

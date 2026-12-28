@@ -192,7 +192,7 @@ def synthetic_case(model='A_-4',mf=1e5,ms=1e3,*, portal=0.02):
                  [0.1e-16,0.2e-16+0.1e-16j,1.3e-16-0.2e-16j]],complex)
     c=embed_c5(c5,basis)
     lam=np.zeros((basis.ns,)*4,float)
-    from validation.rge.wilson.synthetic_invariants import synthetic_llss,synthetic_portal
+    from validation.rge.wilson.ward_and_synthetic import synthetic_invariants_synthetic_llss as synthetic_llss, synthetic_portal
     x=np.array([[2e-10+1e-10j,1e-10,0],[1e-10,3e-10,0],[0,0,2e-10-1e-10j]],complex)
     c+=synthetic_llss(basis,x)
     lam=synthetic_portal(basis,portal)

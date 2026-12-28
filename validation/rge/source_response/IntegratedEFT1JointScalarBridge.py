@@ -20,7 +20,7 @@ from validation.rge.source_response.SourceBackedEFT1Batch import (
 )
 from validation.rge.FixedOrderWilsonReference import LOOP, TERMS, calculate_master_beta
 from Numerical.sources.MasterBoundary import _read_quartic, load_boundary, encode_matrix
-from validation.rge.source_response.FullSU2SourceResponse import project_weinberg
+from validation.rge.source_response.full_su2_response import project_weinberg
 from validation.rge.source_response.ProvisionalSourceKernel import (
     SourceKernelError, kernel_for_boundary,
 )

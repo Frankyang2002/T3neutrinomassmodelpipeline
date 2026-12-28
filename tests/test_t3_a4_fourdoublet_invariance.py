@@ -7,9 +7,7 @@ from fractions import Fraction
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from validation.lagrangian.DiagnoseT3A4FourDoubletCG import (
-    parse_four_bar_tensor, audit_tensor, audit_trace_file, run,
-)
+from validation.lagrangian.cg_diagnostics import parse_four_bar_tensor, audit_tensor, audit_trace_file, run
 
 SPARSE=(
   'HoldCompleteForm[DefineCG[cg1, '

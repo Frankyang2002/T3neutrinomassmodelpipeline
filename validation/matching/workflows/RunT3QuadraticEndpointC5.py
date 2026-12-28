@@ -26,7 +26,7 @@ import mpmath as mp
 from Numerical.matching.mass_basis.ScalarMassBasis import MixedDoubletMassBasis
 from validation.matching.mixed.RunGeneralT3NumericalC5 import (ROOT, DEFAULT_SOURCE, DEFAULT_PARAMETERS,
     compile_coefficient, complex_value, matrix_values, read_json)
-from validation.matching.workflows.RunGeneralT3ReferenceC5 import MANIFEST, REFERENCE_ID, make_transfer
+from validation.matching.workflows.fixed_order_references import run_generalt3_referencec5_MANIFEST as MANIFEST, run_generalt3_referencec5_REFERENCE_ID as REFERENCE_ID, run_generalt3_referencec5_make_transfer as make_transfer
 
 MODELS = ('B_-1', 'C_-1')
 DEFAULT_RUNNING = ROOT / 'output/general_t3_quadratic_eft1'

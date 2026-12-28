@@ -23,7 +23,7 @@ If[!AssociationQ[registry] || Length[Keys[registry["models"]]] =!= 16,
 If[Check[Needs["RGBeta`"];True,$Failed] =!= True,
  Print["Blocked_RGBetaNativePackageUnavailable"];Exit[3]];
 Get[FileNameJoin[{root,"RGE","running","rgbeta","T3RGBetaModel.wl"}]];
-Get[FileNameJoin[{root,"validation", "rge", "RGBetaNativeAccess.wl"}]];
+Get[FileNameJoin[{root,"RGE", "general", "wolfram", "RGBetaNativeAccess.wl"}]];
 (* Pure native evaluation: NO hand-coded CG tensors or normalization guesses. *)
 ClearAll[T3ANativeRecord];
 T3ANativeRecord[symbol_Symbol,modelDims_List] := Module[

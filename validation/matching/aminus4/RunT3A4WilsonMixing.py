@@ -62,7 +62,7 @@ def build_running_context(batch1: Path, mu_f: float, mu_s: float):
     Matchete-to-RGBeta scalar quartic coupling factors are not certified.
     """
     from validation.matching.background.general_batch1_api import NativeBatch1Trajectory
-    from validation.rge.Aminus4EFT1Couplings import (
+    from RGE.running.intermediate.Aminus4EFT1Couplings import (
         BETA_NAMES, F_LABELS, S_LABELS, gauge_generators, tensor_point,
     )
     from validation.rge.T3EFT1WilsonODETransport import Aminus4Trajectory

@@ -136,7 +136,7 @@ class ContractionTests(unittest.TestCase):
         from Numerical.running import evaluate_inputform_expression
         from validation.matching.background.general_batch1_api import decode_native
         from validation.matching.conditional.a4_direct_hard_soft import portal_coordinate_map
-        from validation.rge.Aminus4EFT1Couplings import BETA_NAMES, one_loop_scalar_higgs_coefficients
+        from RGE.running.intermediate.Aminus4EFT1Couplings import BETA_NAMES, one_loop_scalar_higgs_coefficients
         from validation.rge.T3A4NativeWilsonBridge import formal_tree_master, three_flavour_wbar
         from Numerical.running.WilsonBeta import six_term_beta_total
         from validation.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, SPINOR_ACTION, _json, fixed_order_same_point
@@ -261,11 +261,9 @@ class ContractionTests(unittest.TestCase):
             gauge_sectors, sm_yukawa_tensor,
         )
         from validation.matching.conditional.two_model_scalar_coordinate_batch16 import ROOT_B13
-        from validation.rge.Aminus4EFT1Couplings import F_LABELS
+        from RGE.running.intermediate.Aminus4EFT1Couplings import F_LABELS
         from Numerical.running.WilsonBeta import crossed_candidate
-        from validation.rge.GeneralEFT1IndependentOneLoopReference import (
-            equation22_gauge, equation22_gaugeless, sum_reference,
-        )
+        from validation.rge.one_loop_reference import equation22_gauge, equation22_gaugeless, sum_reference
         from Numerical.running.WilsonBeta import six_term_beta_total
         from validation.matching.aminus4.RunT3A4DirectHardSoft import B1, _json
 

@@ -26,20 +26,16 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from validation.provisional.T3BCMixedQuadraticKernel import (
-    require, positive_mass_matrix, euclidean_matrix_kernel,
-    signed_exact_master, strict_heavy_mass_master, hard_soft_master,
-    invariant_quartic_contraction,
-)
+from validation.matching.conditional.bc_quadratic_triangle import t3bc_mixed_quadratic_kernel_require as require, positive_mass_matrix, euclidean_matrix_kernel, signed_exact_master, strict_heavy_mass_master, hard_soft_master, invariant_quartic_contraction
 
 INPUT_DIR = ROOT/'output/studies/t3_bc_running_one_scale_triangle_v1'
 OUTPUT_DIR = ROOT/'output/studies/t3_bc_mixed_quadratic_kernel_v2'
 NATIVE_SOURCE = ROOT/'output/general_t3_stage22/matchete_tensors.json'
 MODELS=('B_-1','C_-1')
-SOURCE_V22=ROOT/'validation/provisional/mixed/DirectVsSequentialOneLoop.experimental.py'
-SOURCE_V18=ROOT/'validation/provisional/mixed/EvaluateT3BCThreeFermionTriangle.experimental.py'
-SOURCE_V16=ROOT/'validation/provisional/mixed/AssembleT3BCFormalFiniteScaleEnvelope.experimental.py'
-SOURCE_V17=ROOT/'validation/provisional/mixed/CompareT3BCFiniteEnvelopeToTriangle.experimental.py'
+SOURCE_V22=ROOT/'validation/matching/conditional/mixed_reference/DirectVsSequentialOneLoop.experimental.py'
+SOURCE_V18=ROOT/'validation/matching/conditional/mixed_reference/EvaluateT3BCThreeFermionTriangle.experimental.py'
+SOURCE_V16=ROOT/'validation/matching/conditional/mixed_reference/AssembleT3BCFormalFiniteScaleEnvelope.experimental.py'
+SOURCE_V17=ROOT/'validation/matching/conditional/mixed_reference/CompareT3BCFiniteEnvelopeToTriangle.experimental.py'
 FORMAT='t3-bc-running-mixed-quadratic-original-basis-loop-audit-v2'
 
 
@@ -203,9 +199,7 @@ def complex_majorana_spinor_stress(model:str,data:dict,source_path:Path) -> dict
     scan or an alternative prediction. The two conditional prescriptions use
     the identical source Matchete mass function and identical three masses.
     """
-    from validation.provisional.T3BCRunningOneScaleTriangle import (
-        takagi_majorana, assemble_ordered_c5,
-    )
+    from validation.matching.conditional.bc_quadratic_triangle import takagi_majorana, assemble_ordered_c5
     tag=model.replace('-','m')
     v22=source_module(SOURCE_V22,'t3bc_v22_spinor_stress_'+tag)
     direct_path,_,_,_=v22.source_gates(ROOT,tag)

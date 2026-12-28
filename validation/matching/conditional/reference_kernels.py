@@ -5,6 +5,7 @@ new production sequential matching implementation or a physical certificate.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -22,6 +23,21 @@ def fail(msg):
     raise ValueError('Conditional C5 reference: ' + str(msg))
 
 
+def verify_hierarchical_artifact(path: Path) -> None:
+    """Retain the historical artifact readiness gate; not a new certificate."""
+    record = json.loads(Path(path).read_text(encoding='utf-8'))
+    def field(section, key):
+        value = record.get(section, {}) if isinstance(record, dict) else {}
+        return value.get(key) if isinstance(value, dict) else None
+    if (not isinstance(record, dict)
+            or record.get('status') != 'Success'
+            or record.get('scheme') != 'fixed_order_one_loop_MSbar_hierarchical'
+            or field('renormalized_hard_threshold', 'status') != 'Success'
+            or field('combined', 'ready_for_physical_majorana_numerics') is not True
+            or field('direct_running_contribution', 'manifestly_symmetric_under_pq') is not True):
+        fail('Hierarchical C5 matching artifact not validated/ready: ' + str(path))
+
+
 class MatchedKernel:
     """Fast evaluation of a source-verified Stage36 hard + direct kernel.
 
@@ -31,7 +47,6 @@ class MatchedKernel:
     def __init__(self,path:Path):
         import sympy as sp
         from Lagrangian.matching.coefficients.WeinbergCoefficient import load_hierarchical_majorana_c5
-        from validation.rge.legacy.FinalWeinbergRunning import verify_hierarchical_artifact
         verify_hierarchical_artifact(path)
         symbolic=load_hierarchical_majorana_c5(path,n_lepton=3,n_heavy=3)
         expr=sp.simplify(symbolic['hard_kernel']+symbolic['running_kernel'])

@@ -16,7 +16,7 @@ If[FileExistsQ[T3A10Output] || FileExistsQ[T3A10Output <> ".partial"],
   Print["v10 BLOCKED: refusing to overwrite existing native result/partial"];Exit[6]];
 T3A10Root = DirectoryName[ExpandFileName[$InputFileName], 4];
 T3A10Sources = {"RGE/running/rgbeta/T3RGBetaModel.wl",
-  "validation/rge/RGBetaNativeAccess.wl",
+  "RGE/general/wolfram/RGBetaNativeAccess.wl",
   "validation/rge/native_reference/RunT3ParallelANativeQuarticProjectorsV10.wl"};
 If[!AllTrue[T3A10Sources, FileExistsQ[FileNameJoin[{T3A10Root,#}]] &],
   Print["v10 BLOCKED: source missing"];Exit[2]];
@@ -31,7 +31,7 @@ If[Length[T3A10EnabledFlags] > 0,
 If[CheckAbort[Check[Needs["RGBeta`"];True,$Failed],$Aborted] =!= True,
   Print["v10 BLOCKED: installed RGBeta not available"];Exit[4]];
 Get[FileNameJoin[{T3A10Root,"RGE","running","rgbeta","T3RGBetaModel.wl"}]];
-Get[FileNameJoin[{T3A10Root,"validation", "rge", "RGBetaNativeAccess.wl"}]];
+Get[FileNameJoin[{T3A10Root,"RGE", "general", "wolfram", "RGBetaNativeAccess.wl"}]];
 
 ClearAll[T3A10String,T3A10ModelLabel,T3A10CouplingName,T3A10Info,
  T3A10NativeResponse,T3A10Model,T3A10SymbolCensus,T3A10Record];

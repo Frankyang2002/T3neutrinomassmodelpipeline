@@ -28,7 +28,7 @@ from validation.rge.wilson.coordinates import embed_formal_llss
 from validation.rge.wilson.rough_stream2 import load_canonical, write_c_endpoint
 from validation.rge.wilson.workflow import run_wilson
 from validation.rge.wilson.adm import beta, total_beta
-from validation.rge.wilson.ward_singlet_v7 import _gauge_norm
+from validation.rge.wilson.ward_and_synthetic import _gauge_norm
 from validation.rge.wilson.matchete_a4_map_v8 import (
     convert_a4_boundary, SOURCE_REL)
 from validation.rge.wilson.source_audited_all16 import (

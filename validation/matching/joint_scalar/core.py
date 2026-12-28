@@ -33,14 +33,17 @@ def b0bar(m2a: float, m2b: float, mu: float) -> float:
     """MSbar finite B0(0; m_a^2,m_b^2), mass squares in GeV^2; mu in GeV.
 
     Numerically stable for exactly and nearly degenerate positive masses.
+    Allows one massless propagator for independent hard-expansion diagnostics.
     Independent reference for Numerical.matching.ScalarMatching.b0bar;
     retain separate evaluation to avoid a self-comparison.
     """
     a, b, mu = float(m2a), float(m2b), float(mu)
     if not (math.isfinite(a) and math.isfinite(b) and math.isfinite(mu)):
         raise ValueError("Masses and scale must be finite")
-    if a <= 0 or b <= 0 or mu <= 0:
-        raise ValueError("Integrated scalar masses and scale must be positive")
+    if a < 0 or b < 0 or a+b <= 0 or mu <= 0:
+        raise ValueError("Mass squares must be nonnegative with at least one positive; scale must be positive")
+    if min(a,b) == 0:
+        return 1.0 - math.log(max(a,b)/(mu*mu))
     c = 0.5 * (a + b)
     d = (a - b) / (a + b)
     if abs(d) < 1.0e-3:
@@ -49,6 +52,57 @@ def b0bar(m2a: float, m2b: float, mu: float) -> float:
         return -math.log(c / (mu * mu)) + d2 / 6 + d2*d2/20 + d2**3/42
     # Log ratios prevent overflow when the common mass scale is large.
     return 1.0 - (a * math.log(a/(mu*mu)) - b * math.log(b/(mu*mu))) / (a - b)
+
+
+def partition_scalar_pairs(C, quartic, retained, groups, *, scalar_axes=(-2,-1), weights=None):
+    """Independent ordered-pair tensor sum partitioned by real scalar groups.
+
+    C may have arbitrary spectator indices; scalar_axes identifies its two
+    scalar legs. quartic is indexed [external,external,internal,internal].
+    groups must partition all real fields. Include every pair containing an
+    integrated index, and no retained-retained pair. Optional symmetric
+    weights (e.g. B0bar) multiply the internal pairs before contraction.
+    This is a tensor diagnostic, not an EFT2 matching prescription.
+    """
+    c = np.moveaxis(np.asarray(_finite(C, "Wilson tensor"), complex), scalar_axes, (-2,-1))
+    q = np.asarray(_finite(quartic, "quartic tensor"))
+    n = c.shape[-1]
+    retained = tuple(retained)
+    groups = {name: tuple(indices) for name, indices in groups.items()}
+    indices = [i for block in groups.values() for i in block]
+    if (c.shape[-2] != n or q.shape != (n,)*4 or not retained
+            or len(set(retained)) != len(retained) or not set(retained) <= set(range(n))
+            or not groups or any(not block for block in groups.values())
+            or sorted(indices) != list(range(n))
+            or any(set(block) & set(retained) and not set(block) <= set(retained)
+                   for block in groups.values())):
+        raise ValueError("Invalid scalar index partition")
+    if (np.linalg.norm(c-c.swapaxes(-2,-1)) > 1e-8*max(1e-25,np.linalg.norm(c))
+            or np.linalg.norm(q-q.swapaxes(-2,-1)) > 1e-8*max(1e-25,np.linalg.norm(q))
+            or np.any(q.imag != 0)):
+        raise ValueError("Broken real-scalar tensor symmetry")
+    if weights is not None:
+        w = np.asarray(_finite(weights, "pair weights"))
+        if w.shape != (n,n) or not np.allclose(w,w.T) or np.any(w.imag != 0):
+            raise ValueError("Invalid real symmetric pair weights")
+        c = c*w
+    out = {}
+    names = list(groups)
+    for ix, name in enumerate(names):
+        a = groups[name]
+        for other in names[ix:]:
+            b = groups[other]
+            if set(a) <= set(retained) and set(b) <= set(retained):
+                continue
+            def block(x,y):
+                return np.einsum("abcd,...cd->...ab",
+                    q[np.ix_(retained,retained,x,y)],
+                    c[...,x,:][...,y], optimize=True)
+            value = block(a,b)
+            if name != other:
+                value += block(b,a)
+            out[(name,other)] = np.moveaxis(value, (-2,-1), scalar_axes)
+    return out
 
 
 def weinberg_tensor() -> np.ndarray:

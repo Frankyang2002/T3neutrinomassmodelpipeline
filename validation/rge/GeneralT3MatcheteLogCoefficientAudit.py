@@ -255,12 +255,12 @@ def independent_nonmixed(model: str,fit: dict,coefficient: Path,*,
 
 def _mixed_running_endpoint(model: str, saved: Path) -> tuple[dict,tuple,dict]:
     """Reconstruct ONLY U=E=1 mixed benchmark using original solver modules."""
-    from validation.matching.mixed import RunT3BCGeneralFromReference as runner
-    from validation.matching.conditional import RunT3GeneralScalarBCExploratoryFit as bc
-    from validation.matching.conditional import RunT3GeneralScalarBCPilot as pilot
+    from Numerical.optimisation.conditional import RunT3BCGeneralFromReference as runner
+    from Numerical.optimisation.conditional import RunT3GeneralScalarBCExploratoryFit as bc
+    from Numerical.optimisation.conditional import RunT3GeneralScalarBCPilot as pilot
     from validation.matching.conditional import RunT3ZeroExtraBoundaryBenchmark as core
-    from validation.matching.conditional.RunT3GeneralSequentialFitAblation import mixed_fit_fractions
-    from validation.provisional.GeneralT3ScalarRGState import (
+    from Numerical.running.conditional.RunT3GeneralSequentialFitAblation import mixed_fit_fractions
+    from Numerical.running.conditional.GeneralT3ScalarRGState import (
         unpack_general_scalar_state,project_general_after_fermion,
         pack_general_scalar_state,
     )
@@ -305,7 +305,7 @@ def _mixed_running_endpoint(model: str, saved: Path) -> tuple[dict,tuple,dict]:
 def independent_mixed(model: str,saved: Path,coefficient: Path,*,
                       hierarchy_factors: tuple[int,...]) -> tuple[list[dict],dict]:
     """Use existing mixed one-scale *compiled expression* for two mass-log inputs."""
-    from validation.matching.conditional import RunT3GeneralScalarBCExploratoryFit as bc
+    from Numerical.optimisation.conditional import RunT3GeneralScalarBCExploratoryFit as bc
     source=coefficient.read_text(encoding='utf-8-sig')
     shifted,log_inventory=replace_common_mass_logs(source)
     compiled=bc.compile_source(coefficient)

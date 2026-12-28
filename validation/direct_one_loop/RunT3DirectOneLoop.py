@@ -42,12 +42,12 @@ def run(project: Path, physical: Path, output: Path, *, allow_uncertified: bool=
         retain_individual_terms: bool=True, eft_reference: Path | None=None) -> dict:
     if project.resolve()==output.resolve():
         raise ValueError('Output must be a dedicated subdirectory, not repository root')
-    if not (project/"configs" / "benchmarks" / "fitted_reference").is_dir():
+    if not (project/"configs" / "benchmarks").is_dir():
         raise FileNotFoundError('Missing source frozen benchmark directory under '+str(project))
     output.mkdir(parents=True,exist_ok=True)
     records=[]
     for short,key in models():
-        reference=project/"configs" / "benchmarks" / "fitted_reference"/f'{key}.json'
+        reference=project/"configs" / "benchmarks"/f'{key}.json'
         source=physical/f'{short}.json'
         status={'model':short,'source_benchmark':str(reference.relative_to(project)),
                 'source_benchmark_sha256':None,'component_input':str(source),

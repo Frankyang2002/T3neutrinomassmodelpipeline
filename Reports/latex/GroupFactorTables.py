@@ -42,20 +42,20 @@ from Reports.ReportGeneration import (
     paper_symbol_latex,
     split_latex_terms,
 )
-from validation.group_factors.ValidateDirectWeinbergGroupFactors import (
+from validation.conventions.group_factors.ValidateDirectWeinbergGroupFactors import (
     direct_weinberg_group_factor,
 )
-from validation.group_factors.ValidateMassGroupFactors import (
+from validation.conventions.group_factors.ValidateMassGroupFactors import (
     expected_fermion_mass_coefficients,
 )
-from validation.group_factors.YukawaBetaGroupFactors import complete_yukawa_group_factors
+from validation.conventions.group_factors.YukawaBetaGroupFactors import complete_yukawa_group_factors
 from RGE.group_factors.recoupling.PortalQuarticGroupFactors import (
     portal_quartic_beta_group_factors,
 )
-from validation.group_factors.ValidateMixingQuarticGroupFactors import (
+from validation.conventions.group_factors.ValidateMixingQuarticGroupFactors import (
     mixing_quartic_group_factors,
 )
-from validation.group_factors.ValidateMassGroupFactors import (
+from validation.conventions.group_factors.ValidateMassGroupFactors import (
     scalar_mass_group_factors,
 )
 from RGE.running.intermediate.tensors.WilsonTensorAdapter import _term_prefactor as _eft1_wilson_term_prefactor

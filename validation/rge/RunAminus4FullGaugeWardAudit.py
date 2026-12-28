@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from validation.rge import Aminus4EFT1Couplings as eft
+from RGE.running.intermediate import Aminus4EFT1Couplings as eft
 from Numerical.running.WilsonBeta import Couplings, total_beta
 from Numerical.running.WilsonBeta import six_term_beta
 
@@ -272,8 +272,7 @@ def report(root: Path):
     # Re-evaluate native RGBeta polynomial against reference *now*, not just
     # trust the saved audit's status. The relevant functions already exist in repo.
     from validation.rge.Aminus4EFT1Audit import scalar_beta_comparison
-    from validation.rge.VerifyAminus4GlobalQuarticProjection import (
-        unit_point, quadratic_probes, compatibility_payload)
+    from validation.rge.quartic_projection_checks import unit_point, quadratic_probes, compatibility_payload
     beta_raw,_ = load(root,QUARTIC)
     beta = compatibility_payload(beta_raw)
     failures = []

@@ -183,15 +183,15 @@ def paths(root: Path, model: str) -> dict[str, Path]:
     require(model in MODELS, 'unsupported model')
     tag = model.replace('-','m')
     base = root/'output/general_t3_mass_eigen_matchete'
-    from validation.matching.workflows.RunGeneralT3ReferenceC5 import REFERENCE_ID
+    from validation.matching.workflows.fixed_order_references import run_generalt3_referencec5_REFERENCE_ID as REFERENCE_ID
     return {
         'matchete':base/f'{tag}_final_matchete.json',
         'parameters':base/f'{tag}_final_parameters.json',
         'one_loop':base/'one_loop_probe'/f'{tag}_final_one_loop_probe.json',
         'one_loop_expression':base/'one_loop_probe'/f'{tag}_final_one_loop_probe_weinberg_ordered_coefficient.inputform.txt',
         'endpoint':root/'output/studies/general_scalar_extended/quadratic_endpoint_c5'/f'{tag}_final_endpoint_one_scale.json',
-        'frozen':root/'configs/benchmarks/fitted_reference'/f'{REFERENCE_ID[model][0]}.json',
-        'frozen_manifest':root/'configs/benchmarks/fitted_reference/benchmark_manifest.json',
+        'frozen':root/'configs/benchmarks'/f'{REFERENCE_ID[model][0]}.json',
+        'frozen_manifest':root/'configs/benchmarks/benchmark_manifest.json',
         'mass_basis':root/'output/general_t3_mass_basis'/f'{tag}_final_mass_basis.json',
     }
 
@@ -246,7 +246,7 @@ def prepare_one(model: str, root: Path, cg: dict, *, recompute: bool=False) -> d
     result = check_one_scale(ep,model)
     require(digest(p['frozen']) == ep.get('frozen_yukawa_source_sha256'),
             'frozen Yukawa data changed since numerical C5')
-    from validation.matching.workflows.RunGeneralT3ReferenceC5 import make_transfer
+    from validation.matching.workflows.fixed_order_references import run_generalt3_referencec5_make_transfer as make_transfer
     config = make_transfer(model,read_json(p['frozen_manifest']),p['frozen'],p['parameters'])
     yy1 = complex_matrix(config['y1'], 'frozen y1',shape=None)
     yy2 = complex_matrix(config['y2'], 'frozen y2',shape=None)

@@ -142,7 +142,7 @@ def check_payload(payload: dict, *, model: str, stage: str,
 def rhs_at(t: float, vector: np.ndarray, *, layout: Any, registry: dict,
            betas: Mapping[str,str], stage: str) -> np.ndarray:
     """Evolve the *full* native RGBeta state, including complex mu2."""
-    from validation.provisional.GeneralT3ScalarRGState import unpack_general_scalar_state
+    from Numerical.running.conditional.GeneralT3ScalarRGState import unpack_general_scalar_state
     from Numerical.running import evaluate_inputform_expression, state_environment
     from Numerical.running import intermediate_scalar_state_environment
     from Numerical.State import beta_values_to_derivative
@@ -194,7 +194,7 @@ def integrate_segment(y0: np.ndarray, rhs: Callable[[float,np.ndarray],np.ndarra
 def snapshot(vector: np.ndarray, layout: Any, registry: dict,
              *, stage: str, mu_gev: float, new: tuple[str,...],
              reused: tuple[str,...]) -> dict:
-    from validation.provisional.GeneralT3ScalarRGState import unpack_general_scalar_state
+    from Numerical.running.conditional.GeneralT3ScalarRGState import unpack_general_scalar_state
     state=unpack_general_scalar_state(np.asarray(vector[:layout.size],float),layout,
                                       registry,uv=stage=='UV',mu_gev=mu_gev)
     base=state.baseline
@@ -274,11 +274,11 @@ def relative_c5(a: np.ndarray,b: np.ndarray) -> float:
 
 def one_scale_preview(model: str, end: dict, *, folder: Path) -> dict:
     """UNCERTIFIED direct one-scale Matchete sensitivity; never sequential C5."""
-    from validation.matching.workflows.RunGeneralT3FrozenScalarC5 import build_scenario
+    from validation.matching.workflows.fixed_order_references import build_scenario
     from validation.matching.mixed.RunGeneralT3NumericalC5 import (
         DEFAULT_SOURCE, DEFAULT_PARAMETERS, numerical_model,
     )
-    from validation.matching.workflows.RunGeneralT3ReferenceC5 import MANIFEST, REFERENCE_ID
+    from validation.matching.workflows.fixed_order_references import run_generalt3_referencec5_MANIFEST as MANIFEST, run_generalt3_referencec5_REFERENCE_ID as REFERENCE_ID
     from Numerical.matching.mass_basis.ScalarMassBasis import MixedDoubletMassBasis
 
     require(model in MODELS,'unsupported preview model')
@@ -331,10 +331,10 @@ def one_scale_preview(model: str, end: dict, *, folder: Path) -> dict:
 
 def run_model(model: str, *, outdir: Path = OUT, preview: bool = False,
               n_points: int = 20) -> dict:
-    from validation.rge.legacy import CoupledUVRunning as s31
-    from validation.rge.legacy import CoupledA0UVRunning as s30
+    from validation.rge.legacy import coupled_uv_reference as s31
+    from validation.rge.legacy import coupled_uv_reference as s30
     from Numerical.State import unpack_uv_state
-    from validation.provisional.GeneralT3ScalarRGState import (
+    from Numerical.running.conditional.GeneralT3ScalarRGState import (
         load_registry, GeneralT3ScalarRGState,
         pack_general_scalar_state, unpack_general_scalar_state,
         project_general_after_fermion,
@@ -353,7 +353,7 @@ def run_model(model: str, *, outdir: Path = OUT, preview: bool = False,
     # inventory agree, but we supply zeros instead of the Stage29 illustrative values.
     base_vector,base_layout=s31.prepare_state(config,entry,reused,
                                                {name:0j for name in reused})
-    base=unpack_uv_state(base_vector,base_layout,mu_gev=s30.START)
+    base=unpack_uv_state(base_vector,base_layout,mu_gev=s30.coupleda0uv_running_START)
     require(math.isclose(base.mu_gev,SCALES['UV'][0],rel_tol=1e-13),
             'benchmark UV scale does not match required 1e7 GeV')
     initial=GeneralT3ScalarRGState(base,{name:0j for name in new}).validated(registry)
@@ -365,14 +365,14 @@ def run_model(model: str, *, outdir: Path = OUT, preview: bool = False,
     beta_uv=check_payload(uv_raw,model=model,stage='UV',rep=base.representation,
                           base_names=tuple(layout.names[:-len(new)]),
                           new_names=new,reused_names=reused)
-    base_key=s31.DATA/f'stage31_{model.replace("-","m")}_full_uv_betas.json'
+    base_key=s31.coupleduv_running_DATA/f'stage31_{model.replace("-","m")}_full_uv_betas.json'
     old_raw=read_json(base_key)
-    base_betas=s31.validate_export(old_raw,entry,new,reused,base_layout.names)
+    base_betas=s31.coupleduv_running_validate_export(old_raw,entry,new,reused,base_layout.names)
     # Check equality of beta systems at the zero-mu2 boundary. This checks
     # against the original independent UV export, not only the quadratic one.
-    old_rhs=s30.combined_rhs(math.log(s30.START),y0[:-2],layout=base_layout,
+    old_rhs=s30.coupleda0uv_running_combined_rhs(math.log(s30.coupleda0uv_running_START),y0[:-2],layout=base_layout,
                             names=new,betas=base_betas)
-    new_rhs=rhs_at(math.log(s30.START),y0,layout=layout,registry=registry,
+    new_rhs=rhs_at(math.log(s30.coupleda0uv_running_START),y0,layout=layout,registry=registry,
                    betas=beta_uv,stage='UV')[:-2]
     relative_beta_residual=float(np.max(abs(old_rhs-new_rhs)/np.maximum(1.,abs(old_rhs))))
     require(relative_beta_residual<1e-9,

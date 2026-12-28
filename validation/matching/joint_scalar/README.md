@@ -18,7 +18,7 @@ There is **one scalar threshold, not two**, for **all 16 T3 models**. The module
 - `Lagrangian/interactions/ScalarPotential.wl`, `Lagrangian/interactions/GeneralScalarOperators.wl`: baseline and extended independent quartics; extra quadratic terms require real mass treatment.
 - `RGE/group_factors/core/QuarticTensorAlgebra.py`, `RGE/running/intermediate/ScalarOnlyTensorAdapters.py`: fully symmetric real-scalar potential convention and EFT1 Wilson representation.
 - `RGE/running/intermediate/ScalarOnlyWilsonTensorRGE.py`: scalar quartic contribution to the EFT1 Wilson beta.
-- `validation/provisional/T3BCGroupedFiniteScalarBubble.py`, `validation/provisional/T3BCScalarBubbleThreshold.py`: existing, **experimental**, bubble formula and explicit finite-matching caveats.
+- Independent real-scalar pair reference in core.py, including massless-propagator limit and arbitrary scalar-sector partition. The former experimental Y-only source is archived; partitioning is a diagnostic, not a separate scalar EFT.
 - `validation/provisional/GeneralT3MixedScalarMassBasis.py`: B/C doublet mixed-basis convention. The new matcher uses the equivalent all-real orthogonal mass basis supplied by Chat 1, *without* replacing that module.
 - `docs/T3_COMPLETE_GENERAL_SCALAR_SYMBOLIC.md`: six self-bilinear cases and B/C mixed cases; physical full-scalar integration was not certified.
 

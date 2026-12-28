@@ -40,8 +40,8 @@ class CoreStudyLayoutTests(unittest.TestCase):
             self.assertTrue((root / result["NeutrinoObservablesFile"]).is_file())
 
     def test_extracted_fit_reference(self):
-        from validation.matching.conditional.all16_rough_yukawa_fit import load_reference, YUKAWA_SCALE
-        from validation.matching.conditional.RunT3GeneralAll16FromReference import reference_with_lambda
+        from Numerical.optimisation.conditional.RoughEvaluation import load_reference, YUKAWA_SCALE
+        from Numerical.sources.ConditionalReferenceInputs import reference_with_lambda
         with TemporaryDirectory() as temp:
             base = Path(temp)
             for name, score, passed in (("a", 2, True), ("b", 1, True), ("c", 0, False)):
@@ -67,12 +67,12 @@ class CoreStudyLayoutTests(unittest.TestCase):
         self.assertEqual(len(entries), 16)
         self.assertEqual(len({short for short, _ in entries}), 16)
         for _, key in entries:
-            self.assertTrue((ROOT / 'configs' / 'benchmarks' / 'fitted_reference' / (key + '.json')).is_file())
+            self.assertTrue((ROOT / 'configs' / 'benchmarks' / (key + '.json')).is_file())
 
     def test_retained_pilot_benchmark_interface(self):
         from validation.matching.background.general_batch1_api import read_benchmark, real_yukawas, encode_matrix
         from Numerical.observables.OscillationLikelihood import resolve_oscillation_target_path
-        cfg = read_benchmark(ROOT / 'validation' / 'inputs' / 't3_thesis_A4_Dm2_pilot.json')
+        cfg = read_benchmark(ROOT / 'validation/matching/rough_inputs/t3_thesis_A4_Dm2_pilot.json')
         for model in ('A_-4', 'D_-2'):
             for matrix, key in zip(real_yukawas(cfg, model), ('y1_UV_times_1e4', 'y2_UV_times_1e4')):
                 np.testing.assert_array_equal(matrix, np.asarray(cfg['models'][model][key]) * 1e-4)

@@ -24,7 +24,7 @@ from validation.matching.background.contracts import tag
 from validation.rge.wilson.basis import build_basis
 from validation.rge.wilson.coordinates import embed_c5
 from validation.rge.wilson.source_audited_all16 import source_scalar_map, hash_file
-from validation.normalisation.completeness.hard_matching import (
+from validation.conventions.completeness.hard_matching import (
     evaluate_hard_scalar_channel, weinberg_tensor)
 from Numerical.matching.ScalarMatching import master_weinberg_template
 
@@ -87,8 +87,7 @@ def _source_rows(project: Path, model: str, source_path: Path,
                  mixing_U: np.ndarray | None):
     """Same source-operator parser and CG registry as B's formal boundary."""
     if model in MIXED:
-        from validation.rge.GeneralT3MixedExactFermionWilson import (
-            read_native, normalise_mixed_term, insert_current_mixing)
+        from validation.rge.mixed_wilson_tensors import read_native, normalise_mixed_term, insert_current_mixing
         source, pl, cg, _ordered = read_native(model,project)
         if source_path.resolve() != (project/'output/general_observable/ordered_wilson_tensor_v4'/tag(model)/'source_flavour.json').resolve():
             raise ValueError('B/C native source path disagrees with B manifest')

@@ -14,8 +14,8 @@ import numpy as np
 
 ROOT=Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
-from validation.provisional import T3RGAssistedExtendedC5 as B
-from validation.provisional import T3ExtendedC5ExpressionReduction as C
+from Numerical.observables.conditional import T3RGAssistedExtendedC5 as B
+from validation.matching.conditional import T3ExtendedC5ExpressionReduction as C
 
 
 def fixture_scenario():

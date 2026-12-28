@@ -14,7 +14,7 @@ The maintained calculation follows UV → integrate out all BSM fermions → sca
 | General plotting and reporting | Reports |
 | Test entry point | tests/RunTests.ps1 |
 | Tests | tests |
-| Inputs and examples | configs/defaults, configs/targets, configs/benchmarks, validation/inputs, examples |
+| Inputs and examples | configs/defaults, configs/targets, configs/benchmarks, validation/matching diagnostic inputs, examples |
 | Documentation and saved results | docs, output |
 
 See [core and study consolidation](CORE_STUDY_LAYOUT.md) and [current workflow index](WORKFLOW_INDEX.md). Former historical layouts are documented in the migration ledgers. The `t3`, `model`, `physics`, `research`, `scripts`, `Reports/studies` and `studies/lo_patterns_16` trees no longer exist in maintained source. The standalone tools, audit, benchmarks and studies trees have also been retired or consolidated. See [input and maintenance layout](INPUT_MAINTENANCE_LAYOUT.md).

@@ -10,9 +10,45 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from pathlib import Path
 from typing import Any
+
+if __package__:
+    from .WeinbergCoefficient import (
+        _normalise_expression,
+        _strip_outer_quotes,
+        _looks_flavor_indexed,
+        _contains_uv_pole,
+        _drop_wolfram_epsilon_terms,
+        _set_matchete_matching_scale_to_mf,
+        _build_msbar_hard_at_mf,
+        _swap_matchete_external_flavor_indices,
+        _build_physical_majorana_hard,
+        _swap_generic_pq,
+        _direct_running_is_manifestly_symmetric,
+        _contains_explicit_hbar,
+        _contains_unexpanded_c12,
+        _expand_boundary_tensors,
+        _matchete_threshold_flavor_info,
+    )
+else:  # Direct script execution
+    from WeinbergCoefficient import (
+        _normalise_expression,
+        _strip_outer_quotes,
+        _looks_flavor_indexed,
+        _contains_uv_pole,
+        _drop_wolfram_epsilon_terms,
+        _set_matchete_matching_scale_to_mf,
+        _build_msbar_hard_at_mf,
+        _swap_matchete_external_flavor_indices,
+        _build_physical_majorana_hard,
+        _swap_generic_pq,
+        _direct_running_is_manifestly_symmetric,
+        _contains_explicit_hbar,
+        _contains_unexpanded_c12,
+        _expand_boundary_tensors,
+        _matchete_threshold_flavor_info,
+    )
 
 
 WEINBERG_KEYS = (
@@ -78,33 +114,6 @@ def _read_json(path: Path) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError(f"Expected a JSON object in {path}")
     return payload
-
-
-def _normalise_expression(value: Any) -> str | None:
-    """Return a compact symbolic expression when a JSON value contains one."""
-    if isinstance(value, str):
-        value = value.strip()
-        return value or None
-
-    if isinstance(value, (int, float)):
-        return str(value)
-
-    if isinstance(value, dict):
-        for key in (
-            "expression",
-            "coefficient",
-            "value",
-            "running_correction",
-            "delta",
-            "beta",
-            "transported",
-        ):
-            if key in value:
-                result = _normalise_expression(value[key])
-                if result is not None:
-                    return result
-
-    return None
 
 
 def _find_direct_weinberg(
@@ -182,45 +191,6 @@ def _find_scalar_metadata(payload: Any, key_name: str) -> Any | None:
     return None
 
 
-def _strip_outer_quotes(text: str) -> str:
-    if len(text) >= 2 and text[0] == text[-1] and text[0] in {"'", '"'}:
-        return text[1:-1].strip()
-    return text
-
-
-def _looks_flavor_indexed(expr: str) -> bool:
-    """Conservative indicator that an expression explicitly retains p,q."""
-    patterns = (
-        r"\bp\b",
-        r"\bq\b",
-        r"\[[^\]]*p[^\]]*,[^\]]*q[^\]]*\]",
-        r"\([^\)]*p[^\)]*,[^\)]*q[^\)]*\)",
-    )
-    return any(re.search(pattern, expr) for pattern in patterns)
-
-
-def _contains_uv_pole(expr: str) -> bool:
-    """Detect a 1/epsilon divergence in supported textual forms."""
-    compact = expr.replace(" ", "")
-    lower = compact.lower()
-
-    if "\\[epsilon]" in lower:
-        return True
-
-    patterns = (
-        r"1/[εϵ]",
-        r"1/epsilon\b",
-        r"[εϵ]\*\*-1",
-        r"epsilon\*\*-1",
-        r"Power\[[εϵ],-1\]",
-        r"Power\[epsilon,-1\]",
-    )
-    return any(
-        re.search(pattern, compact, flags=re.IGNORECASE)
-        for pattern in patterns
-    )
-
-
 def _load_pole_rge_consistency(
     threshold_c5_path: Path,
     explicit_path: Path | None = None,
@@ -271,281 +241,6 @@ def _pole_rge_validation_status(
         )
 
     return True, "Validated: direct running log coefficient = 2 x hard pole residue"
-
-
-def _drop_wolfram_epsilon_terms(expr: str) -> tuple[str, int]:
-    pattern = re.compile(
-        r"\s*\+\s*"
-        r"\((?P<num>[^()]*)\)"
-        r"/\("
-        r"\\\[Epsilon\]\*"
-        r"(?P<den>[^()]*)"
-        r"\)"
-    )
-    renormalized, count = pattern.subn("", expr)
-    return renormalized, count
-
-
-def _set_matchete_matching_scale_to_mf(expr: str) -> tuple[str, int]:
-    patterns = (
-        re.compile(
-            r"Log\["
-            r"\\\[Mu\]bar2/"
-            r"Coupling\[MF,\s*\{\},\s*0\]\^2"
-            r"\]"
-        ),
-        re.compile(r"Log\[\\\[Mu\]bar2/MF\^2\]"),
-    )
-
-    out = expr
-    replacements = 0
-    for pattern in patterns:
-        out, count = pattern.subn("0", out)
-        replacements += count
-    return out, replacements
-
-
-def _build_msbar_hard_at_mf(
-    threshold_expr: str,
-    *,
-    validation_ok: bool,
-) -> dict[str, Any]:
-    if not validation_ok:
-        return {
-            "status": "Blocked",
-            "scheme": "MSbar",
-            "matching_scale": "MF",
-            "expression": None,
-            "pole_terms_removed": 0,
-            "matching_logs_set_to_zero": 0,
-            "reason": (
-                "UV-pole subtraction requires a validated pole/RGE "
-                "consistency relation"
-            ),
-        }
-
-    without_pole, pole_count = _drop_wolfram_epsilon_terms(threshold_expr)
-    at_mf, log_count = _set_matchete_matching_scale_to_mf(without_pole)
-    still_has_pole = _contains_uv_pole(at_mf)
-
-    status = "Success" if pole_count > 0 and not still_has_pole else "Failed"
-    reason = None
-    if pole_count == 0:
-        reason = (
-            "Validated subtraction requested, but no recognized Matchete "
-            "1/epsilon additive term was removed"
-        )
-    elif still_has_pole:
-        reason = "Renormalized hard expression still contains a UV pole"
-
-    return {
-        "status": status,
-        "scheme": "MSbar",
-        "matching_scale": "MF",
-        "expression": at_mf if status == "Success" else None,
-        "pole_terms_removed": pole_count,
-        "matching_logs_set_to_zero": log_count,
-        "contains_uv_pole_after_subtraction": still_has_pole,
-        "reason": reason,
-    }
-
-
-def _swap_matchete_external_flavor_indices(
-    expr: str,
-    p_index: str,
-    q_index: str,
-) -> str:
-    p_token = f"Index[{p_index}, Flavor]"
-    q_token = f"Index[{q_index}, Flavor]"
-    marker = "__T3_EXTERNAL_FLAVOR_SWAP__"
-
-    if p_token not in expr or q_token not in expr:
-        return expr
-
-    return (
-        expr.replace(p_token, marker)
-        .replace(q_token, p_token)
-        .replace(marker, q_token)
-    )
-
-
-def _build_physical_majorana_hard(
-    renormalized_hard_expr: str | None,
-    threshold_info: dict[str, Any],
-) -> dict[str, Any]:
-    if not isinstance(renormalized_hard_expr, str):
-        return {
-            "status": "Blocked",
-            "expression": None,
-            "reason": "Renormalized hard threshold is unavailable",
-        }
-
-    external = list(threshold_info.get("external_flavor_indices", []))
-    if len(external) < 2:
-        return {
-            "status": "Blocked",
-            "expression": None,
-            "reason": "Two explicit external Flavor indices were not found",
-        }
-
-    p_index, q_index = external[:2]
-    swapped = _swap_matchete_external_flavor_indices(
-        renormalized_hard_expr,
-        p_index,
-        q_index,
-    )
-
-    if swapped == renormalized_hard_expr:
-        return {
-            "status": "Blocked",
-            "expression": None,
-            "reason": "Could not construct a distinct p<->q swapped hard term",
-        }
-
-    symmetric = f"(({renormalized_hard_expr}) + ({swapped}))"
-
-    return {
-        "status": "Success",
-        "symmetrization": "C[p,q] + C[q,p]",
-        "expression": symmetric,
-        "ordered_expression": renormalized_hard_expr,
-        "swapped_expression": swapped,
-        "external_flavor_indices": [p_index, q_index],
-        "one_generation_ordered_to_physical_factor": 2,
-        "reason": None,
-    }
-
-
-def _swap_generic_pq(expr: str) -> str:
-    marker = "__T3_GENERIC_PQ_SWAP__"
-    out = expr
-    replacements = (
-        ("[p,", f"[{marker},"),
-        ("[q,", "[p,"),
-        (f"[{marker},", "[q,"),
-        (",p]", f",{marker}]"),
-        (",q]", ",p]"),
-        (f",{marker}]", ",q]"),
-    )
-    for old, new in replacements:
-        out = out.replace(old, new)
-    return out
-
-
-def _direct_running_is_manifestly_symmetric(expr: str) -> bool:
-    compact = re.sub(r"\s+", "", expr)
-    swapped = re.sub(r"\s+", "", _swap_generic_pq(expr))
-
-    if compact == swapped:
-        return True
-
-    required = (
-        "conjugate(y1[p,r])conjugate(y2[q,r])",
-        "conjugate(y2[p,r])conjugate(y1[q,r])",
-    )
-    return all(piece in compact for piece in required)
-
-
-def _contains_explicit_hbar(expr: str) -> bool:
-    compact = expr.replace(" ", "")
-    return bool(
-        re.search(r"\bhbar\b", compact, flags=re.IGNORECASE)
-        or "1/(16*pi**2)" in compact.lower()
-        or "1/(16*pi^2)" in compact.lower()
-    )
-
-
-def _contains_unexpanded_c12(expr: str) -> bool:
-    return bool(
-        re.search(r"\bC12\s*[\[(]", expr)
-        or re.search(r"\bEFT1C12\s*[\[(]", expr)
-    )
-
-
-def _expand_boundary_tensors(
-    expr: str,
-    payload: dict[str, Any],
-) -> tuple[str, dict[str, str]]:
-    boundaries = payload.get("boundary_tensors")
-    if not isinstance(boundaries, dict):
-        return expr, {}
-
-    expanded = expr
-    replacements: dict[str, str] = {}
-
-    for name in ("C11", "C12", "C22"):
-        info = boundaries.get(name)
-        if not isinstance(info, dict):
-            continue
-
-        definition = _normalise_expression(info.get("definition_text"))
-        if definition is None:
-            continue
-
-        replacements[name] = definition
-        for pattern in (
-            rf"\b{re.escape(name)}\s*\[\s*p\s*,\s*q\s*\]",
-            rf"\b{re.escape(name)}\s*\(\s*p\s*,\s*q\s*\)",
-        ):
-            expanded = re.sub(
-                pattern,
-                lambda _m, d=definition: f"({d})",
-                expanded,
-            )
-
-    return expanded, replacements
-
-
-def _matchete_threshold_flavor_info(expr: str) -> dict[str, Any]:
-    flavor_tokens = re.findall(r"Index\[([^,\]]+),\s*Flavor\]", expr)
-    nflavor_tokens = re.findall(r"Index\[([^,\]]+),\s*NFlavor\]", expr)
-
-    unique_flavor = list(dict.fromkeys(flavor_tokens))
-    unique_nflavor = list(dict.fromkeys(nflavor_tokens))
-
-    if len(unique_flavor) < 2:
-        return {
-            "explicit_full_flavor": False,
-            "external_flavor_indices": unique_flavor,
-            "internal_nflavor_indices": unique_nflavor,
-            "normalised_expression": None,
-        }
-
-    normalised = expr
-    for symbol, replacement in zip(unique_flavor[:2], ("p", "q")):
-        normalised = re.sub(
-            rf"Index\[{re.escape(symbol)},\s*Flavor\]",
-            replacement,
-            normalised,
-        )
-
-    internal_labels = ("r", "s", "t", "u")
-    for symbol, replacement in zip(unique_nflavor, internal_labels):
-        normalised = re.sub(
-            rf"Index\[{re.escape(symbol)},\s*NFlavor\]",
-            replacement,
-            normalised,
-        )
-
-    normalised = re.sub(
-        r"Bar\[Coupling\[([A-Za-z0-9_]+),\s*\{([^}]*)\},\s*0\]\]",
-        lambda m: f"conjugate({m.group(1)}[{m.group(2).replace(' ', '')}])",
-        normalised,
-    )
-    normalised = re.sub(
-        r"Coupling\[([A-Za-z0-9_]+),\s*\{\},\s*0\]",
-        r"\1",
-        normalised,
-    )
-    normalised = normalised.replace("Sqrt[3]", "sqrt(3)")
-    normalised = re.sub(r"Log\[([^\]]+)\]", r"log(\1)", normalised)
-
-    return {
-        "explicit_full_flavor": True,
-        "external_flavor_indices": unique_flavor[:2],
-        "internal_nflavor_indices": unique_nflavor,
-        "normalised_expression": normalised,
-    }
 
 
 def _prepare_final_weinberg_state(

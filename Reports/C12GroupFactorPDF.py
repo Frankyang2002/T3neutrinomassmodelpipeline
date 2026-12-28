@@ -13,7 +13,7 @@ from collections import defaultdict
 
 import sympy as sp
 
-from validation.group_factors.C12RepresentationGroupFactors import derive_from_saved_data
+from validation.conventions.group_factors.c12_group_factors import derive_from_saved_data
 
 BEGIN = "% BEGIN REPRESENTATION-SPECIFIC C12 GROUP FACTORS (generated)"
 END = "% END REPRESENTATION-SPECIFIC C12 GROUP FACTORS (generated)"
@@ -207,7 +207,7 @@ def _forward_mixing_factor(item: dict) -> sp.Expr | None:
     """Existing analytic R_W for C12 -> C5; does not rederive that factor."""
     if item["status"] != "Projected":
         return None
-    from validation.group_factors.ValidateDirectWeinbergGroupFactors import (
+    from validation.conventions.group_factors.ValidateDirectWeinbergGroupFactors import (
         direct_weinberg_group_factor,
     )
     rep = item["representation"]
@@ -225,9 +225,7 @@ def _reverse_mixing_factor(item: dict) -> sp.Expr | None:
     """
     if item["status"] != "Projected":
         return None
-    from validation.group_factors.C12ReverseMixingGroupFactors import (
-        validate_cached_projection,
-    )
+    from validation.conventions.group_factors.c12_group_factors import validate_cached_projection
     rep = item["representation"]
     data_dir = item.get("data_dir")
     if data_dir is not None:

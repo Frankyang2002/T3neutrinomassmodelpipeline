@@ -13,6 +13,8 @@ Run from project root:
     python -X utf8 full16_symbolic.py
     python -X utf8 full16_symbolic.py --reports-only
     python -X utf8 full16_symbolic.py --model A_-2 --study general_a_m2
+    python -B pipeline.py inventory --all
+    python -B -m Lagrangian.model.SymbolicStudy --quadratic-audit
 """
 from __future__ import annotations
 
@@ -26,15 +28,14 @@ if __name__ == "__main__" and not __package__:
 import argparse
 import csv
 from fractions import Fraction
-from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import re
+import subprocess
+from hashlib import sha256
 from typing import Any
 
-from Lagrangian.model import ScalarInventory as scalar
-from validation.lagrangian.AuditGeneralT3QuadraticBasis import audit
 from Numerical.matching.mass_basis.ScalarMassBasis import REP, load_manifest, quadratic_kind
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -58,20 +59,331 @@ REQUIRED_SOURCES = (
     "RGE/running/rgbeta/RunBetaFunctions.wl",
     "RGE/general/generated/general_rgbeta_quartic_registry.json",
     "docs/general_scalar_trial_operator_manifest.json",
-    "Lagrangian/model/ScalarInventory.py",
+    "Lagrangian/model/SymbolicStudy.py",
     "validation/lagrangian/RunGeneralT3QuadraticMatcheteAudit.py",
 )
 
 
-def load_json(path: Path) -> dict[str, Any]:
-    data = json.loads(path.read_text(encoding="utf-8-sig"))
-    if not isinstance(data, dict):
-        raise ValueError(f"Expected a JSON object in {path}")
-    return data
+# Shared inventory, source validation, and live symbolic export.
+MODELS={
+    'A':(-4,-2,0),'B':(-3,-1,1),'C':(-3,-1,1),
+    'D':(-2,0,2),'E':(-4,-2,0,2),
+}
 
 
-def model_tag(model: str) -> str:
+def predict(d1:int,d2:int,alpha:int) -> list[str]:
+    # Each non-SM scalar is odd under Z2; two such fields are even.
+    # SU(2) singlet in R_j ⊗ R_j exists for any j; the symmetric bosonic
+    # square contains it only for integer j (odd SU2 dimension).
+    ops=[]
+    if alpha == 0 and d1%2==1:
+        ops.append('self_s1')
+    if alpha == -2 and d2%2==1:
+        ops.append('self_s2')
+    # Two distinct irreps can form an SU(2) singlet only if d1=d2.
+    # Hypercharge Y1+Y2=(alpha+1) must vanish for S1 S2.
+    if alpha == -1 and d1==d2:
+        ops.append('mixed')
+    return ops
+
+
+def audit(*,manifest_path:Path|None=None,output:Path|None=None) -> dict:
+    manifest=load_manifest(manifest_path or
+        ROOT/'docs/general_scalar_trial_operator_manifest.json')
+    found={}
+    for family,alphas in MODELS.items():
+        d1,d2,_=REP[family]
+        for alpha in alphas:
+            name=f'{family}_{alpha:+d}'
+            predicted=predict(d1,d2,alpha)
+            recorded_kind=quadratic_kind(manifest,name)
+            if predicted != ([] if recorded_kind=='none' else [recorded_kind]):
+                raise ValueError(f'Independent quadratic count disagrees with source for {name}')
+            found[name]={
+                'su2_dimensions':[d1,d2],
+                'alpha':alpha,
+                'hypercharge_s1':alpha/2,
+                'hypercharge_s2':(alpha+2)/2,
+                'holomorphic_mass_operators':predicted,
+                'independent_complex_mass_parameters_in_declared_basis':len(predicted),
+                'physically_redundant_operator_proven':False,
+                'phase_removal_or_mass_diagonalization_possible': bool(predicted),
+                'simultaneous_yukawa_quartic_basis_change_required':bool(predicted),
+            }
+    if set(found)!=set(manifest['models']) or \
+       sum(x['independent_complex_mass_parameters_in_declared_basis'] for x in found.values())!=8:
+        raise ValueError('Expected precisely eight quadratic entries in sixteen models')
+    report={
+        'status':'IndependentGaugeInvariantQuadraticInventoryVerified',
+        'models':found,
+        'models_checked':16,
+        'quadratic_slots':8,
+        'neutral_self_bilinear_slots':6,
+        'opposite_hypercharge_doublet_mixing_slots':2,
+        'field_convention':'complex S1 and S2, exact Z2 odd; SU2 dimensions 1,2,3',
+        'claim_of_physical_basis_redundancy':False,
+        'matchete_rgbeta_coupling_map_certified':False,
+        'mass_threshold_matching_completed':False,
+    }
+    if output is not None:
+        output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    return report
+
+
+
+REGISTRY = ROOT / "RGE/general/generated/general_rgbeta_quartic_registry.json"
+MANIFEST = ROOT / "docs/general_scalar_trial_operator_manifest.json"
+LAGRANGIAN = ROOT / "validation/lagrangian/UVBuildDiagnostics.wl"
+RGBETA = ROOT / "RGE/running/rgbeta/RunBetaFunctions.wl"
+MASS_SYMBOLS = {"self_s1": "muT3GeneralS1Sq",
+                "self_s2": "muT3GeneralS2Sq",
+                "mixed": "muT3GeneralS1S2"}
+INVENTORY_FORMAT = "t3-full-symmetry-allowed-scalar-symbolic-integration-v1"
+
+
+def read(path: Path) -> dict:
+    obj = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(obj, dict):
+        raise ValueError(f"Expected JSON object: {path}")
+    return obj
+
+
+def digest(path: Path) -> str:
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def tag(model: str) -> str:
     return model.replace("+", "p").replace("-", "m")
+
+
+def arguments(model: str) -> tuple[str, str, list[str]]:
+    family, signed_alpha = model.split("_")
+    alpha = int(signed_alpha)
+    d1, d2, df = REP[family]
+    return family, (f"m{-alpha}" if alpha < 0 else str(alpha)), [
+        str(d1), str(d2), str(df),
+    ]
+
+
+def execute(name: str, command: list[str], path: Path, log: Path,
+            *, env: dict[str, str] | None = None) -> dict:
+    if path.exists():
+        raise FileExistsError(f"Refusing to reuse stale output: {path}")
+    try:
+        p = subprocess.run(command, cwd=ROOT, text=True, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, check=False, env=env)
+    except OSError as exc:
+        raise RuntimeError(f"{name}: could not launch {command[0]}: {exc}") from exc
+    log.write_text(p.stdout, encoding="utf-8")
+    if p.returncode or not path.is_file():
+        raise RuntimeError(f"{name}: Wolfram failed (exit={p.returncode}); "
+                           f"see {log}; tail={p.stdout[-1200:]!r}")
+    return read(path)
+
+
+def validate_build(model: str, payload: dict, count: int) -> None:
+    status = ("RequiresMixedScalarMassDiagonalization" if model in MIXED_MASS_MODELS
+              else "Success")
+    if (payload.get("format") != "t3-full-general-scalar-lagrangian-candidate-v1"
+        or payload.get("model") != model
+        or payload.get("status") != status
+        or payload.get("quadratic_expected") != count
+        or payload.get("quadratic_included") != count
+        or payload.get("quadratic_mass_basis_blocked") != (count if model in MIXED_MASS_MODELS else 0)
+        or payload.get("matching_mass_basis_ready") != (model not in MIXED_MASS_MODELS)
+        or payload.get("matching_performed") is not False
+        or payload.get("physical_matchete_rgbeta_mapping_certified") is not False):
+        raise ValueError(f"{model}: general Lagrangian build not validated: {payload}")
+
+
+def validate_betas(model: str, stage: str, payload: dict,
+                   entry: dict, kind: str) -> dict:
+    meta = payload.get("metadata")
+    names = payload.get("beta_symbols")
+    betas = payload.get("report_betas")
+    added = {q["name"] for q in entry["new_rgbeta_symbols"]}
+    masses = ({MASS_SYMBOLS[kind]} if kind != "none" else set())
+    if not isinstance(meta, dict) or not isinstance(betas, dict) or not isinstance(names, list):
+        raise ValueError(f"{model}/{stage}: missing beta data")
+    expected = {
+        "format": "general-t3-quadratic-rgbeta-experimental-v1",
+        "status": "SuccessCandidateMassBeta",
+        "physical_mapping_certified": False,
+        "mass_eigenstate_threshold_matching_performed": False,
+    }
+    for key, val in expected.items():
+        if payload.get(key) != val or type(payload.get(key)) is not type(val):
+            raise ValueError(f"{model}/{stage}: bad export field {key}")
+    expected_meta = {
+        "GeneralScalarModel": model,
+        "GeneralScalarStage": stage,
+        "GeneralScalarQuadraticMassMixing": "IncludedCandidate",
+        "QuadraticKind": kind,
+        "QuadraticMassSymbol": MASS_SYMBOLS.get(kind),
+        "GeneralScalarAdditionalQuartics": entry["total_additional_quartics"],
+        "GeneralScalarQuarticBetaBasis": "RGBetaFullQuarticProjection",
+        "PhysicalMatcheteRGBetaMassBasisCertified": False,
+    }
+    for key, val in expected_meta.items():
+        if meta.get(key) != val or type(meta.get(key)) is not type(val):
+            raise ValueError(f"{model}/{stage}: bad beta metadata {key} ({meta.get(key)!r})")
+    if (set(meta.get("GeneralScalarNewBetaKeys", [])) != added
+            or set(names) != set(betas)
+            or not (added | masses | {"mS1Sq", "mS2Sq"}) <= set(betas)
+            or len(names) != len(set(names))):
+        raise ValueError(f"{model}/{stage}: missing/duplicated beta function")
+    for name, expr in betas.items():
+        if (not isinstance(expr, str) or not expr.strip() or
+            any(forbidden in expr for forbidden in
+                ("BetaTerm[", "Missing[", "$Failed", "$Aborted", "Indeterminate"))):
+            raise ValueError(f"{model}/{stage}: unresolved beta {name}")
+    return {"beta_count": len(betas), "new_quartic_betas": len(added),
+            "quadratic_mass_beta": MASS_SYMBOLS.get(kind),
+            "diagonal_mass_beta_keys": ["mS1Sq", "mS2Sq"]}
+
+
+def check_sources(models: list[str], registry: dict, manifest: dict,
+                  basis: dict) -> list[dict]:
+    for required in [LAGRANGIAN, RGBETA, MANIFEST, REGISTRY,
+                     ROOT / "Lagrangian/model/LagrangianBuilder.wl",
+                     ROOT / "Lagrangian/interactions/T3Topology.wl"]:
+        if not required.is_file():
+            raise FileNotFoundError(f"Required symbolic source missing: {required}")
+    result = []
+    for model in models:
+        family, alpha, _ = arguments(model)
+        entry = registry["models"][model]
+        if (entry["alpha"] != int(model.split("_")[1])
+            or entry["dimensions"] != list(REP[family])):
+            raise ValueError(f"Registry representation mismatch: {model}")
+        kind = quadratic_kind(manifest, model)
+        expected = basis["models"][model]["independent_complex_mass_parameters_in_declared_basis"]
+        if expected != int(kind != "none") or expected != entry["quadratics_not_implemented"]:
+            raise ValueError(f"Quadratic inventory mismatch: {model}")
+        result.append({"model": model, "quadratic_kind": kind,
+                       "extra_bilinears": expected,
+                       "extra_quartics": entry["total_additional_quartics"],
+                       "matchete_heavy_mass_basis": "Blocked" if model in MIXED_MASS_MODELS else "Permitted"})
+    return result
+
+
+def run_one(model: str, run_dir: Path, executable: str,
+            entry: dict, kind: str) -> dict:
+    family, alpha, dims = arguments(model)
+    folder = run_dir / tag(model)
+    folder.mkdir(parents=True, exist_ok=False)
+    base = {"model": model, "quadratic_kind": kind, "status": "Failed",
+            "stages": {}, "errors": [], "physical_mapping_certified": False,
+            "mixed_scalar_matching_performed": False,
+            "eft_wilson_running_performed": False}
+    try:
+        environment = os.environ.copy()
+        environment["T3_EXPERIMENTAL_GENERAL_QUADRATICS"] = "1"
+        build_path = folder / "lagrangian.json"
+        lag = execute("Lagrangian", [executable, "-file", str(LAGRANGIAN), "build",
+                    str(build_path), family, alpha], build_path,
+                    folder / "lagrangian.log", env=environment)
+        validate_build(model, lag, int(kind != "none"))
+        base["stages"]["lagrangian"] = lag["status"]
+        base["sources"] = {"lagrangian_sha256": digest(build_path),
+                           "lagrangian_interaction_sha256": digest(
+                               Path(lag["interaction_inputform_file"])),
+                           "lagrangian_uv_sha256": digest(
+                               Path(lag["uv_lagrangian_inputform_file"]))}
+        # Uses the existing Matchete baseline-calibrated detailed checker.
+        # B/C(-1) pass non-mass checks but intentionally fail HeavyMassBasis.
+        from validation.lagrangian.RunGeneralT3QuadraticMatcheteAudit import run as audit_matchete
+        mat = audit_matchete(model, folder / "matchete", executable)
+        base["stages"]["matchete"] = mat["status"]
+        for stage in ("UV", "EFT1"):
+            path = folder / f"{stage.lower()}_rgbeta.json"
+            command = [executable, "-file", str(RGBETA), "QUADRATIC", stage, *dims,
+                       alpha, model, str(path)]
+            data = execute(stage, command, path,
+                           folder / f"{stage.lower()}_rgbeta.log")
+            detail = validate_betas(model, stage, data, entry, kind)
+            base["stages"][stage] = detail
+            base["sources"][f"{stage.lower()}_rgbeta_sha256"] = digest(path)
+        base["status"] = ("SymbolicRGExportedMassBasisBlocked" if model in MIXED_MASS_MODELS
+                          else "SymbolicRGExportedMatchingUnverified")
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as exc:
+        base["errors"].append(f"{type(exc).__name__}: {exc}")
+    (folder / "status.json").write_text(json.dumps(base, indent=2) + "\n",
+                                        encoding="utf-8")
+    return base
+
+
+def inventory_main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Independent scalar source inventory and optional scalar-only symbolic export.")
+    models = sorted(audit()["models"])
+    group = ap.add_mutually_exclusive_group()
+    group.add_argument("--model", choices=models)
+    group.add_argument("--all", action="store_true")
+    group.add_argument("--quadratic-audit", action="store_true",
+                       help="Write the independent quadratic inventory and exit")
+    ap.add_argument("--run", action="store_true", help="Execute live Matchete/RGBeta")
+    ap.add_argument("--run-id", default="symbolic_v1")
+    ap.add_argument("--output-root", type=Path, default=DEFAULT_DATA_ROOT)
+    ap.add_argument("--wolframscript", default="wolframscript")
+    args = ap.parse_args(argv)
+    if args.quadratic_audit:
+        if args.run:
+            ap.error("--quadratic-audit cannot be combined with --run")
+        output = ROOT / "output/general_t3_quadratic_eft1/quadratic_basis_audit.json"
+        result = audit(output=output)
+        print(f"Independent quadratic basis: {result['quadratic_slots']} slots / "
+              f"{result['models_checked']} models; physical map UNCERTIFIED")
+        print(output)
+        return 0
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.run_id):
+        ap.error("Invalid --run-id")
+    selected = models if args.all or args.model is None else [args.model]
+    registry, manifest, basis = read(REGISTRY), load_manifest(MANIFEST), audit()
+    inv = check_sources(selected, registry, manifest, basis)
+    print("Symmetry-allowed T3 scalar inventory (live source verified):", flush=True)
+    for line in inv:
+        print(f"{line['model']}: bilinears={line['extra_bilinears']} "
+              f"quartics={line['extra_quartics']} "
+              f"MatcheteHeavyMassBasis={line['matchete_heavy_mass_basis']}", flush=True)
+    if not args.run:
+        print("Source checks only; add --run to execute symbolic UV/EFT1 exports.")
+        return 0
+    run_dir = args.output_root / args.run_id
+    if run_dir.exists():
+        raise FileExistsError(f"Refusing to overwrite previous symbolic campaign: {run_dir}")
+    run_dir.mkdir(parents=True)
+    rows = []
+    for row in inv:
+        model = row["model"]
+        result = run_one(model, run_dir, args.wolframscript,
+                         registry["models"][model], row["quadratic_kind"])
+        rows.append(result)
+        print(f"{model}: {result['status']} {result['errors'][:1]}", flush=True)
+        (run_dir / "summary.json").write_text(json.dumps({
+            "format": INVENTORY_FORMAT, "models": rows,
+            "matching_mass_basis_certified": False,
+            "physical_matchete_rgbeta_mapping_certified": False,
+            "full_sequential_wilson_matching_performed": False,
+            "numerical_benchmarks_modified": False,
+        }, indent=2) + "\n", encoding="utf-8")
+    with (run_dir / "summary.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["model", "quadratic_kind", "status",
+                                           "matchete", "uv_betas", "eft1_betas", "error"])
+        w.writeheader()
+        for r in rows:
+            w.writerow({"model": r["model"], "quadratic_kind": r["quadratic_kind"],
+                        "status": r["status"], "matchete": r["stages"].get("matchete"),
+                        "uv_betas": r["stages"].get("UV", {}).get("beta_count"),
+                        "eft1_betas": r["stages"].get("EFT1", {}).get("beta_count"),
+                        "error": "; ".join(r["errors"])})
+    return 0 if all(not r["errors"] for r in rows) else 1
+
+
+
+
+load_json = read
+model_tag = tag
 
 
 def fingerprint() -> dict[str, str]:
@@ -81,14 +393,14 @@ def fingerprint() -> dict[str, str]:
         path = ROOT / relative
         if not path.is_file():
             raise FileNotFoundError(f"Missing symbolic source: {path}")
-        result[relative] = sha256(path.read_bytes()).hexdigest()
+        result[relative] = digest(path)
     # The registered quartic component tensors are source code, not merely
     # generated output. A changed tensor basis must invalidate prior betas.
     generated = [ROOT / "RGE/running/rgbeta/GeneralQuartics.wl", ROOT / "RGE/general/generated/general_rgbeta_quartic_registry.json"]
     if not all(p.is_file() for p in generated):
         raise FileNotFoundError("Missing generic registration or quartic registry")
     for path in generated:
-        result[path.relative_to(ROOT).as_posix()] = sha256(path.read_bytes()).hexdigest()
+        result[path.relative_to(ROOT).as_posix()] = digest(path)
     return result
 
 
@@ -110,7 +422,7 @@ def validate_cached(
     if stamp.get("model") != model or stamp.get("source_sha256") != current_sources:
         raise ValueError("source fingerprint differs (or missing provenance)")
     lag = load_json(folder / "lagrangian.json")
-    scalar.validate_build(model, lag, int(kind != "none"))
+    validate_build(model, lag, int(kind != "none"))
     expected_quartics = int(entry["total_additional_quartics"])
     if (lag.get("quartic_expected") != expected_quartics or
         lag.get("quartic_included") != expected_quartics or
@@ -144,7 +456,7 @@ def validate_cached(
     expected_keys = {ykey} if ykey else set()
     for stage in ("UV", "EFT1"):
         native = load_json(folder / f"{stage.lower()}_rgbeta.json")
-        result = scalar.validate_betas(model, stage, native, entry, kind)
+        result = validate_betas(model, stage, native, entry, kind)
         rge_keys = set(native["report_betas"])
         observed = rge_keys & {"y1Conj", "y2Conj"}
         if observed != (expected_keys if stage == "UV" else set()):
@@ -218,7 +530,7 @@ def build_model(
     old = os.environ.get("T3_EXPERIMENTAL_GENERAL_FERMIONS")
     os.environ["T3_EXPERIMENTAL_GENERAL_FERMIONS"] = "1"
     try:
-        result = scalar.run_one(model, run_dir, wolframscript, entry, kind)
+        result = run_one(model, run_dir, wolframscript, entry, kind)
     finally:
         if old is None:
             os.environ.pop("T3_EXPERIMENTAL_GENERAL_FERMIONS", None)
@@ -246,146 +558,6 @@ def su2_invariants(dimension: int) -> tuple[str, str]:
     )
 
 
-def link_to(target: Path, parent: Path) -> str:
-    return Path(os.path.relpath(target, parent)).as_posix()
-
-
-def report_one(row: dict[str, Any], report_dir: Path) -> None:
-    model = row["model"]
-    file = report_dir / "models" / (model_tag(model) + ".md")
-    file.parent.mkdir(parents=True, exist_ok=True)
-    lines = [f"# T3 {model}: general-interaction symbolic results", ""]
-    if "error" in row:
-        lines += [f"**Unavailable:** {row['error']}", ""]
-        file.write_text("\n".join(lines), encoding="utf-8")
-        return
-    d1, d2, df = REP[model.split("_")[0]]
-    a = int(model.split("_")[1])
-    lines += [
-        f"Fields: S1=({d1},{Fraction(a, 2)}), S2=({d2},{Fraction(a + 2, 2)}), "
-        f"F=({df},{Fraction(a + 1, 2)}) [SU(2) dimension, hypercharge].",
-        "",
-        f"Additional independent quartics: **{row['extra_quartics']}**; "
-        f"additional complex bilinears: **{row['extra_bilinears']}**; "
-        f"additional Yukawa: **{row['extra_yukawa'] or 'none'}**.",
-        "",
-        f"Heavy scalar mass basis: **{row['mass_basis']}**. "
-        "General sequential matching: **not performed**. "
-        "Matchete/RGBeta physical coupling dictionary: **not certified**.",
-        "",
-        "## Independent interaction inventory",
-        "",
-    ]
-    lag = row["lagrangian"]
-    lines += [f"- `{name}`" for name in lag["interactions"]]
-    lines += [
-        "", "## Complete BSM UV Lagrangian (native Matchete InputForm)", "",
-        "The expression below includes BSM free fields and interactions; "
-        "it excludes the pure Standard Model Lagrangian.", "",
-        "```text", Path(lag["bsm_lagrangian_inputform_file"]).read_text(encoding="utf-8").strip(),
-        "```", "", "## One-loop renormalisable beta functions", "",
-        "RGBeta's report convention is `16*pi^2*dX/dln(mu)`. "
-        "These are candidate native RGBeta expressions, not independently "
-        "mapped/certified Matchete coefficients.", "",
-    ]
-    for stage in ("UV", "EFT1"):
-        native = load_json(Path(row["rges"][stage]["path"]))
-        lines += [f"### {stage}: {len(native['report_betas'])} beta functions", ""]
-        for name, expr in native["report_betas"].items():
-            lines += [f"**beta_{name}**", "", "```text", expr, "```", ""]
-    lines += [
-        "## Interpretation and limitations", "",
-        "- UV RGEs include symmetry-allowed scalar quartics, bilinears, and the "
-        "additional Yukawa where gauge invariance permits it.",
-        "- EFT1 RGEs describe the renormalisable SM+S1+S2 theory; the heavy "
-        "fermion and its Yukawas have been removed.",
-        "- EFT1 higher-dimensional Wilson RGEs and final C5 have **not** been "
-        "rederived with the full general interactions.",
-        "- Mixed scalar mass terms require mass-basis diagonalisation for B(-1) "
-        "and C(-1) before general matching.",
-        "- The existing heavy-fermion flavour-mass parameterisation is not "
-        "certified as the most general non-diagonal flavour mass basis.",
-        "",
-    ]
-    file.write_text("\n".join(lines), encoding="utf-8")
-
-
-def write_reports(
-    selected: list[str],
-    rows: list[dict[str, Any]],
-    report_dir: Path,
-    run_dir: Path,
-) -> None:
-    report_dir.mkdir(parents=True, exist_ok=True)
-    for row in rows:
-        report_one(row, report_dir)
-    with (report_dir / "group_invariants.csv").open("w", newline="", encoding="utf-8") as fp:
-        writer = csv.writer(fp)
-        writer.writerow(["model", "field", "d_SU2", "Y", "C2_SU2", "T_SU2"])
-        for model in selected:
-            cls, alpha_s = model.split("_")
-            a = int(alpha_s)
-            d1, d2, df = REP[cls]
-            for label, d, y in (
-                ("S1", d1, Fraction(a, 2)),
-                ("S2", d2, Fraction(a + 2, 2)),
-                ("F", df, Fraction(a + 1, 2)),
-            ):
-                c2, t2 = su2_invariants(d)
-                writer.writerow([model, label, d, str(y), c2, t2])
-    with (report_dir / "summary.csv").open("w", newline="", encoding="utf-8") as fp:
-        writer = csv.writer(fp)
-        writer.writerow(["model", "status", "extra_quartics", "extra_bilinears",
-                         "extra_yukawa", "uv_betas", "eft1_betas", "mass_basis", "cache", "error"])
-        for r in rows:
-            writer.writerow([r["model"], r["status"], r.get("extra_quartics"),
-                             r.get("extra_bilinears"), r.get("extra_yukawa"),
-                             r.get("rges", {}).get("UV", {}).get("beta_count"),
-                             r.get("rges", {}).get("EFT1", {}).get("beta_count"),
-                             r.get("mass_basis"), r.get("cache"), r.get("error")])
-    summary = {
-        "format": FORMAT,
-        "model_count_requested": len(selected),
-        "model_count_validated": sum("error" not in r for r in rows),
-        "all_requested_models_validated": len(rows) == len(selected) and all("error" not in r for r in rows),
-        "data_root": str(run_dir),
-        "model_statuses": [{k: v for k, v in r.items() if k not in {"lagrangian", "rges"}}
-                           for r in rows],
-        "all_symmetry_allowed_interaction_inventory_required": True,
-        "mass_eigenstate_sequential_matching_performed": False,
-        "general_wilson_operator_rge_performed": False,
-        "physical_matchete_rgbeta_mapping_certified": False,
-        "standard_pipeline_reports_promoted_to_general": False,
-    }
-    (report_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    index = [
-        "# Full general-interaction T3 symbolic study", "",
-        f"Validated: **{summary['model_count_validated']}/{len(selected)}** model(s).", "",
-        "The BSM UV Lagrangian and **UV/EFT1 renormalisable beta functions** "
-        "come from the general-interaction Matchete/RGBeta workflows, not from "
-        "the restricted `pipeline.py` matching outputs.", "",
-        "The beta expressions contain their group-dependent coefficients, but "
-        "no independent Matchete-to-RGBeta physical coupling-map or term-by-term "
-        "group-factor identity is claimed. `group_invariants.csv` gives the "
-        "exact SU(2) Casimirs and Dynkin indices as a separate representation check.", "",
-        "**Not computed:** general-interaction threshold Wilson matching, "
-        "EFT1 higher-dimensional Wilson RGEs, and final Weinberg C5. "
-        "For B(-1)/C(-1), mixed scalar masses require diagonalisation.", "",
-        "| Model | Extra quartics | Extra bilinears | Extra Yukawa | Status | Report |",
-        "|---|---:|---:|---|---|---|",
-    ]
-    for r in rows:
-        model = r["model"]
-        index.append(
-            f"| {model} | {r.get('extra_quartics', '—')} | "
-            f"{r.get('extra_bilinears', '—')} | {r.get('extra_yukawa') or '—'} | "
-            f"{r['status']} | [Detail](models/{model_tag(model)}.md) |"
-        )
-    index += ["", "See also [exact group invariants](group_invariants.csv) and "
-              "[machine-readable status](summary.json).", ""]
-    (report_dir / "README.md").write_text("\n".join(index), encoding="utf-8")
-
-
 def self_test() -> None:
     assert len(EXTRA_Y_MODELS) == 6 and len(MIXED_MASS_MODELS) == 2
     assert expected_yukawa("A_+0") == "y1Conj"
@@ -399,7 +571,14 @@ def self_test() -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    import sys
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "--inventory":
+        return inventory_main(argv[1:])
+    if "--quadratic-audit" in argv:
+        return inventory_main(argv)
+    parser = argparse.ArgumentParser(description=__doc__,
+        epilog="Use --inventory --help for scalar inventory/export options; --quadratic-audit for the independent quadratic count.")
     parser.add_argument("--model", help="Single model, e.g. A_-2; default all 16")
     parser.add_argument("--study", default="full16_general_symbolic", help="Report study folder")
     parser.add_argument("--run-id", default="full16_general_v1", help="Persistent data-run ID")
@@ -418,10 +597,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.model is not None and args.model not in models:
         parser.error(f"Unknown model {args.model!r}; choose one of {', '.join(models)}")
     selected = [args.model] if args.model else models
+    from Reports.GeneralSymbolicPresentation import write_reports
     source_hashes = fingerprint()
-    registry = load_json(scalar.REGISTRY)
-    manifest = load_manifest(scalar.MANIFEST)
-    scalar.check_sources(selected, registry, manifest, basis)
+    registry = load_json(REGISTRY)
+    manifest = load_manifest(MANIFEST)
+    check_sources(selected, registry, manifest, basis)
     run_dir = DEFAULT_DATA_ROOT / args.run_id
     report_dir = DEFAULT_REPORT_ROOT / args.study / "GeneralSymbolic"
     if not args.reports_only:

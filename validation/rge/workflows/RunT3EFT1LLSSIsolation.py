@@ -267,14 +267,14 @@ def _cleanup(root,token):
 
 def _run_one_model(root, model, reference, x, cfg, provenance, *, solver, steps,
                    batch1, keep_trial_files, debug, reuse_cached_batch1=False):
-    from validation.matching.conditional.all16_rough_yukawa_fit import FreshAll16Evaluator
+    from Numerical.optimisation.conditional.RoughEvaluation import FreshAll16Evaluator
     from validation.matching.background import runner as background_runner
     from validation.matching.rough_inputs import builder as builder_module
     from validation.matching.scalar_thresholds import preflight as preflight_module
     from validation.matching.scalar_thresholds import rough_numerics as numerics_module
     from validation.rge.wilson import workflow, rough_stream2
     from validation.rge.wilson.basis import build_basis
-    from validation.matching.conditional.RunT3All16ExploratoryFit import (
+    from Numerical.optimisation.conditional.RoughEvaluation import (
         corrected_quartic_unit_tensors, consistent_project_c5,
         exploratory_preflight, exploratory_rough_case)
 
@@ -372,7 +372,7 @@ def main(argv=None):
             p.error(f"--plot-only requires an existing all16_three_way.csv: {src_csv}")
         with src_csv.open(newline="", encoding="utf-8-sig") as f:
             imported = list(csv.DictReader(f))
-        from validation.matching.conditional.all16_rough_yukawa_fit import all_models
+        from Numerical.optimisation.conditional.RoughEvaluation import all_models
         inventory = tuple(all_models())
         rows = _rederive_heatmap_percentages(imported)
         out.mkdir(parents=True)
@@ -402,9 +402,9 @@ def main(argv=None):
         print(f"Replotted common-denominator EFT1 heatmaps from {source} to {out}", flush=True)
         return 0
 
-    from validation.matching.conditional.all16_rough_yukawa_fit import (
+    from Numerical.optimisation.conditional.RoughEvaluation import (
         BENCHMARK, all_models, read_json, save_json)
-    from validation.matching.conditional.all16_rough_yukawa_fit import load_reference
+    from Numerical.optimisation.conditional.RoughEvaluation import load_reference
 
     if args.selected_six and args.models:
         p.error("Use --selected-six OR --models")

@@ -115,8 +115,7 @@ def nonmixed_boundary(model: str, uv_state: Any, *, repo_root: Path,
             'actual UV state is not at fermion matching threshold')
     signature=sha256((seed_path.read_bytes()+raw.tobytes())).hexdigest()
     n=raw.shape[-1]
-    from validation.matching.joint_scalar.special_mass_v6 import (
-        SPECIAL, expected_special_labels)
+    from validation.matching.joint_scalar.benchmark_inputs import special_mass_v6_SPECIAL as SPECIAL, expected_special_labels
     if model in SPECIAL:
         labels=expected_special_labels(model)
     else:

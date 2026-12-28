@@ -29,7 +29,7 @@ LAMBDA_T3_NORMALISATION = {
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PIPELINE_SCRIPT = PROJECT_ROOT / "pipeline.py"
-BENCHMARK_ROOT = PROJECT_ROOT / "configs" / "benchmarks" / "fitted_reference"
+BENCHMARK_ROOT = PROJECT_ROOT / "configs" / "benchmarks"
 MANIFEST_PATH = BENCHMARK_ROOT / "benchmark_manifest.json"
 OUTPUT_ROOT = PROJECT_ROOT / "output" / "full" / "fitted_reference"
 REPORT_ROOT = PROJECT_ROOT / "Reports" / "output" / "full" / "fitted_reference"
@@ -116,7 +116,7 @@ def run_full_study(args: argparse.Namespace) -> int:
     """Execute one full pipeline run per frozen, individually fitted model."""
     if getattr(args, "numerical", None) is not None:
         raise ValueError(
-            "--full uses the 16 frozen files in configs/benchmarks/fitted_reference; "
+            "--full uses the 16 frozen files in configs/benchmarks; "
             "do not also supply --numerical. Run an individual model for a custom config."
         )
     models = _load_models()  # Validate every input before launching a costly run.

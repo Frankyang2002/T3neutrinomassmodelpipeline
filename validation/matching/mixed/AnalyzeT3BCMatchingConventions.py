@@ -32,7 +32,7 @@ from typing import Any, Callable
 import numpy as np
 
 from validation.matching.conditional import RunT3ZeroExtraBoundaryBenchmark as b7
-from validation.matching.conditional import RunT3GeneralScalarBCPilot as b9
+from Numerical.optimisation.conditional import RunT3GeneralScalarBCPilot as b9
 
 ROOT = Path(__file__).resolve().parents[3]
 OUTPUT = ROOT / 'output/studies/general_scalar_extended'
@@ -393,7 +393,7 @@ def format_summary(case:str,run_id:str,rows:dict,*,mixed_run:bool)->str:
 
 def execute_case(case:str,models:tuple[str,...],*, source_run_id:str,
                  mixing_run_id:str|None,run_id:str,root:Path=ROOT)->dict:
-    from validation.provisional.GeneralT3ScalarRGState import load_registry
+    from Numerical.running.conditional.GeneralT3ScalarRGState import load_registry
     from validation.matching.mixed.RunGeneralT3NumericalC5 import DEFAULT_SOURCE
     dest=check_output(case,run_id,root=root)
     evidence23=b7.read_json(Path(root)/EVIDENCE23.relative_to(ROOT))

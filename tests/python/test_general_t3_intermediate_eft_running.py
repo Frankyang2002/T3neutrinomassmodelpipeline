@@ -225,14 +225,14 @@ def test_running_uses_native_intermediate_runner(monkeypatch,tmp_path):
 
 def test_wolfram_exporter_integrity():
     root=Path(__file__).resolve().parents[2]
-    src=(root/'Lagrangian/matching/native/ExportGeneralT3EFT1OneLoop.wl').read_text()
+    src=(root/'validation/rge/native_reference/ExportGeneralEFT1Betas.wl').read_text()
     assert 'RGBeta`BetaTerm[RGBeta`Quartic,1]' in src
     assert 'T3RGBetaBuildEFT1[' in src
     assert 'new_stage29_quartics_integrated' in src
     assert 'Check[Catch' not in src
     assert 'T3RGBetaWriteJSON' in src
     runner=(root/'validation/rge/workflows/RunGeneralT3IntermediateEFTRunning.ps1').read_text()
-    assert 'ExportGeneralT3EFT1OneLoop.wl' in runner
+    assert 'ExportGeneralEFT1Betas.wl' in runner
     assert 'IntermediateEFTRunning' in runner
 
 

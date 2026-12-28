@@ -316,7 +316,8 @@ class FullFlavorWeinbergTests(unittest.TestCase):
         self.assertLess(result['takagi_relative_residual'], 1e-10)
 
     def test_scalar_threshold_rejects_an_unaccounted_cubic(self) -> None:
-        from validation.matching.conditional.a4_direct_hard_soft import DirectBridgeError, scalar_threshold_operator_audit
+        from validation.matching.NativeExpressionChecks import DirectBridgeError
+        from validation.matching.conditional.a4_direct_hard_soft import scalar_threshold_operator_audit
         from validation.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, UV_RGBETA, _json
 
         tree = (A4/'A_EFT1_tree_contracted.txt').read_text(encoding='utf-8-sig')
@@ -327,9 +328,8 @@ class FullFlavorWeinbergTests(unittest.TestCase):
                                             _json(UV_RGBETA)['metadata'])
 
     def test_llss_audit_detects_changed_log_prefactor(self) -> None:
-        from validation.matching.conditional.a4_direct_hard_soft import (
-            DirectBridgeError, audit_llss_first_threshold, split_matchete_sum,
-        )
+        from validation.matching.NativeExpressionChecks import DirectBridgeError, split_matchete_sum
+        from validation.matching.conditional.a4_direct_hard_soft import audit_llss_first_threshold
         from validation.matching.aminus4.RunT3A4DirectHardSoft import A4
 
         source = (A4/'data/eft1_after_F_one_loop_inputform.txt').read_text(encoding='utf-8-sig')
@@ -340,11 +340,10 @@ class FullFlavorWeinbergTests(unittest.TestCase):
             audit_llss_first_threshold(altered)
 
     def test_llss_log_check_with_complex_non_degenerate_flavour(self) -> None:
-        from validation.normalisation.physical_normalisation.parallel_A_spinor.complex_three_models import native_tensor
+        from validation.conventions.physical_normalisation.parallel_A_spinor.complex_three_models import native_tensor
         from validation.matching.background.general_batch1_api import encode_native
-        from validation.matching.conditional.a4_direct_hard_soft import (
-            DirectBridgeError, llss_matching_log_check, split_matchete_sum,
-        )
+        from validation.matching.NativeExpressionChecks import DirectBridgeError, split_matchete_sum
+        from validation.matching.conditional.a4_direct_hard_soft import llss_matching_log_check
         from validation.matching.aminus4.RunT3A4DirectHardSoft import A4, B1, CLASS_A_UV, UV_RGBETA, _json
 
         source = (A4/'data/eft1_after_F_one_loop_inputform.txt').read_text(encoding='utf-8-sig')
@@ -383,7 +382,7 @@ class FullFlavorWeinbergTests(unittest.TestCase):
     def test_master_beta_reduces_to_smeft_for_complex_dirac_yukawas(self) -> None:
         from validation.matching.conditional.two_model_master_wilson_batch13 import sm_yukawa_tensor
         from validation.rge.wilson.coordinates import embed_c5, project_c5
-        from validation.rge.Aminus4EFT1Couplings import FI, F_LABELS, gauge_generators, quartic_columns
+        from RGE.running.intermediate.Aminus4EFT1Couplings import FI, F_LABELS, gauge_generators, quartic_columns
         from Numerical.running.WilsonBeta import Couplings
         from Numerical.running.Wilson import TensorBasis
         from Numerical.running.WilsonBeta import six_term_beta_total

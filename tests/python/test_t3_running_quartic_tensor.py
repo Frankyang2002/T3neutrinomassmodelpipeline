@@ -2,9 +2,7 @@
 
 import unittest
 import numpy as np
-from validation.rge.T3RunningQuarticTensor import (
-    RunningQuarticBasis, QuarticEvidenceError
-)
+from validation.rge.quartic_beta_reference import RunningQuarticBasis, QuarticEvidenceError
 
 
 def payload(model='A_-4'):

@@ -10,15 +10,11 @@ import unittest
 
 import numpy as np
 
-from validation.rge.source_response.FullSU2SourceResponse import (
-    QUARTIC_FORMAT, SourceKernelError, _pair_blocks, _contract_pair,
-    project_weinberg, read_diagnostic_quartic, read_source_blocks,
-    run_diagnostic, weinberg_template,
-)
+from validation.rge.source_response.full_su2_response import QUARTIC_FORMAT, SourceKernelError, _pair_blocks, _contract_pair, project_weinberg, read_diagnostic_quartic, read_source_blocks, fullsu2_source_response_run_diagnostic as run_diagnostic, weinberg_template
 from validation.rge.source_response.ProvisionalSourceKernel import SOURCE_FORMAT, _orbit, _parse_coordinates
 from Numerical.sources.MasterBoundary import Context
 from validation.rge.FixedOrderWilsonReference import calculate_master_beta
-from validation.rge.source_response import RunFullSU2SourceResponse
+from validation.rge.source_response import full_su2_response as RunFullSU2SourceResponse
 
 
 def row(i,p,j,q,a,b,z):
@@ -211,12 +207,12 @@ class FullSourceTests(unittest.TestCase):
             try:
                 RunFullSU2SourceResponse.PROJECT=root
                 args=['--release-root',str(release),'--output-root',str(output),'--model','A_-4']
-                self.assertEqual(RunFullSU2SourceResponse.main(args+['--check-only']),0)
+                self.assertEqual(RunFullSU2SourceResponse.run_fullsu2_source_response_main(args+['--check-only']),0)
                 self.assertFalse(output.exists())
-                self.assertEqual(RunFullSU2SourceResponse.main(args),0)
+                self.assertEqual(RunFullSU2SourceResponse.run_fullsu2_source_response_main(args),0)
                 self.assertTrue((output/'A_m4/full_su2_response.json').is_file())
                 with self.assertRaises(FileExistsError):
-                    RunFullSU2SourceResponse.main(args)
+                    RunFullSU2SourceResponse.run_fullsu2_source_response_main(args)
             finally:
                 RunFullSU2SourceResponse.PROJECT=old
 

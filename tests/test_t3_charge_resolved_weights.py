@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 import sympy as sp
 
-from validation.diagnostics.ResolveT3ChargeWeights import run, transformed, rotations
+from validation.direct_one_loop.charge_basis import run, transformed, rotations
 
 FIXTURES = Path(os.environ.get(
     "T3_MULTIPLICITY_INPUT_DIR",

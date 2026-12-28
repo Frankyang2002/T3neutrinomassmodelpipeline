@@ -34,7 +34,20 @@ class FinalNumericalLayoutTests(unittest.TestCase):
                     'optimisation/BenchmarkSensitivity.py', 'optimisation/YukawaGrouping.py'}
         actual = {p.relative_to(ROOT/'Numerical').as_posix() for p in (ROOT/'Numerical').rglob('*')
                   if p.is_file() and '__pycache__' not in p.parts}
-        self.assertEqual(actual, expected)
+        from tests.test_workflow_layout import VALIDATION_FINAL, current_destination
+        migrated = {dest.removeprefix('Numerical/')
+                    for row in VALIDATION_FINAL.values() if row['replacement']
+                    for dest in [current_destination(row['replacement'])]
+                    if dest and dest.startswith('Numerical/')}
+        self.assertEqual(actual, expected | migrated)
+        # No default core entry point may import the opt-in experimental numerical routes.
+        for rel in expected:
+            if not rel.endswith('.py'):
+                continue
+            tree = ast.parse((ROOT/'Numerical'/rel).read_text(encoding='utf-8-sig'))
+            for n in ast.walk(tree):
+                if isinstance(n, ast.ImportFrom) and n.module:
+                    self.assertFalse(n.module.startswith('Numerical.') and '.conditional' in n.module, rel)
         ledger = json.loads((ROOT/'docs/NUMERICAL_FINAL_MOVES.json').read_text())
         for old, rec in ledger.items():
             self.assertFalse((ROOT/old).exists(), old)
@@ -54,7 +67,7 @@ class FinalNumericalLayoutTests(unittest.TestCase):
         self.assertEqual(FermionMatching.assemble_fermion_boundary.__module__, 'Numerical.matching.FermionMatching')
 
     def test_preserved_frozen_inputs_and_project_paths(self):
-        manifest = json.loads((ROOT/'configs/benchmarks/fitted_reference/benchmark_manifest.json').read_text())
+        manifest = json.loads((ROOT/'configs/benchmarks/benchmark_manifest.json').read_text())
         rows = _load_models()
         self.assertEqual({f"{identify_t3_class(*dims[:3])}_{dims[3]:+d}" for _, dims, _ in rows}, set(ALL_MODELS))
         for row in manifest['models']:

@@ -14,16 +14,14 @@ from scipy.integrate import solve_ivp
 from Numerical.running import evaluate_inputform_expression
 from Numerical.Pipeline import _baseline
 from validation.matching.background.general_batch1_api import decode_native, encode_native
-from validation.matching.conditional.a4_direct_hard_soft import split_matchete_sum
+from validation.matching.NativeExpressionChecks import split_matchete_sum
 from validation.matching.conditional.two_model_master_wilson_batch13 import sm_yukawa_tensor
 from Numerical.matching.ScalarMatching import bubble_amplitude, extract_lepton_sectors, project_master
 from Numerical.matching.ScalarMatching import mass_eigenbasis, scalar_gauge_ward_residuals
-from validation.matching.scalar_thresholds.renormalisable import (
-    fermion_gauge_matching, fermion_lepton_matching, scalar_threshold_audit,
-)
+from validation.matching.scalar_thresholds.potential_matching import fermion_gauge_matching, fermion_lepton_matching, scalar_threshold_audit
 from validation.rge.wilson.coordinates import embed_c5
 from validation.rge.All16ConditionalFullWilsonTrial import decode_3, higgs_quartic, original_scalar_generators
-from validation.rge.Aminus4EFT1Couplings import F_LABELS, gauge_generators
+from RGE.running.intermediate.Aminus4EFT1Couplings import F_LABELS, gauge_generators
 from validation.rge.BCScalarEFTBackground import beta, evolve, gauge_tensors, higgs_lambda, three_pairings
 from Numerical.running.WilsonBeta import Couplings
 from Numerical.running.Wilson import TensorBasis, gauge_ward_residual

@@ -1,4 +1,4 @@
-from validation.diagnostics.AuditT3ChargeChannels import audit, charge_channels
+from validation.direct_one_loop.charge_inventory import auditt3_charge_channels_audit as audit, charge_channels
 
 
 def case(f, s1, s2):

@@ -7,10 +7,7 @@ from pathlib import Path
 import pytest
 import sympy as sp
 
-from validation.rge.QuarticPrefactorAudit import (
-    CORRECTED, CORRECTED_FUNCTION, INPUTS, calculate, exact_matrix,
-    parse_permutations, run, scalar_component_prefactor,
-)
+from validation.rge.native_quartic_action import CORRECTED, CORRECTED_FUNCTION, INPUTS, calculate, exact_matrix, quartic_prefactor_audit_parse_permutations as parse_permutations, quartic_prefactor_audit_run as run, scalar_component_prefactor
 
 
 def test_rgbeta_complex_quartic_factor_cancelled_by_symmetric_real_tensor():
@@ -48,7 +45,7 @@ def corrected_local_fixture(tmp_path_factory):
     source = Path('output/general_t3_stage22')
     if not all((source/f).is_file() for f in INPUTS[:3]):
         pytest.skip('Native Stage22 evidence not present for integration fixture')
-    from validation.group_factors.RGBetaAlignedGeometry import analyze
+    from validation.conventions.group_factors.rgbeta_geometry import analyze
     folder = tmp_path_factory.mktemp('stage23_synthetic_postfix')
     data = {f:json.loads((source/f).read_text(encoding='utf-8-sig')) for f in INPUTS[:3]}
     for model in ('B_-1','C_-1'):

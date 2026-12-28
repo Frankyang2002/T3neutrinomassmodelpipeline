@@ -13,12 +13,12 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from validation.matching import VerifyT3BCFullScalarMassClosure as audit
+from validation.matching import bc_mass_checks as audit
 
 
 def sample(model='B_-1',stage='EFT1'):
     return {
-        'format':audit.FORMAT, 'status':audit.STATUS,
+        'format':audit.FORMAT, 'status':audit.verifyt3bc_full_scalar_mass_closure_STATUS,
         'model':model,'stage':stage,
         'registered_mass_symbols':list(audit.NAMES),
         'physical_mapping_certified':False,

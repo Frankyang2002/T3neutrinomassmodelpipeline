@@ -7,6 +7,7 @@
    fermion OUT_DIR MODEL 0|1
    fermion-real-singlet OUTPUT_DIR
    scalar-ordinary CLASS ALPHA F_BOUNDARY_DIR OUTPUT_DIR TIMEOUT [baseline|extended]
+   scalar-split-real CLASS ALPHA F_BOUNDARY_DIR OUTPUT_DIR TIMEOUT extended (experimental)
    scalar-real-singlet OUTPUT_DIR RUNNING_INSERTION.wl TIMEOUT
    scalar-real-singlet-profile OUTPUT_DIR RUNNING_INSERTION.wl [profile:MODE SECONDS]
    Example profile:full-tree 90
@@ -24,7 +25,7 @@ If[Length[$T3ThresholdCLI] < 1,
   Print["Missing native threshold mode"]; Exit[2]];
 $T3ThresholdMode = First[$T3ThresholdCLI];
 args = Rest[$T3ThresholdCLI];
-If[!MemberQ[{"fermion","fermion-real-singlet","scalar-ordinary",
+If[!MemberQ[{"fermion","fermion-real-singlet","scalar-ordinary","scalar-split-real",
              "scalar-real-singlet","scalar-real-singlet-profile","direct-self",
              "basis","direct","fermion-tree","fermion-loop","joint","canonical","xy",
              "fresh-x","residual","native-cg","native-soft"}, $T3ThresholdMode],
@@ -33,8 +34,7 @@ $T3ThresholdRoot = DirectoryName @ ExpandFileName[$InputFileName];
 $T3ThresholdIsMixed=MemberQ[{"basis","direct","fermion-tree","fermion-loop",
   "joint","canonical","xy","fresh-x","residual","native-cg"},$T3ThresholdMode];
 If[$T3ThresholdIsMixed,
-args = Rest[$ScriptCommandLine];
-If[Length[args] < 1, Print["MixedMassBasis: missing mode"]; Exit[2]];
+args = $T3ThresholdCLI;
 matchingMode = args[[1]];
 $T3MEMassModes = {"basis","direct","fermion-tree","fermion-loop"};
 $T3MEDiagnosticModes = {"canonical","xy","fresh-x","residual","native-cg"};
@@ -49,10 +49,8 @@ diagnosticMode = matchingMode;
 inPath = ExpandFileName[args[[2]]];
 If[$T3MEIsMassMode, outPath = ExpandFileName[args[[3]]],
   treePath = ExpandFileName[args[[3]]]; outPath = ExpandFileName[args[[4]]]];
-scriptDir = DirectoryName @ ExpandFileName[$InputFileName];
+scriptDir = $T3ThresholdRoot;
 If[$T3MEIsScalarMode,
-outPath = ExpandFileName[args[[4]]];
-scriptDir = DirectoryName @ ExpandFileName[$InputFileName];
 (* Opt-in leading Weinberg-sector projection.  This does NOT fix Hermiticity
    of the FULL EFT and cannot be represented as complete scalar EFT matching.
    Its 1-loop LLHH subtheory keeps every LLSS and Higgs-bearing quartic.
@@ -311,8 +309,9 @@ Quiet @ CreateDirectory[dataDir, CreateIntermediateDirectories -> True];
 
 (* END_PREFLIGHT_fermion-real-singlet *)
 ];
-If[$T3ThresholdMode === "scalar-ordinary",
+If[MemberQ[{"scalar-ordinary","scalar-split-real"},$T3ThresholdMode],
 (* BEGIN_PREFLIGHT_scalar-ordinary *)
+splitInventory = $T3ThresholdMode === "scalar-split-real";
 If[!MemberQ[{5, 6}, Length[args]],
   Print["Usage: MODEL_CLASS ALPHA F_BOUNDARY_DIR OUTPUT_DIR TIMEOUT_SECONDS [baseline|extended]"];
   Exit[2]
@@ -321,6 +320,8 @@ inventoryMode = If[Length[args] == 6, args[[6]], "baseline"];
 If[!MemberQ[{"baseline","extended"}, inventoryMode],
   Print["Invalid inventory mode"]; Exit[2]];
 extendedInventory = inventoryMode === "extended";
+If[splitInventory && !extendedInventory,
+  Print["Split-real candidate requires the full extended inventory."]; Exit[2]];
 modelClass = args[[1]];
 (* Avoid a leading '-' argv token, which wolframscript treats as an option.
    Python passes m4/p2, not -4/+2. Parse digits only. *)
@@ -346,7 +347,8 @@ auditPath = FileNameJoin[{outputDir, "hard_scalar_input_audit.json"}];
 sourceFiles = FileNameJoin[{sourceDir, #}] & /@ {
   "eft1_after_F_tree_inputform.txt",
   "eft1_after_F_wilson_seed.json",
-  "eft1_after_F_scalar_quartic_seed.json"
+  If[splitInventory,"eft1_after_F_split_quartic_inventory.json",
+    "eft1_after_F_scalar_quartic_seed.json"]
 };
 ClearAll[T3Text, T3Save, T3Fail, T3Parts, T3HasHeavy,
   T3AllFields, T3Degree, T3AlphaKey];
@@ -359,22 +361,19 @@ T3Fail[code_Integer, reason_String, extras_: <||>] := (
   |>, extras]];
   Print["[ordinary-hard] ERROR: ", reason]; Exit[code]
 );
-T3Parts[expr_] := Module[{x = Expand[expr]},
-  If[x === 0, {}, If[Head[x] === Plus, List @@ x, {x}]]
-];
-T3HasHeavy[expr_] := AnyTrue[{"NewScalar1", "NewScalar2"},
-  StringContainsQ[T3Text[expr], "Field[" <> # <> ","] &];
+T3Parts[expr_] := T3NativeExpandedTerms[expr];
+T3HasHeavy[expr_] := T3NativeFieldDegree[expr,scalarFieldNames]>0 ||
+  T3NativeContainsNamedFields[expr,scalarFieldNames];
 T3AllFields[expr_] := DeleteDuplicates @ Cases[HoldComplete[expr],
   Matchete`Field[n_Symbol, _, ___] :> SymbolName[n], Infinity];
-T3Degree[Matchete`Field[n_Symbol, Matchete`Scalar, ___]] /;
-  MemberQ[{NewScalar1, NewScalar2}, n] := 1;
-T3Degree[Power[x_, k_Integer?Positive]] := k T3Degree[x];
-T3Degree[x_?AtomQ] := 0;
-T3Degree[x_] := Total[T3Degree /@ (List @@ x)];
+T3Degree[expr_] := T3NativeFieldDegree[expr,scalarFieldNames];
 If[Environment["T3_EXPERIMENTAL_GENERAL_QUADRATICS"] =!= "1" ||
    Environment["T3_EXPERIMENTAL_GENERAL_FERMIONS"] =!= "1",
   T3Fail[3, "Full-general fermion/quadratic environment flags are required"]
 ];
+If[splitInventory && !And@@(Environment[#]==="1"& /@
+   {"T3_EXPERIMENTAL_GENERAL_QUARTICS","T3_EXPERIMENTAL_FLAVOR_MASSES"}),
+  T3Fail[3,"Split-real candidate requires general quartics and indexed fermion masses"]];
 If[!And @@ (FileExistsQ /@ sourceFiles),
   T3Fail[4, "Missing saved fermion-first EFT1 tree or tensor seeds"]
 ];
@@ -419,13 +418,9 @@ D2Fail[code_Integer, reason_String, extras_: <||>] := (
   |>, extras]];
   Exit[code]
 );
-D2Parts[expr_] := Module[{e = Expand[expr]},
-  If[e === 0, {}, If[Head[e] === Plus, List @@ e, {e}]]
-];
+D2Parts[expr_] := T3NativeExpandedTerms[expr];
 heavyNames = {"NewScalar1", "T3S2R", "T3S2I"};
-D2HasHeavy[expr_] := Module[{t = D2Text[expr]},
-  AnyTrue[heavyNames, StringContainsQ[t, "Field[" <> # <> ","] &]
-];
+D2HasHeavy[expr_] := T3NativeContainsNamedFields[expr, heavyNames];
 If[Environment["T3_EXPERIMENTAL_GENERAL_QUADRATICS"] =!= "1" ||
    Environment["T3_EXPERIMENTAL_GENERAL_FERMIONS"] =!= "1",
   D2Fail[3, "Full-general interaction environment flags are required"]
@@ -571,7 +566,7 @@ If[$T3ThresholdLoaded =!= True,
   Switch[$T3ThresholdMode,
     "direct-self", printStatus[3,"Matchete not loaded"],
     "fermion-real-singlet", Print["ERROR: Matchete load failed."]; Exit[4],
-    "scalar-ordinary", T3Fail[5, "Matchete failed to load"],
+    "scalar-ordinary" | "scalar-split-real", T3Fail[5, "Matchete failed to load"],
     "scalar-real-singlet", D2Fail[6, "Matchete did not load"],
     "scalar-real-singlet-profile", D2Stop[6, "Matchete failed to load"],
     _, Exit[4]]
@@ -595,20 +590,17 @@ If[model === $Failed, Print["Cannot construct original model"];Exit[3]];
 Get[FileNameJoin[{scriptDir,"MassBasis.wl"}]];
 If[T3ScalarBasisKind[model]=!="mixed-complex",Print["Mixed basis incompatible with model"];Exit[3]];
 ];
-Get[FileNameJoin[{$T3ThresholdRoot, "native", "scalar", "ComplexEigenstateChecks.wl"}]]; (* T3_INCLUDE native/scalar/ComplexEigenstateChecks.wl *)
-Get[FileNameJoin[{$T3ThresholdRoot, "native", "fermion", "ComplexEigenstateMatching.wl"}]]; (* T3_INCLUDE native/fermion/ComplexEigenstateMatching.wl *)
-Get[FileNameJoin[{$T3ThresholdRoot, "native", "scalar", "ComplexEigenstateMatching.wl"}]]; (* T3_INCLUDE native/scalar/ComplexEigenstateMatching.wl *)
+Get[FileNameJoin[{$T3ThresholdRoot, "..", "..", "validation", "lagrangian", "ComplexEigenstateChecks.wl"}]]; (* T3_INCLUDE ../../validation/lagrangian/ComplexEigenstateChecks.wl *)
+If[!$T3ThresholdIsMixed,
+Get[FileNameJoin[{$T3ThresholdRoot, "..", "..", "validation", "matching", "self_bilinear", "PartialHardSoftMatching.wl"}]]; (* T3_INCLUDE ../../validation/matching/self_bilinear/PartialHardSoftMatching.wl *)
+If[$T3ThresholdMode === "native-soft",Exit[5]];
+Get[FileNameJoin[{$T3ThresholdRoot, "..", "..", "validation", "matching", "self_bilinear", "DirectMassBasisReference.wl"}]]; (* T3_INCLUDE ../../validation/matching/self_bilinear/DirectMassBasisReference.wl *)
+];
+Get[FileNameJoin[{$T3ThresholdRoot, "native", "FermionMatching.wl"}]]; (* T3_INCLUDE native/FermionMatching.wl *)
+Get[FileNameJoin[{$T3ThresholdRoot, "native", "ScalarMatching.wl"}]]; (* T3_INCLUDE native/ScalarMatching.wl *)
 If[$T3ThresholdIsMixed && MemberQ[$T3MEDiagnosticModes,matchingMode],
 Get[FileNameJoin[{scriptDir,"..","..","validation","lagrangian","MixedThresholdDiagnostics.wl"}]];
 Exit[0];
 ];
 If[$T3ThresholdIsMixed,Exit[0]];
-Get[FileNameJoin[{$T3ThresholdRoot, "native", "conditional", "PartialHardSoftMatching.wl"}]]; (* T3_INCLUDE native/conditional/PartialHardSoftMatching.wl *)
-If[$T3ThresholdMode === "native-soft",Exit[5]];
-Get[FileNameJoin[{$T3ThresholdRoot, "..", "..", "validation", "matching", "native", "DirectMassBasisReference.wl"}]]; (* T3_INCLUDE ../../validation/matching/native/DirectMassBasisReference.wl *)
-
-Get[FileNameJoin[{$T3ThresholdRoot, "native", "fermion", "FermionMatching.wl"}]]; (* T3_INCLUDE native/fermion/FermionMatching.wl *)
-Get[FileNameJoin[{$T3ThresholdRoot, "native", "fermion", "PhaseResolvedSinglet.wl"}]]; (* T3_INCLUDE native/fermion/PhaseResolvedSinglet.wl *)
-Get[FileNameJoin[{$T3ThresholdRoot, "native", "scalar", "ScalarMatching.wl"}]]; (* T3_INCLUDE native/scalar/ScalarMatching.wl *)
-Get[FileNameJoin[{$T3ThresholdRoot, "native", "scalar", "PhaseResolvedSinglet.wl"}]]; (* T3_INCLUDE native/scalar/PhaseResolvedSinglet.wl *)
-Get[FileNameJoin[{$T3ThresholdRoot, "native", "conditional", "ScalarThresholdProfile.wl"}]]; (* T3_INCLUDE native/conditional/ScalarThresholdProfile.wl *)
+Get[FileNameJoin[{$T3ThresholdRoot, "..", "..", "validation", "matching", "self_bilinear", "phase_resolved", "ScalarThresholdProfile.wl"}]]; (* T3_INCLUDE ../../validation/matching/self_bilinear/phase_resolved/ScalarThresholdProfile.wl *)

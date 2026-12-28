@@ -108,6 +108,20 @@ T3ScalarThresholdSpec[mdl_Association,basis_String] := Module[
     "dimension"->self["dimension"]|>
 ];
 
+(* Source labels for each UV scalar species, independent of eigenstate
+   degeneracy. The real split convention is not the phase-resolved R/I schema. *)
+ClearAll[T3ScalarSpeciesFieldNames];
+T3ScalarSpeciesFieldNames[mdl_Association,basis_String] := Module[{spec,self,groups},
+  spec=T3ScalarThresholdSpec[mdl,basis];
+  If[!AssociationQ[spec],Return[$Failed]];
+  groups={{"NewScalar1"},{"NewScalar2"}};
+  If[basis =!= "ordinary",
+    self=T3SelfBasisSpec[mdl];
+    groups[[self["species"]]]=SymbolName /@ spec["eigenfields"]
+  ];
+  groups
+];
+
 (* Call only after the UV couplings and CGs have been rebuilt. Keep the
    original registration sequence and the two distinct D(-2) schemas.
    This is registry reconstruction, not a new matching calculation. *)
@@ -154,9 +168,11 @@ T3CGRegisteredQ[name_] := Module[{props=Quiet@Check[
   props=!=$Failed && !MissingQ[props]];
 (* For RawJSON seed schemas only, not the WXF registry schema of
    RunThresholdStage. Reuse known CGs and restore exact saved missing ones. *)
-T3RestoreSeedCGs[seeds_List,fail_] := Module[{entries,name,reps,tensor,count=0},
-  entries=DeleteDuplicatesBy[Flatten[Lookup[seeds,"CGRegistry",{}],1],
-    Lookup[#,"Name",""]&];
+T3RestoreSeedCGs[seeds_List,fail_,strict_:False] := Module[{entries,name,reps,tensor,count=0,all},
+  all=Flatten[Lookup[seeds,"CGRegistry",{}],1];
+  If[TrueQ[strict] && AnyTrue[GatherBy[all,Lookup[#,"Name",""]&],
+      Length[DeleteDuplicates[#]] =!= 1 &],fail[<|"Name"->"ConflictingSavedCG"|>];Return[$Failed]];
+  entries=DeleteDuplicatesBy[all,Lookup[#,"Name",""]&];
   Do[
     name=ToExpression[item["Name"],InputForm];
     If[!T3CGRegisteredQ[name],
@@ -165,7 +181,15 @@ T3RestoreSeedCGs[seeds_List,fail_] := Module[{entries,name,reps,tensor,count=0},
       If[CheckAbort[DefineCG[name,reps,tensor];True,$Aborted]=!=True ||
          !T3CGRegisteredQ[name],
         fail[item];Return[$Failed]];
-      count++],
+      count++
+    ];
+    If[TrueQ[strict],
+      reps=ToExpression[item["RepsInputForm"],InputForm];
+      tensor=ToExpression[item["TensorInputForm"],InputForm];
+      If[Quiet@Check[Matchete`PackageScope`$CGproperties[name,Indices],$Failed]=!=reps ||
+         Quiet@Check[Matchete`CGManipulations`PackagePrivate`$CGtensors[name],$Failed]=!=tensor,
+        fail[item];Return[$Failed]]
+    ],
     {item,entries}];
   count
 ];
@@ -393,6 +417,33 @@ T3MERotateInteraction[expr_] := Module[{transformed, before},
   ];
   Expand[transformed] // RelabelIndices
 ];
+(* Common exact interaction-sector partition. Keep every term, require each
+   requested coupling, and reject any surviving source symbol in the remainder.
+   A single-sector baseline replacement additionally requires a nonempty
+   unselected sector, preserving the original topology/Yukawa acceptance gate. *)
+T3MESeparateSourceInteractions[expr_, required_List, strictRest_:False] := Module[
+  {expanded, terms, selected, rest},
+  expanded=Expand[expr];
+  terms=If[Head[expanded]===Plus,List@@expanded,{expanded}];
+  selected=Select[terms,Function[term,AnyTrue[required,T3MECouplingPresentQ[term,#]&]]];
+  If[selected==={} || (TrueQ[strictRest] && Length[selected]>=Length[terms]),Return[$Failed]];
+  rest=Total[Select[terms,Function[term,!AnyTrue[required,T3MECouplingPresentQ[term,#]&]]]];
+  If[!And@@(T3MECouplingPresentQ[Total[selected],#]& /@ required) ||
+     AnyTrue[required,T3MECouplingPresentQ[rest,#]&] ||
+     !TrueQ[Expand[Total[selected]+rest-expanded]===0],Return[$Failed]];
+  <|"Selected"->Total[selected],"RemainingInteractions"->rest,"SourceTermCount"->Length[selected]|>
+];
+
+(* The inner-product proportionality factor is not a guessed CG sign.
+   Test the complete tensor equality, not merely one component. *)
+T3MEExactTensorProjection[projected_, target_] := Module[{denominator,factor},
+  If[Dimensions[projected]=!=Dimensions[target],Return[$Failed]];
+  denominator=Total[Flatten[Conjugate[target]] Flatten[target]];
+  If[TrueQ[PossibleZeroQ[denominator]],Return[$Failed]];
+  factor=FullSimplify[Total[Flatten[Conjugate[target]] Flatten[projected]]/denominator];
+  <|"Factor"->factor,"Exact"->TrueQ[FullSimplify[projected==factor target]]|>
+];
+
 (* The original T3 topology has H H S1 Bar[S2]. After the pseudoreal
    rotation, it becomes H H (X,Y) (X,Y).  Do NOT leave the product of the
    old four-leg CG and a two-leg epsilon CG in the internal expression:
@@ -407,7 +458,7 @@ T3MERotateInteraction[expr_] := Module[{transformed, before},
    The two X/Y orderings are then collected using bosonic commutativity.
    This is a Matchete-group-tensor identity only, not an RGBeta map. *)
 T3MEBuildNativeTopology[] := Module[
-  {oldData, newData, oldT, newT, eps, projected, denominator, alphaCG,
+  {oldData, newData, oldT, newT, eps, projected, projection, alphaCG,
    i,j,k,m,l,sourceTensorAgreement, cgStatus, u11,u12,u21,u22,
    common, topology, symCondition},
   oldData = PhysicalSU2InvariantBasis[
@@ -427,11 +478,10 @@ T3MEBuildNativeTopology[] := Module[
   projected = Table[
     Sum[oldT[[i,j,k,l]] eps[[l,m]], {l,2}],
     {i,2},{j,2},{k,2},{m,2}];
-  denominator = Total[Flatten[Conjugate[newT]] Flatten[newT]];
-  If[TrueQ[PossibleZeroQ[denominator]], Return[$Failed]];
-  alphaCG = FullSimplify[
-    Total[Flatten[Conjugate[newT]] Flatten[projected]] / denominator];
-  sourceTensorAgreement = TrueQ[FullSimplify[projected == alphaCG newT]];
+  projection = T3MEExactTensorProjection[projected,newT];
+  If[projection===$Failed,Return[$Failed]];
+  alphaCG=projection["Factor"];
+  sourceTensorAgreement=projection["Exact"];
   symCondition = TrueQ[
     FullSimplify[newT == Transpose[newT,{1,2,4,3}]]];
   If[!sourceTensorAgreement || !symCondition ||
@@ -478,20 +528,11 @@ T3MEBuildNativeTopology[] := Module[
 (* Remove only the old lambdaT3 sector BEFORE doing generic field transport.
    No other baseline or extra quartic source is removed. Strictly reconstruct
    the original expression so that the baseline inventory cannot be weakened. *)
-T3MESeparateOriginalTopology[expr_] := Module[
-  {expanded,terms,selected,remainder},
-  expanded = Expand[expr];
-  terms = If[Head[expanded] === Plus,List@@expanded,{expanded}];
-  selected = Select[terms,TrueQ[T3MECouplingPresentQ[#,lambdaT3]] &];
-  If[selected === {} || Length[selected] >= Length[terms],Return[$Failed]];
-  (* Multiset-safe: reconstruct by SELECTING all non-topology terms in
-     order, never by using Complement on possibly repeated terms. *)
-  remainder = Total[Select[terms,!TrueQ[T3MECouplingPresentQ[#,lambdaT3]] &]];
-  If[!TrueQ[Expand[Total[selected]+remainder-expanded]===0] ||
-     T3MECouplingPresentQ[remainder,lambdaT3] ||
-     !T3MECouplingPresentQ[Total[selected],lambdaT3],Return[$Failed]];
-  <|"OriginalTopology"->Total[selected],"RemainingInteractions"->remainder,
-    "OriginalTopologyExpandedTermCount"->Length[selected]|>
+T3MESeparateOriginalTopology[expr_] := Module[{part},
+  part=T3MESeparateSourceInteractions[expr,{lambdaT3},True];
+  If[part===$Failed,Return[$Failed]];
+  <|"OriginalTopology"->part["Selected"], "RemainingInteractions"->part["RemainingInteractions"],
+    "OriginalTopologyExpandedTermCount"->part["SourceTermCount"]|>
 ];
 
 (* Portal2 H^dag H S2^dag S2 contains TWO S2 legs. Transporting each
@@ -573,25 +614,11 @@ T3MEBuildNativeH2Portals[] := Module[
 
 (* Separate these real portal sectors without dropping any conjugate terms.
    Strict algebraic reconstruction is checked for the entire source. *)
-T3MESeparateOriginalH2Portals[expr_] := Module[
-  {expanded,terms,portalTerms,rest,required},
-  expanded=Expand[expr];
-  terms=If[Head[expanded]===Plus,List@@expanded,{expanded}];
-  required={lambdaH2Inv1,lambdaH2Inv2};
-  (* Use an explicit nested Function: unlike pattern replacement, this does
-     not capture the source term or dynamically bound coupling symbol. *)
-  portalTerms=Select[terms,
-    Function[term,AnyTrue[required,T3MECouplingPresentQ[term,#]&]]];
-  rest=Total[Select[terms,
-    Function[term,!AnyTrue[required,T3MECouplingPresentQ[term,#]&]]]];
-  If[portalTerms==={} ||
-     !And@@(T3MECouplingPresentQ[Total[portalTerms],#]& /@ required) ||
-     AnyTrue[required,T3MECouplingPresentQ[rest,#]&] ||
-     !TrueQ[Expand[Total[portalTerms]+rest-expanded]===0],
-    Return[$Failed]];
-  <|"OriginalH2Portals"->Total[portalTerms],
-    "RemainingInteractions"->rest,
-    "SourceTermCount"->Length[portalTerms]|>
+T3MESeparateOriginalH2Portals[expr_] := Module[{part},
+  part=T3MESeparateSourceInteractions[expr,{lambdaH2Inv1,lambdaH2Inv2}];
+  If[part===$Failed,Return[$Failed]];
+  <|"OriginalH2Portals"->part["Selected"], "RemainingInteractions"->part["RemainingInteractions"],
+    "SourceTermCount"->part["SourceTermCount"]|>
 ];
 
 (* Native scalar-quartic recoupling for all three baseline sources that
@@ -708,23 +735,11 @@ T3MEBuildNativeS2ScalarQuartics[] := Module[
       "PhysicalCouplingMapCertified"->False|>|>
 ];
 
-T3MESeparateOriginalS2ScalarQuartics[expr_] := Module[
-  {required,expanded,parts,selected,rest},
-  required={lambda12Inv1,lambda12Inv2,lambdaS2Inv1};
-  expanded=Expand[expr];
-  parts=If[Head[expanded]===Plus,List@@expanded,{expanded}];
-  selected=Select[parts,
-    Function[term,AnyTrue[required,T3MECouplingPresentQ[term,#]&]]];
-  rest=Total[Select[parts,
-    Function[term,!AnyTrue[required,T3MECouplingPresentQ[term,#]&]]]];
-  If[selected==={} ||
-     !And@@(T3MECouplingPresentQ[Total[selected],#]& /@ required) ||
-     AnyTrue[required,T3MECouplingPresentQ[rest,#]&] ||
-     !TrueQ[Expand[Total[selected]+rest-expanded]===0],
-    Print["Native S2 scalar-quartic source separation inventory failed"];
-    Return[$Failed]];
-  <|"OriginalQuartics"->Total[selected],
-    "RemainingInteractions"->rest,"SourceTermCount"->Length[selected]|>
+T3MESeparateOriginalS2ScalarQuartics[expr_] := Module[{part},
+  part=T3MESeparateSourceInteractions[expr,{lambda12Inv1,lambda12Inv2,lambdaS2Inv1}];
+  If[part===$Failed,Print["Native S2 scalar-quartic source separation inventory failed"]; Return[$Failed]];
+  <|"OriginalQuartics"->part["Selected"], "RemainingInteractions"->part["RemainingInteractions"],
+    "SourceTermCount"->part["SourceTermCount"]|>
 ];
 
 
@@ -739,7 +754,7 @@ T3MESeparateOriginalS2ScalarQuartics[expr_] := Module[
    components and checked entrywise. No common sign is assumed across B/C.
    The explicit minus sign below follows Bar[S2] = -eps * Phi2. *)
 T3MEBuildNativeYukawa2[model_Association] := Module[
-  {dF,oldData,newData,oldT,newT,eps,projected,denominator,
+  {dF,oldData,newData,oldT,newT,eps,projected,projection,
    alphaCG,exact,registered,i,j,k,m,p,r,fermion,labels,term,
    u21,u22,rank,sourceOrientation},
   dF=model["Fermion","SU2"];
@@ -761,11 +776,10 @@ T3MEBuildNativeYukawa2[model_Association] := Module[
     Table[Sum[oldT[[i,j,m]] eps[[m,k]],{m,2}],
       {i,2},{j,3},{k,2}]];
   If[Dimensions[projected] =!= Dimensions[newT],Return[$Failed]];
-  denominator=Total[Flatten[Conjugate[newT]] Flatten[newT]];
-  If[TrueQ[PossibleZeroQ[denominator]],Return[$Failed]];
-  alphaCG=FullSimplify[
-    Total[Flatten[Conjugate[newT]] Flatten[projected]]/denominator];
-  exact=TrueQ[FullSimplify[projected==alphaCG newT]];
+  projection=T3MEExactTensorProjection[projected,newT];
+  If[projection===$Failed,Return[$Failed]];
+  alphaCG=projection["Factor"];
+  exact=projection["Exact"];
   If[!exact || TrueQ[PossibleZeroQ[alphaCG]],
     Print["Native Yukawa2 epsilon tensor identity failed: ",
       InputForm[alphaCG]];
@@ -798,20 +812,11 @@ T3MEBuildNativeYukawa2[model_Association] := Module[
 
 (* Account for every source y2 term, including its hermitian conjugate,
    before substituting the native invariant. Nothing else is discarded. *)
-T3MESeparateOriginalYukawa2[expr_] := Module[
-  {expanded,terms,selected,rest},
-  expanded=Expand[expr];
-  terms=If[Head[expanded]===Plus,List@@expanded,{expanded}];
-  selected=Select[terms,TrueQ[T3MECouplingPresentQ[#,y2]]&];
-  rest=Total[Select[terms,!TrueQ[T3MECouplingPresentQ[#,y2]]&]];
-  If[selected==={} || Length[selected]>=Length[terms] ||
-     !T3MECouplingPresentQ[Total[selected],y2] ||
-     T3MECouplingPresentQ[rest,y2] ||
-     !TrueQ[Expand[Total[selected]+rest-expanded]===0],
-    Print["Original y2 source interaction separation incomplete"];
-    Return[$Failed]];
-  <|"OriginalYukawa2"->Total[selected],
-    "RemainingInteractions"->rest,"SourceTermCount"->Length[selected]|>
+T3MESeparateOriginalYukawa2[expr_] := Module[{part},
+  part=T3MESeparateSourceInteractions[expr,{y2},True];
+  If[part===$Failed,Print["Original y2 source interaction separation incomplete"]; Return[$Failed]];
+  <|"OriginalYukawa2"->part["Selected"], "RemainingInteractions"->part["RemainingInteractions"],
+    "SourceTermCount"->part["SourceTermCount"]|>
 ];
 
 (* Native mass-eigenstate reconstruction of the FIRST Yukawa.
@@ -820,7 +825,7 @@ T3MESeparateOriginalYukawa2[expr_] := Module[
    instead of rewriting a previously internalised Field inside a fermion
    expression; exact original/new three-leg tensors must agree entrywise. *)
 T3MEBuildNativeYukawa1[model_Association] := Module[
-  {dF,oldData,newData,oldT,newT,denominator,alphaCG,exact,registered,
+  {dF,oldData,newData,oldT,newT,projection,alphaCG,exact,registered,
    i,j,k,p,r,fermion,labels,u11,u12,term},
   dF=model["Fermion","SU2"];
   If[!MemberQ[{1,3},dF],Return[$Failed]];
@@ -835,11 +840,10 @@ T3MEBuildNativeYukawa1[model_Association] := Module[
   oldT=Normal[oldData["Basis"][[1]]];
   newT=Normal[newData["Basis"][[1]]];
   If[Dimensions[oldT] =!= Dimensions[newT],Return[$Failed]];
-  denominator=Total[Flatten[Conjugate[newT]] Flatten[newT]];
-  If[TrueQ[PossibleZeroQ[denominator]],Return[$Failed]];
-  alphaCG=FullSimplify[
-    Total[Flatten[Conjugate[newT]] Flatten[oldT]]/denominator];
-  exact=TrueQ[FullSimplify[oldT==alphaCG newT]];
+  projection=T3MEExactTensorProjection[oldT,newT];
+  If[projection===$Failed,Return[$Failed]];
+  alphaCG=projection["Factor"];
+  exact=projection["Exact"];
   If[!exact || TrueQ[PossibleZeroQ[alphaCG]],
     Print["Native Yukawa1 tensor identity failed"];
     Return[$Failed]];
@@ -873,20 +877,11 @@ T3MEBuildNativeYukawa1[model_Association] := Module[
 (* Keep every y1 source term, including h.c., accounted for before
    reconstruction. The source term inventory and all other couplings stay
    untouched. *)
-T3MESeparateOriginalYukawa1[expr_] := Module[
-  {expanded,terms,selected,rest},
-  expanded=Expand[expr];
-  terms=If[Head[expanded]===Plus,List@@expanded,{expanded}];
-  selected=Select[terms,TrueQ[T3MECouplingPresentQ[#,y1]]&];
-  rest=Total[Select[terms,!TrueQ[T3MECouplingPresentQ[#,y1]]&]];
-  If[selected==={} || Length[selected]>=Length[terms] ||
-     !T3MECouplingPresentQ[Total[selected],y1] ||
-     T3MECouplingPresentQ[rest,y1] ||
-     !TrueQ[Expand[Total[selected]+rest-expanded]===0],
-    Print["Original y1 source interaction separation incomplete"];
-    Return[$Failed]];
-  <|"OriginalYukawa1"->Total[selected],
-    "RemainingInteractions"->rest,"SourceTermCount"->Length[selected]|>
+T3MESeparateOriginalYukawa1[expr_] := Module[{part},
+  part=T3MESeparateSourceInteractions[expr,{y1},True];
+  If[part===$Failed,Print["Original y1 source interaction separation incomplete"]; Return[$Failed]];
+  <|"OriginalYukawa1"->part["Selected"], "RemainingInteractions"->part["RemainingInteractions"],
+    "SourceTermCount"->part["SourceTermCount"]|>
 ];
 
 (* General direct-CG transformation of all SEVEN additional scalar quartics.
@@ -1011,24 +1006,12 @@ T3MEBuildNativeExtraQuartics[model_Association,extra_List] := Module[
 
 (* All seven quartic source terms are retained, including h.c.; a single
    missing source symbol or any unexplained remainder is fatal. *)
-T3MESeparateOriginalExtraQuartics[expr_,symbols_List] := Module[
-  {expanded,terms,selected,rest},
-  If[Length[symbols] =!= 7 ||
-     Length[DeleteDuplicates[symbols]] =!= 7,Return[$Failed]];
-  expanded=Expand[expr];
-  terms=If[Head[expanded]===Plus,List@@expanded,{expanded}];
-  selected=Select[terms,Function[part,
-    AnyTrue[symbols,T3MECouplingPresentQ[part,#]&]]];
-  rest=Total[Select[terms,Function[part,
-    !AnyTrue[symbols,T3MECouplingPresentQ[part,#]&]]]];
-  If[selected==={} ||
-     !And@@(T3MECouplingPresentQ[Total[selected],#]& /@ symbols) ||
-     AnyTrue[symbols,T3MECouplingPresentQ[rest,#]&] ||
-     !TrueQ[Expand[Total[selected]+rest-expanded]===0],
-    Print["Additional quartic source expression separation incomplete"];
-    Return[$Failed]];
-  <|"OriginalExtraQuartics"->Total[selected],
-    "RemainingInteractions"->rest,"SourceTermCount"->Length[selected]|>
+T3MESeparateOriginalExtraQuartics[expr_,symbols_List] := Module[{part},
+  If[Length[symbols] =!= 7 || Length[DeleteDuplicates[symbols]] =!= 7,Return[$Failed]];
+  part=T3MESeparateSourceInteractions[expr,symbols];
+  If[part===$Failed,Print["Additional quartic source expression separation incomplete"]; Return[$Failed]];
+  <|"OriginalExtraQuartics"->part["Selected"], "RemainingInteractions"->part["RemainingInteractions"],
+    "SourceTermCount"->part["SourceTermCount"]|>
 ];
 
 (* Diagnose gauge-tensor failures without recomputing or redefining any of

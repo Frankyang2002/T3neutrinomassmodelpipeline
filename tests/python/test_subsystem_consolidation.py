@@ -46,9 +46,12 @@ class SubsystemTests(unittest.TestCase):
         for name in ('validation/matching/scalar_thresholds/scalar_cw_batch3.py',
                      'validation/rge/wilson/msbar_counterterm_batch6.py',
                      'validation/rge/wilson/bc_mass_eigen_native_bridge_v21.py',
-                     'validation/normalisation/direct_uv/native_uv_loop_reference.py',
-                     'validation/normalisation/spinor/spinors.py'):
-            self.assertTrue((root/name).is_file(),name)
+                     'validation/conventions/direct_uv/native_uv_loop_reference.py',
+                     'validation/conventions/spinor/spinors.py'):
+            from tests.test_workflow_layout import current_destination
+            destination = current_destination(name)
+            self.assertIsNotNone(destination, name)
+            self.assertTrue((root/destination).is_file(),name)
 
 
 if __name__=='__main__':

@@ -28,10 +28,10 @@ from scipy.integrate import solve_ivp
 from validation.rge.workflows import RunGeneralT3QuadraticEFT1 as old
 from validation.rge.legacy import FermionThresholdHandoff as s33
 from validation.rge.legacy import IntermediateEFTRunning as s34
-from validation.matching import VerifyT3BCFullScalarMassClosure as closure
+from validation.matching import bc_mass_checks as closure
 from Numerical.State import beta_values_to_derivative
 from Numerical.running import evaluate_inputform_expression
-from validation.provisional.GeneralT3ScalarRGState import (
+from Numerical.running.conditional.GeneralT3ScalarRGState import (
     GeneralT3ScalarRGState, load_registry, pack_general_scalar_state,
     registry_model, unpack_general_scalar_state,
 )

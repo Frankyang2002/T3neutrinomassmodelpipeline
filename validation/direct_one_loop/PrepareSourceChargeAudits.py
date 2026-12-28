@@ -18,11 +18,11 @@ import json
 from pathlib import Path
 from typing import Any
 
-from validation.diagnostics.AnalyseMatcheteGenerators import analyse as analyse_generators
-from validation.diagnostics.AuditT3ChargeSpectrum import audit as audit_spectrum
-from validation.diagnostics.AuditT3ChargeChannels import audit as audit_channels
-from validation.diagnostics.VerifyT3CGCovariance import audit as audit_covariance
-from validation.diagnostics.ResolveT3ChargeWeights import run as resolve_weights
+from validation.direct_one_loop.charge_basis import analyse as analyse_generators
+from validation.direct_one_loop.charge_inventory import auditt3_charge_spectrum_audit as audit_spectrum
+from validation.direct_one_loop.charge_inventory import auditt3_charge_channels_audit as audit_channels
+from validation.direct_one_loop.charge_basis import audit as audit_covariance
+from validation.direct_one_loop.charge_basis import run as resolve_weights
 
 EXPECTED_CG_NAMES = frozenset(("T3Y1CG", "T3Y2CG", "T3MixCG"))
 EXPECTED_COUNT = 16
@@ -81,7 +81,7 @@ def verify_source_inventory(
     Prevents accidental acceptance of 16 duplicated/wrong-alpha outputs, even
     if the upstream audit reported 16 records and no parse failures.
     """
-    benchmark_dir = project_root / "configs" / "benchmarks" / "fitted_reference"
+    benchmark_dir = project_root / "configs" / "benchmarks"
     benchmarks = sorted(benchmark_dir.glob("T3_*.json"))
     if len(benchmarks) != EXPECTED_COUNT:
         raise ValueError(f"Expected 16 frozen benchmarks, found {len(benchmarks)}")

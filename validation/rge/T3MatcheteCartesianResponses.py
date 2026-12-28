@@ -21,7 +21,7 @@ from typing import Any, Mapping
 
 import sympy as sp
 
-from validation.group_factors.RGBetaTensorAlgebra import exact, normalized_record, same_species_symmetry
+from validation.conventions.group_factors.quartic_basis_algebra import exact, normalized_record, same_species_symmetry
 
 SPECIES = ('H', 'Hdag', 'S1', 'S1dag', 'S2', 'S2dag')
 MODEL_DIMS = {'A': (1, 3), 'B': (2, 2), 'C': (2, 2),

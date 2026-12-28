@@ -30,7 +30,7 @@ T3BRFail[model_,why_,details_:<||>] := Throw[
    "physical_mapping_certified"->False|>,details],"T3BRMixed"];
 
 (* RGBeta`PackageScope`Fields, Invariant, Coupling, ... are NOT the same
-   keys as a Global`Fields symbol. This follows validation/rge/RGBetaNativeAccess.wl.
+   keys as a Global`Fields symbol. This follows RGE/general/wolfram/RGBetaNativeAccess.wl.
    Select the unique native key by its unqualified, explicitly checked name. *)
 T3BRNativeKeyName[key_] := If[StringQ[key],key,
  Last[StringSplit[ToString[key,InputForm],"`"]]];

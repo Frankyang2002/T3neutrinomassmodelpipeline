@@ -1,0 +1,52 @@
+{
+  "Lagrangian/interactions/ExportUVCGRegistry.wl": {
+    "reason": "Independent native CG export belongs to group-factor validation; update project-root derivation.",
+    "replacement": "validation/conventions/group_factors/ExportUVCGRegistry.wl",
+    "sha256": "2ceeb08880234a46bc1e038d6d7e6db9059f9f344ccad871a078f7c4ea750538"
+  },
+  "Lagrangian/matching/native/TreeWilsonContraction.wl": {
+    "reason": "Only native-soft independent diagnostic uses tree-indexed contraction; retain its exact body in that consumer.",
+    "replacement": "validation/matching/self_bilinear/PartialHardSoftMatching.wl",
+    "sha256": "7d9aade485062ce85d140d9b2392c12058f63c38eb8f549ef2dc69ee55b4052a"
+  },
+  "Lagrangian/model/QuadraticInventory.py": {
+    "reason": "Merge independent quadratic inventory into scalar inventory; preserve audit/predict functions, report schema and CLI audit mode.",
+    "replacement": "Lagrangian/model/ScalarInventory.py",
+    "sha256": "a037576b4350f58afdcdd4520ff7d47f5d6ea5bea80676cb2d8e07de8369031c"
+  },
+  "Lagrangian/model/ScalarInventory.py": {
+    "reason": "One symbolic study module retains independent inventory, scalar-only live export and full-general cached workflow.",
+    "replacement": "Lagrangian/model/SymbolicStudy.py",
+    "sha256": "ae11022a654ae99bedc222c50c5b9e1e4ef87a8fc41ba3cb9c451b646a819f7a"
+  },
+  "Lagrangian/matching/native/fermion/ComplexEigenstateMatching.wl": {
+    "reason": "One native fermion stage owns all existing guarded mass-basis routes; preserve the distinct physical contracts.",
+    "replacement": "Lagrangian/matching/native/FermionMatching.wl",
+    "sha256": "883d99ba0f0aff0b901d0cdfce84a15ecae708c239b3643f1915ca4b1e9e741d"
+  },
+  "Lagrangian/matching/native/fermion/FermionMatching.wl": {
+    "reason": "One native fermion stage owns all existing guarded mass-basis routes; preserve the distinct physical contracts.",
+    "replacement": "Lagrangian/matching/native/FermionMatching.wl",
+    "sha256": "9211d71c5d05ec55f3e56c1b658258cf8da284dfc7808e3c5dd7ab7a37289bec"
+  },
+  "Lagrangian/matching/native/fermion/PhaseResolvedSinglet.wl": {
+    "reason": "One native fermion stage owns all existing guarded mass-basis routes; preserve the distinct physical contracts.",
+    "replacement": "Lagrangian/matching/native/FermionMatching.wl",
+    "sha256": "5b4157b49d223bbcb2bfb9cf285f28b6403345270c0e9cfb3b88ddf3014bdf4f"
+  },
+  "Lagrangian/matching/native/scalar/ComplexEigenstateMatching.wl": {
+    "reason": "One native scalar stage owns all existing guarded mass-basis routes; preserve the distinct physical contracts.",
+    "replacement": "Lagrangian/matching/native/ScalarMatching.wl",
+    "sha256": "661e53247db4cfb5a0d9b8bc4d23b2f6541f40f74b030f5ef46da8fefdd13513"
+  },
+  "Lagrangian/matching/native/scalar/ScalarMatching.wl": {
+    "reason": "One native scalar stage owns all existing guarded mass-basis routes; preserve the distinct physical contracts.",
+    "replacement": "Lagrangian/matching/native/ScalarMatching.wl",
+    "sha256": "db452f17cbeae4b3cfb579c35738162c8e03c5140c78b359664645d8a25fa91e"
+  },
+  "Lagrangian/matching/native/scalar/PhaseResolvedSinglet.wl": {
+    "reason": "One native scalar stage owns all existing guarded mass-basis routes; preserve the distinct physical contracts.",
+    "replacement": "Lagrangian/matching/native/ScalarMatching.wl",
+    "sha256": "bf74f968d8a728b6a17985cfdcff1d9fa19415cf00782096de1171f428188b95"
+  }
+}

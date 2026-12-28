@@ -13,9 +13,7 @@ import numpy as np
 import sympy as sp
 
 from validation.matching.background.general_batch1_api import read_json
-from validation.matching.conditional.a4_direct_hard_soft import (
-    _direct_uv_integrals, split_matchete_sum,
-)
+from validation.matching.NativeExpressionChecks import _direct_uv_integrals, split_matchete_sum
 from Numerical.matching.ScalarMatching import b0bar
 from validation.rge.wilson.coordinates import symmetrize
 from Numerical.sources.OperatorBasis import project_ordered_term

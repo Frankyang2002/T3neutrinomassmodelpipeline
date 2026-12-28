@@ -54,7 +54,7 @@ $base = Join-Path $root "output\general_observable\lo_direct_one_loop"
 $portalRoot = Join-Path $base "source_portal_cg_all16"
 $auditDir = Join-Path $base "source_audits"
 New-Item -ItemType Directory -Force -Path $portalRoot, $auditDir | Out-Null
-$configs = @(Get-ChildItem "Numerical\benchmarks\fitted_reference\T3_*.json")
+$configs = @(Get-ChildItem "configs\benchmarks\T3_*.json")
 if ($configs.Count -ne 16) { throw "Need exactly 16 frozen benchmarks" }
 foreach ($file in $configs) {
     $cfg = Get-Content $file.FullName -Raw | ConvertFrom-Json

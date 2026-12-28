@@ -5,23 +5,63 @@ import numpy as np
 from common.T3Model import MIXED, SELF_S1
 
 # Heavy fermion numerical mass eigenbasis.
+def positive_takagi(matrix, *, symmetry_rtol=1e-11, symmetry_atol=0.,
+                    residual_rtol=1e-10, residual_atol=0.):
+    """Takagi congruence for a nonsingular complex symmetric heavy mass.
+
+    The positive eigenspace of the realified Takagi operator is unitary,
+    including within exactly degenerate positive singular-value subspaces.
+    Unlike phase-fixing arbitrary SVD vectors, it does not assume the
+    degenerate block is already diagonal. Returns masses, rotation, residual
+    (absolute Frobenius mass residual, in the input units).
+    """
+    m=np.asarray(matrix,dtype=complex)
+    if m.ndim!=2 or m.shape[0]!=m.shape[1] or not len(m) or not np.isfinite(m).all():
+        raise ValueError('Expected finite nonempty square Majorana mass matrix')
+    scale=float(np.max(np.abs(m)))
+    if scale<=0:
+        raise ValueError('Heavy Majorana mass matrix is singular')
+    if np.max(abs(m-m.T))>symmetry_atol+symmetry_rtol*scale:
+        raise ValueError('Majorana mass matrix must be symmetric')
+    z=(m/scale+m.T/scale)/2
+    n=len(z)
+    block=np.block([[z.real,-z.imag],[-z.imag,-z.real]])
+    vals,vecs=np.linalg.eigh(block)
+    rotation=vecs[:n,-n:]+1j*vecs[n:,-n:]
+    diag=rotation.T@z@rotation
+    masses=diag.diagonal().real*scale
+    residual=float(np.linalg.norm(diag-np.diag(masses/scale))*scale)
+    unitary=float(np.linalg.norm(rotation.conj().T@rotation-np.eye(n)))
+    singular=np.linalg.svd(z,compute_uv=False)[::-1]
+    if (np.min(vals[-n:])<=0 or np.min(masses)<=0 or
+            np.min(singular)<=np.finfo(float).eps*n*singular[-1] or
+            not np.isfinite(masses).all() or
+            residual>residual_atol+residual_rtol*float(np.linalg.norm(z))*scale or
+            unitary>max(1e-10,10*residual_rtol) or
+            not np.allclose(masses/scale,singular,rtol=residual_rtol,atol=1e-14)):
+        raise ValueError('Heavy Majorana Takagi diagonalisation failed or singular')
+    return masses,rotation,residual
+
+
 def diagonalize(model,m,y):
     """M multiplies F^T G Fc, or F^T F/2. Rotate each attached vertex."""
+    m=np.asarray(m,dtype=complex)
+    y=np.asarray(y,dtype=complex)
+    if (m.ndim!=2 or m.shape[0]!=m.shape[1] or not len(m) or
+            y.ndim!=3 or y.shape[0] not in (2,3) or y.shape[-1]!=len(m) or
+            not np.isfinite(m).all() or not np.isfinite(y).all()):
+        raise ValueError('Invalid heavy mass or Yukawa dimensions')
     if model in MIXED:
-        if not np.allclose(m,m.T,rtol=1e-11,atol=1e-12):
-            raise ValueError('Majorana mass matrix must be symmetric')
-        k = len(m)
-        block = np.block([[m.real,-m.imag],[-m.imag,-m.real]])
-        _,v = np.linalg.eigh(block)
-        left = right = v[:k,-k:]+1j*v[k:,-k:]
+        masses,left,_=positive_takagi(m)
+        right=left
     else:
         u,_,vh = np.linalg.svd(m)
         left,right = u.conj(),vh.conj().T
+        masses=(left.T@m@right).diagonal().real.copy()
     diag = left.T@m@right
-    masses = diag.diagonal().real.copy()
     residual = np.linalg.norm(diag-np.diag(masses))/max(np.linalg.norm(m),1.e-100)
     if (np.min(masses)<=0 or residual>1e-10 or
-            np.linalg.norm(left.conj().T@left-np.eye(len(m)))>1e-9):
+            any(np.linalg.norm(r.conj().T@r-np.eye(len(m)))>1e-9 for r in (left,right))):
         raise ValueError('Heavy mass diagonalisation failed or singular')
     rotations = [left,right]
     if len(y)==3:
@@ -92,94 +132,12 @@ def _majorana_takagi_mass_basis(
 ) -> HeavyMassBasisData:
     """Takagi-diagonalize Majorana MF and rotate the heavy Yukawa index."""
 
-    matrix = np.asarray(state.MF, dtype=complex)
-
-    if matrix.shape != (3, 3):
+    matrix=np.asarray(state.MF,dtype=complex)
+    if matrix.shape!=(3,3):
         raise ValueError("MF must be a 3x3 matrix.")
-
-    if not np.all(np.isfinite(matrix.real)) or not np.all(
-        np.isfinite(matrix.imag)
-    ):
-        raise ValueError("MF must contain only finite entries.")
-
-    scale = max(1.0, float(np.linalg.norm(matrix, ord=2)))
-    symmetry_tolerance = max(
-        float(symmetry_atol),
-        1.0e-12 * scale,
-    )
-
-    if not np.allclose(
-        matrix,
-        matrix.T,
-        rtol=0.0,
-        atol=symmetry_tolerance,
-    ):
-        raise ValueError(
-            "Majorana MF must be complex symmetric before Takagi "
-            "diagonalization."
-        )
-
-    matrix = 0.5 * (matrix + matrix.T)
-
-    _, _, vh = np.linalg.svd(matrix)
-    rotation = vh.conj().T
-
-    takagi_matrix = rotation.T @ matrix @ rotation
-    diagonal = np.diag(takagi_matrix)
-
-    phase = np.ones(3, dtype=complex)
-    nonzero = np.abs(diagonal) > max(float(residual_atol), 1.0e-30)
-    phase[nonzero] = np.exp(-0.5j * np.angle(diagonal[nonzero]))
-    rotation = rotation @ np.diag(phase)
-
-    takagi_matrix = rotation.T @ matrix @ rotation
-
-    masses = np.asarray(np.real(np.diag(takagi_matrix)), dtype=float)
-    order = np.argsort(masses)
-    rotation = rotation[:, order]
-    takagi_matrix = rotation.T @ matrix @ rotation
-    masses = np.asarray(np.real(np.diag(takagi_matrix)), dtype=float)
-
-    offdiagonal = takagi_matrix - np.diag(np.diag(takagi_matrix))
-    imaginary_diagonal = np.imag(np.diag(takagi_matrix))
-
-    residual = max(
-        float(np.linalg.norm(offdiagonal, ord="fro")),
-        float(np.linalg.norm(imaginary_diagonal)),
-    )
-
-    allowed = float(residual_atol) + float(residual_rtol) * max(
-        1.0,
-        float(np.linalg.norm(matrix, ord="fro")),
-    )
-
-    if residual > allowed:
-        raise RuntimeError(
-            "Takagi diagonalization of Majorana MF did not reach the "
-            f"requested residual tolerance: residual={residual:.6e}, "
-            f"allowed={allowed:.6e}. Near-degenerate heavy masses may require "
-            "a dedicated degenerate-subspace treatment."
-        )
-
-    if not np.all(np.isfinite(masses)):
-        raise ValueError("Takagi heavy masses must be finite.")
-
-    negative_tolerance = float(residual_atol) + float(residual_rtol) * max(
-        1.0,
-        float(np.max(np.abs(masses))),
-    )
-    if np.any(masses < -negative_tolerance):
-        raise RuntimeError(
-            "Takagi diagonalization produced a negative heavy mass beyond "
-            "numerical tolerance."
-        )
-    masses = np.maximum(masses, 0.0)
-
-    if np.any(masses <= 0.0):
-        raise ValueError(
-            "Final-C5 numerical evaluation requires strictly positive "
-            "Majorana heavy masses."
-        )
+    masses,rotation,residual=positive_takagi(
+        matrix,symmetry_rtol=1e-12,symmetry_atol=symmetry_atol,
+        residual_rtol=residual_rtol,residual_atol=residual_atol)
 
     y1 = np.asarray(state.y1, dtype=complex) @ rotation
     y2 = np.asarray(state.y2, dtype=complex) @ rotation

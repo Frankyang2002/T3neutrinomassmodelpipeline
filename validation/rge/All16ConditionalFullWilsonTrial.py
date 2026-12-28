@@ -32,9 +32,9 @@ from validation.matching.joint_scalar.fermion_boundary_bridge import (
     load_release_manifest, load_source, slug,
 )
 from validation.matching.joint_scalar.large_batch import load_background
-from validation.matching.joint_scalar.numerical_benchmark_v5 import load_running_snapshot
-from validation.matching.joint_scalar.special_mass_v6 import SPECIAL, build_special_basis
-from validation.rge import Aminus4EFT1Couplings as eft
+from validation.matching.joint_scalar.benchmark_inputs import load_running_snapshot
+from validation.matching.joint_scalar.benchmark_inputs import special_mass_v6_SPECIAL as SPECIAL, build_special_basis
+from RGE.running.intermediate import Aminus4EFT1Couplings as eft
 from validation.matching.joint_scalar.Aminus4ConditionalSMEFT import (
     project_master, neutrino_mass_proxy, maxabs, relative_error,
 )
@@ -444,7 +444,7 @@ def run_one(root:Path, model:str, *,release_dir:Path, v6_dir:Path,
             'renormalisable EFT1 snapshots do not bracket source and matching')
     n=4+len(src.labels)
     require(n in (12,16),'unsupported scalar dimension')
-    from validation.matching.joint_scalar.numerical_benchmark_v5 import REGULAR
+    from validation.matching.joint_scalar.benchmark_inputs import REGULAR
     if model in SPECIAL:
         snapshot=load_running_snapshot(runpath,model)
         special=build_special_basis(model,snapshot,src)

@@ -3,7 +3,7 @@
    physical Lagrangian density, Feynman rules, Matchete gamma phase, or numeric CG.
    Usage: wolframscript -file RGE/general/wolfram/RunPhysicalB2RGBetaInternalActionProbe.wl OUTPUT.json
    OUTPUT must not exist. All T3_EXPERIMENTAL_GENERAL_* flags must be off.
-   Invoke through validation/normalisation/physical_normalisation/RunPhysicalB2RGBetaInternalActionNative.py so
+   Invoke through validation/conventions/physical_normalisation/RunPhysicalB2RGBetaInternalActionNative.py so
    Python supplies source-verified Git metadata via environment. Wolfram
    must not execute git or infer Git provenance itself.
 *)

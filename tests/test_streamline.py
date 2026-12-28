@@ -37,9 +37,9 @@ class StreamlineTests(unittest.TestCase):
         self.assertEqual(report.paper_symbol_latex('lambdaT3'), r'\lambda_5')
 
     def test_canonical_workflow_entrypoints(self):
-        from Lagrangian.model import SymbolicStudy, ScalarInventory
+        from Lagrangian.model import SymbolicStudy
         from Numerical.optimisation import FullStudy
         self.assertEqual(SymbolicStudy.ROOT, ROOT)
-        self.assertTrue(ScalarInventory.REGISTRY.is_file())
+        self.assertTrue(SymbolicStudy.REGISTRY.is_file())
         self.assertTrue(FullStudy.PIPELINE_SCRIPT.is_file())
         self.assertFalse((ROOT/'studies/RunT3GeneralSymbolicStudy.py').exists())

@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sympy as sp
-from validation.group_factors import C12ReverseMixingGroupFactors as reverse
+from validation.conventions.group_factors import c12_group_factors as reverse
 from Reports import C12GroupFactorPDF as pdf
 
 R = 8 * sp.sqrt(3) / 3

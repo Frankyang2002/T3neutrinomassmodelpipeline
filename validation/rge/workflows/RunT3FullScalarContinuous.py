@@ -33,12 +33,12 @@ from typing import Any, Mapping
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from validation.rge.legacy import CoupledA0UVRunning as s30
-from validation.rge.legacy import CoupledUVRunning as s31
+from validation.rge.legacy import coupled_uv_reference as s30
+from validation.rge.legacy import coupled_uv_reference as s31
 from validation.rge.legacy import FermionThresholdHandoff as s33
 from validation.rge.legacy import IntermediateEFTRunning as s34
 from validation.rge.workflows import RunGeneralT3QuadraticEFT1 as qeft
-from validation.provisional.GeneralT3ScalarRGState import (
+from Numerical.running.conditional.GeneralT3ScalarRGState import (
     GeneralT3ScalarRGState, load_registry, pack_general_scalar_state,
     unpack_general_scalar_state,
 )
@@ -51,7 +51,7 @@ from Numerical.Pipeline import (
     fermion_threshold_masses, build_intermediate_scalar_boundary,
 )
 
-ROOT = s30.ROOT
+ROOT = s30.coupleda0uv_running_ROOT
 STAGE22 = ROOT / 'output/general_t3_stage22'
 BETA_DIR = ROOT / 'output/general_t3_quadratic_eft1'
 REGISTRY = ROOT / 'RGE/general/generated/general_rgbeta_quartic_registry.json'
@@ -210,7 +210,7 @@ def initial_uv(model: str, registry: dict, stage22: Path):
     """Reuse exact Stage29 illustrative quartic boundaries, not guessed values."""
     stage29_path = stage22 / 'stage29_convention_uv_handoff.json'
     stage29 = read(stage29_path)
-    s30.verify_stage29_registry_provenance(stage29)
+    s30.coupleda0uv_running_verify_stage29_registry_provenance(stage29)
     if model == s31.BASELINE:
         names = s30.quartic_names(registry)
         vals = s30.uv_quartics(stage29, registry)
@@ -222,7 +222,7 @@ def initial_uv(model: str, registry: dict, stage22: Path):
         vals = s31.stage29_values(stage29, entry, names, reused)
         conf = s31.config_path(entry)
         base_vector, base_layout = s31.prepare_state(read(conf), entry, reused, vals)
-        st = unpack_uv_state(base_vector, base_layout, mu_gev=s30.START).validated()
+        st = unpack_uv_state(base_vector, base_layout, mu_gev=s30.coupleda0uv_running_START).validated()
     require(tuple(sorted(names)) == tuple(sorted(x['name'] for x in
                     registry['models'][model]['new_rgbeta_symbols'])),
             'UV additional quartic inventory changed')
@@ -282,7 +282,7 @@ def compute_model(model: str, *, stage22: Path, beta_dir: Path,
     hashes = provenance(common_paths)
     settings = {'model': model, 'mu2_fraction': mu2_fraction,
                 'mu2_phase_rad': phase, 'saved_points_per_segment': points,
-                'uv_start_gev': s30.START, 'fermion_threshold_gev': s30.STOP,
+                'uv_start_gev': s30.coupleda0uv_running_START, 'fermion_threshold_gev': s30.coupleda0uv_running_STOP,
                 'scalar_endpoint_gev': s34.STOP}
     target = dest / 'continuous_trajectory.json'
     if resume and result_is_resumable(target, expected_inputs=hashes,
@@ -293,7 +293,7 @@ def compute_model(model: str, *, stage22: Path, beta_dir: Path,
         return payload
     require(not target.exists(), 'output exists; use --resume or a new --run-id: ' + str(target))
     uv_y, uv_layout = pack_general_scalar_state(full_uv, registry)
-    require(s30.START == full_uv.baseline.mu_gev and s30.STOP == s34.START,
+    require(s30.coupleda0uv_running_START == full_uv.baseline.mu_gev and s30.coupleda0uv_running_STOP == s34.START,
             'the UV/EFT1 threshold scales do not meet')
     require(0 <= mu2_fraction <= 0.45 and math.isfinite(mu2_fraction),
             'mu2 fraction must be within [0,0.45]')
@@ -307,16 +307,16 @@ def compute_model(model: str, *, stage22: Path, beta_dir: Path,
     uv_betas = beta_inventory(read(uv_beta_path), model=model, stage='UV',
                representation=full_uv.baseline.representation, layout=uv_layout,
                registry=registry, kind=kind)
-    uv = integrate_segment(uv_y, mu_start=s30.START, mu_end=s30.STOP,
+    uv = integrate_segment(uv_y, mu_start=s30.coupleda0uv_running_START, mu_end=s30.coupleda0uv_running_STOP,
                            layout=uv_layout, registry=registry, stage='UV',
                            kind=kind, betas=uv_betas, points=points)
     uv_end = unpack_general_scalar_state(uv.y[:uv_layout.size, -1], uv_layout,
-                                        registry, uv=True, mu_gev=s30.STOP)
+                                        registry, uv=True, mu_gev=s30.coupleda0uv_running_STOP)
     mu2_at_f = (complex(float(uv.y[uv_layout.size, -1]),
                         float(uv.y[uv_layout.size+1, -1])) if kind != 'none' else 0j)
     fermion_masses = fermion_threshold_masses(uv_end.baseline)
     intermediate = build_intermediate_scalar_boundary(
-        uv_end.baseline, matching_scale_gev=s30.STOP)
+        uv_end.baseline, matching_scale_gev=s30.coupleda0uv_running_STOP)
     eft_initial = GeneralT3ScalarRGState(intermediate, uv_end.extra).validated(registry)
     eft_y, eft_layout = pack_general_scalar_state(eft_initial, registry)
     if kind != 'none':

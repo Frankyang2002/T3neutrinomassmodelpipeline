@@ -9,13 +9,13 @@ out=ExpandFileName[$ScriptCommandLine[[2]]];
 If[FileExistsQ[out],Print["Refusing to overwrite ",out];Exit[6]];
 root=DirectoryName[ExpandFileName[$InputFileName], 4];
 sourceFiles={"RGE/running/rgbeta/T3RGBetaModel.wl",
-             "validation/rge/RGBetaNativeAccess.wl"};
+             "RGE/general/wolfram/RGBetaNativeAccess.wl"};
 If[!AllTrue[sourceFiles,FileExistsQ[FileNameJoin[{root,#}]]&],
   Print["Required native RGBeta source unavailable"];Exit[2]];
 loaded=CheckAbort[Check[Needs["RGBeta`"];True,$Failed],$Aborted];
 If[loaded=!=True,Print["RGBeta unavailable"];Exit[3]];
 Get[FileNameJoin[{root,"RGE","running","rgbeta","T3RGBetaModel.wl"}]];
-Get[FileNameJoin[{root,"validation", "rge", "RGBetaNativeAccess.wl"}]];
+Get[FileNameJoin[{root,"RGE", "general", "wolfram", "RGBetaNativeAccess.wl"}]];
 T3A5RFail[s_] := (Print["A v5 RGBeta ERROR: ",s];Throw[$Failed,"T3APortalRGB5"]);
 T3A5RText[x_] := ToString[x,InputForm];
 T3A5RCases=Join[({"A",#}&/@{-4,-2,0}),({"B",#}&/@{-3,-1,1}),

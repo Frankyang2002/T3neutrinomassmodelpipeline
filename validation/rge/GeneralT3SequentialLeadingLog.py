@@ -83,7 +83,7 @@ def native_aliases(model: str, names: Any, state: Mapping[str, Any],
     Extra names are resolved by exact candidate Matchete symbol from the
     registry, never just by alphabetical order across different monomials.
     """
-    from validation.normalisation.couplings.extra_quartic_source_v6 import (
+    from validation.conventions.couplings.extra_quartic_source_v6 import (
         model_registry_quartics,
     )
     rows = model_registry_quartics(model, registry)
@@ -144,7 +144,7 @@ def general_extra_channels(model: str, registry: Mapping[str, Any],
     in renormalisable running, not be inserted in this contraction.
     """
     if geometry is None:
-        from validation.normalisation.couplings.extra_hhss_geometry import model_extra_geometry
+        from validation.conventions.couplings.extra_hhss_geometry import model_extra_geometry
         geometry = model_extra_geometry(model, registry['models'][model],
                                         include_components=True)
     d1,d2 = DIMS[model[0]]
@@ -197,13 +197,9 @@ def scalar_tensors(model: str, boundary: Any, ch: Any,
     snapshot is the existing numerical_benchmark_v5.RunningSnapshot; a caller
     may construct one from another same-scale *general* EFT1 endpoint.
     """
-    from validation.matching.joint_scalar.source_quartic_v4 import evaluate_channels
-    from validation.matching.joint_scalar.special_mass_v6 import (
-        build_special_basis, SPECIAL,
-    )
-    from validation.normalisation.couplings.portal_completion import (
-        completed_portal_numeric,
-    )
+    from validation.matching.joint_scalar.source_tensors import evaluate_channels
+    from validation.matching.joint_scalar.benchmark_inputs import build_special_basis, special_mass_v6_SPECIAL as SPECIAL
+    from validation.conventions.couplings.portal_normalisation import completed_portal_numeric
     require(model in MODELS and boundary.model == model and ch.model == model,
             'scalar model/boundary/channel mismatch')
     state = snapshot.couplings

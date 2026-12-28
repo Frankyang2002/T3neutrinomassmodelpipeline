@@ -5,11 +5,8 @@ from pathlib import Path
 import pytest
 import sympy as sp
 
-from validation.group_factors.BCQuarticRemainderCovariance import (
-    OLD, PROPOSED, FIELDS, MODELS, covariance, components, calculate,
-    group_blocks, global_doublet_scan, run,
-)
-from validation.rge.VerifyGeneralT3BCQuarticNativeInvariants import verify
+from validation.conventions.group_factors.bc_quartic_covariance import OLD, bc_quartic_remainder_covariance_PROPOSED as PROPOSED, bc_quartic_remainder_covariance_FIELDS as FIELDS, MODELS, bc_quartic_remainder_covariance_covariance as covariance, bc_quartic_remainder_covariance_components as components, calculate, group_blocks, global_doublet_scan, run
+from validation.rge.bc_quartic_invariants import verify_generalt3bc_quartic_native_invariants_verify as verify
 
 
 @pytest.mark.parametrize('name',sorted(PROPOSED))
@@ -77,9 +74,9 @@ def test_synthetic_post_110101_evidence_has_eight_exact_candidate_matches(tmp_pa
     """Only a pre-Stage24 native export can exercise this historical witness."""
     import hashlib
     import json
-    from validation.group_factors.RGBetaAlignedGeometry import analyze
-    from validation.rge.QuarticPrefactorAudit import INPUTS, CORRECTED, CORRECTED_FUNCTION
-    from validation.rge.QuarticPrefactorAudit import compact
+    from validation.conventions.group_factors.rgbeta_geometry import analyze
+    from validation.rge.native_quartic_action import INPUTS, CORRECTED, CORRECTED_FUNCTION
+    from validation.rge.native_quartic_action import quartic_prefactor_audit_compact as compact
     src = Path('output/general_t3_stage22')
     if not all((src/f).is_file() for f in INPUTS[:3]):
         pytest.skip('No saved Stage22 native evidence for synthetic regression fixture')

@@ -13,7 +13,6 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
-from hashlib import sha256
 import math
 from pathlib import Path
 import re
@@ -21,19 +20,18 @@ from typing import Any
 
 import numpy as np
 from scipy.integrate import quad
+from validation.matching.NativeExpressionChecks import (DirectBridgeError, _require, digest_file, split_matchete_sum, _direct_uv_integrals)
 import sympy as sp
 
-from validation.normalisation.physical_normalisation.parallel_A_spinor.complex_three_models import native_tensor
-from validation.normalisation.spinor.a_minus4_boundary_verify import parse_native_cg
-from validation.normalisation.spinor.a_minus4_connected_amplitude_gate import (
+from validation.conventions.physical_normalisation.parallel_A_spinor.complex_three_models import native_tensor
+from validation.conventions.spinor.a_minus4_boundary_verify import parse_native_cg
+from validation.conventions.spinor.a_minus4_connected_amplitude_gate import (
     exact_two_current_saddle, native_cg_identity, sample_connected_amplitudes, validate_actions,
 )
 from validation.matching.background.general_batch1_api import decode_native, encode_native
 from validation.rge.T3A4NativeWilsonBridge import native_fermion_mass_basis
 
 
-class DirectBridgeError(ValueError):
-    """Input does not obey the explicitly verified source contraction."""
 
 
 @dataclass(frozen=True)
@@ -47,59 +45,10 @@ class DirectSourceAudit:
     formal_ordered_pole_cancelled: bool
 
 
-def _require(ok: bool, message: str) -> None:
-    if not ok:
-        raise DirectBridgeError(message)
 
 
-def digest_file(path: Path) -> str:
-    return sha256(Path(path).read_bytes()).hexdigest()
 
 
-def split_matchete_sum(expression: str) -> list[str]:
-    """Split only top-level + and - in Mathematica InputForm.
-
-    Retains leading signs and never splits nested coupling, CG or NCM tensors.
-    This is a bounded lexical splitter, *not* a general Mathematica evaluator.
-    """
-    s = expression.strip().lstrip('\ufeff')
-    _require(bool(s), 'Empty Matchete expression')
-    levels = {'(': 0, '[': 0, '{': 0}
-    opens = '([{'
-    closes = {')': '(', ']': '[', '}': '{'}
-    quoted = escaped = False
-    start = 0
-    terms: list[str] = []
-    for i, ch in enumerate(s):
-        if quoted:
-            if escaped:
-                escaped = False
-            elif ch == '\\':
-                escaped = True
-            elif ch == '"':
-                quoted = False
-            continue
-        if ch == '"':
-            quoted = True
-            continue
-        if ch in opens:
-            levels[ch] += 1
-        elif ch in closes:
-            other = closes[ch]
-            levels[other] -= 1
-            _require(levels[other] >= 0, 'Unbalanced Matchete bracket')
-        elif (ch in '+-' and i > 0 and s[i-1].isspace() and
-              i+1 < len(s) and s[i+1].isspace() and
-              all(depth == 0 for depth in levels.values())):
-            term = s[start:i].strip()
-            _require(bool(term), 'Empty Matchete summand')
-            terms.append(term)
-            start = i
-    _require(not quoted and not any(levels.values()), 'Unbalanced input')
-    last = s[start:].strip()
-    _require(bool(last), 'Empty trailing Matchete summand')
-    terms.append(last)
-    return terms
 
 
 _LOG_PATTERN = re.compile(
@@ -450,23 +399,6 @@ def formal_numeric_direct_remainder(f_matching: dict[str, Any],
     }
 
 
-def _direct_uv_integrals(a: float, b: float, heavy: float) -> tuple[float, float]:
-    """Exact topology and its leading-power expansion from UV radial quadrature."""
-    r1, r2 = a/heavy**2, b/heavy**2
-
-    def integrate(leading_power: bool) -> float:
-        def integrand(x: float) -> float:
-            # The expanded integrand is x/[(x+r1)(x+r2)] - 1/(1+x).
-            numerator = x*(1 - r1 - r2) - r1*r2 if leading_power else x
-            return numerator/((x + r1)*(x + r2)*(1 + x))
-
-        breaks = (0.0, min(r1, r2), max(r1, r2), 1.0, np.inf)
-        pieces = [quad(integrand, lo, hi, epsabs=1e-11, epsrel=1e-11)
-                  for lo, hi in zip(breaks, breaks[1:]) if lo < hi]
-        _require(sum(error for _, error in pieces) < 1e-8, 'UV radial quadrature did not converge')
-        return sum(integral for integral, _ in pieces)/heavy
-
-    return integrate(False), integrate(True)
 
 
 def llss_cross_portal_matching(source: str, tree_seed: dict, quartic_seed: dict,
@@ -477,7 +409,7 @@ def llss_cross_portal_matching(source: str, tree_seed: dict, quartic_seed: dict,
     )
     from validation.matching.conditional.two_model_scalar_coordinate_batch16 import transform_tensor
     from Numerical.matching.ScalarMatching import b0bar
-    from validation.rge.Aminus4EFT1Couplings import quartic_columns
+    from RGE.running.intermediate.Aminus4EFT1Couplings import quartic_columns
     from validation.rge.T3A4NativeWilsonBridge import derive_triplet_map, formal_tree_master
 
     native_name = 'lambda12Inv1'
@@ -763,7 +695,7 @@ def llss_matching_log_check(source: str, tree_seed: dict, f_matching: dict,
 
     from Numerical.running import evaluate_inputform_expression
     from validation.matching.conditional.two_model_master_wilson_batch13 import sm_yukawa_tensor
-    from validation.rge.Aminus4EFT1Couplings import F_LABELS, gauge_generators, quartic_columns
+    from RGE.running.intermediate.Aminus4EFT1Couplings import F_LABELS, gauge_generators, quartic_columns
     from validation.rge.T3A4NativeWilsonBridge import derive_triplet_map, formal_tree_master, spherical_cg
     from Numerical.running.WilsonBeta import Couplings
     from Numerical.running.WilsonBeta import six_term_beta_total
@@ -1023,7 +955,7 @@ def portal_coordinate_map(tree_seed: dict, quartic_seed: dict) -> tuple[Any, dic
     from validation.matching.conditional.two_model_scalar_coordinate_batch16 import (
         _native_phase_tensor, transform_tensor,
     )
-    from validation.rge.Aminus4EFT1Couplings import quartic_columns
+    from RGE.running.intermediate.Aminus4EFT1Couplings import quartic_columns
     from validation.rge.T3A4NativeWilsonBridge import derive_triplet_map
 
     cg = derive_triplet_map(tree_seed)
@@ -1067,7 +999,7 @@ def scalar_potential_dictionary(tree_source: str, quartic_seed: dict) -> dict:
     """Record the complete real scalar potential map in the reference field frame."""
     from validation.matching.conditional.two_model_physical_closure_batch14 import numeric_quartic_source_channel
     from validation.matching.conditional.two_model_scalar_coordinate_batch16 import build_map, fit_sector
-    from validation.rge.Aminus4EFT1Couplings import quartic_columns
+    from RGE.running.intermediate.Aminus4EFT1Couplings import quartic_columns
 
     audit, _, _ = build_map(quartic_seed, 'A_-4')
     # The tree retains the singlet term as a product of two squares. The
@@ -1181,7 +1113,7 @@ def strict_scalar_threshold_check(same_point: dict, tree_source: str, tree_seed:
     from Numerical.matching.ScalarMatching import match_scalar_threshold
     from validation.rge.wilson.basis import build_basis
     from validation.rge.wilson.coordinates import embed_c5
-    from validation.rge.Aminus4EFT1Couplings import BETA_NAMES, quartic_tensor
+    from RGE.running.intermediate.Aminus4EFT1Couplings import BETA_NAMES, quartic_tensor
     from validation.rge.T3A4NativeWilsonBridge import formal_tree_master, three_flavour_wbar
 
     inventory = scalar_threshold_operator_audit(tree_source, scalar, meta)

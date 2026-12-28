@@ -166,7 +166,7 @@ def load_contract(root:Path, *, basis_path:Path=BASIS, tensors_path:Path=TENSORS
     Imports the existing repository's inspected EFT1 adapter only here; pure
     declaration algebra above remains directly unit-testable without Wolfram.
     """
-    from validation.rge import Aminus4EFT1Couplings as eft
+    from RGE.running.intermediate import Aminus4EFT1Couplings as eft
     from Numerical.running.WilsonBeta import Couplings
     from Numerical.running.Wilson import TensorBasis
 

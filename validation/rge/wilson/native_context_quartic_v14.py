@@ -26,7 +26,7 @@ BLOCKED = 'Blocked_NativeRGBetaQuarticProjectorResponses'
 STATUS = 'NativePackageScopeQuartic150Diagonal110PortalResponsesVerified_Complex28ExploratoryConditional'
 SOURCE_FILES = (
     'RGE/running/rgbeta/T3RGBetaModel.wl',
-    'validation/rge/RGBetaNativeAccess.wl',
+    'RGE/general/wolfram/RGBetaNativeAccess.wl',
     'validation/rge/native_reference/RunT3ParallelANativeQuarticProjectorsV14.wl',
 )
 API = {

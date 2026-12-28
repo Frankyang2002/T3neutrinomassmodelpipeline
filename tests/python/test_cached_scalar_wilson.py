@@ -15,9 +15,7 @@ if __name__ == "__main__" and not __package__:
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from validation.rge.T3CoupledQuarticContext import (
-    CandidateQuarticContext, _put_hhss, symmetry_residual,
-)
+from validation.rge.quartic_response import CandidateQuarticContext, _put_hhss, t3_coupled_quartic_context_symmetry_residual as symmetry_residual
 
 
 def run():

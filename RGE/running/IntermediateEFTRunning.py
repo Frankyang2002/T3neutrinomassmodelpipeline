@@ -19,7 +19,7 @@ coefficient.  Heavy-operator self-running followed by scalar-loop matching would
 first enter at two-loop order and is therefore excluded from the one-loop result.
 
 Independent regressions and alternative checks do not live here; see
-``validation/backends/ScalarOnlyAfterFermionValidation.py``.
+``validation/rge/IntermediateEFTValidation.py``.
 """
 
 from __future__ import annotations

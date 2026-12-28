@@ -752,7 +752,7 @@ def evolve(basis: TensorBasis, initial: np.ndarray, mu_f: float, mu_s: float,
 
 # Restricted light Wilson evolution
 from Numerical.running.Cartesian import scalar_indices, eft1_gauge_shifts, matrix
-def light_flow(model,tree,initial,q,cfg,mf,ms,at=None,strict_initial=None):
+def light_flow(model,tree,initial,q,cfg,mf,ms,at=None,strict_initial=None, *, strict_reference="MS"):
     """Run light inputs up from MS, then transport Wilson coefficients down."""
     from Numerical.running.IVP import integrate_log_ivp as solve_ivp
     from Numerical.running.SMEFT import (
@@ -787,9 +787,12 @@ def light_flow(model,tree,initial,q,cfg,mf,ms,at=None,strict_initial=None):
                     atol=max(1e-100,np.max(abs(initial))*1e-17))
     if not sol.success:
         raise RuntimeError(sol.message)
-    # At strict order evaluate all couplings at the common MS reference point.
+    # Fixed-order background is explicitly chosen; reference changes differ
+    # by higher-loop effects. Legacy light-only inputs keep their MF beta.
+    if strict_reference not in ('MF','MS'):
+        raise ValueError('Unknown strict background reference')
     strict = (initial if strict_initial is None else strict_initial)+(low-high)*rhs(
-        high if strict_initial is None else low,tree.ravel()).reshape(tree.shape)
+        high if strict_initial is None or strict_reference=='MF' else low,tree.ravel()).reshape(tree.shape)
     return dict(final=sol.y[:,-1].reshape(tree.shape),fixed_order_full=strict,
                 solver=dict(method='DOP853',nfev=sol.nfev,delta_bY=by,delta_b2=b2,
                             gY_MF=float(top[0]),g2_MF=float(top[1]),

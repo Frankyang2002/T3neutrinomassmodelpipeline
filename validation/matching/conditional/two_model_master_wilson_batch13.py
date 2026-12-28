@@ -174,7 +174,7 @@ def sm_yukawa_tensor(couplings: Mapping[str,Any], fermion_labels: tuple[str,...]
 def gauge_sectors(couplings: Mapping[str,Any], model: str,
                   heavy_rotation: np.ndarray) -> tuple:
     """45-Weyl SM generators and 12-real scalar generators, including SU3c."""
-    from validation.rge.Aminus4EFT1Couplings import (
+    from RGE.running.intermediate.Aminus4EFT1Couplings import (
         gauge_generators, real_scalar_generator, su2_generators)
     orig=gauge_generators()
     d1,d2=BASIS_SIZES[model]
@@ -215,7 +215,7 @@ def scalar_quartic_from_matchete(seed: Mapping[str,Any], couplings: Mapping[str,
     RGBeta-normalization still requires independent verification.
     """
     from RGE.running.intermediate.tensors.QuarticTensorAdapter import build_eft1_quartic_tensor
-    from validation.rge.Aminus4EFT1Couplings import (
+    from RGE.running.intermediate.Aminus4EFT1Couplings import (
         _quartic_product,su2_generators)
     d1,d2=BASIS_SIZES[model]
     require(seed.get('ScalarQuarticTermCount')==len(seed.get('ScalarQuarticTerms',[])),
@@ -374,8 +374,7 @@ def add_d2_extra_scalar_only(full: np.ndarray, couplings: Mapping[str,Any],
 def add_d2_extra_hhss(full: np.ndarray, root: Path, couplings: Mapping[str,Any],
                        heavy_rotation: np.ndarray) -> dict:
     """Add the two missing D HHSS reference directions, each once per orbit."""
-    from validation.matching.conditional.two_model_hard_general_batch10 import (
-        extra_hhss_from_source)
+    from validation.matching.conditional.joint_scalar_source import extra_hhss_from_source
     doc=json.loads((root/D_EXTRA).read_text(encoding='utf-8-sig'))
     reg=json.loads((root/REGISTRY).read_text(encoding='utf-8-sig'))
     values={k:decode_complex(v).item() for k,v in couplings.items()
@@ -408,166 +407,3 @@ def projection(c: np.ndarray, fermion_labels: tuple[str,...]) -> np.ndarray:
 
 def _relative(a: np.ndarray,b: np.ndarray)->float:
     return float(np.linalg.norm(a-b)/max(np.linalg.norm(a),np.linalg.norm(b),1e-100))
-
-
-def run_one(root: Path, model: str, *, master_to_native:float=1.,
-            signed_factor:float=1.,beta_mode:str='fonseca_eq22_six_term',
-            output:Path|None=None, include_smeft:bool=True)->dict:
-    """Compute strict one-loop master beta and substitute its log at muS.
-
-    The master normalization and candidate full ADM are NOT certified. The
-    conditional SMEFT run is for a numerical pipeline demonstration only.
-    """
-    root=Path(root).resolve()
-    require(model in MODELS,'Unsupported model')
-    require(beta_mode in ('fonseca_eq22_six_term','ward_covariant_candidate'),
-            'The source_v1_unstarred beta is known to fail gauge covariance')
-    from validation.matching.conditional.two_model_joint_scalar_batch9 import load_snapshot
-    from validation.rge.GeneralT3DynamicFermionWilson import uv_from_json,nonmixed_boundary
-    from validation.matching.joint_scalar.large_batch import load_background
-    from validation.rge.Aminus4EFT1Couplings import F_LABELS
-    from validation.rge.wilson.adm import beta, SYMMETRIC_TERMS
-    from validation.matching.conditional.full_general_completion import existing_evidence
-
-    b9=root/B9/model/'result.json'
-    b11=root/B11/model/'result.json'
-    a=json.loads(b9.read_text(encoding='utf-8-sig'))
-    b=json.loads(b11.read_text(encoding='utf-8-sig'))
-    require(a.get('status')=='SourceBasedLLSSScalarLoopComputed_ConditionalNotPhysicalC5'
-            and b.get('status')=='NativeHardSoftLaurentAndScaleLogClosed_ConditionalOperatorConvention',
-            'Need successful native Batch9 and Batch11 for model '+model)
-    snap=load_snapshot(root,model)
-    uv=uv_from_json(model,snap.uv_values,mu_f=snap.running.mu_f)
-    source,source_info=nonmixed_boundary(model,uv,repo_root=root,mu_f=snap.running.mu_f)
-    require(source.raw.shape==(3,3,2,2,8,8),'Wrong source tree dimensions')
-    slug=model.replace('_-','_m')
-    bg=load_background(root/B9/model/(slug+'.json'),source)
-    require(bg.model==model and bg.mu_s==1e3 and bg.mu_f==1e5,
-            'Wrong joint scalar background')
-    # Ordinary A: same real basis. D: original neutral complex singlet becomes
-    # separately split, physical real S2- and S2+ fields; source U is not guessed.
-    R=np.eye(8)
-    if model=='D_-2':
-        from validation.matching.joint_scalar.special_mass_v6 import build_special_basis
-        from validation.matching.joint_scalar.source_quartic_v4 import build_source_channels
-        ch=build_source_channels(snap.quartic_seed,model)
-        spec=build_special_basis(model,snap.running,source)
-        R=np.asarray(spec['R_original_from_boundary'],float)
-    from validation.matching.conditional.native_triplet_basis_batch15 import (
-        heavy_source_from_reference,triplet_cg_from_seed,generators_from_cg,
-        relative_operator_ward)
-    seed=json.loads(snap.quartic_seed.read_text(encoding='utf-8-sig'))
-    source_seed=json.loads(source.seed_path.read_text(encoding='utf-8-sig'))
-    native_R,basis_info=heavy_source_from_reference(model,source_seed)
-    qcg=generators_from_cg(triplet_cg_from_seed(seed))
-    wcg=generators_from_cg(triplet_cg_from_seed(source_seed))
-    require(max(np.linalg.norm(a-b) for a,b in zip(qcg,wcg))<1e-10,
-            'Native quartic and Wilson tree use different triplet CG bases')
-    # The saved Batch 9 original source-to-boundary map is identity for
-    # A and the already split D source. The additional native-source triplet
-    # map converts these to the SAME spherical basis as the RGBeta columns.
-    require(np.allclose(bg.U,np.eye(8),rtol=1e-10,atol=1e-10),
-            'Unexpected saved scalar source-to-boundary basis map')
-    full_fermions=tuple(F_LABELS)
-    c0=source_to_master(source.raw,full_fermions,R@native_R,model)
-    fstate=snap.trajectory.at_fermion_threshold()
-    # The fixed-order one-loop beta is frozen at muF, not the muS state.
-    yukawa=sm_yukawa_tensor(fstate,full_fermions)
-    sectors=gauge_sectors(fstate,model,R)
-    quartic,quartic_info=scalar_quartic_from_matchete(seed,fstate,model,R,
-                                                    native_source_from_reference=native_R)
-    d2_info={}
-    if model=='D_-2':
-        d2_info=add_d2_extra_hhss(quartic,root,fstate,R)
-        d2_info.update(add_d2_extra_scalar_only(quartic,fstate,R))
-    assert quartic.shape==(12,)*4
-    require(all(np.allclose(quartic,quartic.swapaxes(0,i),atol=1e-10)
-                for i in (1,2,3)), 'Scalar quartic lacks S4 exchange symmetry')
-    tree_ward=max(relative_operator_ward(c0,tf,ts)
-                  for _,gens in sectors for tf,ts in gens)
-    require(tree_ward<1e-8,
-            f'CG-aligned source LLSS still violates SU2/U1/SU3 Ward identity: {tree_ward:.5g}')
-    channels,backend=beta(c0,yukawa,quartic,sectors,variant=beta_mode)
-    require(set(channels)==set(SYMMETRIC_TERMS),'Candidate seven-channel ADM lost one term')
-    dt=math.log(1e3/1e5)
-    delta={name:LOOP*dt*term for name,term in channels.items()}
-    delta_full=sum(delta.values(),np.zeros_like(c0))
-    delta_ward=max(relative_operator_ward(delta_full,tf,ts)
-                   for _,gens in sectors for tf,ts in gens)
-    quartic_ward=0.0
-    for _,gens in sectors:
-        for _,ts in gens:
-            v=(np.einsum('ea,ebcd->abcd',ts,quartic,optimize=True)
-              +np.einsum('eb,aecd->abcd',ts,quartic,optimize=True)
-              +np.einsum('ec,abed->abcd',ts,quartic,optimize=True)
-              +np.einsum('ed,abce->abcd',ts,quartic,optimize=True))
-            quartic_ward=max(quartic_ward,
-                float(np.max(abs(v))/max(np.max(abs(quartic)),1e-100)))
-    c_s=c0+delta_full
-    b5={name:projection(term,full_fermions) for name,term in delta.items()}
-    candidate_log=projection(delta_full,full_fermions)
-    require(_relative(candidate_log,sum(b5.values(),np.zeros((3,3),complex)))<1e-10,
-            'Seven-channel projection failed recomposition')
-    native_log=decode_complex(b['source_EFT1_scale_partition_log_GeVinv'])
-    native_c5=decode_complex(b['source_finite_sector_candidate_GeVinv'])
-    candidate=replace_eft1_log(native_c5,native_log,candidate_log,master_to_native)
-    ratio=_relative(master_to_native*candidate_log,native_log)
-    result={
-      'format':FORMAT,'model':model,
-      'status':'FullTensorSevenChannelStrictOneLoopConditional_NotPhysicalC5',
-      'hierarchy':[['UV_1e7','all_F_1e5'],['EFT1_S1_S2','both_S_1e3'],['SMEFT_100']],
-      'native_B11_source_C5_GeVinv':encode_complex(native_c5),
-      'native_B11_pole_derived_EFT1_log_GeVinv':encode_complex(native_log),
-      'master_tree_C5_at_muF_GeVinv':encode_complex(projection(c0,full_fermions)),
-      'master_candidate_EFT1_log_GeVinv':encode_complex(candidate_log),
-      'master_to_native_factor_assumed':float(master_to_native),
-      'master_vs_native_log_relative_difference':ratio,
-      'replacement_conditional_C5_at_muS_GeVinv':encode_complex(candidate),
-      'candidate_ADM':beta_mode,'candidate_ADM_backend':backend,
-      'candidate_channel_C5_delta_GeVinv':{k:encode_complex(v) for k,v in b5.items()},
-      'source_tree_F_basis_info':source_info,
-      'source_CG_derived_triplet_basis':basis_info,
-      'SU2_U1_SU3_Ward':{'tree_max':tree_ward,'candidate_ADM_delta_max':delta_ward,
-                        'scalar_potential_max':quartic_ward,
-                        'all_three_independently_pass':max(delta_ward,quartic_ward,tree_ward)<1e-8},
-      'matchete_source_scalar_quartic':quartic_info,
-      'D2_extra_reference':d2_info,
-      'input_sha256':{'batch9':digest(b9),'batch11':digest(b11),
-                      'source_scalar_quartic':digest(snap.quartic_seed)},
-      'strict_order':'C(muS)=C_tree(muF)+ln(muS/muF)/(16pi2)*beta_candidate[C_tree,g(muF)]',
-      'hard_F_one_loop_re_evolved':False,
-      'scalar_bubble_readded':False,
-      'native_pole_log_readded':False,
-      'full_master_pair_symmetric_coordinate_size':int(c0.size),
-      'native_GammaCC_to_Weyl_factor_certified':False,
-      'full_EFT1_operator_closure_certified':False,
-      'D2_all_extra_scalar_only_quartics_included':True,
-      'D2_extra_scalar_only_RGBeta_to_Matchete_map_certified':False,
-      'physical_C5_claimed':False,
-      'fitting_repeated':False}
-    if include_smeft:
-        from validation.matching.conditional.two_model_conditional_uvfit_batch12 import candidate_c5_as_smeft
-        from validation.matching.conditional.full_general_completion import finish_smeft
-        from validation.matching.conditional.two_model_conditional_uvfit_batch12 import BENCHMARK
-        b1=root/Path('output/parallel_t3/full_general_batch1/thesis_full_general_batch1_v1')/model
-        b2=root/Path('output/parallel_t3/full_general_batch2/thesis_full_general_batch2_raw_v1')/model
-        laurent=root/Path('output/parallel_t3/full_general_batch2/thesis_full_general_batch2_laurent_v2')/model
-        evidence=existing_evidence(model,b1,b2,laurent)
-        cfg=json.loads((root/BENCHMARK).read_text(encoding='utf-8-sig'))
-        target=json.loads(resolve_oscillation_target_path(cfg['fitting']['target'], root).read_text(encoding='utf-8-sig'))
-        out=finish_smeft(evidence,candidate_c5_as_smeft(candidate,signed_factor),
-                         vev=float(cfg['vev_GeV']),target=target)
-        result['conditional_100GeV_neutrinos']=out
-        result['signed_factor_assumed']=float(signed_factor)
-    if output is not None:
-        output=Path(output)
-        output.mkdir(parents=True,exist_ok=True)
-        (output/'result.json').write_text(json.dumps(result,indent=2,
-                                       sort_keys=True,allow_nan=False,default=str)+'\n',
-                                       encoding='utf-8')
-        np.savez_compressed(output/'full_tensor_candidate.npz',
-                            C_tree_muF=c0,C_candidate_muS=c_s,
-                            delta_candidate_total=delta_full,
-                            delta_EFT1_log_C5=candidate_log,
-                            **{'delta_'+k:v for k,v in delta.items()})
-    return result

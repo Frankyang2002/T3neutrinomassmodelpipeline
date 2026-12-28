@@ -5,12 +5,8 @@ import unittest
 from dataclasses import replace
 import numpy as np
 
-from validation.rge.T3RunningQuarticTensor import (
-    RunningQuarticBasis, QuarticEvidenceError,
-)
-from validation.rge.T3QuarticWilsonBridge import (
-    running_context, running_seven_term_beta,
-)
+from validation.rge.quartic_beta_reference import RunningQuarticBasis, QuarticEvidenceError
+from validation.rge.quartic_response import running_context, running_seven_term_beta
 from Numerical.sources.MasterBoundary import Context
 from validation.rge.FixedOrderWilsonReference import calculate_master_beta, TERMS
 

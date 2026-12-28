@@ -35,7 +35,7 @@ class ModelSpec:
 
     @property
     def frozen(self):
-        return f'configs/benchmarks/fitted_reference/T3_dS1_2_dS2_2_dF_{self.d_f}_alpha_m1.json'
+        return f'configs/benchmarks/T3_dS1_2_dS2_2_dF_{self.d_f}_alpha_m1.json'
 
     @property
     def provisional(self):

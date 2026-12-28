@@ -5,7 +5,7 @@ EFT1 matching, parameter fit, or Matchete/RGBeta quartic map certification.
 
 From the repository root:
   python -m validation.matching.mixed.RunGeneralT3NumericalC5 --all
-  python -m validation.matching.mixed.RunGeneralT3NumericalC5 --model B_-1 --config validation/inputs/c5_illustrative.json
+  python -m validation.matching.mixed.RunGeneralT3NumericalC5 --model B_-1 --config validation/matching/mixed/c5_illustrative.json
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_SOURCE = ROOT / 'output/general_t3_mass_eigen_matchete/one_loop_probe'
 DEFAULT_PARAMETERS = ROOT / 'output/general_t3_mass_eigen_matchete'
 DEFAULT_OUTPUT = ROOT / 'output/general_t3_numerical_c5_exploratory'
-DEFAULT_CONFIG = ROOT / 'validation/inputs/c5_illustrative.json'
+DEFAULT_CONFIG = ROOT / 'validation/matching/mixed/c5_illustrative.json'
 MODELS = {'B_-1': 'B_m1', 'C_-1': 'C_m1'}
 STATUS = 'IllustrativeDirectOneScaleC5NumericallyEvaluatedNotPhysicalEFT1'
 REFERENCE_FORMAT = 't3-frozen-reference-yukawa-transfer-one-scale-v1'

@@ -98,7 +98,7 @@ matchingFile =
 
 Get[FileNameJoin[{scriptDirectory, "native", "ThresholdRegistry.wl"}]]; (* T3_INCLUDE native/ThresholdRegistry.wl *)
 Get[FileNameJoin[{scriptDirectory, "native", "FixedOrderMatching.wl"}]]; (* T3_INCLUDE native/FixedOrderMatching.wl *)
-Get[FileNameJoin[{scriptDirectory, "native", "ThresholdCoefficientReports.wl"}]]; (* T3_INCLUDE native/ThresholdCoefficientReports.wl *)
+Get[FileNameJoin[{scriptDirectory, "coefficients", "ThresholdCoefficientReports.wl"}]]; (* T3_INCLUDE coefficients/ThresholdCoefficientReports.wl *)
 (* Prepare the canonical representations to be consumed by a still-later
    threshold.  The tree transition comes directly from the tree match's
    EOMEFT.  The full transition is canonicalised from the consistently

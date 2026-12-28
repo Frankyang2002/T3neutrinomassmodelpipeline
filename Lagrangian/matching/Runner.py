@@ -17,6 +17,8 @@ if TYPE_CHECKING:
 import json
 import shutil
 import subprocess
+import os
+import signal
 
 from common.RunRecords import RunRecord
 from common.Thresholds import (
@@ -204,6 +206,12 @@ def _prepare_output_directory(output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
 
 
+def wolfram_script_command(script: Path, arguments: Iterable[str | Path], *,
+                           executable: str = "wolframscript") -> list[str]:
+    """Common process argument encoding; preserve each driver's input schema."""
+    return [executable, "-file", str(script), *(str(value) for value in arguments)]
+
+
 def _wolfram_command(
     output_dir: Path,
     model_args: list[str] | tuple[str, ...],
@@ -223,10 +231,7 @@ def _wolfram_command(
         ",".join(group) for group in wolfram_threshold_plan
     )
 
-    return [
-        "wolframscript",
-        "-file",
-        str(RUN_MODEL_SCRIPT),
+    return wolfram_script_command(RUN_MODEL_SCRIPT, [
         str(output_dir),
         str(EFT_ORDER),
         str(LOOP_ORDER),
@@ -234,7 +239,7 @@ def _wolfram_command(
         threshold_token,
         *(["DEBUG"] if debug_reports else []),
         *(["RGETENSORS"] if export_rge_tensors else []),
-    ]
+    ])
 
 
 def _stream_process(command: list[str], *, working_directory: Path | None = None,
@@ -760,7 +765,8 @@ def native_scalar_basis(model: str) -> str:
 
 
 def native_threshold_route(model: str, stage: str, *, loop_order: int = 1,
-                           phase_resolved_singlet: bool = False) -> NativeThresholdRoute:
+                           phase_resolved_singlet: bool = False,
+                           experimental_split_real: bool = False) -> NativeThresholdRoute:
     """Select the implemented backend, failing closed on unsupported handoffs.
 
     The generic F-only route handles all 16 points, but that does not imply
@@ -772,6 +778,11 @@ def native_threshold_route(model: str, stage: str, *, loop_order: int = 1,
     basis = native_scalar_basis(model)
     if stage not in ("fermion", "scalar") or loop_order not in (0, 1):
         raise ValueError("Expected fermion/scalar stage and loop order 0 or 1")
+    if experimental_split_real:
+        if phase_resolved_singlet or basis != "self-bilinear" or stage != "scalar" or loop_order != 1:
+            raise ValueError("Experimental split-real continuation requires a self-bilinear scalar stage at one loop")
+        return NativeThresholdRoute("Lagrangian/matching/Thresholds.wl", "scalar-split-real",
+                                    stage, "split-real")
     if phase_resolved_singlet:
         if model != "D_-2" or loop_order != 1:
             raise ValueError("Phase-resolved WXF backend is implemented only for D(-2) at one loop")
@@ -789,13 +800,15 @@ def native_threshold_route(model: str, stage: str, *, loop_order: int = 1,
     if basis == "self-bilinear":
         raise NotImplementedError(
             f"{model}: generic split-real scalar continuation is not a common "
-            "certified backend; use a verified specialised boundary and its own schema")
+            "certified backend; use a verified specialised boundary and its own schema, "
+            "or explicitly request experimental_split_real=True for a candidate")
     return NativeThresholdRoute("Lagrangian/matching/Thresholds.wl", "scalar-ordinary", stage, basis)
 
 
 def native_threshold_command(root: Path, model: str, stage: str, arguments: Iterable[str | Path],
                              *, executable: str = "wolframscript", loop_order: int = 1,
                              phase_resolved_singlet: bool = False,
+                             experimental_split_real: bool = False,
                              driver: Path | None = None) -> list[str]:
     """Construct existing native CLI contracts from the common route.
 
@@ -803,21 +816,59 @@ def native_threshold_command(root: Path, model: str, stage: str, arguments: Iter
     The caller still validates input artifacts, hashes and result predicates.
     """
     route = native_threshold_route(model, stage, loop_order=loop_order,
-                                   phase_resolved_singlet=phase_resolved_singlet)
+                                   phase_resolved_singlet=phase_resolved_singlet,
+                                   experimental_split_real=experimental_split_real)
     values = [str(value) for value in arguments]
     expected = {"fermion": (3,), "fermion-tree": (2,), "fermion-loop": (2,),
-                "joint": (3,), "scalar-ordinary": (5, 6),
+                "joint": (3,), "scalar-ordinary": (5, 6), "scalar-split-real": (6,),
                 "fermion-real-singlet": (1,), "scalar-real-singlet": (3,)}
     if len(values) not in expected[route.mode]:
         raise ValueError(f"{route.mode}: wrong number of native arguments")
     if route.mode == "fermion" and values[1:] != [model, str(loop_order)]:
         raise ValueError("F-only CLI model or loop order does not agree with the route")
-    if route.mode == "scalar-ordinary":
+    if route.mode in ("scalar-ordinary", "scalar-split-real"):
         cls, alpha = model.split("_", 1)
         if values[:2] != [cls, encode_alpha(int(alpha))]:
             raise ValueError("Scalar-only CLI model does not agree with the route")
+    if route.mode == "scalar-split-real" and values[-1] != "extended":
+        raise ValueError("Experimental split-real continuation requires the extended inventory")
     source = Path(driver) if driver is not None else root / route.driver
-    return [executable, "-file", str(source), route.mode, *values]
+    return wolfram_script_command(source, [route.mode, *values], executable=executable)
+
+
+def terminate_native_process_tree(process: subprocess.Popen, *,
+                                  term_timeout: float = 8,
+                                  final_timeout: float | None = None) -> None:
+    """Stop a timed-out native launch and its kernel (new process group only)."""
+    if process.poll() is not None:
+        return
+    if os.name == "nt":
+        try:
+            subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           check=False, timeout=20)
+        except (OSError, subprocess.TimeoutExpired):
+            process.kill()
+    else:
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+    try:
+        process.wait(timeout=term_timeout)
+    except subprocess.TimeoutExpired:
+        if os.name != "nt":
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        else:
+            process.kill()
+        try:
+            process.wait(timeout=final_timeout)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
 
 
 def _run_native_captured(command, **kwargs):
@@ -828,3 +879,146 @@ def _run_native_captured(command, **kwargs):
     return subprocess.CompletedProcess(result.args, result.returncode,
                                        decode(result.stdout), decode(result.stderr))
 
+
+
+def native_batch_plan(root: Path, models, output: Path, *, mixed_inputs: Path | None=None,
+                      limit=300, executable='wolframscript'):
+    """Plan fresh F -> S native candidate runs, never claim physical closure.
+
+    Mixed-complex models require their own validated numerical input schema.
+    Nonmixed models use the symbolic NF=3 extended-inventory driver.
+    """
+    from common.T3Model import ALL_MODELS
+    if type(limit) is not int or limit<=0: raise ValueError('Native time limit must be positive')
+    root,output=Path(root).resolve(),Path(output).resolve()
+    models=list(models)
+    if not models or len(models)!=len(set(models)) or any(m not in ALL_MODELS for m in models):
+        raise ValueError('Require distinct supported T3 models')
+    plan=[]
+    for model in models:
+        d=output/model.replace('+','p').replace('-','m')
+        basis=native_scalar_basis(model)
+        row={'model':model,'basis':basis,'directory':str(d),'complete_C5_certified':False}
+        if basis=='mixed-complex':
+            inp=None if mixed_inputs is None else Path(mixed_inputs).resolve()/(model+'.json')
+            if inp is None or not inp.is_file():
+                row.update(status='BlockedMissingMixedInput',required_input_name=model+'.json')
+            else:
+                f=d/'fermion.json';s=d/'scalar.json'
+                row.update(status='Ready',f_report=str(f),s_report=str(s),
+                    fermion=native_threshold_command(root,model,'fermion',[inp,f],executable=executable),
+                    # Saved tree name is checked against the actual F report before execution.
+                    scalar=native_threshold_command(root,model,'scalar',
+                        [inp,d/'fermion_eft1_tree.inputform.txt',s],executable=executable))
+        else:
+            f=d/'F';s=d/'S';cls,alpha=model.split('_')
+            row.update(status='Ready',f_report=str(f/'native_status.json'),
+                s_report=str(s/'hard_scalar_report.json'),
+                fermion=native_threshold_command(root,model,'fermion',[f,model,1],executable=executable),
+                scalar=native_threshold_command(root,model,'scalar',
+                    [cls,encode_alpha(int(alpha)),f/'data',s,limit,'extended'],
+                    executable=executable,experimental_split_real=basis=='self-bilinear'))
+        plan.append(row)
+    return plan
+
+
+def execute_native_batch(root: Path, models, output: Path, *, mixed_inputs=None,
+                         limit=300, process_timeout=1800, executable='wolframscript'):
+    """Run fresh candidate stages and preserve failures, logs and source hashes."""
+    from hashlib import sha256
+    from common.MatchingSource import matching_source_digest
+    if type(process_timeout) is not int or process_timeout<=0:
+        raise ValueError('Invalid native process timeout')
+    output=Path(output).resolve()
+    plan=native_batch_plan(root,models,output,mixed_inputs=mixed_inputs,limit=limit,executable=executable)
+    if shutil.which(executable) is None:
+        raise FileNotFoundError(f'Native Wolfram executable unavailable: {executable}')
+    output.mkdir(parents=True,exist_ok=False)
+    env=dict(os.environ,T3_EXPERIMENTAL_GENERAL_FERMIONS='1',
+        T3_EXPERIMENTAL_GENERAL_QUARTICS='1',T3_EXPERIMENTAL_GENERAL_QUADRATICS='1',
+        T3_EXPERIMENTAL_FLAVOR_MASSES='1')
+    # Do not inherit diagnostic mixed-scalar projection switches.
+    for key in ('T3_EFT1_LEADING_C5_ONLY','T3_BC_Y_INDEPENDENT_CANONICAL',
+                'T3_BC_Y_INDEPENDENT_CHECK_ONLY'):
+        env.pop(key,None)
+    def run(command,log):
+        kwargs={'start_new_session':True} if os.name!='nt' else {
+            'creationflags':subprocess.CREATE_NEW_PROCESS_GROUP}
+        with log.open('wb') as fh:
+            process=subprocess.Popen(command,cwd=root,env=env,stdout=fh,stderr=subprocess.STDOUT,**kwargs)
+            try: return process.wait(timeout=process_timeout)
+            except subprocess.TimeoutExpired:
+                terminate_native_process_tree(process)
+                return -1
+    def read(path):
+        obj=json.loads(path.read_text(encoding='utf-8-sig'))
+        if not isinstance(obj,dict):raise ValueError('Invalid native report')
+        return obj
+    results=[]
+    for row in plan:
+        row=dict(row);d=Path(row['directory']);d.mkdir()
+        try:
+            if row['status']!='Ready':continue
+            fr,sr=Path(row['f_report']),Path(row['s_report'])
+            mixed=row['basis']=='mixed-complex'
+            row['fermion_exit']=run(row['fermion'],d/'fermion.log')
+            if row['fermion_exit']!=0:raise RuntimeError('F candidate process failed or timed out')
+            f=read(fr)
+            expected='FermionFirstOneLoopRawSectorsExtractedNotRenormalized' if mixed else 'FThresholdTreeWilsonExported'
+            if f.get('model')!=row['model'] or f.get('status')!=expected:
+                raise ValueError('F report does not establish accepted raw boundary')
+            if mixed:
+                if f.get('fermion_field_absent') is not True or not all(f.get(k) is True for k in ('x_scalar_present','y_scalar_present')):
+                    raise ValueError('F report does not retain both scalar multiplets')
+                name=f.get('matched_eft_file')
+                if not isinstance(name,str) or Path(name).name!=name or not (d/name).is_file():
+                    raise ValueError('Mixed F tree artifact missing')
+                row['scalar'][-2]=str(d/name)
+            elif f.get('integrated_fields')!=['F'] or f.get('light_bsm_fields')!=['S1','S2']:
+                raise ValueError('Wrong F boundary field inventory')
+            row['fermion_report_sha256']=sha256(fr.read_bytes()).hexdigest()
+            row['scalar_exit']=run(row['scalar'],d/'scalar.log')
+            if row['scalar_exit']!=0:raise RuntimeError('S candidate process failed or timed out')
+            s=read(sr)
+            expected=('ScalarThresholdOneLoopRawSectorsExtractedNoEFT1Running' if mixed else
+                      'ExperimentalSplitRealHardScalarCandidateExported' if row['basis']=='self-bilinear'
+                      else 'HardScalarCandidateExported')
+            if s.get('model' if mixed else 'Model')!=row['model'] or s.get('status' if mixed else 'Status')!=expected:
+                raise ValueError('S candidate report status/model mismatch')
+            if (mixed and s.get('no_scalar_fields_in_matched_eft') is not True) or (
+                    not mixed and s.get('FullSequentialC5Certified') is not False):
+                raise ValueError('Unexpected native scalar result flags')
+            row.update(status='BothNativeCandidatesExported_NotRenormalisedFullC5',
+                       scalar_report_sha256=sha256(sr.read_bytes()).hexdigest())
+        except (OSError,ValueError,RuntimeError,KeyError) as exc:
+            row.update(status='BlockedNativeStage',reason=str(exc))
+        finally:
+            results.append(row)
+            (d/'batch_status.json').write_text(json.dumps(row,indent=2)+'\n',encoding='utf-8')
+    summary={'format':'T3-native-two-threshold-candidate-batch-v1',
+        'source_sha256':matching_source_digest(Path(root)/'Lagrangian/matching/Thresholds.wl'),
+        'models':results,'full_sequential_C5_certified':False}
+    (output/'batch_summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+    return summary
+
+
+if __name__=='__main__':
+    import argparse
+    from common.T3Model import ALL_MODELS
+    parser=argparse.ArgumentParser(description='Native fermion-first candidate batch; no full C5 certification')
+    parser.add_argument('--native-batch',required=True,help='all or comma-separated T3 model labels')
+    parser.add_argument('--out',required=True,type=Path)
+    parser.add_argument('--mixed-inputs',type=Path,help='Folder containing B_-1.json and C_-1.json native inputs')
+    parser.add_argument('--limit',type=int,default=300)
+    parser.add_argument('--process-timeout',type=int,default=1800)
+    parser.add_argument('--executable',default='wolframscript')
+    parser.add_argument('--plan',action='store_true',help='Print commands, no execution')
+    args=parser.parse_args()
+    models=ALL_MODELS if args.native_batch=='all' else args.native_batch.split(',')
+    options=dict(mixed_inputs=args.mixed_inputs,limit=args.limit,executable=args.executable)
+    if args.plan:
+        print(json.dumps(native_batch_plan(PROJECT_ROOT,models,args.out,**options),indent=2))
+    else:
+        result=execute_native_batch(PROJECT_ROOT,models,args.out,process_timeout=args.process_timeout,**options)
+        print(json.dumps({m['model']:m['status'] for m in result['models']},indent=2))
+        raise SystemExit(0 if all(m['status'].startswith('BothNativeCandidates') for m in result['models']) else 2)

@@ -19,10 +19,10 @@ from pathlib import Path
 
 import numpy as np
 
-from validation.provisional.T3SelfBilinearAnomalousKernel import (
+from validation.rge.conditional.T3SelfBilinearAnomalousKernel import (
     MODELS, tensor_ratio, model_alpha, anomalous_phase,
 )
-from validation.provisional.T3SelfBilinearMassDependentKernel import (
+from validation.matching.conditional.T3SelfBilinearMassDependentKernel import (
     source_path, verify_legacy_source, split_unit_kernels, spectral_c5,
 )
 from validation.rge.workflows import RunT3FullScalarContinuous as continuous
@@ -92,8 +92,8 @@ def calculate(model: str, *, source_root: Path, output_root: Path,
         'native_extra_tensors':sha(STAGE22),
         'native_topology_cg':sha(cg_path(model)),
         'runner':sha(Path(__file__).resolve()),
-        'massdependent_kernel':sha(ROOT/'validation/provisional/T3SelfBilinearMassDependentKernel.py'),
-        'tensor_kernel':sha(ROOT/'validation/provisional/T3SelfBilinearAnomalousKernel.py'),
+        'massdependent_kernel':sha(ROOT/'validation/matching/conditional/T3SelfBilinearMassDependentKernel.py'),
+        'tensor_kernel':sha(ROOT/'validation/rge/conditional/T3SelfBilinearAnomalousKernel.py'),
     }
     target=output_root/f'{tag}_massdependent_c5.json'
     if target.is_file():

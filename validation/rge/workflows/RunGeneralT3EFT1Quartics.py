@@ -32,7 +32,7 @@ from typing import Any
 
 from validation.rge.legacy import FermionThresholdHandoff as s33
 from validation.rge.legacy import IntermediateEFTRunning as s34
-from validation.provisional.GeneralT3ScalarRGState import (
+from Numerical.running.conditional.GeneralT3ScalarRGState import (
     GeneralT3ScalarRGState,
     evaluate_general_scalar_derivative,
     load_registry,

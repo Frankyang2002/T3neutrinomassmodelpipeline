@@ -208,7 +208,7 @@ def scalar_eft1_trajectory(model: str, record: dict, sidecar: dict, *, points: i
     not lambdaT3. Reintegrating EFT1 (NOT UV) is required to obtain the
     source term lambdaT3(t) without making up interpolation assumptions.
     """
-    from validation.provisional.GeneralT3ScalarRGState import (
+    from Numerical.running.conditional.GeneralT3ScalarRGState import (
         GeneralT3ScalarRGState, pack_general_scalar_state,
         unpack_general_scalar_state)
     from validation.rge.legacy import IntermediateEFTRunning as s34

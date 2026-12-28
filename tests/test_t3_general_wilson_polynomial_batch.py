@@ -15,7 +15,7 @@ from validation.rge.GeneralT3WilsonPolynomialBatch import (
     source_term_alignment, ordered_aligned_components, build_polynomial_bridge,
     master_weinberg_polynomial_check,
 )
-from validation.rge.workflows.RunT3GeneralWilsonPolynomialBatch import main
+from validation.rge.workflows.wilson_evolution import runt3_general_wilson_polynomial_batch_main as main
 
 
 def mat(where: dict[tuple[int,int], complex]):

@@ -31,11 +31,11 @@ from typing import Any
 
 import numpy as np
 
-from validation.rge.legacy import CoupledA0UVRunning as s30
-from validation.rge.legacy import CoupledUVRunning as s31
+from validation.rge.legacy import coupled_uv_reference as s30
+from validation.rge.legacy import coupled_uv_reference as s31
 
-ROOT = s30.ROOT
-DATA = s30.DATA
+ROOT = s30.coupleda0uv_running_ROOT
+DATA = s30.coupleda0uv_running_DATA
 MODELS = (s31.BASELINE,) + s31.MODELS
 FORMAT = 'stage33-t3-fermion-threshold-handoff-v1'
 
@@ -107,7 +107,7 @@ def verify_sources(record: dict) -> None:
     for raw_path, expected in mapping.items():
         if not isinstance(expected, str) or len(expected) != 64:
             fail('Malformed original SHA-256 record')
-        actual = s30.file_hash(_recorded_path(raw_path))
+        actual = s30.coupleda0uv_running_file_hash(_recorded_path(raw_path))
         if actual != expected:
             fail('Original running input changed since integration: ' + raw_path)
 
@@ -161,9 +161,9 @@ def _verify_report(record: dict, model: str, names: tuple[str, ...],
        record.get('one_loop_beta_evolution_performed') is not True or \
        record.get('full_coupled_uv_beta_system_evolved') is not True or \
        record.get('physical_coupling_mapping_certified') is not False or \
-       record.get('mu_initial_gev') != s30.START or \
-       record.get('mu_final_gev') != s30.STOP or \
-       record.get('source_one_loop_beta_convention') != s30.BETA_CONVENTION or \
+       record.get('mu_initial_gev') != s30.coupleda0uv_running_START or \
+       record.get('mu_final_gev') != s30.coupleda0uv_running_STOP or \
+       record.get('source_one_loop_beta_convention') != s30.coupleda0uv_running_BETA_CONVENTION or \
        record.get('new_quartic_couplings_evolved') != len(names) or \
        record.get('sidecar_extra_real_dimensions') != 2 * len(names):
         fail('Original UV report header changed: ' + model)
@@ -185,48 +185,48 @@ def _verify_summary(summary: dict, model: str, original: Path) -> None:
     key = 'baseline_stage30_sha256' if model == s31.BASELINE else None
     digest = (summary.get(key) if key else
               summary.get('stage31_sha256', {}).get(model))
-    if digest != s30.file_hash(original):
+    if digest != s30.coupleda0uv_running_file_hash(original):
         fail('Original UV trajectory hash differs from Stage31 summary: ' + model)
 
 
 def _replay(model: str, folder: Path, record: dict):
     """Replay original 16-model ODE, no production UV machinery modified."""
-    registry = s30.read_json(s30.REGISTRY)
-    stage29 = s30.read_json(folder / 'stage29_convention_uv_handoff.json')
-    s30.verify_stage29_registry_provenance(stage29)
+    registry = s30.coupleda0uv_running_read_json(s30.coupleda0uv_running_REGISTRY)
+    stage29 = s30.coupleda0uv_running_read_json(folder / 'stage29_convention_uv_handoff.json')
+    s30.coupleda0uv_running_verify_stage29_registry_provenance(stage29)
     if model == s31.BASELINE:
         names = s30.quartic_names(registry)
         reused = ()
         boundary = s30.uv_quartics(stage29, registry)
-        config = s30.read_json(s30.CONFIG)
+        config = s30.coupleda0uv_running_read_json(s30.CONFIG)
         _st, base_vec, layout = s30.benchmark_state(config)
-        export = s30.read_json(folder / 'stage30_A_p0_full_uv_betas.json')
-        betas = s30.validate_export(export, names, layout.names)
+        export = s30.coupleda0uv_running_read_json(folder / 'stage30_A_p0_full_uv_betas.json')
+        betas = s30.coupleda0uv_running_validate_export(export, names, layout.names)
     else:
         entry, names, reused = s31.inventories(registry, model)
         values = s31.stage29_values(stage29, entry, names, reused)
-        conf = s31.read_json(s31.config_path(entry))
+        conf = s31.coupleduv_running_read_json(s31.config_path(entry))
         base_vec, layout = s31.prepare_state(conf, entry, reused, values)
         boundary = {name: values[name] for name in names}
         safe = model.replace('+', 'p').replace('-', 'm')
-        export = s30.read_json(folder / f'stage31_{safe}_full_uv_betas.json')
-        betas = s31.validate_export(export, entry, names, reused, layout.names)
+        export = s30.coupleda0uv_running_read_json(folder / f'stage31_{safe}_full_uv_betas.json')
+        betas = s31.coupleduv_running_validate_export(export, entry, names, reused, layout.names)
 
     if record.get('baseline_real_dimensions') != layout.size:
         fail('Original UV vector size differs from reconstructed layout')
     y0 = np.concatenate((base_vec, np.asarray(
         [x for name in names for x in (boundary[name].real, boundary[name].imag)],
         dtype=float)))
-    rhs = lambda t, y: s30.combined_rhs(t, y, layout=layout,
+    rhs = lambda t, y: s30.coupleda0uv_running_combined_rhs(t, y, layout=layout,
                                        names=names, betas=betas)
-    _ = rhs(math.log(s30.START), y0)
-    solved = s30.integrate_vector(
+    _ = rhs(math.log(s30.coupleda0uv_running_START), y0)
+    solved = s30.coupleda0uv_running_integrate_vector(
         y0, rhs, n_points=record['n_saved_points'],
         rtol=float(record['rtol']), atol=float(record['atol']))
     verify_saved_trajectory(record, solved, layout, names, reused)
     from Numerical.State import unpack_uv_state
     uv_final = unpack_uv_state(solved.y[:layout.size, -1], layout,
-                               mu_gev=s30.STOP).validated()
+                               mu_gev=s30.coupleda0uv_running_STOP).validated()
     extra_final = {
         name: complex(float(solved.y[layout.size+2*j, -1]),
                       float(solved.y[layout.size+2*j+1, -1]))
@@ -240,11 +240,11 @@ def handoff(model: str, *, folder: Path = DATA, output: Path | None = None) -> d
     safe = model.replace('+', 'p').replace('-', 'm')
     report_path = folder / (f'stage30_A_p0_coupled_uv_running.json' if model ==
                             s31.BASELINE else f'stage31_{safe}_coupled_uv_running.json')
-    report = s30.read_json(report_path)
+    report = s30.coupleda0uv_running_read_json(report_path)
     summary_path = folder / 'stage31_16_model_uv_summary.json'
-    summary = s30.read_json(summary_path)
+    summary = s30.coupleda0uv_running_read_json(summary_path)
     _verify_summary(summary, model, report_path)
-    registry = s30.read_json(s30.REGISTRY)
+    registry = s30.coupleda0uv_running_read_json(s30.coupleda0uv_running_REGISTRY)
     if model == s31.BASELINE:
         new, reused = s30.quartic_names(registry), ()
     else:
@@ -257,7 +257,7 @@ def handoff(model: str, *, folder: Path = DATA, output: Path | None = None) -> d
         fermion_threshold_masses, build_intermediate_scalar_boundary)
     fermion = fermion_threshold_masses(uv_state)
     intermediate = build_intermediate_scalar_boundary(
-        uv_state, matching_scale_gev=s30.STOP)
+        uv_state, matching_scale_gev=s30.coupleda0uv_running_STOP)
     for name in reused:
         _must_close(complex(getattr(uv_state, name)).real,
                     complex(getattr(intermediate, name)).real,
@@ -269,7 +269,7 @@ def handoff(model: str, *, folder: Path = DATA, output: Path | None = None) -> d
         'format': FORMAT,
         'status': 'SuccessRenormalisableFermionThresholdProjection',
         'model': model,
-        'mu_fermion_threshold_gev': s30.STOP,
+        'mu_fermion_threshold_gev': s30.coupleda0uv_running_STOP,
         'uv_running_replayed_and_trajectory_verified': True,
         'nfev_replay': int(solved.nfev),
         'fermion_threshold_method': 'no-finite-renormalisable-correction; remove F/y1/y2/MF',
@@ -284,8 +284,8 @@ def handoff(model: str, *, folder: Path = DATA, output: Path | None = None) -> d
         'intermediate_eft_running_performed': False,
         'physical_coupling_mapping_certified': False,
         'source_report': report_path.relative_to(folder).as_posix(),
-        'source_report_sha256': s30.file_hash(report_path),
-        'source_summary_sha256': s30.file_hash(summary_path),
+        'source_report_sha256': s30.coupleda0uv_running_file_hash(report_path),
+        'source_summary_sha256': s30.coupleda0uv_running_file_hash(summary_path),
         'limitations': [
             'Renormalisable threshold projection only; no C5/C12 Wilson matching',
             'New quartic sidecar has no representation in the existing scalar-only EFT state',

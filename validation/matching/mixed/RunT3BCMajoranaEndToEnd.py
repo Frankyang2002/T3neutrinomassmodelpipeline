@@ -17,19 +17,15 @@ from validation.rge.All16ConditionalFullWilsonTrial import hhss_full_quartic
 from validation.rge.BCScalarEFTBackground import HBAR, Q_IDX, Q_SLOT, evolve, gauge_tensors
 from validation.rge.GeneralT3SequentialLeadingLog import decode
 from Numerical.running.Wilson import gauge_ward_residual
-from validation.matching.CheckT3BCMajoranaScalarKineticBasis import pl_yukawa_block, scalar_pair_action, trace_gram
-from validation.matching.CheckT3BCMajoranaScalarThreshold import complex_matrix, project_c5, scalar_bubble
-from validation.matching.mixed.RunT3BCMajoranaCoupledBackground import MASS_VEV, point_function
-from validation.matching.RunT3BCMajoranaLLSSGaugeYukawaAudit import M_SPLIT
+from validation.matching.bc_majorana_scalar import checkt3bc_majorana_scalar_kinetic_basis_pl_yukawa_block as pl_yukawa_block, checkt3bc_majorana_scalar_kinetic_basis_scalar_pair_action as scalar_pair_action, checkt3bc_majorana_scalar_kinetic_basis_trace_gram as trace_gram
+from validation.matching.bc_majorana_scalar import complex_matrix, project_c5, checkt3bc_majorana_scalar_threshold_scalar_bubble as scalar_bubble
+from validation.matching.mixed.majorana_eft1 import MASS_VEV, point_function
+from validation.matching.bc_majorana_llss import runt3bc_majoranallss_gauge_yukawa_audit_M_SPLIT as M_SPLIT
 from validation.rge.RunT3BCMajoranaLLSSQuarticAudit import MODEL_COUNTS, insist, relative, sha
-from validation.matching.mixed.RunT3BCMajoranaPortalRunning import (
-    BASIS, MU, MU_S, benchmark_inputs, beta_small, flow, full_couplings,
-    heavy_embedding, llhh, reduced_couplings, rotate_quartic, rotated, scalar_match,
-)
-from validation.matching.mixed.RunT3BCMajoranaRenormalisableFermionMatch import (
-    higgs_portal_shift, lepton_kinetic, potential_shift, quartic_leg_shift, weak_shift,
-)
-from validation.matching.mixed.RunT3BCMajoranaRenormalisableScalarMatch import match as match_scalar_renormalisable
+from validation.matching.self_bilinear.RunT3D2LLSSRunningBenchmark import beta_small
+from validation.matching.mixed.majorana_eft1 import BASIS, runt3bc_majorana_portal_running_MU as MU, MU_S, runt3bc_majorana_portal_running_benchmark_inputs as benchmark_inputs, runt3bc_majorana_portal_running_flow as flow, runt3bc_majorana_portal_running_full_couplings as full_couplings, heavy_embedding, llhh, runt3bc_majorana_portal_running_reduced_couplings as reduced_couplings, runt3bc_majorana_portal_running_rotate_quartic as rotate_quartic, runt3bc_majorana_portal_running_rotated as rotated, runt3bc_majorana_portal_running_scalar_match as scalar_match
+from validation.matching.mixed.majorana_renormalisable_matching import higgs_portal_shift, lepton_kinetic, potential_shift, quartic_leg_shift, weak_shift
+from validation.matching.mixed.majorana_renormalisable_matching import match as match_scalar_renormalisable
 
 
 def verified_fermion_boundary(data, model, row):

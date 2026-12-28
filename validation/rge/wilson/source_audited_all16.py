@@ -23,7 +23,7 @@ from validation.rge.wilson.matchete_a4_map_v8 import (
     SOURCE_REL, SOURCE_REPS, SOURCE_SPARSE, source_heavy_from_canonical,
     realify_complex_unitary,
 )
-from validation.rge.wilson.ward_singlet_v7 import _gauge_norm
+from validation.rge.wilson.ward_and_synthetic import _gauge_norm
 from validation.matching.scalar_thresholds.rough_ward_gate_v6 import gauge_ward_report
 
 # The native E-family CG was inspected at GitHub main 9e50ca77e64e9d5fb37079f325bc2b8cab5112e9.

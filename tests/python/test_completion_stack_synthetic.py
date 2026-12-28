@@ -17,10 +17,10 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 
-from validation.provisional.T3GeneralYukawaCoupledUV import (
+from Numerical.running.conditional.T3GeneralYukawaCoupledUV import (
     SPECS,EXTRAS,REAL,MATRIX,BETA_CONVENTION,run_model,require,
 )
-from validation.provisional.T3GeneralYukawaPhaseAudit import test_rephase_covariance as check_rephase_covariance
+from validation.conventions.convention_ledger import test_rephase_covariance as check_rephase_covariance
 
 
 def fake_beta(expressions,environment):

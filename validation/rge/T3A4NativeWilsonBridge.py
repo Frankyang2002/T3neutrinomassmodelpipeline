@@ -108,7 +108,7 @@ def verify_su2_singlet_cg(cg: np.ndarray) -> float:
     The lepton SU(2) fundamental and RGBeta highest-weight triplet must
     transform together; this distinguishes LL*S2 from HH*S2dag.
     """
-    from validation.rge.Aminus4EFT1Couplings import su2_generators
+    from RGE.running.intermediate.Aminus4EFT1Couplings import su2_generators
     sigma = su2_generators(2)
     tau = su2_generators(3)
     errors=[]
@@ -211,7 +211,7 @@ def formal_tree_master(wbar: np.ndarray, cgmap: CGMap, *,
              'W12 must be finite, complex 3x3 ordered flavour matrix')
     _require(np.isfinite(signed_spinor_factor) and signed_spinor_factor != 0,
              'Invalid FORMAL signed spinor factor')
-    from validation.rge.Aminus4EFT1Couplings import FI, S_LABELS, F_LABELS
+    from RGE.running.intermediate.Aminus4EFT1Couplings import FI, S_LABELS, F_LABELS
     _require(len(F_LABELS) == 45 and len(S_LABELS) == 12 and
              S_LABELS[4:6] == ('S1[1,R]','S1[1,I]') and
              S_LABELS[6:] == tuple(f'S2[{m},{ri}]'

@@ -171,10 +171,8 @@ def _build_threshold2_resume_command(
     loop_order: int,
     validation_mode: bool,
 ) -> list[str]:
-    return [
-        "wolframscript",
-        "-file",
-        str(run_threshold_script),
+    from Lagrangian.matching.Runner import wolfram_script_command
+    return wolfram_script_command(run_threshold_script, [
         str(result_path),
         str(eft_order),
         str(loop_order),
@@ -191,7 +189,7 @@ def _build_threshold2_resume_command(
         str(continuation.cg_registry),
         str(running_insertion),
         "validation" if validation_mode else "results",
-    ]
+    ])
 
 
 def _stream_threshold2_wolfram_run(
@@ -381,7 +379,7 @@ def main() -> int:
     parser.add_argument(
         "--script",
         type=Path,
-        default=Path("Lagrangian") / "RunThresholdStage.wl",
+        default=Path(__file__).resolve().with_name("RunThresholdStage.wl"),
     )
     parser.add_argument("--eft-order", type=int, default=5)
     parser.add_argument("--loop-order", type=int, default=1)

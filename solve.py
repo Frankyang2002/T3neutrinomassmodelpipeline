@@ -87,8 +87,11 @@ def main(argv=None):
     parser.add_argument('--low', type=float, default=91.1876, help='Final scale in GeV')
     parser.add_argument('--mode', choices=('rge_improved','strict_one_loop'), default='rge_improved')
     parser.add_argument('--compare',action='store_true',help='Also run strict counting on the same endpoint')
+    parser.add_argument('--general-quartics',action='store_true',help='All invariant quartics in the synthetic UV demo')
     parser.add_argument('--summary-only',action='store_true',help='Keep only JSON and CSV summaries')
     args = parser.parse_args(argv)
+    if args.general_quartics and not args.uv_demo:
+        parser.error('--general-quartics requires --uv-demo')
     if args.build_app:
         import zipfile
         root = Path(__file__).resolve().parent
@@ -122,7 +125,7 @@ def main(argv=None):
             models = ALL_MODELS if selected=='all' else [selected]
             options = dict(native=not (args.fermion_demo or args.uv_demo),
                            matched=bool(matched),light=bool(light),
-                           dynamic=bool(dynamic),uv=bool(args.uv_demo))
+                           dynamic=bool(dynamic),uv=bool(args.uv_demo),general_quartics=args.general_quartics)
             pairs = (example(m,work/'inputs'/m,**options) for m in models)
         elif args.fermion:
             from Numerical.sources.CartesianInputs import prepare
@@ -142,8 +145,9 @@ def main(argv=None):
             if args.fermion or selected:
                 kind = 'Majorana' if name in MIXED else 'Dirac'
                 report['executed_stages'][:0] = [kind+'_tree_at_MF','quartic_only_EFT1_running']
-                report['input_stage'] = 'mass_eigenstate_vertices_at_MF'
                 meta = json.loads(w.read_text())
+                report['input_stage'] = ('general_heavy_flavour_vertices_at_MF'
+                    if 'fermion_mass_rotation_mf' in meta else 'mass_eigenstate_vertices_at_MF')
                 report['fermion_input_format'] = meta['fermion_input_format']
                 report['limitations'] = ['Only selected HHSS terms in the supplied convention', 'No UV running or finite MF matching',
                     'Frozen scalar portal only in EFT1', 'SM parameters independently supplied at MS']
@@ -153,7 +157,8 @@ def main(argv=None):
                     report['limitations'][2] = 'Frozen HHSS and scalar masses. Restricted LLHH and LLSS running'
                 if meta['eft1_flow']=='dynamic_scalar':
                     report['executed_stages'][1] = 'dynamic_scalar_EFT1_running'
-                    report['limitations'][2] = 'Restricted LLHH and LLSS running. Selected MS scalar boundary'
+                    reference=report['rge_bookkeeping']['scalar_threshold_background_reference']
+                    report['limitations'][2] = f'Restricted LLHH and LLSS running. Selected {reference} scalar background'
                 if 'triangle_check' in report:
                     report['executed_stages'].insert(1,'T3_hard_LLHH_at_MF')
                     report['limitations'][1] = 'No UV running. Only leading-power T3 triangle at MF'

@@ -1,9 +1,6 @@
 import unittest
 import numpy as np
-from validation.rge.T3GeneralScalarBackground import (
-    MODEL_DIMS, AffineTensor, construct_affine, build_scalar_background,
-    replace_source_hhss,
-)
+from validation.rge.scalar_source_background import MODEL_DIMS, t3_general_scalar_background_AffineTensor as AffineTensor, construct_affine, t3_general_scalar_background_build_scalar_background as build_scalar_background, replace_source_hhss
 
 class Tests(unittest.TestCase):
     def setUp(self):

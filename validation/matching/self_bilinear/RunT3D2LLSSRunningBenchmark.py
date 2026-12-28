@@ -16,12 +16,12 @@ from scipy.integrate import solve_ivp
 from sympy.parsing.mathematica import parse_mathematica
 
 from validation.matching.background.general_batch1_api import decode_native, load_batch1
-from validation.matching.conditional.a4_direct_hard_soft import _direct_uv_integrals
+from validation.matching.NativeExpressionChecks import _direct_uv_integrals
 from validation.matching.conditional.hard_llhh_source import extract_inventory
 from validation.matching.conditional.native_triplet_basis_batch15 import (
     complex_to_interleaved_real, heavy_source_from_reference, relative_operator_ward, triplet_cg_from_seed,
 )
-from validation.matching.conditional.two_model_joint_scalar_batch9 import quartic_source_path
+from validation.matching.conditional.joint_scalar_source import quartic_source_path
 from validation.matching.conditional.two_model_master_wilson_batch13 import (
     add_d2_extra_hhss, add_d2_extra_scalar_only, gauge_sectors, scalar_quartic_from_matchete,
     sm_yukawa_tensor, source_to_master,
@@ -31,7 +31,7 @@ from validation.matching.conditional.two_model_physical_closure_batch14 import (
 )
 from Numerical.matching.ScalarMatching import match_scalar_threshold
 from validation.rge.wilson.coordinates import embed_c5
-from validation.rge.Aminus4EFT1Couplings import F_LABELS
+from RGE.running.intermediate.Aminus4EFT1Couplings import F_LABELS
 from Numerical.matching.mass_basis.FermionMassBasis import _heavy_mass_basis_data
 from validation.rge.GeneralT3DynamicFermionWilson import nonmixed_boundary, uv_from_json
 from validation.rge.T3A4NativeWilsonBridge import spherical_cg, verify_su2_singlet_cg
@@ -39,9 +39,7 @@ from Numerical.running.WilsonBeta import Couplings, collinear
 from Numerical.running.Wilson import TensorBasis, c5_projection, interpolate
 from Numerical.running.WilsonBeta import six_term_beta_total
 from validation.matching.aminus4.RunT3A4DirectHardSoft import _run_smeft
-from validation.matching.self_bilinear.RunT3D2LLSSPortalHandoff import (
-    TENSORS, check_scalar_source, quartic_conversion, record, snapshot, source_scalar_projection,
-)
+from validation.matching.self_bilinear.d2_corrected_running import TENSORS, check_scalar_source, quartic_conversion, record, snapshot, source_scalar_projection
 from validation.matching.RunT3D2NativeLLSSAudit import (
     B1_SUBDIR, B2_SUBDIR, HBAR, MODEL, QUARTICS, ROOT, SECTORS, TOL, archived_cross_portal,
     encode_native, insist, native_split_scalar_squared_masses, project, read_json, read_terms,

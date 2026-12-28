@@ -14,7 +14,7 @@ import math
 import numpy as np
 
 from Numerical.matching.ScalarMatching import (check_rotation, match_scalar_threshold,
-                       symmetric3, scalar_gauge_ward_residuals)
+                       symmetric3, scalar_gauge_ward_residuals, scalar_potential_threshold)
 from Numerical.matching.mass_basis.ScalarMassBasis import normalize_model, n_real, special_kind
 
 W_FORMAT='t3-parallel-c-wilson-input-v1'
@@ -197,20 +197,50 @@ def run_case(*, wilson_manifest: Path, background_manifest: Path,
     if w.get('finite_hard_ms_kind')=='legacy_direct_leading_log':
         raise ValueError('Duplicate fixed-order log is forbidden')
     channel_names=tuple(b.get('quartic_channel_names',()))
+    strict_ref=w.get('strict_background_reference','MS')
+    if strict_ref not in ('MF','MS') or b.get('strict_background_reference','MS')!=strict_ref:
+        raise ValueError('Incompatible strict reference scales')
+    use_mf=mode=='strict_one_loop' and strict_ref=='MF'
+    if use_mf:
+        if 'mass_squared_full_mf' not in ba or 'quartic_real_full_mf' not in ba:
+            raise ValueError('MF strict reference requires explicit MF mass and quartic tensors')
+        if channel_names or 'quartic_real_channels_ms' in ba:
+            raise ValueError('MF reference channels must be supplied in the MF basis; MS channels cannot substitute')
+        if not np.allclose(ba['R_wilson_from_background'],np.eye(n),atol=1e-12,rtol=0):
+            raise ValueError('MF strict reference currently requires a common fixed scalar coordinate basis')
+        mass_ref=ba['mass_squared_full_mf']
+        if mass_ref.shape!=(n+4,n+4):
+            raise ValueError('Expected full MF mass-squared tensor')
+        mass_ref=mass_ref[4:,4:]
+        quartic_ref=ba['quartic_real_full_mf']
+    else:
+        mass_ref=ba['mass_squared_gev2_ms']
+        quartic_ref=ba['quartic_real_full_ms']
     threshold=match_scalar_threshold(full_wilson_ms=wc,
              full_wilson_tree_mf=tree,
              full_wilson_strict_ms=strict_ms,
              lepton_indices=np.asarray(w['lepton_indices'],dtype=int),
              higgs_indices=np.asarray(w['higgs_source_indices'],dtype=int),
              heavy_indices=np.asarray(w['heavy_source_indices'],dtype=int),
-             scalar_mass2_background=ba['mass_squared_gev2_ms'],
-             full_quartic_ms=ba['quartic_real_full_ms'],
+             scalar_mass2_background=mass_ref,
+             full_quartic_ms=quartic_ref,
              R_wilson_from_background=ba['R_wilson_from_background'],
              mu_s=ms,mode=mode,separately_supplied_c5_ms=separately,
              independent_hard_c5=hard,
              full_quartic_channels=ba.get('quartic_real_channels_ms'),
              channel_names=channel_names,
              enforce_pure_weinberg=not allow_projection_residual)
+    potential=scalar_potential_threshold(ba['quartic_real_full_ms'],ba['mass_squared_gev2_ms'],ms)
+    apply_potential=b.get('apply_scalar_potential_threshold',False)
+    if type(apply_potential) is not bool: raise ValueError('Invalid scalar potential matching flag')
+    b_smeft=b
+    if apply_potential:
+        if max(potential['higgs_axis_relative_residual'])>1e-8 or ward.get('passed') is not True:
+            raise ValueError('Applying potential threshold requires verified source-provided scalar gauge Ward check')
+        b_smeft=dict(b,sm_couplings_at_ms=dict(b['sm_couplings_at_ms']))
+        b_smeft['sm_couplings_at_ms']['lambdaH']+=potential['delta_lambdaH']
+    potential['lambdaH_shift_applied_to_smeft']=apply_potential
+    potential['higgs_mass_shift_applied_to_vev']=False
     ml=_scalar_float(mu_low,'mu_low')
     v=_scalar_float(vev,'vev')
     if not (0<ml<=ms and 0<v<1000):raise ValueError('Invalid low scale or vev')
@@ -219,7 +249,7 @@ def run_case(*, wilson_manifest: Path, background_manifest: Path,
         low={'c5_low':final.copy(),'nfev':0,'solver_success':None,
              'running_sm_parameters':{},'smeft_running_performed':False}
     else:
-        low=evolve_existing_smeft(final,ba,b,mu_s=ms,mu_low=ml)
+        low=evolve_existing_smeft(final,ba,b_smeft,mu_s=ms,mu_low=ml)
         low['smeft_running_performed']=True
     c5low=low['c5_low']
     from Numerical.observables.Neutrinos import numerical_neutrino_mass_matrix
@@ -316,7 +346,8 @@ def run_case(*, wilson_manifest: Path, background_manifest: Path,
               'rge_bookkeeping':{'C5_EFT1_already_evolved':True,
                         'C5_EFT1_order_source':threshold['c5_eft1_power_counting_source'],
                         'strict_C5_one_loop_truncated_endpoint_used':mode=='strict_one_loop',
-                        'unexpanded_B_running_quartic_mass_inputs_at_MS':True,
+                        'unexpanded_B_running_quartic_mass_inputs_at_MS':not use_mf,
+                        'scalar_threshold_background_reference':'MF' if use_mf else 'MS',
                         'old_LLSS_to_C5_direct_leading_log_added_again':False,
                         'bubble_LLSS_source':threshold['bubble_Wilson_order_source'],
                         'strict_one_loop_requires_MF_orderzero':True},
@@ -337,6 +368,23 @@ def run_case(*, wilson_manifest: Path, background_manifest: Path,
                    'Independent complete MS one-loop diagrams/wavefunction/EOM terms',
                    'Realistic EWSB-resummed split spectrum projects to exact SU2 Weinberg only up to higher-dimension terms',
                    'Only computed C5 at fixed v, not pole neutrino masses']}
+    manifest['scalar_potential_threshold_MS']=potential
+    if 'finite_fermion_llss' in w:
+        manifest['finite_fermion_llss']=w['finite_fermion_llss']
+    # Tree LLHH vanishes in an exact Z2-odd T3 sector. At O(hbar),
+    # a one-loop LLSS boundary followed by a one-loop scalar matching or
+    # LLSS->LLHH mixing is O(hbar²). Do not conflate strict and resummed.
+    if tree is not None:
+        tree_hh=tree[:,:,:4,:4] if tree.shape[:2]==(6,6) and w.get('higgs_source_indices')==list(range(4)) else None
+        if tree_hh is not None:
+            manifest['loop_order_accounting']={'tree_LLHH_zero':bool(np.max(abs(tree_hh))==0),
+                'one_loop_LLSS_used_in_strict_scalar_bubble':False if mode=='strict_one_loop' else None,
+                'one_loop_LLSS_can_feed_RGE_improved_C5':True,
+                'complete_native_matching_certified':False}
+    if 'scalar_quartic_basis' in w:
+        manifest['scalar_quartic_basis']=w['scalar_quartic_basis']
+    if 'fermion_mass_rotation_mf' in w:
+        manifest['fermion_mass_rotation_mf']=w['fermion_mass_rotation_mf']
     if 'uv_running' in w:
         manifest['uv_running'] = w['uv_running']
     if w.get('eft1_flow') == 'dynamic_scalar':
@@ -356,7 +404,21 @@ def run_case(*, wilson_manifest: Path, background_manifest: Path,
             'UV_leading_vs_exact':relative(leading,exact),
             'strict_vs_UV_leading':relative(final,leading) if mode=='strict_one_loop' else None,
             'strict_vs_UV_exact':relative(final,exact) if mode=='strict_one_loop' else None}
-        if 'C5_direct_propagators' in ba:
+        if 'triangle_closure_residual' in wa:
+            manifest['triangle_check']['fixed_background_closure_residual']=float(wa['triangle_closure_residual'])
+            manifest['triangle_check']['maximum_scalar_to_fermion_mass_ratio']=float(wa['triangle_max_mass_ratio'])
+            manifest['triangle_check']['reference_scale']=strict_ref
+            keys=('hard','running','scalar','exact','leading')
+            per=[wa['C5_triangle_per_fermion_'+key] for key in keys]
+            if any(x.ndim!=3 or x.shape[1:]!=(3,3) or x.shape!=per[0].shape or not np.isfinite(x).all() for x in per):
+                raise ValueError('Malformed per-fermion triangle decomposition')
+            masses=wa['triangle_fermion_masses_gev']
+            if masses.shape!=(len(per[0]),) or not np.isfinite(masses).all() or min(masses)<=0:
+                raise ValueError('Malformed triangle heavy eigenmasses')
+            manifest['triangle_check']['per_fermion']=[
+                dict(mass_gev=float(masses[i]),**{key:array_dump(values[i]) for key,values in zip(keys,per)})
+                for i in range(len(per[0]))]
+        if 'C5_direct_propagators' in ba and strict_ref=='MS':
             manifest['triangle_check']['propagator_vs_spectral'] = relative(
                 ba['C5_direct_propagators'],exact)
     (output_dir/'manifest.json').write_text(json.dumps(manifest,indent=2,allow_nan=False)+'\n',encoding='utf-8')

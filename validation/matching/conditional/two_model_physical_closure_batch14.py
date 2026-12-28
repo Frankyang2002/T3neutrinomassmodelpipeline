@@ -223,19 +223,19 @@ def audit_gauge(root:Path,model:str,npz:Path,b13:dict,*,full_ward:bool=True)->di
                             'scalar_anomalous_dimension','fermion_anomalous_dimension')}
     insist(relative(sum(channels.values(),np.zeros_like(delta)),delta)<1e-10,
            'Batch13 seven-term beta failed recomposition')
-    from validation.matching.conditional.two_model_joint_scalar_batch9 import load_snapshot
+    from validation.matching.conditional.joint_scalar_source import two_model_joint_scalar_batch9_load_snapshot as load_snapshot
     from validation.matching.conditional.two_model_master_wilson_batch13 import (
         gauge_sectors, sm_yukawa_tensor, scalar_quartic_from_matchete,
         add_d2_extra_hhss,add_d2_extra_scalar_only,projection)
-    from validation.rge.Aminus4EFT1Couplings import F_LABELS
+    from RGE.running.intermediate.Aminus4EFT1Couplings import F_LABELS
     snap=load_snapshot(root,model)
     fstate=snap.trajectory.at_fermion_threshold()
     basis=np.eye(8)
     if model=='D_-2':
         from validation.rge.GeneralT3DynamicFermionWilson import (
             uv_from_json, nonmixed_boundary)
-        from validation.matching.joint_scalar.special_mass_v6 import build_special_basis
-        from validation.matching.joint_scalar.source_quartic_v4 import build_source_channels
+        from validation.matching.joint_scalar.benchmark_inputs import build_special_basis
+        from validation.matching.joint_scalar.source_tensors import build_source_channels
         uv=uv_from_json(model,snap.uv_values,mu_f=snap.running.mu_f)
         source,_=nonmixed_boundary(model,uv,repo_root=root,mu_f=snap.running.mu_f)
         source_ch=build_source_channels(snap.quartic_seed,model)
@@ -332,7 +332,7 @@ def audit_gauge(root:Path,model:str,npz:Path,b13:dict,*,full_ward:bool=True)->di
 
 def _baseline_reference_columns(model:str)->dict[str,np.ndarray]:
     """Independent RGBeta-potential *candidate* reference, not native CG data."""
-    from validation.rge.Aminus4EFT1Couplings import (
+    from RGE.running.intermediate.Aminus4EFT1Couplings import (
         _quartic_product, su2_generators, quartic_columns)
     if model=='A_-4': return quartic_columns()
     assert model=='D_-2'
@@ -429,74 +429,3 @@ def native_quartic_map_audit(seed:dict,model:str)->dict:
             'all_complex_coupling_phases_and_orientations_verified':False,
             'matchete_to_RGBeta_complete_coordinate_map_certified':False,
             'gate_passed':False}
-
-
-def run_one(root:Path,model:str,*,output:Path|None=None,
-            compare_native_quartics:bool=True,include_generator_details:bool=False)->dict:
-    insist(model in MODELS,'unsupported model')
-    root=Path(root).resolve()
-    ledger_file=root/B2/model/'one_loop_operator_ledger.json'
-    b11_file=root/B11/model/'result.json'
-    b13_file=root/B13/model/'result.json'
-    npz=root/B13/model/'full_tensor_candidate.npz'
-    source=root/SOFT[model]
-    native_status=source.with_name('native_two_threshold_status.json')
-    input_files={'full_F_operator_ledger':ledger_file,'B11_native_matching':b11_file,
-                 'B13_master_wilson':b13_file,'B13_full_tensor':npz,
-                 'native_scalar_soft_expression':source,'native_scalar_status':native_status}
-    src=read_obj(ledger_file);b11=read_obj(b11_file);b13=read_obj(b13_file)
-    meta=read_obj(native_status)
-    insist(b13.get('model')==b11.get('model')==model and
-           b13.get('status')=='FullTensorSevenChannelStrictOneLoopConditional_NotPhysicalC5'
-           and b11.get('status')=='NativeHardSoftLaurentAndScaleLogClosed_ConditionalOperatorConvention',
-           'previous matching/Wilson sources not successful for '+model)
-    insist(meta.get('model')==model,'native soft status model mismatch')
-    matching=audit_matching(src,b11,meta,model,source.read_text(encoding='utf-8-sig'))
-    normalization=audit_normalization(src,b13)
-    ward=audit_gauge(root,model,npz,b13,full_ward=include_generator_details)
-    snap=None
-    quartic={}
-    if compare_native_quartics:
-        from validation.matching.conditional.two_model_joint_scalar_batch9 import load_snapshot
-        snap=load_snapshot(root,model)
-        quartic=native_quartic_map_audit(read_obj(snap.quartic_seed),model)
-        input_files['native_quartic_seed']=snap.quartic_seed
-    unresolved={
-        'GammaCC_to_Weyl_absolute_normalization':not normalization['gate_passed'],
-        'complete_finite_MSbar_matching':not matching['gate_passed'],
-        'complete_gauge_ADM_and_scalar_map':not ward['gate_passed'] or
-                  bool(quartic and not quartic['gate_passed']),
-    }
-    result={
-       'format':FORMAT,'model':model,
-       'status':'ThreePhysicsClosureGatesInvestigated_StillConditionalNotPhysicalC5',
-       'hierarchy':[['UV','F_all_3_flavours'],['EFT1','S1_and_S2_together'],['SMEFT_100GeV']],
-       'normalization_gate':normalization,'finite_matching_gate':matching,
-       'gauge_Wilson_gate':ward,'native_RGBeta_scalar_map_gate':quartic,
-       'remaining_unresolved_physics_gates':unresolved,
-       'all_three_physics_gates_certified':False,
-       'physical_C5_certified':False,
-       'B11_B12_B13_outputs_modified':False,
-       'additional_yukawa_fit_performed':False,
-       'input_sha256':{k:hash_file(p) for k,p in input_files.items()},
-       'source_conclusion':'Existing input files do not independently fix the absolute '
-           'GammaCC/Weyl sign and normalisation or guarantee complete one-loop '
-           'MSbar matching. A successful native/master log and gauge-Ward check '
-           'is necessary but does not fix either normalization or completeness.',
-    }
-    if output is not None:
-        dest=Path(output);dest.mkdir(parents=True,exist_ok=True)
-        target=dest/'result.json'
-        target.write_text(json.dumps(result,indent=2,sort_keys=True,allow_nan=False)
-                          +'\n',encoding='utf-8')
-    return result
-
-
-def preflight_paths(root:Path,model:str)->tuple[Path,...]:
-    root=Path(root)
-    src=root/SOFT[model]
-    return (root/B2/model/'one_loop_operator_ledger.json',
-            root/B11/model/'result.json',root/B13/model/'result.json',
-            root/B13/model/'full_tensor_candidate.npz',src,
-            src.with_name('native_two_threshold_status.json'),
-            root/B1/model/'manifest.json',root/B9/model/'result.json')

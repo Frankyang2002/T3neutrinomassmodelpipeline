@@ -1,4 +1,4 @@
-from validation.ValidateIntermediateWilsonCouplings import validate, symbols_in_matrix
+from validation.rge.operator_closure import validate, symbols_in_matrix
 
 def test_unknown_symbol_fails_closed():
     v={'anomalous_dimension_matrix':{'gamma_5_5':'2*λ+x'}}

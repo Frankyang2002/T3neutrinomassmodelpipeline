@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from validation.matching.background.general_batch1_api import decode_native
-from validation.matching.conditional.a4_direct_hard_soft import _direct_uv_integrals
+from validation.matching.NativeExpressionChecks import _direct_uv_integrals
 from Numerical.Pipeline import _baseline
 from Numerical.matching.ScalarMatching import b0bar, mass_eigenbasis, scalar_gauge_ward_residuals
 from validation.rge.wilson.coordinates import embed_c5, symmetrize
@@ -27,15 +27,12 @@ from validation.matching.CheckT3All16SignedBaselinePortal import (
     encode, insist, matrix, original_basis, portal_tensor, quartic_tensor, read_json,
     relative, select_rows, sha,
 )
-from validation.matching.CheckT3BCMajoranaIndexedLLSS import read_operator
+from validation.matching.bc_majorana_llss import read_operator
 from validation.rge.workflows.RunT3All16CoupledLLSS import (
     HIGGS, INIT_QUARTIC, LEPTONS, LEPTON_LABELS, SM_NAMES,
     coupling_factory, run_smeft, scalar_match, transport,
 )
-from validation.matching.workflows.RunT3All16GeneralFixedOrder import (
-    BASE_YUKAWA_SCALE, BILINEAR_FRACTION, EXTRA_QUARTIC, EXTRA_YUKAWA_SCALE, MANIFEST, PROBE_SEED,
-    ROOT, TENSORS, action_tensor, field_maps, loop_coefficients, numerator, probe_inputs, scalar_mass,
-)
+from validation.matching.workflows.fixed_order_references import BASE_YUKAWA_SCALE, BILINEAR_FRACTION, EXTRA_QUARTIC, EXTRA_YUKAWA_SCALE, runt3_all16_general_fixed_order_MANIFEST as MANIFEST, PROBE_SEED, runt3_all16_general_fixed_order_ROOT as ROOT, TENSORS, action_tensor, field_maps, loop_coefficients, numerator, probe_inputs, scalar_mass
 from validation.matching.workflows.RunT3All16IndexedLLSS import group_projector, registry, ward_checks
 from validation.rge.RunT3BCMajoranaLLSSQuarticAudit import llss
 from validation.matching.RunT3D2NativeLLSSAudit import (

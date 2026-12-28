@@ -18,10 +18,13 @@ if __name__ == "__main__" and len(sys.argv) > 1:
     routes = {
         "solve": "solve",
         "symbolic": "Lagrangian.model.SymbolicStudy",
-        "inventory": "Lagrangian.model.ScalarInventory",
+        "inventory": "Lagrangian.model.SymbolicStudy",
         "fit": "Numerical.optimisation.Fit",
         "scan": "Numerical.optimisation.Scan",
     }
+    if sys.argv[1] == "inventory":
+        from Lagrangian.model.SymbolicStudy import inventory_main
+        raise SystemExit(inventory_main(sys.argv[2:]))
     if sys.argv[1] in routes:
         module = routes[sys.argv.pop(1)]
         runpy.run_module(module, run_name="__main__", alter_sys=True)
@@ -38,7 +41,7 @@ from RGE.running.IntermediateEFTRunning import (
     mark_intermediate_running_not_applicable,
     run_intermediate_eft_interval,
 )
-from validation.IntermediateEFTValidation import run_intermediate_eft_validation
+from validation.rge.IntermediateEFTValidation import run_intermediate_eft_validation
 from common.EFT import EFTRunningInterval
 from common.PipelinePlan import PipelinePlan
 from common.PipelineCLI import (

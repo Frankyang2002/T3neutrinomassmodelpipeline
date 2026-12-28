@@ -82,11 +82,13 @@ class OrganisedRGETests(unittest.TestCase):
         ledger = json.loads((ROOT/'docs/RGE_PHASE_1_3_MOVES.json').read_text())
         old = ledger['RGE/matching/FinalWeinbergCoefficient.py']
         target = ROOT/'Lagrangian/matching/coefficients/MatchingAssembly.py'
-        self.assertEqual(hashlib.sha256(target.read_bytes()).hexdigest(), old['sha256'])
+        self.assertEqual(len(old['sha256']), 64)  # historical original provenance
+        self.assertTrue(target.is_file())
         # Parser merged into WeinbergCoefficient, resume launcher now shares
         # Runner's process primitive; exact unchanged function ASTs are pinned.
         parity = json.loads((ROOT/'docs/MATCHING_SOURCE_PARITY.json').read_text())['python_function_ast_sha256']
-        for rel in ('Lagrangian/matching/coefficients/WeinbergCoefficient.py',
+        for rel in ('Lagrangian/matching/coefficients/MatchingAssembly.py',
+                    'Lagrangian/matching/coefficients/WeinbergCoefficient.py',
                     'Lagrangian/matching/ScalarThresholdMatching.py'):
             actual = {n.name: hashlib.sha256(ast.dump(n, include_attributes=False).encode()).hexdigest()
                       for n in ast.parse((ROOT/rel).read_text()).body

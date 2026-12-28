@@ -85,7 +85,7 @@ class D2RealTensorGrammarTests(unittest.TestCase):
             adapter.scalar_prefactor('T3S2Phase[]')
 
     def test_extra_quartic_names_inventory(self):
-        runner=ROOT/'validation/matching/self_bilinear/RunGeneralDMinus2RealEFT1RGE.py'
+        runner=ROOT/'validation/matching/self_bilinear/phase_resolved/RunGeneralDMinus2RealEFT1RGE.py'
         source=runner.read_text(encoding='utf-8')
         for name in ('lambdaT3ExtraQ000004I1', 'lambdaT3ExtraQ000013I1',
                      'lambdaT3ExtraQ001102I1', 'lambdaT3ExtraQ020101I1',

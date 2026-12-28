@@ -10,7 +10,7 @@ import numpy as np
 
 from Numerical.matching.mass_basis.ScalarMassBasis import REP, load_manifest, quadratic_kind, quadratic_mass_hessian
 from Numerical.matching.mass_basis.ScalarMassBasis import MixedDoubletMassBasis
-from validation.provisional.GeneralT3SpectrumThresholdAdapter import (
+from Numerical.matching.conditional.GeneralT3SpectrumThresholdAdapter import (
     DEFAULT_MANIFEST, RunningMassSample, scalar_spectrum,
     ordered_mass_events, find_mass_crossings,
 )
@@ -113,7 +113,7 @@ class TestGeneralT3SpectrumThresholdAdapter(unittest.TestCase):
             self.assertLess(r.relative_mass_scale_residual,1e-10)
 
     def test_existing_report_audit_contract(self):
-        from validation.matching.AuditGeneralT3MassCrossings import audit_record
+        from validation.matching.bc_mass_checks import audit_record
         rows=[{'mu_gev':mu,'mS1Sq_gev2':300**2,'mS2Sq_gev2':450**2,
                'mu2_gev2':{'real':0.,'imag':0.}} for mu in (1000.,500.,200.)]
         report={'format':'t3-continuous-general-scalar-candidate-v1',

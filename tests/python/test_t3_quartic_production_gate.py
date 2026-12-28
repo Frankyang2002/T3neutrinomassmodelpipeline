@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from validation.rge.T3QuarticProductionGate import audit_gate
-from validation.rge.T3RunningQuarticTensor import QuarticEvidenceError
+from validation.rge.quartic_beta_reference import QuarticEvidenceError
 import numpy as np
 
 

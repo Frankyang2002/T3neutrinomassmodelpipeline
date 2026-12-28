@@ -27,7 +27,7 @@ If[!AssociationQ[reg] || Length[Keys[Lookup[reg,"models",<||>]]] =!= 16,
 load = CheckAbort[Check[Needs["RGBeta`"]; True,$Failed],$Aborted];
 If[load =!= True, Print["RGBeta unavailable"]; Exit[3]];
 Get[FileNameJoin[{root,"RGE","running","rgbeta","T3RGBetaModel.wl"}]];
-Get[FileNameJoin[{root,"validation", "rge", "RGBetaNativeAccess.wl"}]];
+Get[FileNameJoin[{root,"RGE", "general", "wolfram", "RGBetaNativeAccess.wl"}]];
 T3S22NativeFail[msg_] := (Print[msg];Throw[$Failed,"T3Stage22Native"]);
 
 T3S22RGBetaInvariantEvidence[] := Module[

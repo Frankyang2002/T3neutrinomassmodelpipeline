@@ -117,6 +117,55 @@ class ScalarMassAdapter:
     native_labels: tuple[str,...]
     extra: dict
 
+    def physical_eigenbasis(self) -> tuple[np.ndarray, np.ndarray]:
+        """Positive real masses² and rotation from physical eigenstates to canonical fields."""
+        from Numerical.matching.ScalarMatching import mass_eigenbasis
+        return mass_eigenbasis(self.mass2_canonical_gev2)
+
+
+def quadratic_tensors(model: str, m_s1_sq: float, m_s2_sq: float,
+                      mu_sq: complex | None = None, *,
+                      convention: str) -> tuple[np.ndarray, np.ndarray]:
+    """Common V2 = S† A S + (S^T B S + h.c.)/2 for all 16 points.
+
+    Explicitly distinguish the existing Cartesian native L_int convention
+    from the spherical potential prototype: self-bilinears have opposite
+    signs and different real-irrep metrics. The mixed doublet convention
+    is identical in both. No RGBeta/Matchete coupling map is inferred.
+    """
+    model = normalize_model(model)
+    d1, d2, _ = dimensions(model)
+    m1, m2 = _finite(m_s1_sq, 'mS1Sq'), _finite(m_s2_sq, 'mS2Sq')
+    if convention not in ('native_cartesian', 'spherical_potential'):
+        raise ValueError('Explicit quadratic convention required')
+    kind = special_kind(model)
+    if kind != 'ordinary' and mu_sq is None:
+        raise ValueError(f'{model}: complex quadratic parameter mu_sq must be explicitly supplied')
+    mu = 0j if mu_sq is None else complex(mu_sq)
+    if not np.isfinite([mu.real, mu.imag]).all():
+        raise ValueError('Nonfinite complex mu_sq')
+    if kind == 'ordinary' and mu != 0:
+        raise ValueError(f'{model}: nonzero mu2 has no allowed operator')
+    A = np.diag([m1]*d1 + [m2]*d2).astype(complex)
+    B = np.zeros_like(A)
+    if kind == 'mixed_doublets':
+        B[:d1,d1:] = mu.conjugate()*EPS
+        B[d1:,:d1] = B[:d1,d1:].T
+    elif kind != 'ordinary':
+        dim = d1 if kind == 'self_s1' else d2
+        block = slice(0,d1) if kind == 'self_s1' else slice(d1,d1+d2)
+        metric = -np.eye(dim) if convention == 'native_cartesian' else invariant_metric(dim)
+        B[block,block] = 2*mu.conjugate()*metric
+    return A, B
+
+
+def interleaved_real_hessian(A: np.ndarray, B: np.ndarray) -> np.ndarray:
+    """Real Hessian in (Re S1, Im S1, Re S2, Im S2, ...) component order."""
+    H = real_quadratic_hessian(A, B)
+    n = H.shape[0]//2
+    order = np.column_stack((np.arange(n), np.arange(n)+n)).ravel()
+    return H[np.ix_(order,order)]
+
 
 def from_parameters(model: str, m_s1_sq: float, m_s2_sq: float,
                     mu_sq: complex | None=None) -> ScalarMassAdapter:
@@ -131,7 +180,8 @@ def from_parameters(model: str, m_s1_sq: float, m_s2_sq: float,
     kind=special_kind(model)
     n=2*(d1+d2)
     R=np.eye(n)
-    mass=np.diag(np.r_[np.full(2*d1,m1),np.full(2*d2,m2)])
+    A, B = quadratic_tensors(model, m1, m2, mu_sq, convention='native_cartesian')
+    mass = interleaved_real_hessian(A, B)
     extra={'source':'T3 native ordinary interleaved real-component mass convention',
            'native_phase_alignment_certified':False}
     if kind != 'ordinary':
@@ -143,13 +193,15 @@ def from_parameters(model: str, m_s1_sq: float, m_s2_sq: float,
         extra.update(mu_sq_real=mu.real,mu_sq_imag=mu.imag)
         if kind == 'mixed_doublets':
             # (S1, epsilon S2*) = U (X,Y), with mu in A[0,1].
-            A=np.array([[m1,mu],[mu.conjugate(),m2]],complex)
-            ev,U=np.linalg.eigh(A)
-            for j in range(2):
-                k=int(np.argmax(np.abs(U[:,j])))
-                U[:,j]*=np.conjugate(U[k,j]/abs(U[k,j]))
-            R=_mixed_rotation(U)
-            mass=R @ np.diag(np.repeat(ev,4)) @ R.T
+            mixed = MixedDoubletMassBasis.build(model, m1, m2, mu)
+            ev, U = mixed.eigenvalues_sq, mixed.U
+            R = _mixed_rotation(U)
+            # Independent complex-doublet diagonalisation must agree with
+            # the full holomorphic real-component Hessian, not just spectrum.
+            reconstructed = R @ np.diag(np.repeat(ev,4)) @ R.T
+            if not np.allclose(mass, reconstructed, rtol=1e-11,
+                               atol=2e-12*max(1., np.linalg.norm(mass))):
+                raise RuntimeError('Mixed complex and full real Hessians disagree')
             extra.update(complex_flavour_rotation_real=U.real.tolist(),
                          complex_flavour_rotation_imag=U.imag.tolist(),
                          eigen_doublet_masses2_gev2=ev.tolist(),
@@ -158,13 +210,8 @@ def from_parameters(model: str, m_s1_sq: float, m_s2_sq: float,
             dim=d1 if kind=='self_s1' else d2
             offset=0 if kind=='self_s1' else 2*d1
             m=m1 if kind=='self_s1' else m2
-            # The native Matchete source uses +mu (Sdag)^2 in L_int,
-            # so the real Hessian of V has -2Re(mu), -2Im(mu).
-            local=np.array([[m-2*mu.real,-2*mu.imag],
-                            [-2*mu.imag,m+2*mu.real]])
-            for j in range(dim):
-                ids=[offset+2*j,offset+2*j+1]
-                mass[np.ix_(ids,ids)]=local
+            # Named minus/plus coordinates are not mass eigenstates
+            # for a general complex mu; keep the legacy coordinate map.
             R[offset:offset+2*dim,offset:offset+2*dim]=_interleave_from_named(dim)
             extra.update(split_masses2_gev2=[m-2*abs(mu),m+2*abs(mu)],
                          phase_handling='Complex mu retained as R/I offdiagonal; not set real',
@@ -375,21 +422,12 @@ def quadratic_mass_hessian(manifest: Mapping[str, Any], model: str,
         raise ValueError('Nonfinite quadratic mass input')
     if kind == 'none' and mu != 0:
         raise ValueError(f'{model}: nonzero mu2 has no allowed operator')
-    n = d1+d2
-    A = np.diag([m1]*d1 + [m2]*d2).astype(complex)
-    B = np.zeros((n,n),dtype=complex)
-    if kind == 'self_s1':
-        B[:d1,:d1] = 2*mu.conjugate()*_metric(d1)
-    elif kind == 'self_s2':
-        B[d1:,d1:] = 2*mu.conjugate()*_metric(d2)
-    elif kind == 'mixed':
-        if d1 != d2:
-            raise ValueError('Mixed bilinear requires equal SU(2) dimensions')
-        B[:d1,d1:] = mu.conjugate()*_metric(d1)
-        B[d1:,:d1] = B[:d1,d1:].T
-    if not np.allclose(B, B.T, atol=1e-13, rtol=0):
-        raise RuntimeError('Holomorphic mass tensor is not symmetric')
-    H = np.block([[A.real+B.real, -B.imag], [-B.imag, A.real-B.real]])
+    actual_kind = {'ordinary':'none', 'mixed_doublets':'mixed'}.get(
+        special_kind(model), special_kind(model))
+    if kind != actual_kind:
+        raise ValueError(f'{model}: quadratic manifest and representation registry disagree')
+    A, B = quadratic_tensors(model, m1, m2, mu, convention='spherical_potential')
+    H = real_quadratic_hessian(A, B)
     if not np.allclose(H, H.T, atol=1e-13, rtol=0):
         raise RuntimeError('Cartesian mass Hessian is not symmetric')
     eigen = np.linalg.eigvalsh(H)

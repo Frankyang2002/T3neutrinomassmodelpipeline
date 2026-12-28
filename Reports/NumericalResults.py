@@ -25,7 +25,7 @@ import numpy as np
 from common.RunRecords import RunRecord
 from Numerical.running import load_rgbeta_payload
 from Numerical.sources.CoefficientEvaluation import FinalC5TrajectoryEvaluator
-from validation.diagnostics.RunningDiagnostics import (
+from Reports.diagnostics.RunningDiagnostics import (
     _complex_matrix_payload,
     _intermediate_running_payload,
     _log_save_scales,
@@ -33,9 +33,9 @@ from validation.diagnostics.RunningDiagnostics import (
     mixing_angles_from_pmns_abs,
 )
 from Reports.plotting.RunningResultFigures import generate_running_result_figures
-from validation.diagnostics.IntermediateWeinbergDiagnostics import sample_intermediate_direct_weinberg
+from Reports.diagnostics.IntermediateWeinbergDiagnostics import sample_intermediate_direct_weinberg
 from Numerical.optimisation.BenchmarkSearch import resolve_model_benchmark
-from validation.diagnostics.FinalC5ContributionDiagnostics import evaluate_final_c5_contributions
+from Reports.diagnostics.FinalC5ContributionDiagnostics import evaluate_final_c5_contributions
 from Numerical.optimisation.BenchmarkSensitivity import run_t3_sensitivity_scan
 from Numerical.Pipeline import build_sm_weinberg_initial_conditions
 from Numerical.optimisation.ScanConfig import build_uv_state_from_config

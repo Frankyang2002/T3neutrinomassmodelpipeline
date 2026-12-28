@@ -16,9 +16,9 @@ import numpy as np
 
 ROOT=Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
-from validation.provisional import T3ExtendedLowEnergyStudy as LE
-from validation.provisional import T3ExtendedConventionLedger as LEDGER
-from validation.provisional import T3RGAssistedExtendedC5 as BR
+from Numerical.observables.conditional import T3ExtendedLowEnergyStudy as LE
+from validation.conventions import convention_ledger as LEDGER
+from Numerical.observables.conditional import T3RGAssistedExtendedC5 as BR
 from tests.python.test_rg_assisted_extended_c5 import fixture_scenario, synthetic_uv
 
 

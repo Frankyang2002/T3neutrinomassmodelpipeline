@@ -3,7 +3,7 @@ from pathlib import Path
 import sympy as sp
 import pytest
 
-from validation.ValidateC12C5Mixing import extract_matrix, validate
+from validation.rge.c5_llss_mixing import extract_matrix, validate
 
 @pytest.fixture
 def audit():

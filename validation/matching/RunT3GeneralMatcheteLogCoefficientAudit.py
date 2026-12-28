@@ -45,7 +45,7 @@ def coefficient_path(model: str) -> Path:
         return MIXED_SOURCE / ({'B_-1':'B_m1_final',
                     'C_-1':'C_m1_final'}[model]+
                     '_one_loop_probe_weinberg_ordered_coefficient.inputform.txt')
-    from validation.matching.conditional import RunT3GeneralAll16FromReference as general
+    from Numerical.sources import ConditionalReferenceInputs as general
     return general.general_coefficient_path(model)
 
 

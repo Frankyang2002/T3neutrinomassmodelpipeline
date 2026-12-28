@@ -13,9 +13,7 @@ import json
 from pathlib import Path
 from typing import Mapping
 
-from validation.rge.T3RunningQuarticTensor import (
-    QuarticEvidenceError, RunningQuarticBasis, expected_scalar_symbols,
-)
+from validation.rge.quartic_beta_reference import QuarticEvidenceError, RunningQuarticBasis, expected_scalar_symbols
 
 CERT_STATUS = 'ExactTensorAndExplicitPrefactorAlgebraPassed'
 CERT_BLOCK = 'ExactAlgebraPassed'

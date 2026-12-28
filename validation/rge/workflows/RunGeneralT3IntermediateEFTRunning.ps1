@@ -38,7 +38,7 @@ foreach ($model in $Models) {
     $safe = $model.Replace('+','p').Replace('-','m')
     $beta = Join-Path $outdir "stage34_${safe}_eft1_full_betas.json"
     Write-Host "Stage34 exporting $model EFT1 betas ..."
-    & wolframscript -file .\Lagrangian\matching\native\ExportGeneralT3EFT1OneLoop.wl ([string]$rep[0]) ([string]$rep[1]) ([string]$rep[2]) $alpha $beta
+    & wolframscript -file .\validation\rge\native_reference\ExportGeneralEFT1Betas.wl ([string]$rep[0]) ([string]$rep[1]) ([string]$rep[2]) $alpha $beta
     if ($LASTEXITCODE -ne 0) { throw "Stage34 RGBeta EFT1 export failed: $model" }
     & python -m validation.rge.legacy.IntermediateEFTRunning --model $model
     if ($LASTEXITCODE -ne 0) { throw "Stage34 supported EFT1 numerical integration failed: $model" }

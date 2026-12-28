@@ -1,5 +1,7 @@
 # T3 research pipeline
 
+Latest physics extension: [general Cartesian quartics, matching and all-phase validity boundaries](docs/LAGRANGIAN_PHYSICS_ALL_PHASES.md). Native matching is still conditional; the general Cartesian basis is independent of the named Wolfram coupling dictionary.
+
 Current validation ownership: [physics validation consolidation](docs/PHYSICS_VALIDATION_LAYOUT.md). Historical campaigns are archived; remaining conditional physics references are not promoted to production.
 
 Current input and maintenance layout: [configuration and output organisation](docs/INPUT_MAINTENANCE_LAYOUT.md).
@@ -42,7 +44,7 @@ wolframscript -code 'Needs["Matchete`"]; Needs["RGBeta`"]; Print[$Version]'
 
 The first native run builds general UV and EFT1 renormalisable interactions and RGEs. Omit --model and choose a new study and run ID for the catalogue. B_-1 and C_-1 retain a mixed mass basis limitation in Matchete. The second run uses restricted matching. Its default CLI order is now UV → remove F at MF → remove all scalars at MS → SMEFT. Explicit threshold groups remain available for legacy studies. Native products go under output/ and Reports/output/. There is no automatic general-symbolic to general-numerical matching bridge.
 
-Use pipeline.py scan --help and pipeline.py fit --help for the original scan and bounded optimiser. A real fit needs a compatible scan configuration with parameter bounds, generated trajectory inputs and a successful seed result. The frozen reference configs are inputs under configs/benchmarks/fitted_reference/. The optimiser unit test uses a toy residual. It does not reproduce a physics fit.
+Use pipeline.py scan --help and pipeline.py fit --help for the original scan and bounded optimiser. A real fit needs a compatible scan configuration with parameter bounds, generated trajectory inputs and a successful seed result. The frozen reference configs are inputs under configs/benchmarks/. The optimiser unit test uses a toy residual. It does not reproduce a physics fit.
 
 To regenerate the scalar definitions from the included manifest, run in a clean working copy. These commands rewrite tracked source files.
 
@@ -200,4 +202,11 @@ In this mode use the following scale assignments.
 
 The solver reconstructs the dimensionless EFT1 background from MS up to MF. The real mass matrix and Wilson coefficients evolve down. All heavy scalars are removed together using the evolved MS mass matrix. The Higgs mass parameter participates in the quadratic evolution. The low-energy calculation still uses a fixed electroweak vev without a fit to the Higgs potential.
 
-The improved hard term uses MF quartics. The strict reference uses MS quartics throughout the one-loop amplitude, with the same evolved MS masses as the direct UV comparison. The two hard terms are stored separately in inputs/wilson_at_MS.npz. See scalar_running in manifest.json and the full matrices in inputs/background.npz. Scalar running is restricted to the unbroken Z2-even potential and inert heavy scalars. No extra Yukawa couplings, UV evolution or complete finite threshold calculation is implied.
+The improved hard term uses MF quartics. The default strict reference uses MS quartics throughout the one-loop amplitude, with the same evolved MS masses as the direct UV comparison. Dynamic scalar inputs can instead select strict_reference_scale="MF" for a common MF fixed-order background; see the phase 2 documentation. The two hard terms are stored separately in inputs/wilson_at_MS.npz. See scalar_running in manifest.json and the full matrices in inputs/background.npz. Scalar running is restricted to the unbroken Z2-even potential and inert heavy scalars. No extra Yukawa couplings, UV evolution or complete finite threshold calculation is implied.
+
+### Current validation and reference ownership
+
+See [validation consolidation](docs/VALIDATION_FINAL_LAYOUT.md) for maintained paths, retired commands, source-gating limitations, and verification results. The old class-specific conditional and one-scale fit campaigns are archived, not alternate production entry points.
+
+
+Current [Lagrangian physics phase 2](docs/LAGRANGIAN_PHYSICS_PHASE2.md). Previous [Lagrangian physics phase 1](docs/LAGRANGIAN_PHYSICS_PHASE1.md). Previous [Lagrangian architecture](docs/LAGRANGIAN_ARCHITECTURE_LAYOUT.md). Previous [Lagrangian workflow consolidation](docs/LAGRANGIAN_WORKFLOW_LAYOUT.md). Previous [Lagrangian complexity cleanup](docs/LAGRANGIAN_COMPLEXITY_LAYOUT.md). Matching layout: [native matching organisation and command migration](docs/NATIVE_MATCHING_LAYOUT.md). Previous [joint scalar-threshold reference layout](docs/VALIDATION_GENERAL_LAYOUT.md).

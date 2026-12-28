@@ -16,7 +16,7 @@ If[FileExistsQ[T3A14Output] || FileExistsQ[T3A14Output <> ".partial"],
   Print["v14 BLOCKED: refusing to overwrite existing native result/partial"];Exit[6]];
 T3A14Root = DirectoryName[ExpandFileName[$InputFileName], 4];
 T3A14Sources = {"RGE/running/rgbeta/T3RGBetaModel.wl",
-  "validation/rge/RGBetaNativeAccess.wl",
+  "RGE/general/wolfram/RGBetaNativeAccess.wl",
   "validation/rge/native_reference/RunT3ParallelANativeQuarticProjectorsV14.wl"};
 If[!AllTrue[T3A14Sources, FileExistsQ[FileNameJoin[{T3A14Root,#}]] &],
   Print["v14 BLOCKED: source missing"];Exit[2]];
@@ -31,7 +31,7 @@ If[Length[T3A14EnabledFlags] > 0,
 If[CheckAbort[Check[Needs["RGBeta`"];True,$Failed],$Aborted] =!= True,
   Print["v14 BLOCKED: installed RGBeta not available"];Exit[4]];
 Get[FileNameJoin[{T3A14Root,"RGE","running","rgbeta","T3RGBetaModel.wl"}]];
-Get[FileNameJoin[{T3A14Root,"validation", "rge", "RGBetaNativeAccess.wl"}]];
+Get[FileNameJoin[{T3A14Root,"RGE", "general", "wolfram", "RGBetaNativeAccess.wl"}]];
 (* RGBeta v1.2.0 defines these with PackageScope, not PackageExport.
    Unqualified Lam/RefineGroupStructures used in v10/v13 were Global` symbols
    and therefore produced unevaluated Lam, not numerical quartic responses. *)

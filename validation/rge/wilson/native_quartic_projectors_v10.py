@@ -28,7 +28,7 @@ STATUS = ('NativeRGBetaRealQuarticProjector150DiagonalAnd58PortalResponsesVerifi
           'NonportalRankAndComplexActionStillConditional')
 SOURCE_FILES = (
     'RGE/running/rgbeta/T3RGBetaModel.wl',
-    'validation/rge/RGBetaNativeAccess.wl',
+    'RGE/general/wolfram/RGBetaNativeAccess.wl',
     'validation/rge/native_reference/RunT3ParallelANativeQuarticProjectorsV10.wl',
 )
 SPECIAL = (

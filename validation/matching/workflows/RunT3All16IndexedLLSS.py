@@ -15,7 +15,7 @@ import numpy as np
 
 from Numerical.matching.ScalarMatching import b0bar
 from validation.rge.All16ConditionalFullWilsonTrial import original_scalar_generators
-from validation.rge.Aminus4EFT1Couplings import su2_generators
+from RGE.running.intermediate.Aminus4EFT1Couplings import su2_generators
 from Numerical.sources.OperatorBasis import project_ordered_term
 from Numerical.running.Wilson import gauge_ward_residual
 from validation.rge.CheckT3All16LLSSQuartic import bubble_response
@@ -23,14 +23,14 @@ from validation.matching.CheckT3All16SignedBaselinePortal import (
     ALL_MODELS, COUPLING, EPSILON, MASSES, MU_F, MU_S, REPRESENTATIONS, SCALAR_SQUARES,
     TOL, archived_data_dir, insist, original_basis, portal_tensor, read_json, relative, sha,
 )
-from validation.matching.CheckT3BCMajoranaIndexedLLSS import combine, parse_term, project, select_rows
+from validation.matching.bc_majorana_llss import combine, parse_term, project, select_rows
 from validation.rge.RunT3BCMajoranaLLSSQuarticAudit import llss
 
 MAJORANA = {"B_-1", "C_-1"}
 GENERAL_YUKAWA_MODELS = ("A_-2", "A_+0", "D_-2", "D_+0", "E_-2", "E_+0")
 PARTS = ("tree", "pole", "log", "regular", "hard")
 ROOT = Path(__file__).resolve().parents[3]
-EXPORTER = ROOT / "Lagrangian/matching/native/RunT3BCMajoranaIndexedLLSS.wl"
+EXPORTER = ROOT / "validation/matching/workflows/RunT3IndexedLLSS.wl"
 
 
 def group_projector(operator, registry, model, source_index, *, component_basis=None):
@@ -191,7 +191,7 @@ def audit(path, model):
 
 def audit_general(path, model):
     """Validate the extra neutral-scalar Yukawa at the split fermion threshold."""
-    from validation.matching.workflows.RunT3All16GeneralFixedOrder import MANIFEST, TENSORS, numerator, probe_inputs
+    from validation.matching.workflows.fixed_order_references import runt3_all16_general_fixed_order_MANIFEST as MANIFEST, TENSORS, numerator, probe_inputs
     from validation.matching.T3GeneralLLSSGauge import neutral_reflection
 
     source = read_json(TENSORS)["models"][model]

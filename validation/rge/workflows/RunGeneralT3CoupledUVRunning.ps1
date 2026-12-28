@@ -20,7 +20,7 @@ try {
         $token = $model.Replace('+','p').Replace('-','m')
         $path = "output/general_t3_stage22/stage31_${token}_full_uv_betas.json"
         Write-Host "Stage31 exporting $model ..."
-        & wolframscript -file .\Lagrangian\matching\native\ExportGeneralT3AllModelsUVOneLoop.wl $model $path
+        & wolframscript -file .\validation\rge\native_reference\ExportGeneralUVBetas.wl $model $path
         if ($LASTEXITCODE -ne 0) { throw "Stage31 RGBeta export failed: $model" }
         & python -m validation.rge.legacy.CoupledUVRunning --model $model
         if ($LASTEXITCODE -ne 0) { throw "Stage31 UV integration failed: $model" }

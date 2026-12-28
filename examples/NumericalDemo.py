@@ -159,7 +159,7 @@ def make_fixture(model:str, directory:Path, *, mu_f:float=100000.,
 def make_all_fixtures(directory:Path) -> dict[str,tuple[Path,Path]]:
     return {model:make_fixture(model,directory) for model in ALL_MODELS}
 
-def example(model, directory, native=False, matched=False, light=False, dynamic=False, uv=False):
+def example(model, directory, native=False, matched=False, light=False, dynamic=False, uv=False, general_quartics=False):
     """Generate one reproducible diagnostic from the shared mass/flavour point."""
     from importlib.resources import files
     from common.T3Model import SPECIAL, MIXED, SELF_S1, SELF_S2
@@ -198,6 +198,16 @@ def example(model, directory, native=False, matched=False, light=False, dynamic=
         cfg[key] = [8e4,1e5,1.2e5]
         if model in SELF_S1|SELF_S2:
             cfg['YConj'] = {k:(.25*np.array(v[0])).tolist() for k,v in cfg['Y'].items()}
+    if general_quartics:
+        if not uv or native: raise ValueError('General quartic demo requires Cartesian UV mode')
+        from Numerical.running.Cartesian import quartic_singlet_count,QUARTIC_BASIS_VERSION
+        from common.T3Model import ALL_MODELS
+        rng=np.random.default_rng(420+ALL_MODELS.index(model))
+        for key in ('lambda5','lambdaT3','scalar_self_uv'):cfg.pop(key,None)
+        cfg['quartic_basis_coefficients']={'version':QUARTIC_BASIS_VERSION,
+            'HHSS':rng.uniform(-.08,.08,quartic_singlet_count(model,2)).tolist(),
+            'SSSS':rng.uniform(-.08,.08,quartic_singlet_count(model,0)).tolist()}
+        # Diagnostic points, not a boundedness or phenomenology claim.
     directory.mkdir(parents=True,exist_ok=True)
     path = directory/'fermion.json'
     path.write_text(json.dumps(cfg,indent=2)+'\n')

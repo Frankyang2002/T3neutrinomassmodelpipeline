@@ -25,13 +25,29 @@ class InputMaintenanceTests(unittest.TestCase):
 
     def test_frozen_benchmarks_relocated_with_identical_bytes(self):
         ledger = json.loads((ROOT / "docs/INPUT_MAINTENANCE_RETIREMENTS.json").read_text())
-        manifest = json.loads((ROOT / "configs/benchmarks/fitted_reference/benchmark_manifest.json").read_text())
+        manifest = json.loads((ROOT / "configs/benchmarks/benchmark_manifest.json").read_text())
         self.assertEqual(len(manifest["models"]), 16)
         for row in manifest["models"]:
             path = ROOT / row["config_path"]
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             self.assertEqual(digest, row["sha256"])
             self.assertEqual(digest, ledger["benchmarks/fitted_reference/" + path.name]["sha256"])
+
+    def test_benchmark_directory_has_only_frozen_inputs(self):
+        directory = ROOT / "configs/benchmarks"
+        manifest = json.loads((directory / "benchmark_manifest.json").read_text())
+        expected = {"README.md", "benchmark_manifest.json"} | {
+            Path(row["config_path"]).name for row in manifest["models"]
+        }
+        self.assertEqual({p.name for p in directory.iterdir()}, expected)
+        self.assertEqual(len(expected), 18)
+        ledger = json.loads((ROOT / "docs/BENCHMARK_RETIREMENTS.json").read_text())
+        for old, row in ledger.items():
+            self.assertFalse((ROOT / old).exists(), old)
+            replacement = row["replacement"]
+            if replacement and Path(old).name not in {"benchmark_manifest.json", "README.md"}:
+                self.assertEqual(hashlib.sha256((ROOT / replacement).read_bytes()).hexdigest(),
+                                 row["sha256"], replacement)
 
     def test_legacy_target_resolves_to_same_bytes(self):
         for suffix in ("no", "io"):

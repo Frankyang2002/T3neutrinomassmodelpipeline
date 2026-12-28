@@ -1,13 +1,13 @@
-"""Run with python -m unittest discover -s validation/normalisation -p test_*.py -v."""
+"""Run with python -m unittest discover -s validation/conventions -p test_*.py -v."""
 
 import importlib.util
 from pathlib import Path
 import unittest
 import numpy as np
 try:
-    from validation.normalisation import audit
+    from validation.conventions import audit
 except ModuleNotFoundError:
-    import validation.normalisation.audit as audit
+    import validation.conventions.audit as audit
 
 class ScalingTests(unittest.TestCase):
     def setUp(self):
@@ -90,9 +90,9 @@ class ScalingTests(unittest.TestCase):
 class CoupledIVPTests(unittest.TestCase):
     def test_two_stage_coupled_equivariance(self):
         try:
-            from validation.normalisation.ivp_regression import integration
+            from validation.conventions.ivp_regression import integration
         except ModuleNotFoundError:
-            from validation.normalisation.ivp_regression import integration
+            from validation.conventions.ivp_regression import integration
         x=(audit.synthetic_matrix(121),audit.synthetic_matrix(122))
         original=integration(x)
         multiplied=integration(x,scale=-3)

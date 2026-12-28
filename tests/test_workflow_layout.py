@@ -62,6 +62,59 @@ for old, row in PHYSICS_VALIDATION.items():
         CURRENT_MOVES[old] = row["replacement"]
 
 
+VALIDATION_FINAL = json.loads((ROOT / "docs/VALIDATION_FINAL_RETIREMENTS.json").read_text())
+for old, row in VALIDATION_FINAL.items():
+    assert old not in RETIRED and old not in CURRENT_MOVES, old
+    if row["replacement"] is None:
+        RETIRED[old] = row
+    else:
+        CURRENT_MOVES[old] = row["replacement"]
+
+VALIDATION_DEEP = json.loads((ROOT / "docs/VALIDATION_DEEP_RETIREMENTS.json").read_text())
+for old, row in VALIDATION_DEEP.items():
+    assert old not in RETIRED and old not in CURRENT_MOVES, old
+    if row["replacement"] is None:
+        RETIRED[old] = row
+    else:
+        CURRENT_MOVES[old] = row["replacement"]
+
+
+VALIDATION_GENERAL = json.loads((ROOT / "docs/VALIDATION_GENERAL_RETIREMENTS.json").read_text())
+for old, row in VALIDATION_GENERAL.items():
+    assert old not in RETIRED and old not in CURRENT_MOVES, old
+    if row["replacement"] is None:
+        RETIRED[old] = row
+    else:
+        CURRENT_MOVES[old] = row["replacement"]
+
+
+NATIVE_MATCHING = json.loads((ROOT / "docs/NATIVE_MATCHING_RETIREMENTS.json").read_text())
+for old, row in NATIVE_MATCHING.items():
+    assert old not in RETIRED and old not in CURRENT_MOVES, old
+    if row["replacement"] is None:
+        RETIRED[old] = row
+    else:
+        CURRENT_MOVES[old] = row["replacement"]
+
+
+BENCHMARK_LAYOUT = json.loads((ROOT / "docs/BENCHMARK_RETIREMENTS.json").read_text())
+for old, row in BENCHMARK_LAYOUT.items():
+    assert old not in RETIRED and old not in CURRENT_MOVES, old
+    if row["replacement"] is None:
+        RETIRED[old] = row
+    else:
+        CURRENT_MOVES[old] = row["replacement"]
+
+
+LAGRANGIAN_COMPLEXITY = json.loads((ROOT / "docs/LAGRANGIAN_COMPLEXITY_RETIREMENTS.json").read_text())
+for old, row in LAGRANGIAN_COMPLEXITY.items():
+    assert old not in RETIRED and old not in CURRENT_MOVES, old
+    if row["replacement"] is None:
+        RETIRED[old] = row
+    else:
+        CURRENT_MOVES[old] = row["replacement"]
+
+
 def current_destination(path):
     """Follow documented relocation and retirement; never infer a missing file is retired."""
     path = LEDGER["moves"].get(path, path)
@@ -201,16 +254,37 @@ class WorkflowLayoutTests(unittest.TestCase):
                     self.assertEqual(kind, "legacy-common-scale")
                     np.testing.assert_allclose(obj.evaluate(None,None),expected,rtol=1e-15,atol=1e-22)
 
+    def test_hierarchical_reference_requires_every_readiness_field(self):
+        from tempfile import TemporaryDirectory
+        from copy import deepcopy
+        from validation.matching.conditional.reference_kernels import verify_hierarchical_artifact
+        good = {"status":"Success","scheme":"fixed_order_one_loop_MSbar_hierarchical",
+                "renormalized_hard_threshold":{"status":"Success"},
+                "combined":{"ready_for_physical_majorana_numerics":True},
+                "direct_running_contribution":{"manifestly_symmetric_under_pq":True}}
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp)/"coefficient.json"
+            p.write_text(json.dumps(good))
+            verify_hierarchical_artifact(p)
+            for key in good:
+                for bad in (None,False,{},[]):
+                    row = deepcopy(good)
+                    row[key] = bad
+                    p.write_text(json.dumps(row))
+                    with self.subTest(key=key,bad=bad), self.assertRaisesRegex(ValueError,"not validated"):
+                        verify_hierarchical_artifact(p)
+
+
     def test_merged_exact_four_spinor_witness(self):
-        from validation.normalisation.spinor.spinors import four_spinor_probe
-        evidence = ROOT / "validation/normalisation/physical_normalisation/parallel_A_spinor/evidence/exact_weyl_algebra.json"
+        from validation.conventions.spinor.spinors import four_spinor_probe
+        evidence = ROOT / "validation/conventions/physical_normalisation/parallel_A_spinor/evidence/exact_weyl_algebra.json"
         result = four_spinor_probe()
         self.assertEqual(result, json.loads(evidence.read_text(encoding="utf-8")))
         self.assertFalse(result["physical_source_certified"])
 
     def test_conditional_d2_rotation_and_frozen_wilson(self):
         import numpy as np
-        from validation.matching.self_bilinear.RunDMinus2CorrectedEFT1 import triplet_rotation, corrected_portal
+        from validation.matching.self_bilinear.d2_corrected_running import triplet_rotation, corrected_portal
         from validation.rge.workflows.RunT3EFT1LLSSIsolation import _frozen_wilson_beta
         from validation.rge.wilson.adm import SYMMETRIC_TERMS
         r = triplet_rotation()
@@ -225,3 +299,35 @@ class WorkflowLayoutTests(unittest.TestCase):
         self.assertEqual(status, "exactly_frozen_EFT1_Wilson_beta")
         for value in terms.values():
             np.testing.assert_array_equal(value, np.zeros_like(c))
+
+    def test_general_validation_inventory_all16(self):
+        """One parameterised source/inventory and independent SU(2) trace check."""
+        from fractions import Fraction
+        from common.T3Model import ALL_MODELS, CLASS_DIMS, model_label, long_name
+        from Lagrangian.model.SymbolicStudy import audit, predict
+        from validation.direct_one_loop.RunT3DirectOneLoop import models
+        from validation.conventions.group_factors.T3GeneralGroupFactorProjection import C2, T2
+        from RGE.group_factors.core.RepresentationFactors import su2_quadratic_casimir_from_dimension
+        inventory = audit()
+        direct = dict(models())
+        self.assertEqual(set(direct), set(ALL_MODELS))
+        self.assertEqual(set(inventory["models"]), set(ALL_MODELS))
+        self.assertEqual(inventory["quadratic_slots"], 8)
+        for model in ALL_MODELS:
+            with self.subTest(model=model):
+                label, alpha = model.split("_")
+                self.assertEqual(direct[model], long_name(model_label(*CLASS_DIMS[label], int(alpha))))
+                self.assertTrue((ROOT / "configs/benchmarks" /
+                                 (direct[model] + ".json")).is_file())
+                dims = [int(x) for x in re.search(r"dS1_(\d+)_dS2_(\d+)_dF_(\d+)", direct[model]).groups()]
+                row = inventory["models"][model]
+                self.assertEqual(predict(*dims[:2], row["alpha"]), row["holomorphic_mass_operators"])
+                for d in dims:
+                    # Explicit trace of T3^2 in the weight basis; no assumed
+                    # quadratic-Casimir formula for the independent check.
+                    index = sum(Fraction(d - 1 - 2*k, 2)**2 for k in range(d))
+                    self.assertEqual(index, T2(d))
+                    self.assertEqual(3*index/d, C2(d))
+                    self.assertEqual(3*index/d, su2_quadratic_casimir_from_dimension(d))
+        self.assertFalse(inventory["matchete_rgbeta_coupling_map_certified"])
+        self.assertFalse(inventory["mass_threshold_matching_completed"])

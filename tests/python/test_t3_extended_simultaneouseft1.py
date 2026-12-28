@@ -6,7 +6,7 @@ import numpy as np
 from tests.python.test_t3_quartic_wilson_bridge import fixture
 from validation.rge.T3ExtendedSimultaneousEFT1 import (
     JointEFT1Adapter, integrate_extended_eft1)
-from validation.rge.T3RunningQuarticTensor import QuarticEvidenceError
+from validation.rge.quartic_beta_reference import QuarticEvidenceError
 
 
 def setup(evolving=True):

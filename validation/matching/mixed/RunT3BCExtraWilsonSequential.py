@@ -88,7 +88,7 @@ def certify_saved_selected_source(model: str, stage17: Mapping[str, Any],
     the current four Stage17 expressions *exactly*, not only a status field.
     This is a reuse of the saved certificate, NOT a new full tensor audit.
     """
-    from validation.provisional.GeneralT3WeinbergProjection import (
+    from Numerical.running.conditional.GeneralT3WeinbergProjection import (
         _analytic_mixed_template, verify_production_c5_normalization,
     )
     stage_name = STAGE_NAMES[model]
@@ -155,7 +155,7 @@ class EFT1TrajectoryView:
 def running_scalar_background(model: str, record: Mapping[str,Any],
                               sidecar: Mapping[str,Any], *, samples: int) -> tuple[EFT1TrajectoryView,dict]:
     """Reintegrate *only EFT1* and verify parity with its saved endpoint."""
-    from validation.provisional.GeneralT3ScalarRGState import (
+    from Numerical.running.conditional.GeneralT3ScalarRGState import (
         GeneralT3ScalarRGState,pack_general_scalar_state,
         unpack_general_scalar_state,
     )
@@ -230,10 +230,10 @@ def selected_source_integral(model: str, stage17: Mapping[str,Any],
                              view: EFT1TrajectoryView,
                              masses: np.ndarray, y1:np.ndarray,y2:np.ndarray) -> tuple[np.ndarray,dict,dict]:
     """Reuse Stage18 component integration and Stage19 SU2 projection unchanged."""
-    from validation.provisional.GeneralT3ExtraWilsonTransport import (
+    from Numerical.running.conditional.GeneralT3ExtraWilsonTransport import (
         compile_stage17_sources,integrate_source_over_eft1,
     )
-    from validation.provisional.GeneralT3WeinbergProjection import (
+    from Numerical.running.conditional.GeneralT3WeinbergProjection import (
         project_stage18_integral,
     )
     components=compile_stage17_sources(STAGE_NAMES[model],stage17)
@@ -249,10 +249,10 @@ def frozen_selected_source(model: str, stage17: Mapping[str,Any],
                            view: EFT1TrajectoryView,
                            masses:np.ndarray,y1:np.ndarray,y2:np.ndarray) -> np.ndarray:
     """Independent constant-quartic control using the same verified source tensor."""
-    from validation.provisional.GeneralT3ExtraWilsonTransport import (
+    from Numerical.running.conditional.GeneralT3ExtraWilsonTransport import (
         compile_stage17_sources,frozen_seed_flavor_contractions,
     )
-    from validation.provisional.GeneralT3WeinbergProjection import (
+    from Numerical.running.conditional.GeneralT3WeinbergProjection import (
         _analytic_mixed_template,
     )
     components=compile_stage17_sources(STAGE_NAMES[model],stage17)
@@ -308,7 +308,7 @@ def compute(model: str, *,folder:Path,out:Path, direct_output_id: str=DIRECT_OUT
     certificate,normalization=certify_saved_selected_source(model,stage17,stage19,
                                                              seed,wilson,matched)
     if reverify_tensors:
-        from validation.provisional.GeneralT3WeinbergProjection import (
+        from Numerical.running.conditional.GeneralT3WeinbergProjection import (
             verify_full_seed_weinberg_projection,
         )
         check=verify_full_seed_weinberg_projection(STAGE_NAMES[model],seed,stage17)

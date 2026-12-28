@@ -22,7 +22,7 @@ If[!AssociationQ[reg] || Length[Keys[Lookup[reg,"models",<||>]]] =!= 16,
 load = CheckAbort[Check[Needs["RGBeta`"]; True,$Failed],$Aborted];
 If[load =!= True,Print["RGBeta package unavailable"];Exit[3]];
 Get[FileNameJoin[{root,"RGE","running","rgbeta","T3RGBetaModel.wl"}]];
-Get[FileNameJoin[{root,"validation", "rge", "RGBetaNativeAccess.wl"}]];
+Get[FileNameJoin[{root,"RGE", "general", "wolfram", "RGBetaNativeAccess.wl"}]];
 
 T3Stage22InspectRGBeta[] := Module[{rows=<||>, label, settings, meta,
   old, new, expected, symbols, info, record, build, ext, registered},

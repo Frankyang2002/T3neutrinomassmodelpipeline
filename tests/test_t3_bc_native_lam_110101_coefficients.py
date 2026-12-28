@@ -5,9 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 import pytest
 
-from validation.matching.VerifyT3BCNativeLam110101Coefficients import (
-    FORMAT, MODELS, STATUS, SYMBOLS, verify,
-)
+from validation.matching.bc_native_action import verifyt3bc_native_lam110101_coefficients_FORMAT as FORMAT, verifyt3bc_native_lam110101_coefficients_MODELS as MODELS, STATUS, SYMBOLS, verifyt3bc_native_lam110101_coefficients_verify as verify
 
 
 def fixture():

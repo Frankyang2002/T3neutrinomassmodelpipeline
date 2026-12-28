@@ -109,7 +109,7 @@ def master_weinberg_template()->np.ndarray:
 
 def project_master(amplitude:np.ndarray, *, strict:bool=True, tol:float=1e-7)->tuple[np.ndarray,float]:
     """Use source implementation's full SU2 tensor projection, not only pivot."""
-    from validation.rge.source_response.FullSU2SourceResponse import project_weinberg
+    from validation.rge.source_response.full_su2_response import project_weinberg
     a=np.asarray(amplitude,complex)
     require(a.shape==(3,3,2,2,4,4) and np.isfinite(a).all(),
             'Full complex LLHH [3,3,2,2,4,4] amplitude is required')
@@ -292,7 +292,7 @@ def compute_from_arrays(c_ms:np.ndarray,quartic_ms:np.ndarray,
 def run(root:Path, output:Path,*, wilson_root:Path=DEFAULT_WILSON,
         vev_gev:float=246.22)->dict:
     """Read-only source checks then one joint heavy-scalar threshold."""
-    from validation.rge import Aminus4EFT1Couplings as eft
+    from RGE.running.intermediate import Aminus4EFT1Couplings as eft
     from validation.rge.Aminus4ConditionalFullWilson import (
         load_contract, FORMAT as WILSON_FORMAT)
     root=Path(root).resolve()

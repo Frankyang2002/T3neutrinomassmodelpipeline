@@ -15,9 +15,9 @@ import numpy as np
 # Real project imports its authoritative Aminus4EFT1Couplings. This minimal
 # fallback exists only for running these tests in a source-file-only environment.
 try:
-    from validation.rge.Aminus4EFT1Couplings import su2_generators
+    from RGE.running.intermediate.Aminus4EFT1Couplings import su2_generators
 except ModuleNotFoundError:
-    fake_su2=types.ModuleType('validation.rge.Aminus4EFT1Couplings')
+    fake_su2=types.ModuleType('RGE.running.intermediate.Aminus4EFT1Couplings')
     def su2_generators(dim):
         spin=(dim-1)/2; ms=[spin-i for i in range(dim)]
         plus=np.zeros((dim,dim),complex)
@@ -27,7 +27,7 @@ except ModuleNotFoundError:
         minus=plus.conj().T
         return ((plus+minus)/2,(plus-minus)/(2j),np.diag(ms).astype(complex))
     fake_su2.su2_generators=su2_generators
-    sys.modules['validation.rge.Aminus4EFT1Couplings']=fake_su2
+    sys.modules['RGE.running.intermediate.Aminus4EFT1Couplings']=fake_su2
 
 from validation.rge.T3A4NativeWilsonBridge import (
     NativeWilsonBridgeError, _SOURCE_CG, derive_triplet_map,
@@ -229,7 +229,7 @@ class NativeCGBridgeTests(unittest.TestCase):
         # Interface-level test: use solved, labelled Batch1 arrays instead of
         # starting a new renormalizable RGBeta calculation.
         from validation.matching.aminus4.RunT3A4WilsonMixing import build_running_context
-        from validation.rge.Aminus4EFT1Couplings import su2_generators as su2
+        from RGE.running.intermediate.Aminus4EFT1Couplings import su2_generators as su2
         from types import SimpleNamespace
         names=('g2','g3','gY','lambda12','lambdaH','lambdaH1','lambdaH2',
                'lambdaH2Adj','lambdaS1','lambdaS2','lambdaS2Adj','lambdaT3',
@@ -237,7 +237,7 @@ class NativeCGBridgeTests(unittest.TestCase):
         manifest={'model':'A_-4','coupling_order':{'eft1':list(names)}}
         fake_native=types.ModuleType('validation.matching.background.general_batch1_api')
         fake_native.NativeBatch1Trajectory=SimpleNamespace(load=lambda _:SimpleNamespace(manifest=manifest))
-        basis=types.ModuleType('validation.rge.Aminus4EFT1Couplings')
+        basis=types.ModuleType('RGE.running.intermediate.Aminus4EFT1Couplings')
         basis.BETA_NAMES=frozenset(names)
         basis.F_LABELS=tuple('f'+str(i) for i in range(45))
         basis.S_LABELS=tuple('s'+str(i) for i in range(12))
@@ -267,7 +267,7 @@ class NativeCGBridgeTests(unittest.TestCase):
             np.savez(folder/'trajectories.npz',**arrays)
             with patch.dict(sys.modules,{
                 'validation.matching.background.general_batch1_api':fake_native,
-                'validation.rge.Aminus4EFT1Couplings':basis,
+                'RGE.running.intermediate.Aminus4EFT1Couplings':basis,
                 'validation.rge.T3EFT1WilsonODETransport':parent}):
                 tr=build_running_context(folder,1e5,1e3)
             np.testing.assert_array_equal(tr.mu,mu[::-1])
@@ -277,7 +277,7 @@ class NativeCGBridgeTests(unittest.TestCase):
 
     def test_full_tree_master_orbits_and_polynomial(self):
         names=tuple(f'L[{p},{i}]' for p in (1,2,3) for i in (1,2))
-        fake=types.ModuleType('validation.rge.Aminus4EFT1Couplings')
+        fake=types.ModuleType('RGE.running.intermediate.Aminus4EFT1Couplings')
         fake.F_LABELS = names + tuple(f'x{k}' for k in range(39))
         fake.FI = {x:i for i,x in enumerate(fake.F_LABELS)}
         fake.su2_generators = su2_generators
@@ -285,7 +285,7 @@ class NativeCGBridgeTests(unittest.TestCase):
             'S1[1,R]','S1[1,I]') + tuple(f'S2[{m},{ri}]'
                 for m in (1,2,3) for ri in ('R','I'))
         w,_=three_flavour_wbar(first_boundary())
-        with patch.dict(sys.modules,{'validation.rge.Aminus4EFT1Couplings':fake}):
+        with patch.dict(sys.modules,{'RGE.running.intermediate.Aminus4EFT1Couplings':fake}):
             C=formal_tree_master(w,derive_triplet_map(seed()))
         self.assertEqual(C.shape,(45,45,12,12))
         self.assertTrue(np.allclose(C,C.swapaxes(0,1),atol=1e-26))

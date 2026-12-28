@@ -194,15 +194,13 @@ def load_canonical_general_exports(model: str, run_id: str, *,
     establish the physical Matchete <-> RGBeta parameter dictionary.
     """
     from Lagrangian.model import SymbolicStudy as canonical
-    from Lagrangian.model import ScalarInventory as scalar
-    from validation.lagrangian.AuditGeneralT3QuadraticBasis import audit
     from Numerical.matching.mass_basis.ScalarMassBasis import load_manifest, quadratic_kind
 
     if not isinstance(run_id, str) or not run_id or not all(
         c.isalnum() or c in "_-" for c in run_id
     ):
         raise ValueError("run_id must contain only letters, digits, underscore, hyphen")
-    models = audit()["models"]
+    models = canonical.audit()["models"]
     if model not in models:
         raise ValueError(f"Unknown ordinary T3 model {model!r}")
     if generate:
@@ -212,8 +210,8 @@ def load_canonical_general_exports(model: str, run_id: str, *,
             raise RuntimeError("Canonical full-general symbolic generation failed")
 
     folder = canonical.DEFAULT_DATA_ROOT / run_id / canonical.model_tag(model)
-    registry = canonical.load_json(scalar.REGISTRY)
-    manifest = load_manifest(scalar.MANIFEST)
+    registry = canonical.load_json(canonical.REGISTRY)
+    manifest = load_manifest(canonical.MANIFEST)
     source_hashes = canonical.fingerprint()
     entry = registry["models"][model]
     kind = quadratic_kind(manifest, model)

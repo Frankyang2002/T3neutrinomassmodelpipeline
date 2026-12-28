@@ -16,12 +16,12 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from validation.matching.mixed import RunGeneralT3NumericalC5 as num
-from validation.matching.workflows import RunGeneralT3ReferenceC5 as ref
+from validation.matching.workflows import fixed_order_references as ref
 
 
 def test_manifest_extract_and_mismatch(tmp_path):
-    slug = ref.REFERENCE_ID['B_-1'][0]
-    folder = tmp_path/'configs/benchmarks/fitted_reference'
+    slug = ref.run_generalt3_referencec5_REFERENCE_ID['B_-1'][0]
+    folder = tmp_path/'configs/benchmarks'
     folder.mkdir(parents=True)
     z = lambda value: {'real':value,'imag':0.}
     y = lambda value: {
@@ -50,7 +50,7 @@ def test_manifest_extract_and_mismatch(tmp_path):
     digest = sha256(path.read_bytes()).hexdigest()
     entries = [{
         'model':slug,'sha256':digest,
-        'config_path':'configs/benchmarks/fitted_reference/'+slug+'.json',
+        'config_path':'configs/benchmarks/'+slug+'.json',
     }]
     entries.extend({'model':f'other_{i}'} for i in range(15))
     manifest = {'models': entries}
@@ -63,7 +63,7 @@ def test_manifest_extract_and_mismatch(tmp_path):
     }
     parameter_path = tmp_path/'parameters.json'
     parameter_path.write_text(json.dumps(original), encoding='utf-8')
-    config = ref.make_transfer('B_-1', manifest, path, parameter_path)
+    config = ref.run_generalt3_referencec5_make_transfer('B_-1', manifest, path, parameter_path)
     assert config['fermion_masses_gev'] == [100000.,110000.,120000.]
     assert len(config['y1']) == 3 and len(config['y1'][0]) == 3
     assert config['reference_provenance']['mass_squared_difference_gev2'] == [100000.,70000.]
@@ -74,14 +74,14 @@ def test_manifest_extract_and_mismatch(tmp_path):
         bad = copy.deepcopy(frozen)
         bad['base_state']['ordinary']['mS2Sq'] = 9.e5
         path.write_text(json.dumps(bad), encoding='utf-8')
-        ref.make_transfer('B_-1', manifest, path, parameter_path)
+        ref.run_generalt3_referencec5_make_transfer('B_-1', manifest, path, parameter_path)
     path.write_text(json.dumps(frozen), encoding='utf-8')
     bad = copy.deepcopy(frozen)
     bad['base_state']['ordinary']['MF']['real'][0][1] = 4
     path.write_text(json.dumps(bad), encoding='utf-8')
     manifest['models'][0]['sha256'] = sha256(path.read_bytes()).hexdigest()
     with pytest.raises(ValueError, match='diagonal'):
-        ref.make_transfer('B_-1', manifest, path, parameter_path)
+        ref.run_generalt3_referencec5_make_transfer('B_-1', manifest, path, parameter_path)
 
 
 def test_exploratory_original_masses_and_labels(tmp_path):
@@ -89,7 +89,7 @@ def test_exploratory_original_masses_and_labels(tmp_path):
     params = ROOT/'output/general_t3_mass_eigen_matchete'
     if not (source/'B_m1_final_one_loop_probe.json').is_file():
         pytest.skip('Actual Matchete coefficient exports not installed')
-    config = num.read_json(ROOT/'validation/inputs/c5_illustrative.json')
+    config = num.read_json(ROOT/'validation/matching/mixed/c5_illustrative.json')
     result, _ = num.numerical_model('B_-1', config, source, params, tmp_path)
     assert result['fermion_masses_gev'] == [100000]
     assert result['max_abs_mnu_eV'] > 0
@@ -107,7 +107,7 @@ def test_multiple_fermion_mass_flavours_are_independently_evaluated(tmp_path):
     params = ROOT/'output/general_t3_mass_eigen_matchete'
     if not (source/'B_m1_final_one_loop_probe.json').is_file():
         pytest.skip('Actual Matchete coefficient exports not installed')
-    base = num.read_json(ROOT/'validation/inputs/c5_illustrative.json')
+    base = num.read_json(ROOT/'validation/matching/mixed/c5_illustrative.json')
     config = copy.deepcopy(base)
     for key in ('y1','y2'):
         for row in config[key]:

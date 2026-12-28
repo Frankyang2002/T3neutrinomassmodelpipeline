@@ -9,7 +9,7 @@ import sympy as sp
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from validation.provisional import GeneralT3WeinbergProjection as mod
+from Numerical.running.conditional import GeneralT3WeinbergProjection as mod
 
 
 def checked_normalization():

@@ -35,12 +35,9 @@ if str(ROOT) not in sys.path:
 import numpy as np
 
 from validation.rge import Aminus4EFT1Audit as audit
-from validation.rge import Aminus4EFT1Couplings as eft
-from validation.rge.Aminus4QuarticHessianIdentities import (
-    COORDINATES, beta_monomials_exact, evaluated_beta,
-    group_identities, monomial_json, restricted_coefficients,
-)
-from validation.rge.VerifyAminus4GlobalQuarticProjection import unit_point
+from RGE.running.intermediate import Aminus4EFT1Couplings as eft
+from validation.rge.quartic_gauge_checks import COORDINATES, aminus4_quartic_hessian_identities_beta_monomials_exact as beta_monomials_exact, evaluated_beta, group_identities, monomial_json, restricted_coefficients
+from validation.rge.quartic_projection_checks import unit_point
 
 PROJECTED_RAW = Path('output/a_minus4_eft1_batch2/A_m4_projected_raw.json')
 SOURCE_AUDIT = Path('output/a_minus4_eft1_batch2/A_m4_projection_audit.json')

@@ -22,7 +22,7 @@ from pathlib import Path
 import subprocess
 from typing import Any
 
-from validation.lagrangian.AuditGeneralT3QuadraticBasis import audit, ROOT
+from Lagrangian.model.SymbolicStudy import audit, ROOT
 
 RUNNER = ROOT / 'validation/lagrangian/UVBuildDiagnostics.wl'
 OUT = ROOT / 'output/general_t3_quadratic_eft1/matchete'

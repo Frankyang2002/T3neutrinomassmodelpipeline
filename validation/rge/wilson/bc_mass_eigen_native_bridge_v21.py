@@ -15,14 +15,8 @@ import re
 import numpy as np
 
 from Numerical.matching.mass_basis.ScalarMassBasis import EPS, MixedDoubletMassBasis, field_map, quadratic_mass_tensor_transport, verify_su2_covariance
-from validation.rge.wilson.complex_scalar_bridge_v19 import (
-    BC, MAT_FORMAT, MAT_STATUS, SPECIAL, V19Blocked,
-    native_document, sha as digest, matchete_number,
-    FORMAT as V19_FORMAT, STATUS as V19_STATUS,
-)
-from validation.rge.wilson.full_scalar_census_v20 import (
-    FORMAT as V20_FORMAT, STATUS as V20_STATUS,
-)
+from validation.rge.wilson.complex_channels import BC, MAT_FORMAT, MAT_STATUS, SPECIAL, V19Blocked, native_document, sha as digest, matchete_number, complex_scalar_bridge_v19_FORMAT as V19_FORMAT, complex_scalar_bridge_v19_STATUS as V19_STATUS
+from validation.rge.wilson.scalar_registry_census import full_scalar_census_v20_FORMAT as V20_FORMAT, full_scalar_census_v20_STATUS as V20_STATUS
 
 FORMAT = 't3-parallel-a-bc-complex-cg-mass-eigen-transport-v21'
 STATUS = 'BCMinus1MatcheteNativeEightComplexCGsPerModelRotated_MassEigenActionVerifiedConditional'

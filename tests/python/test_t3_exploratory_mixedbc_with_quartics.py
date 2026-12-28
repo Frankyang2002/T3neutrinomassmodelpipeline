@@ -7,8 +7,8 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from validation.matching.mixed import RunT3ExploratoryMixedBCWithQuartics as runner
-from validation.rge.workflows import RunT3SimultaneousEFT1All16 as general
+from Numerical.optimisation.conditional import RunT3ExploratoryMixedBCWithQuartics as runner
+from Numerical.running.conditional import SimultaneousEFT1 as general
 
 
 class FakeOverlay:

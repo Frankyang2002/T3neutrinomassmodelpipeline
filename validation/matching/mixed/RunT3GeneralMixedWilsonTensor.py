@@ -25,10 +25,7 @@ from typing import Mapping
 
 import numpy as np
 
-from validation.rge.GeneralT3MixedWilsonTensor import (
-    FORMAT, MIXED, build_mixed_source_terms, project_mixed_terms, read_json,
-    save_json, sha,
-)
+from validation.rge.mixed_wilson_tensors import FORMAT, MIXED, build_mixed_source_terms, project_mixed_terms, read_json, save_json, sha
 from validation.rge.workflows.RunT3GeneralWilsonBoundary import _running_basis
 
 ROOT = Path(__file__).resolve().parents[3]

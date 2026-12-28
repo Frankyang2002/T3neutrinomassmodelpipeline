@@ -31,9 +31,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from Numerical.running import evaluate_inputform_expression
-from validation.rge import Aminus4EFT1Couplings as eft
-from validation.rge.Aminus4QuarticHessianIdentities import beta_monomials_exact
-from Lagrangian.matching.native.ExportAminus4EFT1Couplings import make_state
+from RGE.running.intermediate import Aminus4EFT1Couplings as eft
+from validation.rge.quartic_gauge_checks import aminus4_quartic_hessian_identities_beta_monomials_exact as beta_monomials_exact
+from validation.rge.native_reference.ExportAminus4EFT1Couplings import make_state
 from validation.matching.aminus4.RunAminus4FreshIndexCausalBatch import inspect_polynomial
 
 MODEL = Path('RGE/running/rgbeta/T3RGBetaModel.wl')

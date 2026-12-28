@@ -17,7 +17,7 @@ import numpy as np
 
 from validation.rge.wilson.basis import build_basis
 from validation.rge.wilson.coordinates import embed_formal_llss
-from validation.rge.wilson.ward_singlet_v7 import _gauge_norm
+from validation.rge.wilson.ward_and_synthetic import _gauge_norm
 
 MODEL = 'A_-4'
 CLASSIFICATION = 'SourceCGMappedA4NumericalCandidateNotCertified'

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from Reports.plotting.RunningTrajectoryData import SCENARIOS, discover_saved_runs
 from Reports.plotting.WithinModelComparison import generate_model_figures, LABELS
-from Reports.plotting.WithinModelInteractive import write_interactive_comparison
+from Reports.plotting.InteractiveModelComparison import write_interactive_comparison
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_INPUT = PROJECT_ROOT / "output" / "full" / "comparison"

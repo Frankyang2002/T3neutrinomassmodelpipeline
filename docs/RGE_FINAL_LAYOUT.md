@@ -1,4 +1,6 @@
-# Final RGE organisation (phases 4–7)
+# Historical RGE organisation (phases 4–7)
+
+The historical paths below are superseded by [RGE_FINAL_CONSOLIDATION.md](RGE_FINAL_CONSOLIDATION.md).
 
 Scope: source structure/ownership only. The EFT sequence remains UV → integrate
 out all heavy fermions → scalar EFT → integrate out all heavy scalars → SMEFT.

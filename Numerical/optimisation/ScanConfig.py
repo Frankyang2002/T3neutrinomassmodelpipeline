@@ -20,9 +20,9 @@ class ResolvedScanConfig:
 
     source_path: Path
     raw: dict[str, Any]
-    uv_rgbeta_path: Path
-    eft1_rgbeta_path: Path
-    final_weinberg_path: Path
+    uv_rgbeta_path: Path | None
+    eft1_rgbeta_path: Path | None
+    final_weinberg_path: Path | None
     oscillation_target_path: Path
     output_path: Path
     checkpoint_path: Path
@@ -66,20 +66,24 @@ def load_scan_config(path: Path) -> ResolvedScanConfig:
 
     base_dir = source_path.parent
 
+    backend = raw.get("backend", "source")
+    if backend not in ("source", "cartesian"):
+        raise ValueError("backend must be source or cartesian")
+    cartesian = backend == "cartesian"
     resolved = ResolvedScanConfig(
         source_path=source_path,
         raw=raw,
-        uv_rgbeta_path=_resolve_path(
+        uv_rgbeta_path=None if cartesian else _resolve_path(
             base_dir,
             files.get("uv_rgbeta"),
             "files.uv_rgbeta",
         ),
-        eft1_rgbeta_path=_resolve_path(
+        eft1_rgbeta_path=None if cartesian else _resolve_path(
             base_dir,
             files.get("eft1_rgbeta"),
             "files.eft1_rgbeta",
         ),
-        final_weinberg_path=_resolve_path(
+        final_weinberg_path=None if cartesian else _resolve_path(
             base_dir,
             files.get("final_weinberg"),
             "files.final_weinberg",
@@ -115,6 +119,25 @@ def load_scan_config(path: Path) -> ResolvedScanConfig:
 
 def _validate_static_config(config: ResolvedScanConfig) -> None:
     raw = config.raw
+
+    if raw.get("backend") == "cartesian":
+        state = raw.get("base_state")
+        from Numerical.running.Cartesian import FORMAT
+        if not isinstance(state, dict) or state.get("format") not in ("T3-cartesian-quartic-v1", FORMAT):
+            raise ValueError("Cartesian scans require an explicit Cartesian boundary in base_state")
+        if "finite_fermion_llss_source" in state:
+            raise ValueError("Point-bound finite LLSS sources cannot be reused across a scan")
+        scales = raw.get("scales", {})
+        mu_low = float(scales["mu_low_gev"])
+        if not np.isfinite(mu_low) or not 0 < mu_low <= float(state["mu_s_gev"]):
+            raise ValueError("Invalid Cartesian low scale")
+        numerical = raw.get("numerical", {})
+        if numerical.get("mode", "rge_improved") not in ("rge_improved", "strict_one_loop"):
+            raise ValueError("Invalid Cartesian counting mode")
+        scan = raw.get("scan")
+        if not isinstance(scan, dict) or scan.get("mode") not in ("grid", "random"):
+            raise ValueError("Cartesian scan requires grid or random mode")
+        return
 
     representation = raw.get("representation")
     if not isinstance(representation, dict):
@@ -407,6 +430,22 @@ def _validate_rgbeta_payload_compatibility(
             )
 
 
+def bound_cartesian_config(config, parameters):
+    """Bind finite real scalar coordinates in an explicit Cartesian JSON."""
+    if config.raw.get("backend") != "cartesian":
+        raise ValueError("Expected Cartesian scan configuration")
+    point = deepcopy(config.raw["base_state"])
+    bindings = config.raw["scan"]["bindings"]
+    if set(parameters) != set(bindings):
+        raise ValueError("Point names must match Cartesian bindings")
+    for name, val in parameters.items():
+        val = float(val)
+        if not np.isfinite(val):
+            raise ValueError("Nonfinite scan value")
+        _set_bound_value(point, str(bindings[name]), val)
+    return point
+
+
 def build_uv_state_from_config(
     config: ResolvedScanConfig,
     parameters: Mapping[str, float],
@@ -614,6 +653,12 @@ def validate_scan_inputs(
     config: ResolvedScanConfig,
 ) -> tuple[dict[str, float], ...]:
     """Validate files, state schema, bindings and point generation."""
+
+    if config.raw.get("backend") == "cartesian":
+        OscillationFitTarget.from_json(config.oscillation_target_path)
+        points = build_scan_points(config)
+        bound_cartesian_config(config, points[0])
+        return points
 
     for name, path in (
         ("UV RGBeta payload", config.uv_rgbeta_path),

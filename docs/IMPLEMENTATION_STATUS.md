@@ -1,5 +1,7 @@
 # Capabilities and validity boundaries
 
+Latest numerical execution: [four-phase numerical consolidation](NUMERICAL_ALL_PHASES.md). Explicit Cartesian scan and fit share the same conditional numerical pipeline.
+
 Latest extension: [all-phase physics implementation and verification](LAGRANGIAN_PHYSICS_ALL_PHASES.md). The real scalar quartic invariant space is now complete in Cartesian coordinates for all 16 ordinary models, but the native coupling dictionary and complete matching are not certified.
 
 This page describes what the inspected repository source supports. It distinguishes executable software paths from physically complete matching calculations. A test or numerical run is interpreted only within its specified operator basis, input data and approximation.

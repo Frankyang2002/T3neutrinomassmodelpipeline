@@ -14,22 +14,22 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from common.T3Model import ALL_MODELS, MIXED
-from Numerical.sources.Endpoint import run_case
+from Numerical.interfaces.Endpoint import run_case
 
 
 # Only the maintained numerical modules and their small shared dependencies are
 # packaged; historical studies and validation scripts are not runtime dependencies.
 PORTABLE_FILES = (
     'Numerical/__init__.py', 'Numerical/matching/__init__.py',
-    'Numerical/observables/__init__.py', 'Numerical/matching/mass_basis/__init__.py', 'Numerical/matching/mass_basis/ScalarMassBasis.py', 'Numerical/matching/mass_basis/FermionMassBasis.py',
-    'Numerical/matching/ScalarMatching.py', 'Numerical/Pipeline.py',
+    'Numerical/observables/__init__.py', 'Numerical/matching/mass_basis/__init__.py', 'Numerical/matching/mass_basis/ScalarMassBasis.py', 'Numerical/matching/mass_basis/ScalarBasis.py', 'Numerical/matching/mass_basis/FermionMassBasis.py',
+    'Numerical/matching/ScalarMatching.py', 'Numerical/matching/CartesianBoundary.py', 'Numerical/Pipeline.py',
     'Numerical/running/Wilson.py', 'Numerical/matching/FermionMatching.py',
     'Numerical/running/SMEFT.py', 'Numerical/observables/Neutrinos.py',
-    'Numerical/State.py', 'Numerical/sources/__init__.py',
-    'Numerical/sources/Endpoint.py', 'Numerical/sources/CartesianInputs.py',
-    'Numerical/sources/RGBetaInputs.py', 'Numerical/running/__init__.py',
+    'Numerical/State.py', 'Numerical/interfaces/__init__.py',
+    'Numerical/interfaces/Endpoint.py',
+    'Numerical/interfaces/RGBetaInputs.py', 'Numerical/running/__init__.py',
     'Numerical/running/IVP.py', 'Numerical/running/BetaFunctions.py',
-    'Numerical/running/Renormalisable.py', 'Numerical/running/Cartesian.py',
+    'Numerical/running/Renormalisable.py', 'Numerical/running/Cartesian.py', 'Numerical/running/SourceWilson.py', 'Lagrangian/model/CartesianInvariants.py',
     'Numerical/running/WilsonBeta.py',
     'common/T3Model.py', 'examples/__init__.py',
     'examples/NumericalDemo.py', 'examples/numerical_example.json',
@@ -101,6 +101,8 @@ def main(argv=None):
         with zipfile.ZipFile(args.build_app,'x',compression=zipfile.ZIP_DEFLATED) as z:
             z.write(root/'solve.py','__main__.py')
             z.writestr('common/__init__.py','')
+            z.writestr('Lagrangian/__init__.py','')
+            z.writestr('Lagrangian/model/__init__.py','')
             for f in files:
                 z.write(f,f.relative_to(root).as_posix())
         return 0
@@ -128,7 +130,7 @@ def main(argv=None):
                            dynamic=bool(dynamic),uv=bool(args.uv_demo),general_quartics=args.general_quartics)
             pairs = (example(m,work/'inputs'/m,**options) for m in models)
         elif args.fermion:
-            from Numerical.sources.CartesianInputs import prepare
+            from Numerical.interfaces.Endpoint import prepare
             pairs = [prepare(args.fermion, work/'inputs')]
         elif args.demo:
             from examples.NumericalDemo import make_fixture

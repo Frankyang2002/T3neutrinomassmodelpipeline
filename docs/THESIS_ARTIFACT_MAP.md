@@ -4,7 +4,7 @@
 
 | Thesis content | Keep these known code or data locations | Status and caveat |
 | --- | --- | --- |
-| §3 representations and Appendix C interaction inventory | `common/T3Model.py`, `Lagrangian/model/`, `Lagrangian/interactions/`, `RGE/group_factors/`, `input/lo_direct_one_loop/` | Core scientific source; no automatic removal |
+| §3 representations and Appendix C interaction inventory | `common/T3Model.py`, `Lagrangian/model/`, `Lagrangian/interactions/`, `validation/conventions/group_factors/`, `input/lo_direct_one_loop/` | Core scientific source; no automatic removal |
 | §3 UV and intermediate EFT running | `RGE/running/`, `RGE/general/`, `Numerical/core/`, `Numerical/running/`, `research/parallel_t3/` | Some selected routes are conditional; preserve even if filename says `batch` |
 | §3 neutrino mass and mixing | `Lagrangian/matching/`, `physics/`, `validation/diagnostics/`, `Numerical/fitting/` | Scientific source and numerical conventions |
 | §4 fitting and numerical benchmarks | `configs/nufit_6_1_ic24_no.json`, `Numerical/benchmarks/fitted_reference/`, `output/studies/thesis_qualitative/uniform_scalar_001/campaigns/uniform001_all16_reference_v1/reference/` | Distinct fit generations; preserve source fingerprints and Yukawa matrices |

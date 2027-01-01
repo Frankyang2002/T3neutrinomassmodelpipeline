@@ -27,8 +27,7 @@ T3RGBetaGeneralQuarticDeclaration[v_Association] := Module[
 
 T3RGBetaRegisterGeneralQuartics[projectRoot_String, model_String] := Module[
  {registry, entry, vertices, reused, declarations},
- registry = Import[FileNameJoin[{projectRoot,"RGE","general","generated",
-    "general_rgbeta_quartic_registry.json"}],"RawJSON"];
+ registry = Import[FileNameJoin[{projectRoot,"RGE","running","rgbeta","QuarticRegistry.json"}],"RawJSON"];
  If[!AssociationQ[registry] || !AssociationQ[Lookup[registry,"models",Null]] ||
     !KeyExistsQ[registry["models"], model],
    Print["Missing general quartic registry model: ",model]; Abort[]];

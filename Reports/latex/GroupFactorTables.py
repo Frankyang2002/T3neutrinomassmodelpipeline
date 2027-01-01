@@ -5,7 +5,7 @@ import re
 """Stage-aware analytic group-factor comparison reports for the T3 pipeline.
 
 The report layer is downstream of the physics implementations.  All numerical
-group factors are read from the analytic modules in ``RGE.group_factors``.
+group factors are read from the analytic modules in ``validation.conventions.group_theory``.
 The report uses a single paper-style notation throughout:
 
 * numbered scalar couplings and masses are used consistently in every table;
@@ -42,20 +42,18 @@ from Reports.ReportGeneration import (
     paper_symbol_latex,
     split_latex_terms,
 )
-from validation.conventions.group_factors.ValidateDirectWeinbergGroupFactors import (
-    direct_weinberg_group_factor,
-)
-from validation.conventions.group_factors.ValidateMassGroupFactors import (
+from validation.conventions.group_theory.c12_group_factors import direct_weinberg_group_factor
+from validation.conventions.group_theory.ValidateMassGroupFactors import (
     expected_fermion_mass_coefficients,
 )
-from validation.conventions.group_factors.YukawaBetaGroupFactors import complete_yukawa_group_factors
-from RGE.group_factors.recoupling.PortalQuarticGroupFactors import (
+from validation.conventions.group_theory.YukawaBetaGroupFactors import complete_yukawa_group_factors
+from validation.conventions.group_theory.PortalQuarticFactors import (
     portal_quartic_beta_group_factors,
 )
-from validation.conventions.group_factors.ValidateMixingQuarticGroupFactors import (
+from validation.conventions.group_theory.ValidateMixingQuarticGroupFactors import (
     mixing_quartic_group_factors,
 )
-from validation.conventions.group_factors.ValidateMassGroupFactors import (
+from validation.conventions.group_theory.ValidateMassGroupFactors import (
     scalar_mass_group_factors,
 )
 from RGE.running.intermediate.tensors.WilsonTensorAdapter import _term_prefactor as _eft1_wilson_term_prefactor

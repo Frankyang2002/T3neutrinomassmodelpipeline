@@ -7,7 +7,7 @@ If[Quiet@Check[Needs["RGBeta`"]; True, False] =!= True,
 T3AuditScript = ExpandFileName[$InputFileName];
 T3AuditRoot = DirectoryName[T3AuditScript, 3];
 T3AuditModelPath = "RGE/running/rgbeta/T3RGBetaModel.wl";
-T3AuditCataloguePath = "RGE/general/generated/general_rgbeta_quartic_registry.json";
+T3AuditCataloguePath = "RGE/running/rgbeta/QuarticRegistry.json";
 Get[FileNameJoin[{T3AuditRoot, T3AuditModelPath}]];
 
 T3AuditText[x_] := ToString[x, InputForm];

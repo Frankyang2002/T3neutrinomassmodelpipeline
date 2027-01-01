@@ -13,7 +13,7 @@ from collections import defaultdict
 
 import sympy as sp
 
-from validation.conventions.group_factors.c12_group_factors import derive_from_saved_data
+from validation.conventions.group_theory.c12_group_factors import derive_from_saved_data
 
 BEGIN = "% BEGIN REPRESENTATION-SPECIFIC C12 GROUP FACTORS (generated)"
 END = "% END REPRESENTATION-SPECIFIC C12 GROUP FACTORS (generated)"
@@ -207,9 +207,7 @@ def _forward_mixing_factor(item: dict) -> sp.Expr | None:
     """Existing analytic R_W for C12 -> C5; does not rederive that factor."""
     if item["status"] != "Projected":
         return None
-    from validation.conventions.group_factors.ValidateDirectWeinbergGroupFactors import (
-        direct_weinberg_group_factor,
-    )
+    from validation.conventions.group_theory.c12_group_factors import direct_weinberg_group_factor
     rep = item["representation"]
     factor = direct_weinberg_group_factor(
         int(rep["dS1"]), int(rep["dS2"]), int(rep["dF"]),
@@ -225,7 +223,7 @@ def _reverse_mixing_factor(item: dict) -> sp.Expr | None:
     """
     if item["status"] != "Projected":
         return None
-    from validation.conventions.group_factors.c12_group_factors import validate_cached_projection
+    from validation.conventions.group_theory.c12_group_factors import validate_cached_projection
     rep = item["representation"]
     data_dir = item.get("data_dir")
     if data_dir is not None:
@@ -368,7 +366,7 @@ def update_existing_group_factor_pdf(*, tex_path: Path,
 
 
 def refresh_stage_group_factor_pdfs(records: Iterable[object],
-                                   tex_files: Iterable[Path]) -> list[dict]:
+                                   tex_files: Iterable[Path], *, compile_pdf: bool = True) -> list[dict]:
     """Called after the normal stage PDF generator, using actual F-first records."""
     from Reports.GroupFactorReports import _records_at_stage, _stage_is_f_first_eft1
 
@@ -384,7 +382,7 @@ def refresh_stage_group_factor_pdfs(records: Iterable[object],
         if not relevant:
             continue
         model_data = [(r.name, Path(r.output_dir) / "data") for r in relevant]
-        result.append(update_existing_group_factor_pdf(tex_path=path, model_data=model_data))
+        result.append(update_existing_group_factor_pdf(tex_path=path, model_data=model_data, compile_pdf=compile_pdf))
     return result
 
 

@@ -6,13 +6,72 @@ All fermions F were integrated out before the supplied EFT1 background.
 from __future__ import annotations
 from pathlib import Path
 from dataclasses import dataclass
+from typing import Mapping
 import hashlib,json,math
 import numpy as np
 from Numerical.running import integrate_log_ivp as solve_ivp
 from validation.rge.wilson.basis import ModelBasis,build_basis
-from validation.rge.wilson.coordinates import embed_c5,project_c5,symmetrize,symmetry_residual
-from validation.rge.wilson.adm import beta,total_beta,gauge_ward_residual,VARIANTS
-from validation.rge.wilson.interchange import Background,BlockedInput,sha256,load_background,load_boundary,FORMAT,BASIS_ID
+from validation.rge.wilson.basis import embed_c5,project_c5,symmetrize,symmetry_residual
+from validation.rge.wilson.WilsonContracts import Background,BlockedInput,sha256,load_background,load_boundary,FORMAT,BASIS_ID
+
+# Candidate ADM adapter: maintained Numerical WilsonBeta kernels; no physical certification.
+SYMMETRIC_TERMS=("yukawa_wavefunction","scalar_pair","mixed_yukawa_gauge",
+                 "crossed_yukawa","conjugate_coefficient_yukawa",
+                 "scalar_anomalous_dimension","fermion_anomalous_dimension")
+VARIANTS=('fonseca_eq22_six_term','ward_covariant_candidate','source_v1_unstarred')
+
+
+def gauge_ward_residual(c:np.ndarray, t:np.ndarray, theta:np.ndarray) -> float:
+    var=(np.einsum('ki,kjab->ijab',t,c,optimize=True)
+         +np.einsum('kj,ikab->ijab',t,c,optimize=True)
+         +np.einsum('ca,ijcb->ijab',theta,c,optimize=True)
+         +np.einsum('cb,ijac->ijab',theta,c,optimize=True))
+    return float(np.max(np.abs(var))/max(1e-300,np.max(np.abs(c))))
+
+
+def beta(c:np.ndarray, y:np.ndarray, lam:np.ndarray,
+         gauge:tuple=(), *, variant:str='fonseca_eq22_six_term') -> tuple[dict[str,np.ndarray],str]:
+    """Return (seven named channels, execution_backend), each 16*pi^2 dC/dlnmu.
+
+    'source_v1_unstarred' is known to fail covariance in general bases.
+    'ward_covariant_candidate' has a C* crossed channel, unverified loop factor.
+    'fonseca_eq22_six_term' matches independent gaugeless Eq.(22), but full
+    gauge completion has not been separately validated. NO variant is certified.
+    """
+    if variant not in VARIANTS: raise ValueError('Unsupported ADM candidate')
+    c=np.asarray(c,np.complex128)
+    y=np.asarray(y,np.complex128)
+    lam=np.asarray(lam,float)
+    nf,ns=y.shape[0],y.shape[2]
+    if c.shape!=(nf,nf,ns,ns) or y.shape!=(nf,nf,ns) or lam.shape!=(ns,)*4:
+        raise ValueError('ADM tensor shape mismatch')
+    if not all(np.isfinite(a).all() for a in (c,y,lam)):
+        raise ValueError('Nonfinite ADM inputs')
+    if symmetry_residual(c)>max(1e-24,1e-10*np.max(np.abs(c))):
+        raise ValueError('Wilson violates pair exchange symmetry')
+    if not np.allclose(y,y.swapaxes(0,1),atol=1e-12):
+        raise ValueError('Yukawa must be fermion-symmetric')
+    if any(not np.allclose(lam,lam.swapaxes(0,k),atol=1e-12) for k in (1,2,3)):
+        raise ValueError('Quartic must be fully symmetric')
+    from Numerical.running.WilsonBeta import Couplings, master_beta, candidate_beta, six_term_beta
+    obj=Couplings(y,lam,tuple(gauge))
+    if variant=='source_v1_unstarred':
+        result=master_beta(c,obj)
+    elif variant=='ward_covariant_candidate':
+        result=candidate_beta(c,obj)
+    else:
+        result=six_term_beta(c,obj)
+    tag='existing_repository_matrix_free_engine'
+    if set(result)!=set(SYMMETRIC_TERMS): raise RuntimeError('Beta channel set changed')
+    if not all(np.isfinite(a).all() for a in result.values()):
+        raise FloatingPointError('Nonfinite Wilson beta')
+    return result,tag
+
+
+def total_beta(channels:dict) -> np.ndarray:
+    return sum((channels[k] for k in SYMMETRIC_TERMS),
+               np.zeros_like(channels[SYMMETRIC_TERMS[0]]))
+
 
 LOOP=1/(16*math.pi**2)
 
@@ -204,3 +263,165 @@ def synthetic_case(model='A_-4',mf=1e5,ms=1e3,*, portal=0.02):
                     {'status':'SYNTHETIC_NoUVBInput','synthetic':True})
     return basis,c,back,{'MF_gev':mf,'MS_gev':ms,'C5_hard_nonzero':True,
                           'S1_S2_both_active':True,'not_physical':True}
+
+
+def beta_small(c, point):
+    """Six-term candidate ADM on a reduced lepton block with the omitted
+    spectator contribution to scalar collinear running restored.
+    Returns 16*pi^2 dC/dln(mu); no new certification."""
+    from Numerical.running.WilsonBeta import six_term_beta_total
+    small, correction = point
+    scalar = np.einsum("bd,ijad->ijab", correction, c, optimize=True)
+    return six_term_beta_total(c, small) + scalar + scalar.swapaxes(2, 3)
+
+
+def check_reduction(c, full, small_point, *, lepton_block=None):
+    """Compare the embedded reduced Wilson beta to its full-space derivative.
+
+    The default map is the existing 45-Weyl SM ordering; a caller may supply
+    explicit lepton indices for another basis. The real scalar dimension comes
+    from the input tensor rather than the D(-2) 12-component benchmark.
+    """
+    from validation.rge.wilson.basis import F_LABELS
+    from validation.matching.scalar.joint_scalar_source import two_model_joint_scalar_batch9_insist as insist
+    from Numerical.running.WilsonBeta import six_term_beta_total
+    if lepton_block is None:
+        lepton_block = [i for i,label in enumerate(F_LABELS)
+                        if label.startswith(("L[", "ec["))]
+    block = np.asarray(lepton_block, dtype=int)
+    nf, nf2, ns = np.asarray(full.yukawa).shape
+    if (nf != nf2 or block.ndim != 1 or len(set(block)) != len(block)
+            or np.any(block < 0) or np.any(block >= nf)
+            or np.asarray(c).shape != (len(block), len(block), ns, ns)):
+        raise ValueError("Incompatible reduced Wilson tensor / embedding")
+    indices = np.ix_(block, block, np.arange(ns), np.arange(ns))
+    full_c = np.zeros((nf, nf, ns, ns), complex)
+    full_c[indices] = c
+    derivative = six_term_beta_total(full_c, full)
+    closure = np.zeros_like(derivative)
+    closure[indices] = beta_small(c, small_point)
+    scale = max(np.linalg.norm(closure), np.linalg.norm(derivative), 1e-300)
+    err = float(np.linalg.norm(closure - derivative) / scale)
+    insist(err < 1e-10, f"Reduced lepton block disagrees with full beta: {err:.3e}")
+    return err
+
+# strict_one_loop_batch2 reference
+strict_one_loop_batch2_LOOP = 16.0 * math.pi**2
+DEFAULT_ADM = 'fonseca_eq22_six_term'
+SCOPE = 'strict_one_loop_included_topologies_not_complete_physical_matching'
+
+
+def first_order_endpoint(tree: np.ndarray, hard: np.ndarray,
+                         beta_channels: Mapping[str,np.ndarray], log_ratio: float
+                         ) -> tuple[np.ndarray,dict[str,np.ndarray]]:
+    """Pure full-tensor O(hbar) composition; never evolve O(hbar) hard once more.
+
+    beta_channels are 16*pi**2*dC/dln(mu) evaluated ONLY at tree level.
+    All arrays have the same tensor shape; no operator is projected/discarded.
+    """
+    tree=np.asarray(tree,complex)
+    hard=np.asarray(hard,complex)
+    if tree.ndim != 4 or tree.shape!=hard.shape or tree.shape[0]!=tree.shape[1] or tree.shape[2]!=tree.shape[3]:
+        raise ValueError('Expected matching full psi2phi2 tree and hard tensors')
+    if not np.isfinite(log_ratio) or not log_ratio < 0:
+        raise ValueError('Need finite descending EFT1 logarithm ln(MS/MF)<0')
+    if not np.isfinite(tree).all() or not np.isfinite(hard).all():
+        raise ValueError('Nonfinite tree or hard Wilson')
+    if not beta_channels:
+        raise ValueError('Missing the complete candidate ADM channel inventory')
+    changes={}
+    for name, arr in beta_channels.items():
+        if not isinstance(name,str) or not name or name in changes:
+            raise ValueError('Invalid/duplicate beta channel name')
+        beta=np.asarray(arr,complex)
+        if beta.shape!=tree.shape or not np.isfinite(beta).all():
+            raise ValueError(f'Incorrect ADM channel {name}')
+        changes[name]=(log_ratio/strict_one_loop_batch2_LOOP)*beta
+    total=sum(changes.values(), np.zeros_like(tree))
+    strict=tree+hard+total
+    if not np.isfinite(strict).all():
+        raise FloatingPointError('Nonfinite strict one-loop Wilson')
+    return strict,changes
+
+
+def _norm(x:np.ndarray)->float:
+    return float(np.linalg.norm(x))
+
+
+def construct_strict_eft1(case, hard_c5:np.ndarray, *,
+                          adm_variant:str=DEFAULT_ADM) -> tuple[dict,dict]:
+    """Construct the one-loop-truncated full EFT1 Wilson endpoint.
+
+    case is the *actual* Batch-1 MF input with its sourced hard triangle.
+    The tree-level coefficient is reconstructed by removing ONLY its known
+    Weinberg seed, leaving every LLSS component unchanged.
+    """
+    from validation.rge.wilson.basis import (
+        embed_c5, project_c5, symmetry_residual)
+    from validation.rge.wilson.ward_and_synthetic import _gauge_norm
+
+    m_f=float(case.mf)
+    m_s=float(case.ms)
+    if not 0<m_s<m_f:
+        raise ValueError('Incorrect EFT order MF>MS')
+    hard_c5=np.asarray(hard_c5,complex)
+    if hard_c5.shape!=(3,3) or not np.isfinite(hard_c5).all():
+        raise ValueError('Hard MF contribution must be finite 3x3')
+    if not np.allclose(hard_c5,hard_c5.T,rtol=1e-10,atol=1e-25):
+        raise ValueError('Hard Weinberg coefficient must be complex symmetric')
+    c_f=np.asarray(case.initial,complex)
+    h=embed_c5(hard_c5,case.basis)
+    c0=c_f-h
+    c5_before,_=project_c5(c_f,case.basis)
+    c5_tree,_=project_c5(c0,case.basis)
+    if _norm(c5_before-hard_c5)>max(1e-23,1e-9*_norm(hard_c5)):
+        raise ValueError('Batch-1 input MF hard boundary does not match stored hard C5')
+    if _norm(c5_tree)>max(1e-23,1e-9*_norm(hard_c5)):
+        raise ValueError('Reconstructed MF tree has a separate unrecognized Weinberg seed')
+    if symmetry_residual(c0)>max(1e-24,1e-10*np.max(abs(c0))):
+        raise ValueError('Reconstructed tree violates Wilson exchange symmetry')
+    args=case.background.at(math.log(m_f))
+    parts,backend=beta(c0,*args,variant=adm_variant)
+    if set(parts)!=set(SYMMETRIC_TERMS):
+        raise ValueError('ADM channel inventory changed')
+    strict,changes=first_order_endpoint(c0,h,parts,math.log(m_s/m_f))
+    gauges=_gauge_norm(strict,case.basis)
+    if max(gauges.values())>1e-7:
+        raise ValueError('Strict first-order endpoint violates gauge Ward identity '+str(gauges))
+    c5_run=np.zeros((3,3),complex)
+    channels={}
+    for key in SYMMETRIC_TERMS:
+        value,_res=project_c5(changes[key],case.basis)
+        channels[key]=value
+        c5_run+=value
+    c5_strict,projection_residual=project_c5(strict,case.basis)
+    c5_pred=c5_tree+hard_c5+c5_run
+    if _norm(c5_strict-c5_pred)>max(1e-23,1e-9*_norm(c5_strict)):
+        raise ValueError('Strict one-loop projection differs from hard + seven-channel running')
+    data={'C_psi2phi2_tree0_mf':c0,
+          'C_psi2phi2_hard_one_loop_mf':h,
+          'C_psi2phi2_ms_strict_1loop':strict,
+          'C5_MF_hard_fermion_triangle':hard_c5,
+          'C5_MF_tree0':c5_tree,
+          'C5_EFT1_strict_running_delta':c5_run,
+          'C5_EFT1_MS_strict':c5_strict}
+    for key,val in channels.items():
+        data['C5_EFT1_strict_running_'+key]=val
+    manifest={
+        'mode':'strict_one_loop', 'scope':SCOPE,
+        'mf_gev':m_f,'ms_gev':m_s,'log_ms_over_mf':math.log(m_s/m_f),
+        'beta_model':adm_variant,'beta_backend':backend,
+        'formula':'C0_MF + C_hard1_MF + log(MS/MF)/(16pi2)*beta(C0_MF)',
+        'C0_is_MF_LLSS_from_B_without_one_loop_hard':True,
+        'F_hard_C5_included_once':True,
+        'F_hard_not_evolved_as_order_zero':True,
+        'EFT1_renormalisable_running_background_order':'MF_frozen_for_strict_first_order_Wilson',
+        'SMEFT_running_after_scalar_threshold':'existing_RGE_improved_SM_Weinberg',
+        'C5_strict_vs_explicit_terms_relative':_norm(c5_strict-c5_pred)/max(_norm(c5_strict),1e-100),
+        'C5_projection_residual':float(projection_residual),
+        'ward_relative':gauges,
+        'C5_norms':{k:_norm(data[k]) for k in (
+            'C5_MF_hard_fermion_triangle','C5_EFT1_strict_running_delta','C5_EFT1_MS_strict')},
+        'incomplete_finite_F_matching':True,'incomplete_finite_S_matching':True,
+        'unverified_full_ADM':True,'physical_C5_certified':False}
+    return data,manifest

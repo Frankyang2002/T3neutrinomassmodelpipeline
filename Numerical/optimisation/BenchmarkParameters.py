@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 import numpy as np
 from common.RunRecords import RunRecord
+from Numerical.optimisation.ScanConfig import _set_bound_value
 from copy import deepcopy
 from dataclasses import dataclass
 from scipy.stats import qmc
@@ -221,42 +222,6 @@ def retarget_payload_to_record(
     return result
 
 
-def _set_nested_value(
-    root: dict[str, Any],
-    binding: str,
-    value: float,
-) -> None:
-    """Set a dotted dictionary/list path relative to base_state."""
-
-    parts = [part for part in str(binding).split(".") if part]
-    if not parts:
-        raise ValueError("Empty benchmark parameter binding.")
-
-    current: Any = root
-
-    for part in parts[:-1]:
-        if isinstance(current, list):
-            current = current[int(part)]
-        elif isinstance(current, dict):
-            current = current[part]
-        else:
-            raise TypeError(
-                f"Cannot traverse benchmark binding {binding!r} through "
-                f"{type(current).__name__}."
-            )
-
-    final = parts[-1]
-    if isinstance(current, list):
-        current[int(final)] = float(value)
-    elif isinstance(current, dict):
-        current[final] = float(value)
-    else:
-        raise TypeError(
-            f"Cannot assign benchmark binding {binding!r} through "
-            f"{type(current).__name__}."
-        )
-
-
 def apply_benchmark_parameters(
     payload: Mapping[str, Any],
     parameters: Mapping[str, float],
@@ -283,7 +248,7 @@ def apply_benchmark_parameters(
         )
 
     for name, value in parameters.items():
-        _set_nested_value(
+        _set_bound_value(
             base_state,
             by_name[name].binding,
             float(value),

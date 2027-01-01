@@ -8,13 +8,12 @@ scalars integrated out → SMEFT) or physics conventions.
 
 | Location | Responsibility |
 | --- | --- |
-| general/AnomalousDimensions.py | General anomalous-dimension contractions |
-| general/FieldBasis.py | Scalar and fermion component bases |
-| general/GaugeGenerators.py | Component gauge generators |
-| general/WeinbergTensorAdapter.py | Model-to-Weinberg tensor projection |
-| general/WilsonTensorRGE.py | General Wilson tensor beta functions |
-| general/generated/general_rgbeta_quartic_registry.json | All 16 models' additional RGBeta quartic declarations |
-| general/wolfram/T3RGETensorExport.wl | Joint symbolic, component and potential exports |
+| running/intermediate/tensors/FieldBasis.py | Scalar and fermion component bases |
+| running/intermediate/tensors/GaugeGenerators.py | Component gauge generators |
+| running/intermediate/tensors/SMTensorBasis.py | Model-to-Weinberg tensor projection |
+| running/intermediate/tensors/WilsonTensorRGE.py | General Wilson tensor beta functions and anomalous dimensions |
+| running/rgbeta/QuarticRegistry.json | All 16 models' additional RGBeta quartic declarations |
+| ../validation/rge/native_reference/T3RGETensorExport.wl | Joint symbolic, component and potential exports |
 | group_factors/core/ | Representation factors and reusable quartic tensor algebra |
 | group_factors/recoupling/ | Physical mixing and portal recouplings |
 | running/UVRunning.py | UV running |
@@ -33,7 +32,7 @@ slots, 38 new RGBeta vertices, 12 reused vertices, and 8 distinct quadratic
 operators. The original JSON is byte-identical. Old declaration hashes are
 recorded in RGE_QUARTIC_DECLARATION_PARITY.json.
 
-The three Wolfram tensor-export modules use one entry point. Field bases
+Native tensor-export experiments now live in validation; production matching no longer exposes its previously inactive RGETENSORS switch. Field bases
 are combined; gauge generators remain separate. The scalar-only backend
 is folded into IntermediateEFTRunning.py rather than a one-backend directory.
 Scalar-only Wilson and quartic tensor adapters have distinct responsibilities
@@ -82,3 +81,5 @@ wolframscript -file .\tests\wolfram\TestGeneralQuarticRegistration.wl
 ```
 
 No GitHub operation is included.
+
+See [RGE general consolidation](RGE_GENERAL_CONSOLIDATION.md) for the current placement and retirement details.

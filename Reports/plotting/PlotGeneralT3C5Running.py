@@ -3,7 +3,7 @@
 Project destination: Reports/plotting/PlotGeneralT3C5Running.py
 
 This post-processor does NOT perform UV or EFT1 Wilson matching. It reads the
-numerical output of Numerical.sources.NativeCoefficients and
+numerical output of validation.matching.NativeCoefficients and
 reintegrates the existing SM+Weinberg RHS at sampled scales. It can explicitly
 retry a previously failed public low-energy run with an absolute tolerance
 appropriate to small C5 coefficients. A retry is recorded, never silently
@@ -44,7 +44,7 @@ from Numerical.running.SMEFT import (
     _unpack as sm_weinberg_unpack,
     evolve_sm_weinberg,
 )
-from Numerical.observables.NeutrinoMass import numerical_neutrino_mass_matrix
+from Numerical.observables.Neutrinos import numerical_neutrino_mass_matrix
 
 
 LABELS = ((0, 0, "ee"), (0, 1, "emu"), (0, 2, "etau"),

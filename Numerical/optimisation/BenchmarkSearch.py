@@ -8,10 +8,8 @@ import numpy as np
 from Numerical.observables.OscillationLikelihood import OscillationFitTarget, resolve_oscillation_target_path
 from Numerical.optimisation.BenchmarkParameters import BenchmarkParameter, _parameters_from_config, _representation_payload, apply_benchmark_parameters, generate_sobol_parameter_points, model_benchmark_key, retarget_payload_to_record
 from Numerical.optimisation.Fit import EvaluationRecorder, OptimizerParameter, estimate_local_sensitivities, optimise_reduced_least_squares, unit_vector_from_parameters
-from Numerical.optimisation.Scan import make_t3_point_evaluator
-from Numerical.optimisation.ScanConfig import build_uv_state_from_config
-from Numerical.running.BetaFunctions import load_rgbeta_payload
-from Numerical.sources.CoefficientEvaluation import FinalC5TrajectoryEvaluator
+from Numerical.optimisation.Scan import build_configured_evaluator
+from Numerical.optimisation.ScanConfig import build_uv_state_from_config, bound_cartesian_config
 from common.RunRecords import RunRecord
 from copy import deepcopy
 from dataclasses import dataclass
@@ -83,9 +81,9 @@ def _compatibility_signature(
     payload: Mapping[str, Any],
     parameters: Sequence[BenchmarkParameter],
     target_path: Path,
-    uv_rgbeta_path: Path,
-    intermediate_rgbeta_path: Path,
-    final_weinberg_path: Path,
+    uv_rgbeta_path: Path | None = None,
+    intermediate_rgbeta_path: Path | None = None,
+    final_weinberg_path: Path | None = None,
     n_points: int,
     target_chi2: float,
     effective_seed: int,
@@ -98,17 +96,8 @@ def _compatibility_signature(
     if not isinstance(base_state, Mapping):
         raise ValueError("Numerical payload requires a base_state object.")
 
-    return {
+    signature = {
         "model": _representation_payload(record),
-        "scales": {
-            "mu_fermion_threshold_gev": float(
-                scales["mu_fermion_threshold_gev"]
-            ),
-            "mu_scalar_threshold_gev": float(
-                scales["mu_scalar_threshold_gev"]
-            ),
-            "mu_low_gev": float(scales["mu_low_gev"]),
-        },
         "ordering": str(payload.get("ordering", "NO")).upper(),
         "parameter_profile": [
             {
@@ -124,13 +113,31 @@ def _compatibility_signature(
         "target_chi2": float(target_chi2),
         "effective_seed": int(effective_seed),
         "base_state_sha256": _json_sha256(base_state),
-        "inputs_sha256": {
-            "oscillation_target": _file_sha256(target_path),
-            "uv_rgbeta": _file_sha256(uv_rgbeta_path),
-            "intermediate_rgbeta": _file_sha256(intermediate_rgbeta_path),
-            "final_weinberg": _file_sha256(final_weinberg_path),
-        },
+        "inputs_sha256": {"oscillation_target": _file_sha256(target_path)},
     }
+    if payload.get("backend") == "cartesian":
+        signature.update(backend="cartesian", scales={"mu_low_gev": float(scales["mu_low_gev"])},
+                         numerical=dict(payload.get("numerical", {})),
+                         execution_contract="cartesian-endpoint-v1",
+                         keep_best=int(payload["benchmark_search"].get("keep_best", 10)))
+    else:
+        if any(path is None for path in (uv_rgbeta_path, intermediate_rgbeta_path, final_weinberg_path)):
+            raise ValueError("Source benchmark requires UV/EFT1 RGBeta and final Weinberg files")
+        signature.update({
+        "scales": {
+            "mu_fermion_threshold_gev": float(
+                scales["mu_fermion_threshold_gev"]
+            ),
+            "mu_scalar_threshold_gev": float(
+                scales["mu_scalar_threshold_gev"]
+            ),
+            "mu_low_gev": float(scales["mu_low_gev"]),
+        },
+        })
+        signature["inputs_sha256"].update(uv_rgbeta=_file_sha256(uv_rgbeta_path),
+            intermediate_rgbeta=_file_sha256(intermediate_rgbeta_path),
+            final_weinberg=_file_sha256(final_weinberg_path))
+    return signature
 
 
 def _cache_path(
@@ -143,36 +150,6 @@ def _cache_path(
         / model_benchmark_key(record)
         / "sobol_benchmark.json"
     )
-
-
-def _read_compatible_cache(
-    path: Path,
-    signature: Mapping[str, Any],
-) -> dict[str, Any] | None:
-    if not path.is_file():
-        return None
-
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        return None
-
-    if not isinstance(payload, dict):
-        return None
-    if payload.get("kind") != BENCHMARK_SCHEMA:
-        return None
-    if payload.get("compatibility") != dict(signature):
-        return None
-
-    best = payload.get("best")
-    if not isinstance(best, dict):
-        return None
-    if not isinstance(best.get("parameters"), dict):
-        return None
-    if best.get("chi2") is None:
-        return None
-
-    return payload
 
 
 def _atomic_write_json(path: Path, payload: Mapping[str, Any]) -> None:
@@ -189,9 +166,9 @@ def _build_evaluator(
     *,
     payload: Mapping[str, Any],
     parameters: Sequence[BenchmarkParameter],
-    uv_rgbeta_path: Path,
-    intermediate_rgbeta_path: Path,
-    final_weinberg_path: Path,
+    uv_rgbeta_path: Path | None = None,
+    intermediate_rgbeta_path: Path | None = None,
+    final_weinberg_path: Path | None = None,
     target_path: Path,
 ) -> Callable[[Mapping[str, float]], Any]:
     scales = payload["scales"]
@@ -211,44 +188,18 @@ def _build_evaluator(
     config_raw["scan"] = {
         "bindings": bindings,
     }
-    config = SimpleNamespace(raw=config_raw)
-
-    # Validate the zero-cost state-construction boundary before expensive work.
-    first_point = {
-        parameter.name: (
-            math.sqrt(parameter.low * parameter.high)
-            if parameter.scale == "log"
-            else 0.5 * (parameter.low + parameter.high)
-        )
-        for parameter in parameters
-    }
-    build_uv_state_from_config(config, first_point)
-
-    uv_payload = load_rgbeta_payload(uv_rgbeta_path)
-    intermediate_payload = load_rgbeta_payload(intermediate_rgbeta_path)
-    target = OscillationFitTarget.from_json(target_path)
-    c5_builder = FinalC5TrajectoryEvaluator(final_weinberg_path)
-
-    return make_t3_point_evaluator(
-        uv_state_builder=lambda values: build_uv_state_from_config(
-            config,
-            values,
-        ),
-        c5_builder=c5_builder,
-        uv_rgbeta_payload=uv_payload,
-        eft1_rgbeta_payload=intermediate_payload,
-        target=target,
-        mu_fermion_threshold_gev=float(
-            scales["mu_fermion_threshold_gev"]
-        ),
-        mu_scalar_threshold_gev=float(
-            scales["mu_scalar_threshold_gev"]
-        ),
-        mu_low_gev=float(scales["mu_low_gev"]),
-        vev_gev=float(numerical.get("vev_gev", 246.22)),
-        rtol=float(numerical.get("rtol", 1.0e-8)),
-        atol=float(numerical.get("atol", 1.0e-11)),
-    )
+    config = SimpleNamespace(raw=config_raw, uv_rgbeta_path=uv_rgbeta_path,
+        eft1_rgbeta_path=intermediate_rgbeta_path, final_weinberg_path=final_weinberg_path,
+        oscillation_target_path=target_path)
+    # Validate coordinates before expensive work, using the same bindings as scans.
+    first_point = {parameter.name: (
+        math.sqrt(parameter.low * parameter.high) if parameter.scale == "log"
+        else 0.5 * (parameter.low + parameter.high)) for parameter in parameters}
+    if config_raw.get("backend") == "cartesian":
+        bound_cartesian_config(config, first_point)
+    else:
+        build_uv_state_from_config(config, first_point)
+    return build_configured_evaluator(config)
 
 
 def _sobol_prediction_dict(fit: Any) -> dict[str, float]:
@@ -457,6 +408,8 @@ def _completed_cache(
         return None
     best = payload.get("best")
     if not isinstance(best, dict) or not isinstance(best.get("parameters"), dict):
+        return None
+    if not isinstance(best.get("chi2"), (int, float)) or not np.isfinite(best["chi2"]):
         return None
     return payload
 
@@ -690,12 +643,26 @@ def resolve_model_benchmark(
     *,
     record: RunRecord,
     payload: Mapping[str, Any],
-    uv_rgbeta_path: Path,
-    intermediate_rgbeta_path: Path,
-    final_weinberg_path: Path,
+    uv_rgbeta_path: Path | None = None,
+    intermediate_rgbeta_path: Path | None = None,
+    final_weinberg_path: Path | None = None,
+    cache_path: Path | None = None,
 ) -> BenchmarkResolution:
     """Load or find one model benchmark using Sobol plus local refinement."""
-    prepared = retarget_payload_to_record(record, payload)
+    cartesian = payload.get("backend") == "cartesian"
+    if cartesian:
+        from common.T3Model import T3_CLASSES
+        from Numerical.matching.mass_basis.ScalarMassBasis import normalize_model
+        prepared = deepcopy(dict(payload))
+        model = normalize_model(prepared["base_state"]["model"])
+        family, alpha = model.split("_")
+        if record.shared_scalar or (*T3_CLASSES[family], int(alpha)) != (
+                record.d_s1, record.d_s2, record.d_f, record.alpha):
+            raise ValueError("Cartesian benchmark model does not match the run record")
+        if "finite_fermion_llss_source" in prepared["base_state"]:
+            raise ValueError("Cannot reuse a point-bound finite LLSS source in optimisation")
+    else:
+        prepared = retarget_payload_to_record(record, payload)
     search = prepared.get("benchmark_search", {})
     if not isinstance(search, Mapping):
         raise ValueError("benchmark_search must be an object.")
@@ -705,7 +672,7 @@ def resolve_model_benchmark(
             metadata={"status": "Disabled", "method": None},
             cache_path=None,
         )
-    if record.shared_scalar:
+    if record.shared_scalar and not cartesian:
         raise NotImplementedError(
             "Automatic benchmark search currently supports only the ordinary "
             "split-scalar T3 branch."
@@ -725,7 +692,15 @@ def resolve_model_benchmark(
     if int(local["seed_count"]) > keep_best:
         raise ValueError("local_refinement.seed_count cannot exceed keep_best.")
 
+    if cartesian and not search.get("parameters"):
+        raise ValueError("Cartesian benchmarks require explicit parameter bindings")
+    if cartesian and search.get("use_current_model_representation"):
+        raise ValueError("Cartesian benchmark coordinates cannot be retargeted")
     definitions = _parameters_from_config(prepared)
+    if len({p.name for p in definitions}) != len(definitions):
+        raise ValueError("Duplicate benchmark parameter names")
+    if len({p.binding for p in definitions}) != len(definitions):
+        raise ValueError("Duplicate benchmark parameter bindings")
     target_path = _resolve_target_path(prepared)
     effective_seed = _effective_seed(base_seed, model_benchmark_key(record))
     base_signature = _compatibility_signature(
@@ -733,16 +708,21 @@ def resolve_model_benchmark(
         payload=prepared,
         parameters=definitions,
         target_path=target_path,
-        uv_rgbeta_path=Path(uv_rgbeta_path),
-        intermediate_rgbeta_path=Path(intermediate_rgbeta_path),
-        final_weinberg_path=Path(final_weinberg_path),
+        uv_rgbeta_path=uv_rgbeta_path,
+        intermediate_rgbeta_path=intermediate_rgbeta_path,
+        final_weinberg_path=final_weinberg_path,
         n_points=n_points,
         target_chi2=target_chi2,
         effective_seed=effective_seed,
     )
     signature = dict(base_signature)
     signature["local_refinement"] = dict(local)
-    cache_path = _cache_path(record)
+    if cache_path is None:
+        cache_path = _cache_path(record)
+        if cartesian:
+            cache_path = cache_path.with_name("cartesian_sobol_benchmark.json")
+    else:
+        cache_path = Path(cache_path)
 
     completed = _completed_cache(cache_path, signature)
     if completed is not None:
@@ -759,6 +739,7 @@ def resolve_model_benchmark(
             payload=resolved,
             metadata={
                 "status": "Cached",
+                **({"backend": "cartesian", "complete_native_matching_certified": False} if cartesian else {}),
                 "method": "sobol_plus_local_least_squares",
                 "chi2": float(best["chi2"]),
                 "benchmark_status": str(completed.get("status")),
@@ -770,9 +751,9 @@ def resolve_model_benchmark(
     evaluator = _build_evaluator(
         payload=prepared,
         parameters=definitions,
-        uv_rgbeta_path=Path(uv_rgbeta_path),
-        intermediate_rgbeta_path=Path(intermediate_rgbeta_path),
-        final_weinberg_path=Path(final_weinberg_path),
+        uv_rgbeta_path=uv_rgbeta_path,
+        intermediate_rgbeta_path=intermediate_rgbeta_path,
+        final_weinberg_path=final_weinberg_path,
         target_path=target_path,
     )
     target = OscillationFitTarget.from_json(target_path)
@@ -850,6 +831,7 @@ def resolve_model_benchmark(
         "status": "Accepted" if float(best["chi2"]) <= target_chi2 else "BestAvailable",
         "method": "sobol_plus_local_least_squares",
         "compatibility": signature,
+        **({"backend": "cartesian", "complete_native_matching_certified": False} if cartesian else {}),
         "sobol": sobol,
         "retained_best": sobol["retained_best"],
         "local_refinement": local_result,
@@ -867,6 +849,7 @@ def resolve_model_benchmark(
         payload=resolved,
         metadata={
             "status": "Searched",
+            **({"backend": "cartesian", "complete_native_matching_certified": False} if cartesian else {}),
             "method": "sobol_plus_local_least_squares",
             "chi2": float(best["chi2"]),
             "benchmark_status": str(result["status"]),
@@ -880,3 +863,28 @@ def resolve_model_benchmark(
         },
         cache_path=cache_path,
     )
+
+
+
+def main(argv=None):
+    """Standalone benchmark search for an explicit Cartesian model."""
+    import argparse
+    from common.T3Model import T3_CLASSES
+    from Numerical.matching.mass_basis.ScalarMassBasis import normalize_model
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("config", type=Path)
+    parser.add_argument("--out", type=Path, required=True, help="Benchmark cache/result JSON")
+    args = parser.parse_args(argv)
+    payload = json.loads(args.config.read_text(encoding="utf-8-sig"))
+    if payload.get("backend") != "cartesian":
+        parser.error("The standalone command requires backend=cartesian")
+    model = normalize_model(payload["base_state"]["model"])
+    family, alpha = model.split("_")
+    record = RunRecord(model, int(alpha), *T3_CLASSES[family], 0, {}, args.out.parent)
+    result = resolve_model_benchmark(record=record, payload=payload, cache_path=args.out)
+    print(json.dumps(result.metadata, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

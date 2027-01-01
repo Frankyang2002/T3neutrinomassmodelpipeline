@@ -42,7 +42,7 @@ with the conjugations and representation-dependent invariant tensors supplied by
 | `Lagrangian/T3ModelMatching.py`, `Lagrangian/matching/Runner.py` | Orchestration and matching boundaries |
 | `Lagrangian/model/`, `Lagrangian/interactions/` | Explicit fields, SU(2) invariants and interaction vertices |
 | `Lagrangian/matching/RunModel.wl`, `RunMatching.wl`, `RunThresholdStage.wl` | External Wolfram/Matchete stages |
-| `RGE/group_factors/` | Representation/group-factor algebra, recoupling, validation |
+| `validation/conventions/group_factors/` | Representation/group-factor algebra, recoupling, validation |
 | `RGE/running/rgbeta/` | RGBeta model, extraction and beta-function exports |
 | `RGE/running/intermediate/` | Scalar-only EFT evolution, LLSS and direct Weinberg mixing |
 | `Lagrangian/matching/` | Authoritative matched Weinberg coefficient and flavour matching; tensor embedding in RGE/general/ |

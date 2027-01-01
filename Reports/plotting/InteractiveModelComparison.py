@@ -25,7 +25,8 @@ import json
 import math
 import shutil
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping, Iterable
+from Reports.plotting.RunningTrajectoryData import SCENARIOS, SavedRun
 from common.T3Model import shorten
 import numpy as np
 
@@ -134,11 +135,10 @@ def _is_canonical_optimal_diagnostic(study_dir: Path, path: Path) -> bool:
 
 def collect(study_dir: Path) -> dict[str, Any]:
     """Read stored curves and build validated matched-continuation views."""
-    result: dict[str, Any] = {
-        "quantities": {}, "overlays": {}, "matched": {}, "components": {},
-        "continuation_methods": {}, "continuation_issues": {},
-        "models": [], "scales": {},
-    }
+    return _collect_payloads(_saved_payloads(study_dir))
+
+
+def _saved_payloads(study_dir: Path):
     study_dir = Path(study_dir)
     files = [p for p in sorted(study_dir.rglob("running_diagnostics.json"))
              if _is_canonical_optimal_diagnostic(study_dir, p)]
@@ -149,7 +149,18 @@ def collect(study_dir: Path) -> dict[str, Any]:
             continue
         if not isinstance(payload, dict) or payload.get("status") != "Success":
             continue
-        name = _model_name(path, payload)
+        yield _model_name(path, payload), payload
+
+
+def _collect_payloads(payloads: Iterable[tuple[str, dict]]) -> dict[str, Any]:
+    result: dict[str, Any] = {
+        "quantities": {}, "overlays": {}, "matched": {}, "components": {},
+        "continuation_methods": {}, "continuation_issues": {},
+        "models": [], "scales": {},
+    }
+    for name, payload in payloads:
+        if payload.get("status") != "Success":
+            continue
         result["models"].append(name)
         scales = payload.get("scales_gev", {})
         if isinstance(scales, dict) and not result["scales"]:
@@ -228,6 +239,10 @@ def write_dashboard(study_dir: Path, output_path: Path, title: str) -> Path:
     if not data["models"]:
         raise FileNotFoundError(f"No successful running_diagnostics.json files under {study_dir}")
 
+    return _write_dashboard_data(data, output_path, title)
+
+
+def _write_dashboard_data(data: dict, output_path: Path, title: str) -> Path:
     metadata = {
         key: {"label": spec[0], "unit": spec[3], "block": spec[1],
               "weinberg": key.startswith("c5_")}
@@ -638,6 +653,48 @@ def main() -> int:
         parser.error("Supply study_dir and output, or --refresh-full-comparison")
     print(write_dashboard(args.study_dir, args.output, args.title))
     return 0
+
+
+def build_interactive_data(runs: Mapping[str, SavedRun]) -> dict:
+    """Build a scenario-labelled dashboard from the same saved data as cross-model reports."""
+    if not runs:
+        raise ValueError("At least one saved comparison scenario is required")
+    return _collect_payloads((name, runs[name].payload) for name in sorted(runs) if name in SCENARIOS)
+
+
+def write_interactive_comparison(
+    runs: Mapping[str, SavedRun], output_path: Path
+) -> tuple[Path, list[str]]:
+    """Create a within-model HTML using the canonical cross-model renderer."""
+    if not runs:
+        raise ValueError("At least one saved comparison scenario is required")
+    model_key = next(iter(runs.values())).model_key
+    if any(run.model_key != model_key for run in runs.values()):
+        raise ValueError("A within-model comparison cannot mix different models")
+    unknown = set(runs).difference(SCENARIOS)
+    if unknown:
+        raise ValueError(f"Unexpected scenarios: {sorted(unknown)}")
+
+    output_path = Path(output_path)
+    data = build_interactive_data(runs)
+    if not data["models"]:
+        raise ValueError("No successful comparison scenarios")
+    _write_dashboard_data(data, output_path, f"{model_key} — four-scenario within-model comparison")
+
+    # Change only the displayed grouping nouns. The rendering code is identical.
+    page = output_path.read_text(encoding="utf-8")
+    page = page.replace("Show all models", "Show all scenarios")
+    page = page.replace("Hide all models", "Hide all scenarios")
+    page = page.replace('<label class="caption">Models</label>',
+                        '<label class="caption">Scenarios</label>')
+    page = page.replace("visible models / current zoom", "visible scenarios / current zoom")
+    page = page.replace("all models / all scales", "all scenarios / all scales")
+    page = page.replace("when models are shown or hidden", "when scenarios are shown or hidden")
+    output_path.write_text(page, encoding="utf-8")
+
+    warnings = [f"{scenario}: {reason}" for scenario, reason in
+                sorted(data["continuation_issues"].items())]
+    return output_path, warnings
 
 
 if __name__ == "__main__":

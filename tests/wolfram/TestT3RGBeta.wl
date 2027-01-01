@@ -9,7 +9,7 @@ Needs["RGBeta`"];
 
 scriptDirectory = DirectoryName @ ExpandFileName[$InputFileName];
 projectRoot = ExpandFileName @ FileNameJoin[{scriptDirectory, "..", ".."}];
-modelFile = FileNameJoin[{projectRoot, "RGE", "running", "wolfram", "T3RGBetaModel.wl"}];
+modelFile = FileNameJoin[{projectRoot, "RGE", "running", "rgbeta", "T3RGBetaModel.wl"}];
 
 TestFail[msg_] := (Print["FAIL: ", msg]; Exit[1]);
 If[!FileExistsQ[modelFile], TestFail["T3RGBetaModel.wl not found at " <> modelFile]];

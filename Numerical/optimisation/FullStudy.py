@@ -163,7 +163,7 @@ def run_full_study(args: argparse.Namespace) -> int:
     # Study-level postprocessing: group frozen fitted inputs only after all runs.
     # No fitted file or generated numerical config is overwritten.
     try:
-        from Numerical.optimisation.YukawaGrouping import run_grouping
+        from Numerical.optimisation.YukawaSimilarity import run_grouping
         grouping = run_grouping()
         print(f"Yukawa grouping: {len(grouping['groups'])} groups", flush=True)
     except Exception as exc:

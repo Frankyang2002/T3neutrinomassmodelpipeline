@@ -30,8 +30,8 @@ These commands do **not** perform live Matchete threshold matching:
 ```powershell
 python -X utf8 pipeline.py --help
 python -X utf8 full16_symbolic.py --help
-python -X utf8 -m model.SymbolicStudy --self-test
-.\tools\RunTests.ps1
+python -X utf8 -m Lagrangian.model.SymbolicStudy --self-test
+.\tests\RunTests.ps1
 ```
 
 The core test selection is defined in `tests/RunTests.ps1`. The most recent user-reported local execution passed **189 tests** on 8 November 2026. That is a recorded baseline, **not** a fresh verification of every future checkout.
@@ -39,7 +39,7 @@ The core test selection is defined in `tests/RunTests.ps1`. The most recent user
 For the broader retained test suite:
 
 ```powershell
-.\tools\RunTests.ps1 -Full
+.\tests\RunTests.ps1 -Full
 ```
 
 The extended suite has previously reported missing generated artifacts, superseded test interfaces and scientific/numerical mismatches. A failure there is **not** evidence that the `pip` installation alone is wrong. See [testing strategy](TEST_STRATEGY.md) and [test-failure triage](TEST_FAILURE_TRIAGE_2026_11_08.md).

@@ -3,6 +3,7 @@
 Original source-specific checks and their acceptance gates remain distinct.
 """
 from __future__ import annotations
+import sys as _v59_sys
 
 import sys as _validation_cli_sys
 if not __package__:
@@ -20,17 +21,17 @@ import sympy as sp
 import numpy as np
 from Numerical.State import spec_for
 from Numerical.running import state_environment
-from validation.rge.BCScalarEFTBackground import beta
-from validation.rge.BCScalarEFTBackground import gauge_tensors
-from validation.rge.BCScalarEFTBackground import symmetric_slots
-from validation.rge.BCScalarEFTBackground import three_pairings
-from validation.matching.CheckT3All16SignedBaselinePortal import TOL
-from validation.matching.CheckT3All16SignedBaselinePortal import insist
-from validation.matching.CheckT3All16SignedBaselinePortal import relative
-from validation.matching.bc_majorana_scalar import checkt3bc_majorana_scalar_kinetic_basis_trace_gram as trace_gram
+from validation.rge.background.ContinuousScalarReference import beta
+from validation.rge.background.ContinuousScalarReference import gauge_tensors
+from validation.rge.background.ContinuousScalarReference import symmetric_slots
+from validation.rge.background.ContinuousScalarReference import three_pairings
+from validation.matching.fixed_order_references import TOL
+from validation.matching.fixed_order_references import insist
+from validation.matching.fixed_order_references import relative
+from validation.matching.scalar.bc_majorana_scalar import checkt3bc_majorana_scalar_kinetic_basis_trace_gram as trace_gram
 ROOT = Path(__file__).resolve().parents[2]
-from validation.matching.T3FermionScalarThreshold import MAJORANA
-from validation.matching.T3FermionScalarThreshold import cubic_blocks
+from validation.matching.fermion.FiniteCorrections import MAJORANA
+from validation.matching.fermion.FiniteCorrections import cubic_blocks
 from copy import deepcopy
 
 # QuarticPrefactorAudit reference
@@ -228,7 +229,7 @@ def calculate(data):
             'native_rgbeta_coupling_functions_checked': 50,
             'native_rgbeta_unique_arrangements_checked': 50,
             'upstream_rgbeta_source': 'aethomsen/RGBeta Package/FieldsAndCouplings.m lines 751-787, 931-941, 1035-1046',
-            'matchete_source': 'RGE/general/wolfram/ExportGeneralT3ScalarTensorMatchete.wl and Lagrangian/interactions/ScalarPotential.wl',
+            'matchete_source': 'validation/native/matchete/ExportGeneralT3ScalarTensorMatchete.wl and Lagrangian/interactions/ScalarPotential.wl',
         },
         'conditional_assumptions': [
             'The physical Matchete interaction uses +lambda_M multiplied by the exported invariant in the Lagrangian',
@@ -279,8 +280,8 @@ def quartic_prefactor_audit_main():
 # T3UVComponentQuartics reference
 def heavy_quartic_numerator(block, ye, q):
     """Return the extra scalar anomalous-dimension and Weyl-box terms."""
-    from validation.matching.mixed.majorana_renormalisable_matching import quartic_leg_shift
-    from validation.matching.mixed.majorana_renormalisable_matching import charged_lepton_vertex
+    from validation.matching.fermion.FiniteCorrections import quartic_leg_shift
+    from validation.matching.fermion.FiniteCorrections import charged_lepton_vertex
     dimension = len(q)
     gamma = np.zeros((dimension, dimension))
     gamma[4:, 4:] = trace_gram(block, np.ones(3))
@@ -345,7 +346,7 @@ class UVQuarticFlow:
         return derivatives, error
 
     def __call__(self, state):
-        from validation.rge.workflows.RunT3All16CoupledLLSS import SM_NAMES
+        from validation.rge.background.runner import SM_NAMES
         values = state_environment(state)
         sm = {name: values[name] for name in SM_NAMES}
         q = self.quartic(values)
@@ -377,7 +378,7 @@ HISTORICAL_EXPORT_PROVENANCE = (
     'Lagrangian/interactions/ScalarPotential.wl'
 )
 RENAMED_EXPORT_PROVENANCE = (
-    'RGE/general/wolfram/ExportGeneralT3ScalarTensorMatchete.wl and '
+    'validation/native/matchete/ExportGeneralT3ScalarTensorMatchete.wl and '
     'Lagrangian/interactions/ScalarPotential.wl'
 )
 
@@ -404,11 +405,12 @@ def verify_stored_stage23(stored: dict, freshly_computed: dict) -> None:
     current_sources = freshly_computed.get('source_verified')
     if not isinstance(saved_sources, dict) or not isinstance(current_sources, dict):
         native_quartic_action_audit_fail('Stage23 stored report is stale against current Stage22 inputs')
-    if (saved_sources.get('matchete_source') != HISTORICAL_EXPORT_PROVENANCE or
+    if (saved_sources.get('matchete_source') not in (HISTORICAL_EXPORT_PROVENANCE,
+            'RGE/general/wolfram/ExportGeneralT3ScalarTensorMatchete.wl and Lagrangian/interactions/ScalarPotential.wl') or
             current_sources.get('matchete_source') != RENAMED_EXPORT_PROVENANCE):
         native_quartic_action_audit_fail('Stage23 stored report is stale against current Stage22 inputs')
     historical_projection = deepcopy(freshly_computed)
-    historical_projection['source_verified']['matchete_source'] = HISTORICAL_EXPORT_PROVENANCE
+    historical_projection['source_verified']['matchete_source'] = saved_sources['matchete_source']
     if stored != historical_projection:
         native_quartic_action_audit_fail('Stage23 stored report is stale against current Stage22 inputs')
 
@@ -555,5 +557,214 @@ def main():
     return 0
 
 
+
+
+# bc_quartic_invariants independent reference
+bcquarticinvariants__doc = 'Independent validation calculations: bc quartic invariants.\n\nOriginal source-specific checks and their acceptance gates remain distinct.\n'
+
+import sys as _validation_cli_sys
+if not __package__:
+    from pathlib import Path as _ValidationPath
+    _validation_cli_sys.path.insert(0, str(_ValidationPath(__file__).resolve().parents[2]))
+    _validation_cli_sys.dont_write_bytecode = True
+
+import argparse
+import json
+from itertools import product
+from pathlib import Path
+import sympy as sp
+from validation.conventions.group_theory.quartic_basis_algebra import solve_basis
+from validation.conventions.group_theory.quartic_basis_algebra import exact
+
+# VerifyGeneralT3BCQuarticCovarianceCorrection reference
+bcquarticinvariants__ROOT = Path('output/general_t3_stage22')
+bcquarticinvariants__FORMAT = 'stage24-live-rgbeta-bc-postfix-covariance-v1'
+
+
+def verify_generalt3bc_quartic_covariance_correction_verify(wl: dict, matchete: dict) -> dict:
+    from validation.conventions.group_theory.bc_quartic_covariance import bc_quartic_remainder_covariance_FIELDS as FIELDS, MODELS, bc_quartic_remainder_covariance_PROPOSED as verify_generalt3bc_quartic_covariance_correction_PROPOSED, bc_quartic_remainder_covariance_components as verify_generalt3bc_quartic_covariance_correction_components
+    if wl.get('format') != bcquarticinvariants__FORMAT or wl.get('physical_coupling_mapping_certified') is not False:
+        raise ValueError('Wrong Stage24 post-fix Wolfram source phase or certification status')
+    if wl.get('native_non_covariant_slots') != 0 or wl.get('native_covariant_slots') != 8:
+        raise ValueError('Native Stage24 covariance inventory incomplete')
+    if set(wl.get('models', {})) != set(MODELS):
+        raise ValueError('Expected B_-1 and C_-1 post-fix native models')
+    if not isinstance(matchete, dict) or any(m not in matchete.get('models',{}) for m in MODELS):
+        raise ValueError('Matchete models missing')
+    n = 0
+    for model in MODELS:
+        records = wl['models'][model]
+        if set(records) != set(verify_generalt3bc_quartic_covariance_correction_PROPOSED):
+            raise ValueError(model+': incomplete native quartic symbol inventory')
+        mt = matchete['models'][model]['tensors']
+        bycount = {}
+        for row in mt:
+            k = ''.join(str(v) for v in row['counts'])
+            bycount.setdefault(k, []).append(row)
+        for symbol, entry in records.items():
+            ref = [verify_generalt3bc_quartic_covariance_correction_components(verify_generalt3bc_quartic_covariance_correction_PROPOSED[symbol])[idx]
+                   for idx in product(range(2), repeat=4)]
+            for tag in ('native', 'proposed'):
+                audit = entry.get(tag, {})
+                if audit.get('su2_covariant') is not True or audit.get('nonzero_residual_components_by_generator') != [0,0,0]:
+                    raise ValueError(model+'/'+symbol+': noncovariant registered '+tag)
+                actual = audit.get('component_tensor_flat_inputform')
+                if not isinstance(actual,list) or len(actual) != len(ref):
+                    raise ValueError(model+'/'+symbol+': incomplete '+tag+' components')
+                if any(sp.simplify(exact(v) - wanted) != 0 for v,wanted in zip(actual,ref)):
+                    raise ValueError(model+'/'+symbol+': incorrect native '+tag+' tensor')
+            key = ''.join(str(FIELDS[symbol].count(f)) for f in ('H','Hdag','S1','S1dag','S2','S2dag'))
+            mats = bycount.get(key,[])
+            if len(mats)!=1 or mats[0]['species'] != FIELDS[symbol]:
+                raise ValueError(model+'/'+symbol+': Matchete reference field order or rank changed')
+            candidate = {
+                'counts': mats[0]['counts'], 'dimensions': mats[0]['dimensions'],
+                'species': mats[0]['species'], 'symbol': symbol,
+                'components': entry['native']['component_tensor_flat_inputform']
+            }
+            geom = solve_basis(mats,[candidate])
+            if geom.get('r_in_m') != [['1']] or geom.get('maximum_exact_component_residual') != '0':
+                raise ValueError(model+'/'+symbol+': exact native Matchete geometry changed')
+            n += 1
+    if n!=8:
+        raise ValueError('Wrong post-fix slot count')
+    return {'models_verified':2,'native_su2_pass':8,
+            'native_exact_matchete_tensor_matches':8,
+            'global_field_component_basis_certified':False,
+            'physical_coupling_mapping_certified':False}
+
+
+def verify_generalt3bc_quartic_covariance_correction_main():
+    p=argparse.ArgumentParser(description='Fail-closed Stage24 local post-fix live RGBeta SU(2) comparison.\n\nThis verifies 8 registered native quartic contractions against independently\nspecified component tensors and the original Matchete quartic tensor basis.\nIt is NOT a physical coupling-normalisation certificate.\n\npython -m validation.rge.native_quartic_action VerifyGeneralT3BCQuarticCovarianceCorrection\n')
+    p.add_argument('--input-dir',type=Path,default=bcquarticinvariants__ROOT)
+    p.add_argument('--wolfram-export',type=Path,
+                   default=bcquarticinvariants__ROOT/'stage24_bc_postfix_wolfram_native_covariance.json')
+    a=p.parse_args()
+    try:
+        wl=json.loads(a.wolfram_export.read_text(encoding='utf-8-sig'))
+        m=json.loads((a.input_dir/'matchete_tensors.json').read_text(encoding='utf-8-sig'))
+        status=verify_generalt3bc_quartic_covariance_correction_verify(wl,m)
+    except (ValueError,KeyError,TypeError,IndexError,OSError) as exc:
+        p.exit(2,'Stage24 post-fix verification FAILED: '+str(exc)+'\n')
+    print('Stage24 post-fix live registered RGBeta verification:',status)
+    print('Physical coupling normalisation: UNCERTIFIED')
+
+# VerifyGeneralT3BCQuarticNativeInvariants reference
+DEFAULT=Path('output/general_t3_stage22')
+
+
+def verify_generalt3bc_quartic_native_invariants_verify(py, wl):
+    from validation.conventions.group_theory.bc_quartic_covariance import MODELS, OLD, bc_quartic_remainder_covariance_PROPOSED as verify_generalt3bc_quartic_native_invariants_PROPOSED, bc_quartic_remainder_covariance_components as verify_generalt3bc_quartic_native_invariants_components
+    if py.get('totals',{}).get('old_non_covariant_slots')!=8 or py.get('physical_coupling_mapping_certified') is not False:
+        raise ValueError('Invalid Stage24 Python evidence')
+    if wl.get('format')!='stage24-live-rgbeta-bc-other-quartic-covariance-v1' or wl.get('physical_coupling_mapping_certified') is not False:
+        raise ValueError('Invalid Wolfram Stage24 export')
+    if set(wl.get('models',{})) != set(MODELS):raise ValueError('B/C live model count mismatch')
+    n=0
+    for model in MODELS:
+        w=wl['models'][model]
+        if set(w)!=set(verify_generalt3bc_quartic_native_invariants_PROPOSED):raise ValueError('Unexpected B/C live quartic name inventory')
+        for sym,item in w.items():
+            expected_new=[verify_generalt3bc_quartic_native_invariants_components(verify_generalt3bc_quartic_native_invariants_PROPOSED[sym])[i] for i in product(range(2),repeat=4)]
+            expected_old=[verify_generalt3bc_quartic_native_invariants_components(OLD[sym])[i] for i in product(range(2),repeat=4)]
+            for key,values,flag in [('native',expected_old,False),('proposed',expected_new,True)]:
+                audit=item[key]
+                if audit.get('su2_covariant') is not flag or len(audit.get('nonzero_residual_components_by_generator',[]))!=3:
+                    raise ValueError(model+'/'+sym+': unexpected live generator result')
+                residuals=audit['nonzero_residual_components_by_generator']
+                if (residuals==[0,0,0]) is not flag:
+                    raise ValueError(model+'/'+sym+': live residual counts incoherent')
+                actual=audit.get('component_tensor_flat_inputform')
+                if not isinstance(actual,list) or len(actual)!=16 or any(sp.simplify(exact(v)-e)!=0 for v,e in zip(actual,values)):
+                    raise ValueError(model+'/'+sym+': Wolfram/Python component tensor mismatch: '+key)
+            n+=1
+    return {'models_verified':2,'native_failed_expected':n,'proposed_su2_pass':n,
+            'exact_python_wolfram_components_agree':True,
+            'physical_coupling_mapping_certified':False}
+
+
+def verify_generalt3bc_quartic_native_invariants_main():
+    from validation.conventions.group_theory.bc_quartic_covariance import run as run_python
+    p=argparse.ArgumentParser(description='Fail-closed comparison of independent Stage24 Wolfram and Python B/C audits.\n\npython -m validation.rge.native_quartic_action VerifyGeneralT3BCQuarticNativeInvariants\n')
+    p.add_argument('--input-dir',type=Path,default=DEFAULT)
+    p.add_argument('--wolfram-export',type=Path,default=DEFAULT/'stage24_bc_wolfram_native_covariance.json')
+    args=p.parse_args()
+    try:
+        if not args.wolfram_export.is_file():raise ValueError('Missing live Wolfram Stage24 export')
+        py=run_python(args.input_dir)
+        wl=json.loads(args.wolfram_export.read_text(encoding='utf-8-sig'))
+        result=verify_generalt3bc_quartic_native_invariants_verify(py,wl)
+    except (ValueError,KeyError,TypeError,IndexError,OSError) as exc:
+        p.exit(2,'Stage24 live check FAILED: '+str(exc)+'\n')
+    print('Stage24 live B/C proposed invariant check:',result)
+    print('Physical coupling mapping: UNCERTIFIED; production unchanged')
+
+# VerifyGeneralT3SU2Tensor110101Correction reference
+def check(data: dict) -> dict:
+    from validation.conventions.group_theory.bc_quartic_covariance import EXPECTED, INDEX_GRID, ORIGINAL_FIRST, ORIGINAL_REUSED, rg_beta110101_covariance_PROPOSED as verify_generalt3su2_tensor110101_correction_PROPOSED, rg_beta110101_covariance_components as verify_generalt3su2_tensor110101_correction_components
+    if data.get('format') != 'stage22-live-rgbeta-su2-covariance-v1':
+        raise ValueError('Unrecognised live Wolfram covariance evidence format')
+    if data.get('physical_coupling_mapping_certified') is not False or data.get('potential_prefactors_verified') is not False:
+        raise ValueError('Unexpected physical certification in live diagnostic')
+    if set(data.get('models',{})) != {'B_-1','C_-1'}:
+        raise ValueError('Expected exactly B_-1/C_-1')
+    for label in ('B_-1','C_-1'):
+        m=data['models'][label]
+        if m.get('native_registered_symbols') != [ORIGINAL_FIRST,ORIGINAL_REUSED]:
+            raise ValueError(f'{label}: unexpected registered coupling inventory')
+        expr=m.get('native_expression_inputform')
+        if not isinstance(expr,list) or len(expr)!=2:
+            raise ValueError(f'{label}: missing two native invariant expressions')
+        e=[''.join(s.split()) for s in expr]
+        if e != [EXPECTED[ORIGINAL_FIRST],verify_generalt3su2_tensor110101_correction_PROPOSED]:
+            raise ValueError(f'{label}: corrected native expressions not registered')
+        audits=m.get('native_covariance_audits')
+        if not isinstance(audits,list) or len(audits)!=2:
+            raise ValueError(f'{label}: missing native covariance tests')
+        for i,expression in enumerate(expr):
+            audit=audits[i]
+            if audit.get('su2_covariant') is not True or audit.get('nonzero_residual_components_by_generator') != [0,0,0]:
+                raise ValueError(f'{label}: native invariant {i} is not SU(2)-covariant')
+            expected=[str(verify_generalt3su2_tensor110101_correction_components(expression)[idx]) for idx in INDEX_GRID]
+            if audit.get('component_tensor_flat_inputform') != expected:
+                raise ValueError(f'{label}: live component tensor differs from the exact Python tensor')
+    return {'models_verified':2,'registered_symbols_verified':4,
+            'all_native_generator_residuals_zero':True,
+            'physical_coupling_mapping_certified':False}
+
+
+def verify_generalt3su2_tensor110101_correction_main():
+    parser=argparse.ArgumentParser(description='Verify the new live Wolfram registered 110101 quartic invariants in B_-1/C_-1.\n\nRun NativeQuarticGeometry.wl covariance after installing\nT3RGBetaModel.wl. This checker accepts ONLY post-fix live source evidence.\nGeometry is not a physical coupling-normalisation certificate.\n')
+    parser.add_argument('--input',type=Path,default=Path('output/general_t3_stage22/stage22_110101_wolfram_native_covariance.json'))
+    args=parser.parse_args()
+    result=check(json.loads(args.input.read_text(encoding='utf-8-sig')))
+    print('Stage22 live B/C corrected SU(2) invariant check:',result)
+    print('Physical coupling normalisation: UNCERTIFIED')
+
+
+def bcquarticinvariants__main():
+    """Dispatch an individual independent check; no change to its arguments."""
+    import sys
+    checks = ('VerifyGeneralT3BCQuarticCovarianceCorrection', 'VerifyGeneralT3BCQuarticNativeInvariants', 'VerifyGeneralT3SU2Tensor110101Correction')
+    if len(sys.argv) < 2 or sys.argv[1] not in checks:
+        print("Usage: python -m validation.rge.native_quartic_action <check> [options]")
+        print("Checks:", ", ".join(checks))
+        return 0 if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help") else 2
+    check = sys.argv.pop(1)
+    if check == 'VerifyGeneralT3BCQuarticCovarianceCorrection':
+        verify_generalt3bc_quartic_covariance_correction_main()
+    elif check == 'VerifyGeneralT3BCQuarticNativeInvariants':
+        verify_generalt3bc_quartic_native_invariants_main()
+    elif check == 'VerifyGeneralT3SU2Tensor110101Correction':
+        verify_generalt3su2_tensor110101_correction_main()
+    return 0
+
+
+
+def _v59_entry_bc_quartic_invariants():
+    raise SystemExit(bcquarticinvariants__main())
+
+
 if __name__ == "__main__":
     raise SystemExit(main())
+

@@ -4,8 +4,8 @@ The documentation is arranged by scientific question: model definition, calculat
 
 ## Current source ownership
 
-- [Physics validation consolidation](PHYSICS_VALIDATION_LAYOUT.md): active checks, historical campaigns and reference kernels.
-- [Validation and study ownership](VALIDATION_STUDY_LAYOUT.md): retained independent checks and conditional references.
+- [Physics validation consolidation](VALIDATION_ARCHITECTURE.md): active checks, historical campaigns and reference kernels.
+- [Validation and study ownership](VALIDATION_ARCHITECTURE.md): retained independent checks and conditional references.
 
 - [Input and maintenance consolidation](INPUT_MAINTENANCE_LAYOUT.md): frozen benchmarks, generated runtime configs, and retired tools.
 

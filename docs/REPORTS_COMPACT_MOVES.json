@@ -1,0 +1,67 @@
+{
+  "Reports/BenchmarkSensitivity.py": {
+    "replacement": "Numerical/optimisation/SensitivityScan.py",
+    "sha256": "307c862381862a056245cf178aef0c42affe7ecaac8f51dea4db74be22abbf1c",
+    "reason": "Sensitivity is numerical optimisation, not presentation."
+  },
+  "Reports/YukawaGrouping.py": {
+    "replacement": "Numerical/optimisation/YukawaSimilarity.py",
+    "sha256": "327fa8c5076a3ce7c85afacaf17087bdea70d04c83634b96c23475bd37ed05c0",
+    "reason": "Grouping and candidate construction are numerical optimisation."
+  },
+  "Reports/diagnostics/RunningDiagnostics.py": {
+    "replacement": "Numerical/diagnostics/TrajectoryDiagnostics.py",
+    "sha256": "bfe30d7928e41afb0cb5320622aaf5396b8f17a286e3bcffac5627226eadcea5",
+    "reason": "Raw trajectory diagnostics, independent of plotting."
+  },
+  "Reports/diagnostics/FinalC5ContributionDiagnostics.py": {
+    "replacement": "Numerical/diagnostics/WeinbergDiagnostics.py",
+    "sha256": "23d7562670b3011906e92843e8d9e0536e1b5ef80eba85064f3e36633d790547",
+    "reason": "Shared fixed-order coefficient diagnostics; one symbolic matrix evaluator."
+  },
+  "Reports/diagnostics/IntermediateWeinbergDiagnostics.py": {
+    "replacement": "Numerical/diagnostics/WeinbergDiagnostics.py",
+    "sha256": "f7d574a9b3a27a932ed3aedb8400b39043cb654476e928cb6447b635c245f3e4",
+    "reason": "Shared fixed-order coefficient diagnostics; one symbolic matrix evaluator."
+  },
+  "Reports/GeneralSymbolicAdapterLegacyConversions.py": {
+    "replacement": "Reports/GeneralSymbolicPresentation.py",
+    "sha256": "f259fc8915eef7305f3174efd488d5b5dabef8e4b902406ae4296475f13b44f4",
+    "reason": "Saved Wolfram TeXForm conversion belongs with the general symbolic presentation."
+  },
+  "Reports/plotting/WithinModelInteractive.py": {
+    "replacement": "Reports/plotting/InteractiveModelComparison.py",
+    "sha256": "c71ffd3bdcb57d5d8438b4a24e397713d3c29384c9a15413af83d4ed93da3887",
+    "reason": "One canonical dashboard renderer; scenarios handled in memory."
+  },
+  "Reports/plotting/BuildDisplayResults.py": {
+    "replacement": null,
+    "sha256": "b9e18fc6c6d9cdca0e14ecdd7bea99568b5b896976034ef2e2c93da5b3539af2",
+    "reason": "Retired historical display workflow; current comparison and figure builders remain."
+  },
+  "Reports/plotting/DisplayModelLabels.py": {
+    "replacement": null,
+    "sha256": "b0f91f7398028a65b517d2918ddc8ea079c1b9948e3cd9c9066ebbddb2fa7141",
+    "reason": "Retired historical display workflow; current comparison and figure builders remain."
+  },
+  "Reports/figure/figures/fermion_rg_dependence.png": {
+    "replacement": null,
+    "sha256": "a3f91376c0fb4561256b56e8feb6229c6f9a72d34d145caf2cf29e76c8b54fd9",
+    "reason": "Historical generated figure without a live source reference; archived."
+  },
+  "Reports/figure/figures/representation_comparison.png": {
+    "replacement": null,
+    "sha256": "76877ddac1192d26c23dec7b331aed7cfa3dc447e6012782cdd53dc0d1661357",
+    "reason": "Historical generated figure without a live source reference; archived."
+  },
+  "Reports/figure/figures/rg_corrections.png": {
+    "replacement": null,
+    "sha256": "85089ae77f07d0ae795e838245d466dde152b8eb6ad42d03aa369f690b493b31",
+    "reason": "Historical generated figure without a live source reference; archived."
+  },
+  "Reports/figure/figures/fermion_mass_dependence.png": {
+    "replacement": null,
+    "sha256": "8feaff816ed15669b130c70427012b67e004dbbcfcb5dbea9633dc5930aff7ec",
+    "reason": "Historical generated figure without a live source reference; archived."
+  }
+}

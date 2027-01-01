@@ -4,8 +4,7 @@
 ClearAll["Global`*"];
 root = DirectoryName @ DirectoryName @ DirectoryName @ ExpandFileName[$InputFileName];
 Get[FileNameJoin[{root,"RGE","running","rgbeta","GeneralQuartics.wl"}]];
-registry = Import[FileNameJoin[{root,"RGE","general","generated",
- "general_rgbeta_quartic_registry.json"}],"RawJSON"];
+registry = Import[FileNameJoin[{root,"RGE","running","rgbeta","QuarticRegistry.json"}],"RawJSON"];
 SetAttributes[AddQuartic, HoldAllComplete];
 AddQuartic[args___] := AppendTo[captured, HoldComplete[AddQuartic[args]]];
 fail[msg_] := (Print[msg]; Exit[1]);

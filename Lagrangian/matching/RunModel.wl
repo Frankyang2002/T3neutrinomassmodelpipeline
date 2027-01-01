@@ -53,7 +53,7 @@ ParseThresholdPlanCLI[args_List] := Module[{token, payload, groups},
 
 ParseCLI[args_List] := Module[
   {output, eftOrder, loopOrder, mode, alpha, dS1, dS2, dF,
-   debugReports, exportRGETensors, thresholdPlan},
+   debugReports, thresholdPlan},
 
   output = If[Length[args] >= 1, ExpandFileName @ args[[1]],
     FileNameJoin @ {scriptDirectory, "output", "T3"}];
@@ -69,7 +69,6 @@ ParseCLI[args_List] := Module[
   ];
 
   debugReports = MemberQ[ToUpperCase /@ args, "DEBUG"];
-  exportRGETensors = MemberQ[ToUpperCase /@ args, "RGETENSORS"];
   thresholdPlan = ParseThresholdPlanCLI[args];
 
   <|
@@ -77,7 +76,6 @@ ParseCLI[args_List] := Module[
     "Mode" -> mode, "Alpha" -> alpha,
     "Dimensions" -> If[mode === "DIMS", {dS1, dS2, dF}, None],
     "DebugReports" -> debugReports,
-    "ExportRGETensors" -> exportRGETensors,
     "ThresholdPlan" -> thresholdPlan
   |>
 ];
@@ -324,15 +322,10 @@ lagrangianBuilderFile =
 matchingFile =
     FileNameJoin[{lagrangianDir, "matching", "RunMatching.wl"}];
 
-rgeTensorExporterFile = FileNameJoin[
-  {projectRoot, "RGE", "general", "wolfram", "T3RGETensorExport.wl"}
-];
-
 Get[physicsNotationFile];
 Get[modelCatalogFile];
 Get[lagrangianBuilderFile];
 Get[matchingFile];
-If[TrueQ[config["ExportRGETensors"]], Get[rgeTensorExporterFile]];
 
 (* Get model from SU2 dimensions *)
 model = If[
@@ -383,52 +376,6 @@ If[build["Status"] =!= "Success",
 Print["Accepted interactions: ", build["AllowedInteractions"]];
 Print["T3 ingredients present: ", build["T3IngredientsPresent"]];
 
-
-(* All of this stuff is to help RGE tensors where we expose the indices of our terms 
-May be removed
-rgeTensorExportStatus = "NotRequested";
-rgeTensorExchangeFile = "";
-rgeTensorQuarticCount = 0;
-rgeTensorYukawaCount = 0;
-
-(* 
-1. Check for RGETensors and store things into directory
-2. Get results from ExportT3RGETensors and put in the path  *)
-If[TrueQ[config["ExportRGETensors"]],
-  dataDirectory = FileNameJoin[{outputDirectory, "data"}];
-  If[!DirectoryQ[dataDirectory],
-    CreateDirectory[dataDirectory, CreateIntermediateDirectories -> True]
-  ];
-
-  rgeTensorExchangePath = FileNameJoin[
-    {dataDirectory, "t3_rge_tensor_exchange.json"}
-  ];
-  
-  rgeTensorExportResult = Quiet @ Check[
-    ExportT3RGETensors[model, rgeTensorExchangePath],
-    $Failed
-  ];
-
-  If[rgeTensorExportResult === $Failed || !FileExistsQ[rgeTensorExchangePath],
-    rgeTensorExportStatus = "Failed";
-    Print["ERROR: T3 RGE tensor export failed."],
-    rgeTensorExchange = Import[rgeTensorExchangePath, "RawJSON"];
-    rgeTensorExportStatus = "Success";
-    rgeTensorExchangeFile = "data/t3_rge_tensor_exchange.json";
-    rgeTensorQuarticCount = Length @ Lookup[
-      rgeTensorExchange, "quartic_components", {}
-    ];
-    rgeTensorYukawaCount = Length @ Lookup[
-      rgeTensorExchange, "raw_yukawa_components", {}
-    ];
-    Print[
-      "T3 RGE tensor export: Success (",
-      rgeTensorQuarticCount, " quartic; ",
-      rgeTensorYukawaCount, " Yukawa components)."
-    ];
-  ];
-];
-*)
 
 (* We match our Lagrangian*)
 matching = CheckAbort[
@@ -620,17 +567,7 @@ summary = BuildSummary[
   bsmEftTeX,
   config["DebugReports"]
 ];
-(*
-  summary = Join[
-    summary,
-    <|
-      "T3RGETensorExportStatus" -> rgeTensorExportStatus,
-      "T3RGETensorExchangeFile" -> rgeTensorExchangeFile,
-      "T3RGEQuarticComponentCount" -> rgeTensorQuarticCount,
-      "T3RGEYukawaComponentCount" -> rgeTensorYukawaCount
-    |>
-  ];
-*)
+
 If[
   Length[sequentialStageData] =!= Length[config["ThresholdPlan"]],
   Print[

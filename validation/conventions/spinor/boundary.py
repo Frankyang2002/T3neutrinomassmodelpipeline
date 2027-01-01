@@ -5,6 +5,7 @@ files (not reconstructed from any historical or wrong-chirality data).
 No physical phase or additional hard-one-loop matching term is invented.
 """
 from __future__ import annotations
+import sys as _v59_sys
 from collections import defaultdict
 import codecs
 from hashlib import sha256
@@ -439,3 +440,477 @@ def native_evidence_probe(path: Path | None) -> dict:
                 'Proj[+/-1]' in raw and 'right/left' in raw,
             'GammaCC_Phase_certified': False,
             'GammaCC_to_master_weyl_factor': None}
+
+
+# raw_llhh independent reference
+rawllhh__doc = 'Audit native Matchete raw LLHH candidate sectors without normalizing C5.\n\nDestination: validation/conventions/spinor/boundary.py\nThe *matched* F-only loop expression is input; its terms are neither assumed\npure hbar nor pole-subtracted. Everything is source-resolved, with exact strings.\n'
+
+from collections import Counter
+import argparse
+from fractions import Fraction
+import sympy as sp
+from validation.conventions.spinor.spinors import G, wedge
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+
+
+FORMAT = 't3-f-first-raw-llhh-term-inventory-v1'
+BATCH_FORMAT = 't3-f-only-raw-one-loop-native-evidence-v1'
+MIXED = {'B_-1', 'C_-1'}
+FIELD_RE = re.compile(r'(?<![A-Za-z0-9_])Field\[\s*([A-Za-z][A-Za-z0-9_]*)\s*,\s*(Fermion|Scalar|Vector)\s*,')
+COUPLING_RE = re.compile(r'(?<![A-Za-z0-9_])Coupling\[\s*([A-Za-z][A-Za-z0-9_]*)\s*,')
+PL_RE = re.compile(r'DiracProduct\[\s*GammaCC\s*,\s*Proj\[\s*-1\s*\]\s*\]')
+PR_RE = re.compile(r'DiracProduct\[\s*GammaCC\s*,\s*Proj\[\s*1\s*\]\s*\]')
+POLE_RE = re.compile(r'(?<![A-Za-z0-9_])(?:ϵ|ε|\\\[Epsilon\]|\\\[CurlyEpsilon\])(?![A-Za-z0-9_])')
+
+
+def sha_bytes(b: bytes) -> str:
+    return sha256(b).hexdigest()
+
+
+def _get_json(path: Path) -> dict:
+    require(path.is_file(), f'Missing native JSON: {path}')
+    obj = json.loads(path.read_text(encoding='utf-8-sig'))
+    require(isinstance(obj, dict), f'Wrong native JSON type: {path}')
+    return obj
+
+
+def split_top_level(text: str) -> list[str]:
+    """Lossless split on infix top-level +/-. Nested heads are left untouched.
+
+    Matchete's actual InputForm is infix and uses spaces surrounding top-level
+    signs. If it changes representation, refuse to claim an exhaustive split.
+    """
+    require(isinstance(text, str) and bool(text.strip()), 'Empty native InputForm')
+    s = text.strip()
+    if s == '0':
+        return []
+    stack: list[str] = []
+    starts = [0]
+    in_quote, escaped = False, False
+    pairs = {']': '[', ')': '(', '}': '{'}
+    for i, c in enumerate(s):
+        if in_quote:
+            if escaped:
+                escaped = False
+            elif c == '\\':
+                escaped = True
+            elif c == '"':
+                in_quote = False
+            continue
+        if c == '"':
+            in_quote = True
+            continue
+        if c in '[({':
+            stack.append(c)
+        elif c in '])}':
+            require(bool(stack) and stack[-1] == pairs[c],
+                    f'Unbalanced InputForm at character {i}')
+            stack.pop()
+        elif not stack and c in '+-' and i > 0 and i + 1 < len(s) and \
+                s[i - 1].isspace() and s[i + 1].isspace():
+            starts.append(i)
+    require(not stack and not in_quote, 'Unclosed Matchete expression/quote')
+    pieces = [s[a:b].strip() for a, b in zip(starts, starts[1:] + [len(s)])]
+    require(all(p and p not in ('+', '-') for p in pieces), 'Empty additive term')
+    # Splitting retains the sign on every later term, never losing negatives.
+    require(' '.join(pieces) == s, 'InputForm split is not lossless in normalized spacing')
+    return pieces
+
+
+def _close_square(s: str, start: int) -> int:
+    """Closing square bracket for a Field[...], respecting nested brackets."""
+    depth, quote, escaped = 0, False, False
+    for i in range(start, len(s)):
+        c = s[i]
+        if quote:
+            if escaped:
+                escaped = False
+            elif c == '\\':
+                escaped = True
+            elif c == '"':
+                quote = False
+            continue
+        if c == '"':
+            quote = True
+        elif c == '[':
+            depth += 1
+        elif c == ']':
+            depth -= 1
+            if depth == 0:
+                return i
+    raise BoundaryError('Unterminated Field[...] in candidate term')
+
+
+def fields_with_powers(s: str) -> list[tuple[str, str, int]]:
+    out = []
+    for m in FIELD_RE.finditer(s):
+        end = _close_square(s, s.index('[', m.start()))
+        tail = s[end + 1:]
+        exponent = re.match(r'\s*\^\s*(\d+)', tail)
+        power = int(exponent.group(1)) if exponent else 1
+        require(1 <= power <= 16, 'Unsupported field exponent')
+        out.append((m.group(1), m.group(2), power))
+    return out
+
+
+def classify(term: str) -> dict:
+    fields = fields_with_powers(term)
+    counter: Counter[str] = Counter()
+    for name, _, power in fields:
+        counter[name] += power
+    pl, pr = bool(PL_RE.search(term)), bool(PR_RE.search(term))
+    # Strict external species: no new light scalars, SM charged leptons,
+    # vectors, etc., even when their name does not begin NewScalar.
+    candidate = counter == Counter({'l': 2, 'H': 2}) and (pl != pr)
+    if candidate:
+        require(term.count('GammaCC') == 1, 'Ambiguous LLHH charge-conjugation structure')
+    chirality = 'PL' if candidate and pl else 'PR' if candidate and pr else None
+    return {
+        'is_LLHH': candidate,
+        'is_one_loop_LLHH': candidate and 'hbar' in term,
+        'chirality': chirality,
+        'fields': dict(sorted(counter.items())),
+        'hbar': 'hbar' in term,
+        'explicit_epsilon_pole': bool(POLE_RE.search(term)),
+        'contains_log': 'Log[' in term,
+        'couplings': sorted(set(COUPLING_RE.findall(term))),
+    }
+
+
+def analyze_text(model: str, text: str) -> dict:
+    require(model in MODELS, f'Unknown model {model}')
+    pieces = split_top_level(text)
+    selected = []
+    nonloop_llhh = []
+    counts = Counter()
+    for index, term in enumerate(pieces, start=1):
+        entry = classify(term)
+        if entry['is_LLHH']:
+            entry = {**entry, 'source_additive_term_index': index,
+                     'inputform': term,
+                     'term_sha256': sha_bytes(term.encode('utf8'))}
+            if entry['is_one_loop_LLHH']:
+                selected.append(entry)
+                counts[entry['chirality']] += 1
+                counts['pole' if entry['explicit_epsilon_pole'] else 'no_explicit_pole'] += 1
+                counts['with_Log' if entry['contains_log'] else 'no_Log'] += 1
+            else:
+                # Retain baseline/tree or counterterm pieces separately:
+                # their presence cannot be interpreted as a hard loop term.
+                nonloop_llhh.append(entry)
+                counts['nonloop_LLHH'] += 1
+        if not entry['hbar']:
+            counts['non_hbar_terms_in_raw_export'] += 1
+    require(sum(counts[ch] for ch in ('PL', 'PR')) == len(selected), 'Chirality tally invalid')
+    require(counts['PL'] == counts['PR'],
+            f'{model}: PL/PR terms disagree; cannot exclude HC safely')
+    return {
+        'format': FORMAT, 'model': model,
+        'classification': 'Raw loop-sector LLHH candidates, NOT renormalized C5',
+        'native_source_additive_terms': len(pieces),
+        'selected_llhh_term_count': len(selected),
+        'PL_holomorphic_terms': counts['PL'],
+        'PR_conjugate_terms_excluded_from_PL': counts['PR'],
+        'explicit_epsilon_pole_terms': counts['pole'],
+        'nonpole_terms_not_yet_MSbar_subtracted': counts['no_explicit_pole'],
+        'terms_with_Log': counts['with_Log'],
+        'non_hbar_terms_in_raw_export': counts['non_hbar_terms_in_raw_export'],
+        'nonloop_LLHH_term_count_retained_separately': counts['nonloop_LLHH'],
+        'nonloop_LLHH_terms_not_counted_as_hard_matching': nonloop_llhh,
+        'all_scalar_multiplets_active_at_fermion_threshold': True,
+        'native_gamma_cc_to_master_weyl_factor': None,
+        'MSbar_subtraction_certified': False,
+        'physical_C5': None,
+        'selected_terms': selected,
+    }
+
+
+def _secure_file(base: Path, rel: str) -> Path:
+    require(isinstance(rel, str) and rel and '\\' not in rel and
+            not rel.startswith('/') and Path(rel).parts and
+            all(x not in ('.', '..') for x in Path(rel).parts),
+            'Unsafe native relative source path')
+    f = (base / rel).resolve()
+    require(f.is_relative_to(base.resolve()) and f.is_file(),
+            'Missing or escaped native input file')
+    return f
+
+
+def validate_batch_directory(directory: Path) -> tuple[dict, dict[str, dict]]:
+    """Authenticate the pre-existing 16/16 native batch and its per-model SHA."""
+    directory = directory.resolve()
+    summary = _get_json(directory / 'summary.json')
+    require(summary.get('format') == BATCH_FORMAT and
+            summary.get('status') == 'RAW_F_FIRST_ONE_LOOP_EVIDENCE_COLLECTED_NOT_PHYSICAL',
+            'Only the completed unnormalized F-only native batch is accepted')
+    require(summary.get('n_models_with_raw_native_one_loop_evidence') == 16 and
+            set(summary.get('models_requested', [])) == set(MODELS) and
+            len(summary['models_requested']) == 16,
+            'Native batch does not cover all 16 models')
+    require(summary.get('single_simultaneous_fermion_threshold') is True and
+            summary.get('both_scalar_multiplets_retained_at_F_threshold') is True and
+            summary.get('SM_fermions_remain_active') is True and
+            summary.get('n_models_with_MSbar_hard_sector_certified') == 0 and
+            summary.get('native_GammaCC_to_master_Weyl_phase') is None and
+            summary.get('physical_master_wilson_boundary') is None,
+            'Unexpected native matching threshold/physical-status claims')
+    require(summary.get('mu_F_gev') == 1e5, 'Unsupported mu_F: snapshot-specific native evidence')
+    records = summary.get('model_records')
+    require(isinstance(records, list) and len(records) == 16 and
+            {x.get('model') for x in records} == set(MODELS),
+            'Native batch record coverage inconsistent')
+    out = {}
+    for rec in records:
+        model = rec['model']
+        place = (directory / tag(model)).resolve()
+        require(place.is_relative_to(directory) and place.is_dir(), 'Missing model directory')
+        inspect_path = place / 'inspection.json'
+        require(_get_json(inspect_path) == rec,
+                f'{model}: native inspection disagrees with batch summary')
+        log = place / 'wolfram.log'
+        require(log.is_file() and sha_bytes(log.read_bytes()) == rec['native_log_sha256'],
+                f'{model}: native log hash invalid')
+        require(rec['native_exit_code'] == 0 and
+                rec['hard_sector_renormalized'] is False and
+                rec.get('physical_wilson_coefficient') is None,
+                f'{model}: missing raw evidence or invalid physical claim')
+        if model in MIXED:
+            require(rec['status'] == 'MATCHeTE_RAW_MIXED_LOOP_LLHH_EXTRACTED_NOT_MSbar',
+                    f'{model}: invalid mixed raw sector status')
+            raw = _secure_file(place, rec['raw_hard_llhh_file'])
+            expected_sha = rec['raw_hard_llhh_sha256']
+            expected_count = rec['explicit_hard_LLHH_candidate_terms']
+            report = _secure_file(place, rec['native_report_file'])
+        else:
+            require(rec['status'] == 'MATCHeTE_F_ONLY_LOOP_ORDER_ONE_RETURNED_RAW_SECTOR_UNRESOLVED',
+                    f'{model}: invalid ordinary loop status')
+            raw = _secure_file(place, rec['raw_loop_inputform_file'])
+            expected_sha = rec['raw_loop_inputform_sha256']
+            expected_count = None
+            report = _secure_file(place, rec['native_report_file'])
+        require(sha_bytes(raw.read_bytes()) == expected_sha and
+                sha_bytes(report.read_bytes()) == rec['native_report_sha256'],
+                f'{model}: native raw InputForm/report hash mismatch')
+        out[model] = {'input_file': raw, 'native_report': report,
+                      'expected_sha': expected_sha, 'expected_count': expected_count}
+    return summary, out
+
+
+def create_inventory(model: str, info: dict) -> dict:
+    source = info['input_file']
+    text = source.read_text(encoding='utf-8-sig')
+    result = analyze_text(model, text)
+    if info['expected_count'] is not None:
+        require(result['selected_llhh_term_count'] == info['expected_count'],
+                f'{model}: mixed native candidate count disagrees with independent audit')
+    result['native_raw_inputform_sha256'] = sha_bytes(source.read_bytes())
+    result['native_raw_inputform_bytes'] = source.stat().st_size
+    result['raw_source_file'] = source.name
+    return result
+
+# CheckT3A4DiracWeyl reference
+CHAINS = {
+    "y1": {
+        "PL": "Transp[l],DiracProduct[GammaCC,Proj[-1]],NewFermion",
+        "PR": "Bar[l],DiracProduct[GammaCC,Proj[1]],Transp[Bar[NewFermion]]",
+    },
+    "y2": {
+        "PL": "Bar[NewFermion],DiracProduct[Proj[-1]],l",
+        "PR": "Bar[l],DiracProduct[Proj[1]],NewFermion",
+    },
+    "LLSS": {
+        "PL": "Transp[l],DiracProduct[GammaCC,Proj[-1]],l",
+        "PR": "Bar[l],DiracProduct[GammaCC,Proj[1]],Transp[Bar[l]]",
+    },
+}
+
+
+def checkt3a4_dirac_weyl_require(ok, detail):
+    if not ok:
+        raise ValueError(detail)
+
+
+def spin_chain(term):
+    compact = "".join(term.split())
+    checkt3a4_dirac_weyl_require(compact.count("NCM[") == 1, "Expected exactly one spin chain")
+    start = compact.index("NCM[") + 3
+    chain = compact[start + 1:_close_square(compact, start)]
+    return re.sub(r"Field\[(l|NewFermion),Fermion,\{[^{}]*\},\{\}\]", r"\1", chain)
+
+
+def read_prefactors(native):
+    checkt3a4_dirac_weyl_require(native["format"] == "t3-a4-native-lorentz-tree-v1"
+            and native["model"] == "A_-4" and native["uv_validated"] is True
+            and native["only_integrated_multiplet"] == "F"
+            and native["active_heavy_sector_scalars"] == ["S1", "S2"]
+            and native["tree_eft_dimension"] == 5,
+            "Expected validated A(-4) native tree output with only F removed")
+    checkt3a4_dirac_weyl_require(native["native_cc_square_inputform"] == "-1"
+            and native["native_cc_transpose_inputform"] == "-GammaCC",
+            "Unexpected native charge-conjugation identities")
+    for name, signatures in CHAINS.items():
+        for chirality, expected in signatures.items():
+            row = native["channels"][name][chirality]
+            term, = row["terms_inputform"]
+            checkt3a4_dirac_weyl_require(spin_chain(term) == expected and row["prefactors"] == [1],
+                    f"Native {name} {chirality} spin chain or prefactor changed")
+            text = "".join(term.split())
+            for spurion in (("y1", "y2") if name == "LLSS" else (name,)):
+                checkt3a4_dirac_weyl_require((f"Bar[Coupling[{spurion}," in text) == (chirality == "PL"),
+                        f"Unexpected native {name} spurion chirality")
+            if name == "LLSS":
+                checkt3a4_dirac_weyl_require(re.search(r"\)/Coupling\[MF,", text) is not None,
+                        "Expected a single inverse Dirac mass in the tree term")
+    mass = native["mass"]
+    term, = mass["terms_inputform"]
+    checkt3a4_dirac_weyl_require(spin_chain(term) == "Bar[NewFermion],NewFermion"
+            and mass["prefactors"] == [-1], "Native Dirac mass changed")
+
+
+def field(name):
+    return tuple(G.var(f"{name}{i}") for i in range(2))
+
+
+def contract(a, matrix, b):
+    return sum(Fraction(matrix[i, j]) * a[i] * b[j]
+               for i in range(len(a)) for j in range(len(b)))
+
+
+def derivative(expression, variable):
+    terms = {}
+    for key, coefficient in expression.terms.items():
+        if variable in key:
+            index = key.index(variable)
+            terms[key[:index] + key[index+1:]] = (-1)**index * coefficient
+    return G(terms)
+
+
+def substitute(expression, replacement):
+    result = G.scalar(0)
+    for key, coefficient in expression.terms.items():
+        term = G.scalar(coefficient)
+        for variable in key:
+            term *= replacement.get(variable, G.var(variable))
+        result += term
+    return result
+
+
+def solve_heavy(action):
+    heavy = ("chi0", "chi1", "eta0", "eta1")
+    equations = [derivative(action, variable) for variable in heavy]
+    matrix = sp.Matrix([[row.terms.get((variable,), 0) for variable in heavy]
+                       for row in equations])
+    sources = [substitute(row, dict.fromkeys(heavy, G.scalar(0))) for row in equations]
+    coefficients = -matrix.inv()
+    solution = dict(zip(heavy, (sum(
+        Fraction(coefficients[i, j]) * row for j, row in enumerate(sources)
+    ) for i in range(len(heavy)))))
+    checkt3a4_dirac_weyl_require(all(substitute(row, solution) == 0 for row in equations),
+            "Heavy field solution is not stationary")
+    for name in ("chi", "eta"):
+        bad = {key: -value if key.startswith(name) else value
+               for key, value in solution.items()}
+        checkt3a4_dirac_weyl_require(any(substitute(row, bad) != 0 for row in equations),
+                f"Regression control failed to detect a flipped {name} field")
+    return substitute(action, solution)
+
+
+def checkt3a4_dirac_weyl_audit(native):
+    read_prefactors(native)
+    eps = sp.Matrix([[0, 1], [-1, 0]])
+    pauli = [sp.Matrix([[0, 1], [1, 0]]), -sp.I*eps, sp.diag(1, -1)]
+    zero, eye = sp.zeros(2), sp.eye(2)
+    gamma0 = sp.BlockMatrix([[zero, eye], [eye, zero]]).as_explicit()
+    gammas = [gamma0, *(sp.BlockMatrix([[zero, s], [-s, zero]]).as_explicit()
+                        for s in pauli)]
+    gamma5 = sp.I*gammas[0]*gammas[1]*gammas[2]*gammas[3]
+    pl, pr = (sp.eye(4)-gamma5)/2, (sp.eye(4)+gamma5)/2
+    c0 = sp.I*gammas[2]*gamma0
+    checkt3a4_dirac_weyl_require(c0.T == -c0 and c0**2 == -sp.eye(4)
+            and all(c0.inv()*g*c0 == -g.T for g in gammas),
+            "Declared C fails its matrix identities")
+
+    p, q, chi, eta = map(field, ("p", "q", "chi", "eta"))
+    ps, qs, chis, etas = map(field, ("ps", "qs", "chis", "etas"))
+    z = (G.scalar(0), G.scalar(0))
+    p4, q4 = p + z, q + z
+    pbar, qbar = z + ps, z + qs
+    # F_D = (chi, -eps eta*) and its Dirac adjoint in the same gamma basis.
+    f4 = chi + (-etas[1], etas[0])
+    fbar = (-eta[1], eta[0]) + chis
+    mass = Fraction(17)
+    dirac = -mass * contract(fbar, sp.eye(4), f4)
+    checkt3a4_dirac_weyl_require(dirac == -mass*wedge(eta, chi) + mass*wedge(etas, chis),
+            "Dirac mass reduction changed")
+    y2 = contract(fbar, pl, q4)
+    checkt3a4_dirac_weyl_require(y2 == wedge(eta, q) and contract(qbar, pr, f4) == -wedge(etas, qs),
+            "Yukawa-2 chiral reduction changed")
+    # The barred variables are independent Grassmann generators and conjugate
+    # products are compared with reversed order.
+    contacts = {}
+    for rho in (1, -1):
+        c = rho*c0
+        y1 = contract(p4, c*pl, f4)
+        checkt3a4_dirac_weyl_require(y1 == rho*wedge(p, chi)
+                and contract(pbar, c*pr, fbar) == -rho*wedge(ps, chis),
+                "Yukawa-1 chiral reduction changed")
+        llss = contract(q4, c*pl, p4)
+        checkt3a4_dirac_weyl_require(llss == rho*wedge(q, p)
+                and contract(pbar, c*pr, qbar) == -rho*wedge(ps, qs),
+                "Native LLSS chiral reduction changed")
+        action = -mass*wedge(eta, chi) + 2*y1 + 3*y2
+        contacts[rho] = solve_heavy(action)
+        checkt3a4_dirac_weyl_require(contacts[rho] == Fraction(6, mass)*llss and llss != 0,
+                "Stationary UV action does not match the native tree LLSS")
+    flipped_y1 = contract(p4, -c0*pl, f4)
+    flipped_llss = contract(q4, -c0*pl, p4)
+    compensated_action = -mass*wedge(eta, chi) - 2*flipped_y1 + 3*y2
+    checkt3a4_dirac_weyl_require(contacts[-1] == -contacts[1]
+            and solve_heavy(compensated_action) == contacts[1]
+            and -Fraction(6, mass)*flipped_llss == contacts[1],
+            "C sign and Yukawa rephasing check failed")
+    return {
+        "format": "t3-a4-declared-dirac-weyl-tree-v1",
+        "model": "A_-4",
+        "passed": True,
+        "weyl_embedding": "F_D=(chi,-epsilon eta*) with epsilon_12=+1",
+        "declared_GammaCC": "rho i gamma^2 gamma^0, rho=+1 chosen",
+        "Lorentz_factors_PL": {"y1": "+rho", "y2": "+1", "Dirac_mass": "-1", "LLSS": "+rho"},
+        "tree_spinor_factor_relative_to_native": "+1 for rho=+1",
+        "native_mass_has_flavour_index":
+            re.search(r"Coupling\[MF,\s*\{Index\[", native["mass"]["terms_inputform"][0])
+            is not None,
+        "stationary_heavy_equations_exact": 4,
+        "chiral_spin_chain_products_verified": 7,
+        "wrong_stationary_sign_rejected": True,
+        "rho_flip_at_fixed_native_parameters_flips_LLSS": True,
+        "rho_flip_with_y1_redefinition_preserves_UV_and_LLSS": True,
+        "native_GammaCC_numerical_matrix_measured": False,
+        "full_one_loop_C5_certified": False,
+    }
+
+
+def checkt3a4_dirac_weyl_main():
+    parser = argparse.ArgumentParser(description='Check live A(-4) Matchete tree spin chains in an explicit Weyl convention.\n\nThe charge-conjugation matrix is a declared representation of the native\nabstract algebra. The tree comparison covers the Lorentz structure with the\nweak tensors and Yukawa spurions kept as external factors.\n')
+    parser.add_argument("native_tree", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    source = args.native_tree.read_bytes()
+    report = checkt3a4_dirac_weyl_audit(json.loads(source.decode("utf-8-sig")))
+    report["native_tree_sha256"] = sha256(source).hexdigest()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("x", encoding="utf-8") as output:
+        output.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    print("A(-4) Dirac-to-Weyl reduction and stationary F-only LLSS contact: PASSED")
+    print("Report:", args.output)
+
+
+
+
+def _v59_entry_raw_llhh():
+    checkt3a4_dirac_weyl_main()
+

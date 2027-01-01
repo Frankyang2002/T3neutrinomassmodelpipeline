@@ -9,7 +9,7 @@ from Numerical.State import SharedT3UVState, T3UVState
 from Numerical.observables.OscillationLikelihood import OscillationFitResult, OscillationFitTarget, evaluate_mass_matrix_fit
 from Numerical.optimisation.ScanConfig import ResolvedScanConfig, build_uv_state_from_config, load_scan_config, validate_scan_inputs
 from Numerical.running.BetaFunctions import load_rgbeta_payload
-from Numerical.sources.CoefficientEvaluation import FinalC5TrajectoryEvaluator
+from Numerical.interfaces.CoefficientEvaluation import FinalC5TrajectoryEvaluator
 from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
@@ -467,13 +467,14 @@ def scan_result_to_json_dict(
 def write_scan_result(
     result: ParameterScanResult,
     path: Path,
+    *, provenance: Mapping[str, Any] | None = None,
 ) -> Path:
     """Write the complete scan result as JSON."""
 
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(
-        scan_result_to_json_dict(result),
+        {**scan_result_to_json_dict(result), **({"physics_provenance": dict(provenance)} if provenance is not None else {})},
         indent=2,
     )
     temporary = path.with_name(path.name + ".tmp")
@@ -482,8 +483,36 @@ def write_scan_result(
     return path
 
 
+def make_cartesian_point_evaluator(config_builder, target, *, mu_low, mode="rge_improved", vev=246.22):
+    """Share the actual Cartesian endpoint calculation with fitting and scans.
+
+    No symbolic coefficient is mixed into this route. Results are conditional
+    T3 triangle-sector predictions, not certified complete native matching.
+    """
+    from Numerical.Pipeline import evaluate_cartesian_case
+    target = target.validated()
+    def evaluator(parameters):
+        point = config_builder(parameters)
+        if "finite_fermion_llss_source" in point:
+            raise ValueError("Cannot reuse a point-bound finite LLSS source in optimisation")
+        report, arrays = evaluate_cartesian_case(point, mu_low=mu_low, mode=mode, vev=vev)
+        if report["normalization_and_status"]["physical_neutrino_mass_certified"]:
+            raise ValueError("Cartesian conditional route must not claim native certification")
+        return evaluate_mass_matrix_fit(arrays["C5_smeft_low.npz"]["m_nu_charged_basis_GeV"], target)
+    return evaluator
+
+
 def build_configured_evaluator(config: ResolvedScanConfig) -> PointEvaluator:
     """Build the same physical point evaluator for scans and fits."""
+    if config.raw.get("backend") == "cartesian":
+        from Numerical.optimisation.ScanConfig import bound_cartesian_config
+        target = OscillationFitTarget.from_json(config.oscillation_target_path)
+        numerical = config.raw.get("numerical", {})
+        return make_cartesian_point_evaluator(
+            lambda parameters: bound_cartesian_config(config, parameters), target,
+            mu_low=float(config.raw["scales"]["mu_low_gev"]),
+            mode=numerical.get("mode", "rge_improved"),
+            vev=float(numerical.get("vev_gev", 246.22)))
     uv_payload = load_rgbeta_payload(
         config.uv_rgbeta_path
     )
@@ -528,16 +557,26 @@ def build_configured_evaluator(config: ResolvedScanConfig) -> PointEvaluator:
 
 
 
+def cartesian_fit_provenance(config):
+    if config.raw.get("backend") != "cartesian":
+        return None
+    return {"backend": "cartesian", "complete_native_matching_certified": False,
+            "synthetic_or_conditional": True,
+            "mode": config.raw.get("numerical", {}).get("mode", "rge_improved"),
+            "model": config.raw["base_state"]["model"]}
+
+
 def execute_scan(config: ResolvedScanConfig) -> ParameterScanResult:
     """Execute the configured end-to-end ordinary-T3 numerical scan."""
     points = validate_scan_inputs(config)
     evaluator = build_configured_evaluator(config)
     scan = config.raw["scan"]
+    provenance = cartesian_fit_provenance(config)
 
     def checkpoint_callback(partial: ParameterScanResult) -> None:
         write_scan_result(
             partial,
-            config.checkpoint_path,
+            config.checkpoint_path, provenance=provenance,
         )
 
     def progress_callback(
@@ -574,7 +613,7 @@ def execute_scan(config: ResolvedScanConfig) -> ParameterScanResult:
 
     write_scan_result(
         result,
-        config.output_path,
+        config.output_path, provenance=provenance,
     )
 
     return result

@@ -154,8 +154,7 @@ If[modelName =!= expected, T3QFail["Model/representation mismatch"]];
 extensionPath = FileNameJoin[{rootDir,"RGE","running","rgbeta","GeneralQuartics.wl"}];
 If[!FileExistsQ[extensionPath], Print["Missing extension: ",extensionPath];Exit[4]];
 If[profile === "QUADRATIC",
-registryPath = FileNameJoin[{rootDir,"RGE","general","generated",
- "general_rgbeta_quartic_registry.json"}];
+registryPath = FileNameJoin[{rootDir,"RGE","running","rgbeta","QuarticRegistry.json"}];
 registry = Import[registryPath,"RawJSON"];
 If[!AssociationQ[registry] ||
     !KeyExistsQ[registry["models"],modelName],

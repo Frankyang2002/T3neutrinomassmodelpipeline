@@ -18,8 +18,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[4]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from RGE.running.intermediate.IntermediateMatcheteParsing import (
-    CGTensor,
+from RGE.running.intermediate.MatcheteParsing import (
+    CGTensor, ScalarLeg, CGCall,
+    find_scalar_legs, find_cg_calls as _find_cg_calls, cg_value as _cg_value,
     load_cg_registry,
     matching_bracket as _matching_bracket,
     parse_index as _parse_index,
@@ -35,19 +36,6 @@ from RGE.running.intermediate.IntermediateMatcheteParsing import (
 # Scalar-potential -> lambda_abcd adapter
 # ---------------------------------------------------------------------------
 
-@dataclass(frozen=True)
-class ScalarLeg:
-    name: str
-    dummy: str | None
-    rep: str | None
-    conjugated: bool
-
-
-@dataclass(frozen=True)
-class CGCall:
-    name: str
-    conjugated: bool
-    indices: tuple[tuple[str, str], ...]
 
 
 @dataclass(frozen=True)
@@ -91,6 +79,10 @@ class ScalarLayout:
         return first + 2 * (component - 1) + (1 if imaginary else 0)
 
 
+def _find_scalar_legs(term: str) -> tuple[ScalarLeg, ...]:
+    return find_scalar_legs(term, expected_count=4)
+
+
 class SparseQuarticTensor:
     """This is fully symmetric."""
 
@@ -113,108 +105,6 @@ class SparseQuarticTensor:
         return self.entries.items()
 
 
-def _find_scalar_legs(term: str) -> tuple[ScalarLeg, ...]:
-    """Read actual scalar Field[...] factors, including outer Bar[...] wrappers.
-    from our matchete"""
-
-    legs: list[ScalarLeg] = []
-    pos = 0
-
-    while True:
-        start = term.find("Field[", pos)
-        if start < 0:
-            break
-
-        open_index = start + len("Field")
-        close_index = _matching_bracket(term, open_index)
-        args = _split_top_level(term[open_index + 1 : close_index])
-
-        if len(args) >= 3 and args[1].strip() == "Scalar":
-            field_name = args[0].strip()
-
-            indices = args[2].strip()
-            if not (indices.startswith("{") and indices.endswith("}")):
-                raise ValueError("Scalar Field index argument is not a list.")
-
-            index_body = indices[1:-1].strip()
-
-            # SU(2) singlets are printed by Matchete with no representation
-            # index at all: Field[NewScalar1, Scalar, {}, {}].  They still
-            # have one complex component, but there is no dummy index to
-            # parse or contract through a CG tensor.
-            if not index_body:
-                dummy = None
-                rep = None
-            else:
-                index_items = _split_top_level(index_body)
-                if len(index_items) != 1:
-                    raise ValueError(
-                        "EFT1 scalar adapter currently expects at most one "
-                        "SU(2) index per complex scalar multiplet."
-                    )
-                dummy, rep = _parse_index(index_items[0])
-
-            conjugated = False
-            if start >= 4 and term[start - 4 : start] == "Bar[":
-                bar_open = start - 1
-                conjugated = (
-                    _matching_bracket(term, bar_open) == close_index + 1
-                )
-
-            legs.append(
-                ScalarLeg(
-                    name=field_name,
-                    dummy=dummy,
-                    rep=rep,
-                    conjugated=conjugated,
-                )
-            )
-
-        pos = close_index + 1
-
-    if len(legs) != 4:
-        raise ValueError(f"Expected four scalar legs, found {len(legs)}.")
-
-    return tuple(legs)
-
-
-def _find_cg_calls(term: str) -> tuple[CGCall, ...]:
-    '''get CG from matchete output'''
-    calls: list[CGCall] = []
-    pos = 0
-
-    while True:
-        start = term.find("CG[", pos)
-        if start < 0:
-            break
-
-        open_index = start + 2
-        close_index = _matching_bracket(term, open_index)
-        args = _split_top_level(term[open_index + 1 : close_index])
-
-        if len(args) != 2:
-            raise ValueError("Unexpected CG call structure.")
-
-        name, conjugated = _strip_bar(args[0])
-        index_list = args[1].strip()
-
-        if not (index_list.startswith("{") and index_list.endswith("}")):
-            raise ValueError("CG index argument is not a list.")
-
-        calls.append(
-            CGCall(
-                name=name,
-                conjugated=conjugated,
-                indices=tuple(
-                    _parse_index(piece)
-                    for piece in _split_top_level(index_list[1:-1])
-                ),
-            )
-        )
-
-        pos = close_index + 1
-
-    return tuple(calls)
 
 
 def _find_coupling(term: str) -> tuple[str, bool]:
@@ -298,41 +188,6 @@ def _numeric_prefactor(term: str) -> sp.Expr:
 
     return _parse_mathematica_scalar(stripped)
 
-
-def _cg_value(
-    call: CGCall,
-    registry: dict[str, CGTensor],
-    assignment: dict[tuple[str, str], int],
-) -> sp.Expr:
-    if call.name not in registry:
-        raise KeyError(f"CG {call.name!r} missing from quartic seed.")
-
-    tensor = registry[call.name]
-
-    if len(call.indices) != len(tensor.reps):
-        raise ValueError(
-            f"{call.name}: call rank and registered tensor rank disagree."
-        )
-
-    components: list[int] = []
-    for dummy, rep in call.indices:
-        key = (dummy, rep)
-        if key not in assignment:
-            candidates = [
-                value
-                for (label, _), value in assignment.items()
-                if label == dummy
-            ]
-            if len(candidates) != 1:
-                raise KeyError(
-                    f"No unambiguous component assignment for {dummy}, {rep}."
-                )
-            components.append(candidates[0])
-        else:
-            components.append(assignment[key])
-
-    value = tensor.tensor[tuple(component - 1 for component in components)]
-    return sp.conjugate(value) if call.conjugated else value
 
 
 def _shared_scalar_component_map(

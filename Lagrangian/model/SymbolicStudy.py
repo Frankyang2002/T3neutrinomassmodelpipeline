@@ -52,15 +52,15 @@ REQUIRED_SOURCES = (
     "Lagrangian/interactions/T3Topology.wl",
     "Lagrangian/interactions/ScalarPotential.wl",
 
-    "validation/lagrangian/fixtures/GeneralScalarVerifiedQuartics.wl",
+    "tests/fixtures/GeneralScalarVerifiedQuartics.wl",
     "Lagrangian/model/SU2Invariants.wl",
     "RGE/running/rgbeta/T3RGBetaModel.wl",
     "RGE/running/rgbeta/T3RGBetaRunnerCommon.wl",
     "RGE/running/rgbeta/RunBetaFunctions.wl",
-    "RGE/general/generated/general_rgbeta_quartic_registry.json",
+    "RGE/running/rgbeta/QuarticRegistry.json",
     "docs/general_scalar_trial_operator_manifest.json",
     "Lagrangian/model/SymbolicStudy.py",
-    "validation/lagrangian/RunGeneralT3QuadraticMatcheteAudit.py",
+    "validation/lagrangian/QuadraticValidation.py",
 )
 
 
@@ -132,7 +132,7 @@ def audit(*,manifest_path:Path|None=None,output:Path|None=None) -> dict:
 
 
 
-REGISTRY = ROOT / "RGE/general/generated/general_rgbeta_quartic_registry.json"
+REGISTRY = ROOT / "RGE/running/rgbeta/QuarticRegistry.json"
 MANIFEST = ROOT / "docs/general_scalar_trial_operator_manifest.json"
 LAGRANGIAN = ROOT / "validation/lagrangian/UVBuildDiagnostics.wl"
 RGBETA = ROOT / "RGE/running/rgbeta/RunBetaFunctions.wl"
@@ -293,7 +293,7 @@ def run_one(model: str, run_dir: Path, executable: str,
                                Path(lag["uv_lagrangian_inputform_file"]))}
         # Uses the existing Matchete baseline-calibrated detailed checker.
         # B/C(-1) pass non-mass checks but intentionally fail HeavyMassBasis.
-        from validation.lagrangian.RunGeneralT3QuadraticMatcheteAudit import run as audit_matchete
+        from validation.lagrangian.QuadraticValidation import run as audit_matchete
         mat = audit_matchete(model, folder / "matchete", executable)
         base["stages"]["matchete"] = mat["status"]
         for stage in ("UV", "EFT1"):
@@ -396,7 +396,7 @@ def fingerprint() -> dict[str, str]:
         result[relative] = digest(path)
     # The registered quartic component tensors are source code, not merely
     # generated output. A changed tensor basis must invalidate prior betas.
-    generated = [ROOT / "RGE/running/rgbeta/GeneralQuartics.wl", ROOT / "RGE/general/generated/general_rgbeta_quartic_registry.json"]
+    generated = [ROOT / "RGE/running/rgbeta/GeneralQuartics.wl", ROOT / "RGE/running/rgbeta/QuarticRegistry.json"]
     if not all(p.is_file() for p in generated):
         raise FileNotFoundError("Missing generic registration or quartic registry")
     for path in generated:

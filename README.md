@@ -1,8 +1,10 @@
 # T3 research pipeline
 
+Latest numerical architecture: [common in-memory execution and interfaces](docs/NUMERICAL_FINAL_EXECUTION.md). Maintained Numerical has 38 source files; preserved conditional studies live under validation. Existing root outputs have been cleared; regenerated output files may be committed to Git. See [output reset](docs/OUTPUT_RESET.md).
+
 Latest physics extension: [general Cartesian quartics, matching and all-phase validity boundaries](docs/LAGRANGIAN_PHYSICS_ALL_PHASES.md). Native matching is still conditional; the general Cartesian basis is independent of the named Wolfram coupling dictionary.
 
-Current validation ownership: [physics validation consolidation](docs/PHYSICS_VALIDATION_LAYOUT.md). Historical campaigns are archived; remaining conditional physics references are not promoted to production.
+Current validation ownership: [physics validation consolidation](docs/VALIDATION_ARCHITECTURE.md). Historical campaigns are archived; remaining conditional physics references are not promoted to production.
 
 Current input and maintenance layout: [configuration and output organisation](docs/INPUT_MAINTENANCE_LAYOUT.md).
 
@@ -50,8 +52,8 @@ To regenerate the scalar definitions from the included manifest, run in a clean 
 
 ```powershell
 & $py validation/lagrangian/GenerateGeneralScalarWLManifest.py
-& $py RGE/general/GenerateGeneralT3RGBetaBasis.py
-& $py -m pytest -q tests/test_research.py
+& $py RGE/running/rgbeta/GenerateQuarticRegistry.py
+& $py -m pytest -q tests/integration/test_validation.py
 ```
 
 ## One UV input through neutrino observables
@@ -149,7 +151,7 @@ D1 is epsilon S1* for doublets and S1* otherwise. D2 is S2. The singlet and trip
 
     (lambdaT3/2) (H† sigma_a epsilon H*) X_a + h.c.
 
-X is D1 D2_a for A, D1_a D2 for D and i(D1 cross D2)_a for E. These inputs use Cartesian vertex coefficients. Do not substitute unconverted native couplings. The checks in tests/test_fermion_start.py cover electroweak invariance and strict complex C5 in this convention. The restrictions on EFT1 running and missing hard terms above still apply.
+X is D1 D2_a for A, D1_a D2 for D and i(D1 cross D2)_a for E. These inputs use Cartesian vertex coefficients. Do not substitute unconverted native couplings. The checks in tests/lagrangian/test_fermion_reference.py cover electroweak invariance and strict complex C5 in this convention. The restrictions on EFT1 running and missing hard terms above still apply.
 
 ## Archived PL Yukawas
 
@@ -206,7 +208,7 @@ The improved hard term uses MF quartics. The default strict reference uses MS qu
 
 ### Current validation and reference ownership
 
-See [validation consolidation](docs/VALIDATION_FINAL_LAYOUT.md) for maintained paths, retired commands, source-gating limitations, and verification results. The old class-specific conditional and one-scale fit campaigns are archived, not alternate production entry points.
+See [validation consolidation](docs/VALIDATION_ARCHITECTURE.md) for maintained paths, retired commands, source-gating limitations, and verification results. The old class-specific conditional and one-scale fit campaigns are archived, not alternate production entry points.
 
 
-Current [Lagrangian physics phase 2](docs/LAGRANGIAN_PHYSICS_PHASE2.md). Previous [Lagrangian physics phase 1](docs/LAGRANGIAN_PHYSICS_PHASE1.md). Previous [Lagrangian architecture](docs/LAGRANGIAN_ARCHITECTURE_LAYOUT.md). Previous [Lagrangian workflow consolidation](docs/LAGRANGIAN_WORKFLOW_LAYOUT.md). Previous [Lagrangian complexity cleanup](docs/LAGRANGIAN_COMPLEXITY_LAYOUT.md). Matching layout: [native matching organisation and command migration](docs/NATIVE_MATCHING_LAYOUT.md). Previous [joint scalar-threshold reference layout](docs/VALIDATION_GENERAL_LAYOUT.md).
+Current [Lagrangian physics phase 2](docs/LAGRANGIAN_PHYSICS_PHASE2.md). Previous [Lagrangian physics phase 1](docs/LAGRANGIAN_PHYSICS_PHASE1.md). Previous [Lagrangian architecture](docs/LAGRANGIAN_ARCHITECTURE_LAYOUT.md). Previous [Lagrangian workflow consolidation](docs/LAGRANGIAN_WORKFLOW_LAYOUT.md). Previous [Lagrangian complexity cleanup](docs/LAGRANGIAN_COMPLEXITY_LAYOUT.md). Matching layout: [native matching organisation and command migration](docs/NATIVE_MATCHING_LAYOUT.md). Previous [joint scalar-threshold reference layout](docs/VALIDATION_ARCHITECTURE.md).

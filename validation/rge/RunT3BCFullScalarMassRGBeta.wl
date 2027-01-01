@@ -73,8 +73,7 @@ T3BHMRun[] := Module[
  massRecord = $scalarMasses[mHSq];
  If[!AssociationQ[massRecord],T3BHMFail["Higgs native mass record missing"]];
 
- reg = Quiet@Check[Import[FileNameJoin[{root,"RGE","general","generated",
-                 "general_rgbeta_quartic_registry.json"}],"RawJSON"],$Failed];
+ reg = Quiet@Check[Import[FileNameJoin[{root,"RGE","running","rgbeta","QuarticRegistry.json"}],"RawJSON"],$Failed];
  If[!AssociationQ[reg] || !KeyExistsQ[Lookup[reg,"models",<||>],label],
    T3BHMFail["General scalar registry missing B/C model"]];
  entry = reg["models",label];

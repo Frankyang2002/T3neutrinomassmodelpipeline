@@ -41,7 +41,7 @@ from RGE.running.IntermediateEFTRunning import (
     mark_intermediate_running_not_applicable,
     run_intermediate_eft_interval,
 )
-from validation.rge.IntermediateEFTValidation import run_intermediate_eft_validation
+from validation.rge.Interval import run_intermediate_eft_validation
 from common.EFT import EFTRunningInterval
 from common.PipelinePlan import PipelinePlan
 from common.PipelineCLI import (

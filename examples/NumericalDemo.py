@@ -13,7 +13,7 @@ import json
 import numpy as np
 from Numerical.matching.mass_basis.ScalarMassBasis import ALL_MODELS, from_parameters, normalize_model, n_real, scalar_labels
 from Numerical.matching.ScalarMatching import master_weinberg_template, b0bar, _assign_hhss_full
-from Numerical.sources.Endpoint import W_FORMAT,B_FORMAT,W_CONVENTION,Q_CONVENTION, _write_npz
+from Numerical.interfaces.Endpoint import W_FORMAT,B_FORMAT,W_CONVENTION,Q_CONVENTION, _write_npz
 
 
 def _sha(path:Path)->str:return sha256(path.read_bytes()).hexdigest()
@@ -165,7 +165,7 @@ def example(model, directory, native=False, matched=False, light=False, dynamic=
     from common.T3Model import SPECIAL, MIXED, SELF_S1, SELF_S2
     from Numerical.matching.mass_basis.ScalarMassBasis import dimensions
     from Numerical.matching.FermionMatching import portal_names, NATIVE_HHSS
-    from Numerical.sources.CartesianInputs import prepare
+    from Numerical.interfaces.Endpoint import prepare
     cfg = json.loads(files('examples').joinpath('numerical_example.json').read_text(encoding='utf8'))
     cfg.update(model=model, format='T3-cartesian-quartic-v1')
     if model not in SPECIAL:

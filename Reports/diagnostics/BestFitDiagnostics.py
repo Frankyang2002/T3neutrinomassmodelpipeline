@@ -31,76 +31,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def _load_json_object(path: Path) -> dict[str, Any]:
-    payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    if not isinstance(payload, dict):
-        raise ValueError(f"{path} must contain a JSON object.")
-    return payload
-
-
-def load_optimizer_best_parameters(
-    optimizer_result_path: Path,
-) -> tuple[dict[str, float], float, str]:
-    """Return (parameters, chi2, ordering) from a successful optimiser result."""
-
-    payload = _load_json_object(Path(optimizer_result_path))
-
-    if payload.get("status") != "Success":
-        raise ValueError(
-            "Optimizer result must have status='Success'."
-        )
-
-    best = payload.get("best")
-    if not isinstance(best, dict):
-        raise ValueError(
-            "Optimizer result must contain a 'best' object."
-        )
-
-    raw_parameters = best.get("parameters")
-    if not isinstance(raw_parameters, dict) or not raw_parameters:
-        raise ValueError(
-            "Optimizer best point must contain a non-empty parameter mapping."
-        )
-
-    parameters = {
-        str(name): float(value)
-        for name, value in raw_parameters.items()
-    }
-
-    if not np.all(np.isfinite(list(parameters.values()))):
-        raise ValueError(
-            "Optimizer best parameters must all be finite."
-        )
-
-    chi2 = float(best["chi2"])
-    if not np.isfinite(chi2) or chi2 < 0.0:
-        raise ValueError("Optimizer best chi2 must be finite and non-negative.")
-
-    ordering = str(best.get("ordering", "AUTO")).upper()
-    if ordering not in {"NO", "IO", "AUTO"}:
-        raise ValueError(
-            "Optimizer best ordering must be NO, IO or AUTO."
-        )
-
-    return parameters, chi2, ordering
-
-
-def _complex_matrix_payload(matrix: np.ndarray) -> dict[str, Any]:
-    matrix = np.asarray(matrix, dtype=complex)
-    if matrix.ndim != 2:
-        raise ValueError("Complex matrix payload requires a 2D matrix.")
-    if not np.all(np.isfinite(matrix.real)) or not np.all(
-        np.isfinite(matrix.imag)
-    ):
-        raise ValueError("Complex matrix contains non-finite entries.")
-
-    return {
-        "real": matrix.real.tolist(),
-        "imag": matrix.imag.tolist(),
-        "abs": np.abs(matrix).tolist(),
-    }
-
-
 def _save_figure(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     plt.tight_layout()
@@ -251,224 +181,53 @@ def _plot_c5_running(
     _save_figure(output_path)
 
 
-from Numerical.running import _log_save_scales
-
-
 def run_best_fit_diagnostics(
     *,
     scan_config_path: Path,
     optimizer_result_path: Path,
     output_dir: Path,
     n_scale_points: int = 120,
+    report_dir: Path | None = None,
 ) -> Path:
     """Recompute and characterize the best fitted T3 point."""
 
-    # Lazy imports keep the pure parsing/plot helpers independently testable.
-    from Numerical.running import load_rgbeta_payload
-    from Numerical.sources.CoefficientEvaluation import FinalC5TrajectoryEvaluator
-    from Numerical.Pipeline import (
-        build_sm_weinberg_initial_conditions,
+    from Numerical.diagnostics.TrajectoryDiagnostics import write_best_fit_diagnostics
+
+    json_path = write_best_fit_diagnostics(
+        scan_config_path=scan_config_path, optimizer_result_path=optimizer_result_path,
+        output_dir=output_dir, n_scale_points=n_scale_points,
     )
-    from Numerical.optimisation.ScanConfig import build_uv_state_from_config, load_scan_config, validate_scan_inputs
-    from Numerical.Pipeline import run_renormalisable_t3_trajectory
-    from Numerical.running.SMEFT import run_weinberg_trajectory
-    from Numerical.observables.Neutrinos import (
-        calculate_neutrino_observables,
-    )
-    from Numerical.observables.Neutrinos import (
-        charged_lepton_mass_basis_matrix,
-        neutrino_mass_from_c5,
-        scale_dependent_neutrino_observables,
-    )
+    if report_dir is None:
+        root = Path(__file__).resolve().parents[2]
+        try:
+            relative = Path(output_dir).resolve().relative_to(root / "output")
+        except ValueError:
+            report_dir = output_dir  # Preserve explicit custom output directories.
+        else:
+            report_dir = root / "Reports" / "output" / relative
+    return render_best_fit_diagnostics(json_path, report_dir)
 
-    config = load_scan_config(Path(scan_config_path))
-    validate_scan_inputs(config)
 
-    parameters, stored_chi2, stored_ordering = (
-        load_optimizer_best_parameters(
-            Path(optimizer_result_path)
-        )
-    )
-
-    raw = config.raw
-    scales = raw["scales"]
-    numerical = raw.get("numerical", {})
-    if not isinstance(numerical, dict):
-        raise ValueError("numerical must be an object when supplied.")
-
-    mu_f = float(scales["mu_fermion_threshold_gev"])
-    mu_s = float(scales["mu_scalar_threshold_gev"])
-    mu_low = float(scales["mu_low_gev"])
-    vev = float(numerical.get("vev_gev", 246.22))
-    rtol = float(numerical.get("rtol", 1.0e-8))
-    atol = float(numerical.get("atol", 1.0e-11))
-
-    uv_payload = load_rgbeta_payload(config.uv_rgbeta_path)
-    eft1_payload = load_rgbeta_payload(config.eft1_rgbeta_path)
-
-    uv_state = build_uv_state_from_config(
-        config,
-        parameters,
-    ).validated()
-
-    renormalisable = run_renormalisable_t3_trajectory(
-        uv_state,
-        uv_payload,
-        eft1_payload,
-        mu_fermion_threshold_gev=mu_f,
-        mu_scalar_threshold_gev=mu_s,
-        rtol=rtol,
-        atol=atol,
-    )
-
-    c5_builder = FinalC5TrajectoryEvaluator(
-        config.final_weinberg_path
-    )
-    c5_threshold = np.asarray(
-        c5_builder(parameters, renormalisable),
-        dtype=complex,
-    )
-
-    initial = build_sm_weinberg_initial_conditions(
-        renormalisable.final_sm_boundary,
-        c5_threshold,
-    )
-
-    save_scales = _log_save_scales(
-        mu_s,
-        mu_low,
-        n_scale_points,
-    )
-
-    final_trajectory = run_weinberg_trajectory(
-        initial,
-        mu_s,
-        mu_low,
-        save_scales_gev=save_scales,
-        rtol=rtol,
-        atol=atol,
-    )
-
-    ordering = stored_ordering
-    if ordering == "AUTO":
-        ordering = "AUTO"
-
-    scale_points = scale_dependent_neutrino_observables(
-        final_trajectory,
-        vev_gev=vev,
-        ordering=ordering,
-    )
-
-    low_running = final_trajectory.final_point
-
-    mnu_low_weak = neutrino_mass_from_c5(
-        low_running.c5,
-        vev_gev=vev,
-    )
-    mnu_low_flavor = charged_lepton_mass_basis_matrix(
-        mnu_low_weak,
-        low_running.ye,
-    )
-
-    observables = calculate_neutrino_observables(
-        mnu_low_flavor,
-        ordering=ordering,
-    )
-
-    masses_ev = np.asarray(
-        observables.masses_ev,
-        dtype=float,
-    )
-
-    mass_running = np.asarray(
-        [
-            np.asarray(point.observables.masses_ev, dtype=float)
-            for point in scale_points
-        ],
-        dtype=float,
-    )
-    c5_running = np.asarray(
-        [point.c5 for point in scale_points],
-        dtype=complex,
-    )
-    running_scales = np.asarray(
-        [point.mu_gev for point in scale_points],
-        dtype=float,
-    )
-
-    scalar_diag = renormalisable.scalar_threshold
-    fermion_diag = renormalisable.fermion_threshold
-
+def render_best_fit_diagnostics(json_path: Path, output_dir: Path) -> Path:
+    """Render plots and a summary from a saved best-fit JSON; no RGEs rerun."""
+    payload = json.loads(Path(json_path).read_text(encoding="utf-8"))
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-
-    physics_payload = {
-        "status": "Success",
-        "scan_config": str(config.source_path),
-        "optimizer_result": str(Path(optimizer_result_path).resolve()),
-        "stored_best_chi2": stored_chi2,
-        "ordering": observables.ordering,
-        "vev_gev": vev,
-        "scales_gev": {
-            "mu_uv": float(uv_state.mu_gev),
-            "mu_fermion_threshold": mu_f,
-            "mu_scalar_threshold": mu_s,
-            "mu_low": mu_low,
-        },
-        "best_parameters": parameters,
-        "threshold_diagnostics": {
-            "fermion_singular_masses_gev": np.asarray(
-                fermion_diag.masses_gev,
-                dtype=float,
-            ).tolist(),
-            "scalar_running_masses_gev": list(
-                scalar_diag.masses_gev
-            ),
-        },
-        "low_energy": {
-            "masses_ev": masses_ev.tolist(),
-            "sum_masses_ev": float(np.sum(masses_ev)),
-            "delta_m21_sq_ev2": float(
-                observables.delta_m21_sq_ev2
-            ),
-            "delta_m31_sq_ev2": float(
-                observables.delta_m31_sq_ev2
-            ),
-            "delta_m32_sq_ev2": float(
-                observables.delta_m32_sq_ev2
-            ),
-            "pmns_abs": np.asarray(
-                observables.pmns_abs,
-                dtype=float,
-            ).tolist(),
-            "takagi_residual": float(
-                observables.takagi_residual
-            ),
-            "c5": _complex_matrix_payload(
-                low_running.c5
-            ),
-            "mnu_weak_basis_gev": _complex_matrix_payload(
-                mnu_low_weak
-            ),
-            "mnu_charged_lepton_basis_gev": (
-                _complex_matrix_payload(mnu_low_flavor)
-            ),
-        },
-        "scalar_threshold": {
-            "c5": _complex_matrix_payload(c5_threshold),
-        },
-        "running": {
-            "mu_gev": running_scales.tolist(),
-            "masses_ev": mass_running.tolist(),
-            "c5_abs": np.abs(c5_running).tolist(),
-        },
-    }
-
-    json_path = output_dir / "best_fit_physics.json"
-    json_path.write_text(
-        json.dumps(physics_payload, indent=2),
-        encoding="utf-8",
-    )
+    low = payload["low_energy"]
+    running = payload["running"]
+    scales = payload["scales_gev"]
+    thresholds = payload["threshold_diagnostics"]
+    stored_chi2 = payload["stored_best_chi2"]
+    order = payload["ordering"]
+    mu_f, mu_s, mu_low = (scales[k] for k in (
+        "mu_fermion_threshold", "mu_scalar_threshold", "mu_low"))
+    masses_ev = np.asarray(low["masses_ev"])
+    running_scales = np.asarray(running["mu_gev"])
+    mass_running = np.asarray(running["masses_ev"])
+    c5_running = np.asarray(running["c5_abs"])
+    mnu_low_flavor = np.asarray(low["mnu_charged_lepton_basis_gev"]["real"]) + 1j * np.asarray(low["mnu_charged_lepton_basis_gev"]["imag"])
+    low_c5 = np.asarray(low["c5"]["real"]) + 1j * np.asarray(low["c5"]["imag"])
+    pmns_abs = np.asarray(low["pmns_abs"])
 
     _plot_low_energy_masses(
         masses_ev,
@@ -490,12 +249,12 @@ def run_best_fit_diagnostics(
         output_path=output_dir / "mnu_matrix_abs.png",
     )
     _plot_matrix_abs(
-        low_running.c5,
+        low_c5,
         title=r"Low-energy $|C_5|$ [GeV$^{-1}$]",
         output_path=output_dir / "c5_matrix_abs.png",
     )
     _plot_pmns_abs(
-        observables.pmns_abs,
+        pmns_abs,
         output_dir / "pmns_abs.png",
     )
 
@@ -503,7 +262,7 @@ def run_best_fit_diagnostics(
         "T3 best-fit physics diagnostics",
         "",
         f"stored_best_chi2: {stored_chi2:.12g}",
-        f"ordering: {observables.ordering}",
+        f"ordering: {order}",
         f"mu_F [GeV]: {mu_f:.12g}",
         f"mu_S [GeV]: {mu_s:.12g}",
         f"mu_low [GeV]: {mu_low:.12g}",
@@ -515,17 +274,17 @@ def run_best_fit_diagnostics(
         f"  sum = {np.sum(masses_ev):.12g}",
         "",
         "Mass splittings [eV^2]:",
-        f"  Delta m21^2 = {observables.delta_m21_sq_ev2:.12g}",
-        f"  Delta m31^2 = {observables.delta_m31_sq_ev2:.12g}",
-        f"  Delta m32^2 = {observables.delta_m32_sq_ev2:.12g}",
+        f"  Delta m21^2 = {low['delta_m21_sq_ev2']:.12g}",
+        f"  Delta m31^2 = {low['delta_m31_sq_ev2']:.12g}",
+        f"  Delta m32^2 = {low['delta_m32_sq_ev2']:.12g}",
         "",
-        f"Takagi residual = {observables.takagi_residual:.12g}",
+        f"Takagi residual = {low['takagi_residual']:.12g}",
         "",
         "Heavy-fermion singular masses at mu_F [GeV]:",
     ]
     summary_lines.extend(
         f"  {value:.12g}"
-        for value in fermion_diag.masses_gev
+        for value in thresholds["fermion_singular_masses_gev"]
     )
     summary_lines.append("")
     summary_lines.append(
@@ -533,7 +292,7 @@ def run_best_fit_diagnostics(
     )
     summary_lines.extend(
         f"  {value:.12g}"
-        for value in scalar_diag.masses_gev
+        for value in thresholds["scalar_running_masses_gev"]
     )
 
     (output_dir / "summary.txt").write_text(
@@ -575,8 +334,9 @@ def _build_parser() -> argparse.ArgumentParser:
         "--output-dir",
         type=Path,
         required=True,
-        help="Directory for physics JSON, summary and figures.",
+        help="Directory for raw best-fit physics JSON.",
     )
+    parser.add_argument("--report-dir", type=Path, help="Presentation output directory; defaults to the mirrored Reports/output path for runs under output/.")
     parser.add_argument(
         "--n-scale-points",
         type=int,
@@ -597,6 +357,7 @@ def main() -> int:
         optimizer_result_path=args.optimizer_result,
         output_dir=args.output_dir,
         n_scale_points=args.n_scale_points,
+        report_dir=args.report_dir,
     )
     return 0
 

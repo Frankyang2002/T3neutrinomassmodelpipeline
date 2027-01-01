@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import sympy as sp
 
-from RGE.running.intermediate.ScalarOnlyWilsonFlow import run_component_wilson_transport
+from validation.rge.Interval import run_component_wilson_transport
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_INPUT = PROJECT_ROOT / "output" / "full" / "comparison"

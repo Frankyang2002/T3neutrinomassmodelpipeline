@@ -18,9 +18,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[4]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from RGE.running.intermediate.IntermediateMatcheteParsing import (
-    CGTensor,
-    load_cg_registry,
+from RGE.running.intermediate.MatcheteParsing import (
+    CGTensor as WilsonCGTensor,
+    ScalarLeg as WilsonScalarLeg,
+    CGCall as WilsonCGCall,
+    load_cg_registry as load_wilson_cg_registry,
+    find_cg_calls as _find_wilson_cg_calls,
+    cg_value as _wilson_cg_value,
+    find_scalar_legs,
     matching_bracket as _matching_bracket,
     parse_index as _parse_index,
     parse_mathematica_scalar as _parse_mathematica_scalar,
@@ -35,26 +40,7 @@ from RGE.running.intermediate.IntermediateMatcheteParsing import (
 # Wilson-seed -> C_ijab adapter
 # ---------------------------------------------------------------------------
 
-@dataclass(frozen=True)
-class WilsonCGTensor:
-    name: str
-    reps: tuple[str, ...]
-    matrix: sp.MutableDenseNDimArray
 
-
-@dataclass(frozen=True)
-class WilsonScalarLeg:
-    name: str
-    dummy: str | None
-    rep: str | None
-    conjugated: bool
-
-
-@dataclass(frozen=True)
-class WilsonCGCall:
-    name: str
-    conjugated: bool
-    indices: tuple[tuple[str, str], ...]
 
 
 @dataclass(frozen=True)
@@ -101,6 +87,12 @@ class WilsonScalarLayout:
 
         local = 2 * complex_component - (0 if imaginary else 1)
         return first + local - 1
+
+
+def _find_wilson_scalar_legs(term: str) -> tuple[WilsonScalarLeg, ...]:
+    return find_scalar_legs(
+        term, field_names={"NewScalar1": "S1", "NewScalar2": "S2"}, expected_count=2
+    )
 
 
 class SparseWilsonTensor:
@@ -182,121 +174,7 @@ class SparseWilsonTensor:
         }
 
 
-def load_wilson_cg_registry(seed: dict) -> dict[str, WilsonCGTensor]:
-    registry: dict[str, WilsonCGTensor] = {}
-    for item in seed.get("CGRegistry", []):
-        registry[item["Name"]] = WilsonCGTensor(
-            name=item["Name"],
-            reps=_parse_reps(item["RepsInputForm"]),
-            matrix=_parse_sparse_array(item["TensorInputForm"]),
-        )
-    return registry
 
-
-def _find_wilson_cg_calls(term: str) -> tuple[WilsonCGCall, ...]:
-    calls: list[WilsonCGCall] = []
-    pos = 0
-    while True:
-        start = term.find("CG[", pos)
-        if start < 0:
-            break
-        open_index = start + 2
-        close_index = _matching_bracket(term, open_index)
-        inside = term[open_index + 1 : close_index]
-        args = _split_top_level(inside)
-        if len(args) != 2:
-            raise ValueError(f"Unexpected CG call: {term[start:close_index + 1]}")
-
-        name, conjugated = _strip_bar(args[0])
-        index_list = args[1].strip()
-        if not (index_list.startswith("{") and index_list.endswith("}")):
-            raise ValueError("CG index argument is not a list.")
-        indices = tuple(
-            _parse_index(piece)
-            for piece in _split_top_level(index_list[1:-1])
-        )
-        calls.append(
-            WilsonCGCall(
-                name=name,
-                conjugated=conjugated,
-                indices=indices,
-            )
-        )
-        pos = close_index + 1
-    return tuple(calls)
-
-
-def _find_wilson_scalar_legs(term: str) -> tuple[WilsonScalarLeg, ...]:
-    """
-    We get the 2 scalar fields from the Matchete output into our fields
-    """
-
-    legs: list[WilsonScalarLeg] = []
-    pos = 0
-
-    while True:
-        start = term.find("Field[", pos)
-        if start < 0:
-            break
-
-        open_index = start + len("Field")
-        close_index = _matching_bracket(term, open_index)
-        args = _split_top_level(term[open_index + 1 : close_index])
-
-        if len(args) >= 3 and args[1].strip() == "Scalar":
-            field_name = args[0].strip()
-
-            if field_name not in {"NewScalar1", "NewScalar2"}:
-                pos = close_index + 1
-                continue
-
-            scalar_name = "S1" if field_name == "NewScalar1" else "S2"
-
-            indices = args[2].strip()
-            if not (indices.startswith("{") and indices.endswith("}")):
-                raise ValueError(
-                    f"Scalar Field index argument is not a list: {indices!r}."
-                )
-
-            index_body = indices[1:-1].strip()
-
-            if not index_body:
-                dummy = None
-                rep = None
-            else:
-                index_items = _split_top_level(index_body)
-                if len(index_items) != 1:
-                    raise ValueError(
-                        "EFT1 Wilson adapter currently expects at most one "
-                        "SU(2) index per scalar multiplet."
-                    )
-                dummy, rep = _parse_index(index_items[0])
-                rep, _ = _strip_bar(rep)
-
-            conjugated = False
-            if start >= 4 and term[start - 4 : start] == "Bar[":
-                bar_open = start - 1
-                conjugated = (
-                    _matching_bracket(term, bar_open) == close_index + 1
-                )
-
-            legs.append(
-                WilsonScalarLeg(
-                    name=scalar_name,
-                    dummy=dummy,
-                    rep=rep,
-                    conjugated=conjugated,
-                )
-            )
-
-        pos = close_index + 1
-
-    if len(legs) != 2:
-        raise ValueError(
-            f"Expected exactly two scalar legs, found {len(legs)} in term."
-        )
-
-    return tuple(legs)
 
 
 _LEPTON_RE = re.compile(
@@ -459,46 +337,6 @@ def _term_prefactor(term: dict) -> sp.Expr:
     )
     return sp.simplify(result)
 
-
-def _wilson_cg_value(
-    call: WilsonCGCall,
-    registry: dict[str, WilsonCGTensor],
-    assignment: dict[tuple[str, str], int],
-) -> sp.Expr:
-    '''For assigned SU2 Components we evaluate the CG'''
-    if call.name not in registry:
-        raise KeyError(f"CG {call.name!r} is absent from the exported registry.")
-    tensor = registry[call.name]
-
-    if len(call.indices) != len(tensor.reps):
-        raise ValueError(
-            f"{call.name}: call rank {len(call.indices)} does not match "
-            f"registry rank {len(tensor.reps)}."
-        )
-
-    components: list[int] = []
-    for (dummy, rep_from_call), rep_from_registry in zip(call.indices, tensor.reps):
-        # Barred representations were stripped when parsing.  The component
-        # numbering itself is unchanged by conjugation.
-        key = (dummy, rep_from_call)
-        if key not in assignment:
-            # Matchete can print the same representation with a Bar only in
-            # one of the two places.  Fall back to matching dummy label when
-            # that label is unique.
-            candidates = [
-                value for (label, _), value in assignment.items()
-                if label == dummy
-            ]
-            if len(candidates) != 1:
-                raise KeyError(
-                    f"No unambiguous component assignment for {dummy}, {rep_from_call}."
-                )
-            components.append(candidates[0])
-        else:
-            components.append(assignment[key])
-
-    value = tensor.matrix[tuple(c - 1 for c in components)]
-    return sp.conjugate(value) if call.conjugated else value
 
 
 def _wilson_shared_scalar_component_map(

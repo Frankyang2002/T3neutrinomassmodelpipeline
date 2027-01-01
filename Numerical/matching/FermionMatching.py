@@ -545,7 +545,7 @@ def embed_formal_source(
     if raw.shape[-2] != n or not np.isfinite(raw).all():
         raise SourceBridgeError('Invalid/nonfinite source')
     _validate_source_orbits(raw)
-    from Numerical.sources.OperatorBasis import scalar_basis
+    from Numerical.interfaces.OperatorBasis import scalar_basis
     basis = scalar_basis(model)
     ns = int(basis.total_dimension)
     if ns != 4+n or len(scalar_labels) != ns:

@@ -19,4 +19,4 @@ The maintained calculation follows UV → integrate out all BSM fermions → sca
 
 See [core and study consolidation](CORE_STUDY_LAYOUT.md) and [current workflow index](WORKFLOW_INDEX.md). Former historical layouts are documented in the migration ledgers. The `t3`, `model`, `physics`, `research`, `scripts`, `Reports/studies` and `studies/lo_patterns_16` trees no longer exist in maintained source. The standalone tools, audit, benchmarks and studies trees have also been retired or consolidated. See [input and maintenance layout](INPUT_MAINTENANCE_LAYOUT.md).
 
-See [physics validation consolidation](PHYSICS_VALIDATION_LAYOUT.md) for the current validation responsibilities and optional historical archive.
+See [physics validation consolidation](VALIDATION_ARCHITECTURE.md) for the current validation responsibilities and optional historical archive.

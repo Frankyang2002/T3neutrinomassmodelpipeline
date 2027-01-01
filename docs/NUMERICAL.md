@@ -19,7 +19,7 @@
 |---|---|
 | Model and input identity | `common/`, `model/`, `studies/`, `configs/` |
 | Invariant Lagrangian and symbolic matching | `Lagrangian/` and external Matchete/Wolfram stages |
-| Group factors, native beta exports, EFT and Weinberg matching | `RGE/group_factors/`, `RGE/running/`, `Lagrangian/matching/` |
+| Group factors, native beta exports, EFT and Weinberg matching | `validation/conventions/group_factors/`, `RGE/running/`, `Lagrangian/matching/` |
 | Numerical state, complex-vector packing, beta evaluation | `Numerical/core/` |
 | Scale evolution and threshold adapters | `Numerical/running/` |
 | Neutrino objective, scanning and local optimization | `Numerical/fitting/` plus study-specific `scripts/` |
@@ -185,7 +185,7 @@ python -u -m Reports.studies.BuildReducedScalarExistingInteractiveReports --case
 
 Full gamma scans require additional forward numerical evaluations. Avoid `--force` unless the saved source-hash checks require recomputation. `python pipeline.py --full` may launch Matchete/RGBeta/Wolfram; it is **not** necessary for a documentation cleanup or to rebuild figures from saved data. `python pipeline.py --smoke` is a separate optional external symbolic regression when that toolchain is installed.
 
-For the earlier fixed-grid displays, the existing saved-data commands remain separate: `python -m validation.diagnostics.ExtractFullComparisonResults`, `python -m Reports.plotting.BuildDisplayResults --output Reports/output/display`, and `python -m Numerical.orchestration.RunFittedSensitivityComparison --help`. Do **not** treat the old fixed-grid display builder as a reduced-scalar or general-quartic report writer.
+The historical fixed-grid display builder is archived in the report cleanup bundle. For maintained saved-data comparisons use `python -B -m Reports.plotting.BuildComparisonReports --help` and `python -B -m Reports.plotting.InteractiveModelComparison --help`.
 
 ## 8. Validation tiers and cleanup boundaries
 

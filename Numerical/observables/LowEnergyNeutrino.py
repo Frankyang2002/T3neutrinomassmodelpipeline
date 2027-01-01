@@ -30,18 +30,100 @@ import json
 from pathlib import Path
 
 from common.RunRecords import RunRecord
-from Numerical.sources.CoefficientEvaluation import run_sm_weinberg_numerical_stage as _run_sm_weinberg_numerical_stage
-from Numerical.observables.NeutrinoMass import (
-    run_symbolic_neutrino_mass_stage as _run_symbolic_neutrino_mass_stage,
-)
-from validation.rge.OneGenerationWeinbergBenchmark import (
+from Numerical.interfaces.CoefficientEvaluation import run_sm_weinberg_numerical_stage as _run_sm_weinberg_numerical_stage
+from RGE.running.weinberg.OneGeneration import (
     run_one_generation_weinberg_benchmark,
 )
-from Numerical.observables.Neutrinos import run_neutrino_observables_stage
+from Numerical.observables.Neutrinos import run_neutrino_observables_stage, numerical_neutrino_mass_matrix
 from RGE.running.weinberg.FullFlavorWeinbergStage import (
     run_full_flavor_weinberg_stage,
 )
 
+
+import sympy as sp
+from Lagrangian.matching.coefficients.WeinbergCoefficient import is_hierarchical_final_c5, load_hierarchical_majorana_c5
+from Lagrangian.matching.coefficients.WeinbergCoefficient import build_flavor_c5_from_matchete
+
+
+v = sp.Symbol("v")
+
+
+
+
+def build_neutrino_mass_matrix(
+    c5_matrix: sp.MatrixBase,
+    *,
+    vev: sp.Expr = v,
+) -> sp.Matrix:
+    """Return m_nu = -(v^2/2) C5 for H^0 = (v+h)/sqrt(2)."""
+
+    return -sp.Rational(1, 2) * vev**2 * c5_matrix
+
+
+def run_symbolic_neutrino_mass_stage(
+    c5_path: Path,
+    output_dir: Path,
+    *,
+    n_heavy: int = 3,
+) -> dict:
+    """Build and save the full symbolic neutrino-mass matrix."""
+
+    c5_path = Path(c5_path)
+    output_dir = Path(output_dir)
+    data_dir = output_dir / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    if is_hierarchical_final_c5(c5_path):
+        flavor_result = load_hierarchical_majorana_c5(
+            c5_path,
+            n_lepton=3,
+            n_heavy=n_heavy,
+            split_heavy_masses=True,
+        )
+        c5_input_kind = "final_weinberg_json"
+    else:
+        flavor_result = build_flavor_c5_from_matchete(
+            c5_path,
+            n_lepton=3,
+            n_heavy=n_heavy,
+            split_heavy_masses=True,
+        )
+        c5_input_kind = "legacy_scalar_c5"
+
+    c5_matrix = flavor_result["K"]
+    mass_matrix = build_neutrino_mass_matrix(c5_matrix)
+
+    symmetry_difference = mass_matrix - mass_matrix.T
+    if any(sp.simplify(entry) != 0 for entry in symmetry_difference):
+        raise RuntimeError("Neutrino mass matrix is not symmetric.")
+
+    mass_path = data_dir / "neutrino_mass_matrix.txt"
+    mass_path.write_text(
+        sp.sstr(mass_matrix) + "\n",
+        encoding="utf-8",
+    )
+
+    summary = {
+        "NeutrinoMassStatus": "Success",
+        "NeutrinoMassConvention": "m_nu = -(v^2/2) C5",
+        "C5InputKind": c5_input_kind,
+        "C5InputFile": c5_path.relative_to(output_dir).as_posix()
+        if c5_path.is_relative_to(output_dir)
+        else str(c5_path),
+        "NeutrinoMassMatrixFile": mass_path.relative_to(output_dir).as_posix(),
+        "NeutrinoMassMatrixSymmetric": True,
+    }
+
+    summary_path = data_dir / "neutrino_mass_summary.json"
+    summary_path.write_text(
+        json.dumps(summary, indent=2),
+        encoding="utf-8",
+    )
+
+    return summary
+
+
+_run_symbolic_neutrino_mass_stage = run_symbolic_neutrino_mass_stage
 
 def organise_matched_weinberg_coefficient(record: RunRecord) -> Path | None:
     """Move the matched ``C5`` into ``data/`` before EFT-side running."""

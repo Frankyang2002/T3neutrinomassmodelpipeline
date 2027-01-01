@@ -219,7 +219,6 @@ def _wolfram_command(
     threshold_plan: ThresholdPlan,
     shared_scalar: bool,
     debug_reports: bool,
-    export_rge_tensors: bool,
 ) -> list[str]:
     """Build the existing ``RunModel.wl`` command line."""
 
@@ -238,7 +237,6 @@ def _wolfram_command(
         *model_args,
         threshold_token,
         *(["DEBUG"] if debug_reports else []),
-        *(["RGETENSORS"] if export_rge_tensors else []),
     ])
 
 
@@ -306,7 +304,6 @@ def run_wolfram_model(
     model_args: list[str] | tuple[str, ...],
     *,
     debug_reports: bool = False,
-    export_rge_tensors: bool = False,
     threshold_plan: ThresholdPlan | None = None,
     shared_scalar: bool = False,
 ) -> tuple[WolframProcessResult, ThresholdPlan]:
@@ -323,7 +320,6 @@ def run_wolfram_model(
         threshold_plan=resolved_plan,
         shared_scalar=shared_scalar,
         debug_reports=debug_reports,
-        export_rge_tensors=export_rge_tensors,
     )
 
     process = _stream_process(command)
@@ -523,7 +519,6 @@ def run_model(
     output_dir: Path,
     model_args: list[str],
     debug_reports: bool = False,
-    export_rge_tensors: bool = False,
     threshold_plan: ThresholdPlan | None = None,
     shared_scalar: bool = False,
 ) -> RunRecord:
@@ -533,7 +528,6 @@ def run_model(
         output_dir,
         model_args,
         debug_reports=debug_reports,
-        export_rge_tensors=export_rge_tensors,
         threshold_plan=threshold_plan,
         shared_scalar=shared_scalar,
     )
@@ -557,7 +551,6 @@ def validate_dimensions(
     d_f: int,
     alpha: int,
     debug_reports: bool = False,
-    export_rge_tensors: bool = False,
     threshold_plan: ThresholdPlan | None = None,
     output_root: Path | None = None,
     force: bool = False,
@@ -589,7 +582,6 @@ def validate_dimensions(
         specification.output_dir,
         list(specification.model_args),
         debug_reports,
-        export_rge_tensors,
         threshold_plan,
     )
 
@@ -599,7 +591,6 @@ def validate_shared_dimensions(
     d_f: int,
     *,
     debug_reports: bool = False,
-    export_rge_tensors: bool = False,
     threshold_plan: ThresholdPlan | None = None,
     output_root: Path | None = None,
     force: bool = False,
@@ -628,7 +619,6 @@ def validate_shared_dimensions(
         specification.output_dir,
         list(specification.model_args),
         debug_reports,
-        export_rge_tensors,
         threshold_plan,
         shared_scalar=True,
     )
@@ -638,7 +628,6 @@ def obtain_class_dimensions(
     model_class: str,
     alpha: int,
     debug_reports: bool = False,
-    export_rge_tensors: bool = False,
     threshold_plan: ThresholdPlan | None = None,
     output_root: Path | None = None,
     force: bool = False,
@@ -653,7 +642,6 @@ def obtain_class_dimensions(
         d_f,
         alpha,
         debug_reports,
-        export_rge_tensors,
         threshold_plan,
         output_root,
         force,
@@ -684,7 +672,6 @@ def build_and_match_t3_model(
             request.model_class,
             request.alpha,
             debug_reports,
-            False,
             threshold_plan,
             study_output_dir,
             force,
@@ -696,7 +683,6 @@ def build_and_match_t3_model(
             d_s,
             d_f,
             debug_reports=debug_reports,
-            export_rge_tensors=False,
             threshold_plan=threshold_plan,
             output_root=study_output_dir,
             force=force,
@@ -709,7 +695,6 @@ def build_and_match_t3_model(
         d_f,
         request.alpha,
         debug_reports,
-        False,
         threshold_plan,
         study_output_dir,
         force,

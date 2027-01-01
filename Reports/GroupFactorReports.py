@@ -4,7 +4,7 @@ import re
 """Stage-aware analytic group-factor comparison reports for the T3 pipeline.
 
 The report layer is downstream of the physics implementations.  All numerical
-group factors are read from the analytic modules in ``RGE.group_factors``.
+group factors are read from the analytic modules in ``validation.conventions.group_theory``.
 The report uses a single paper-style notation throughout:
 
 * numbered scalar couplings and masses are used consistently in every table;
@@ -41,20 +41,18 @@ from Reports.ReportGeneration import (
     paper_symbol_latex,
     split_latex_terms,
 )
-from validation.conventions.group_factors.ValidateDirectWeinbergGroupFactors import (
-    direct_weinberg_group_factor,
-)
-from validation.conventions.group_factors.ValidateMassGroupFactors import (
+from validation.conventions.group_theory.c12_group_factors import direct_weinberg_group_factor
+from validation.conventions.group_theory.ValidateMassGroupFactors import (
     expected_fermion_mass_coefficients,
 )
-from validation.conventions.group_factors.YukawaBetaGroupFactors import complete_yukawa_group_factors
-from RGE.group_factors.recoupling.PortalQuarticGroupFactors import (
+from validation.conventions.group_theory.YukawaBetaGroupFactors import complete_yukawa_group_factors
+from validation.conventions.group_theory.PortalQuarticFactors import (
     portal_quartic_beta_group_factors,
 )
-from validation.conventions.group_factors.ValidateMixingQuarticGroupFactors import (
+from validation.conventions.group_theory.ValidateMixingQuarticGroupFactors import (
     mixing_quartic_group_factors,
 )
-from validation.conventions.group_factors.ValidateMassGroupFactors import (
+from validation.conventions.group_theory.ValidateMassGroupFactors import (
     scalar_mass_group_factors,
 )
 from RGE.running.intermediate.tensors.WilsonTensorAdapter import _term_prefactor as _eft1_wilson_term_prefactor
@@ -132,7 +130,7 @@ def _eft1_c12_master_rge_section() -> list[str]:
 
     The paper-style matrix equation is used only to organize the flavour and
     scalar-index action.  The authoritative implementation remains the complete
-    real-scalar psi^2 phi^2 tensor equation in ``RGE.general.WilsonTensorRGE``.
+    real-scalar psi^2 phi^2 tensor equation in ``RGE.running.intermediate.tensors.WilsonTensorRGE``.
     """
     return [
         r""
@@ -962,12 +960,12 @@ def write_gf_uv(records: list[RunRecord], *, report_root: Path) -> Path:
     return path
 
 
-def write_and_compile_stage_group_factor_reports(
+def write_stage_group_factor_reports(
     records: list[RunRecord],
     *,
     report_root: Path,
 ) -> list[Path]:
-    """Write and compile UV plus every EFT-stage GroupFactors report.
+    """Write UV plus every EFT-stage GroupFactors TeX report.
 
     Stage labels are taken directly from ``summary["EFTStages"]``.  Therefore
     the report set follows the threshold plan actually used in the run:
@@ -978,7 +976,6 @@ def write_and_compile_stage_group_factor_reports(
     outputs: list[Path] = []
 
     uv = write_gf_uv(valid, report_root=report_root)
-    compile_latex_document(uv)
     outputs.append(uv)
 
     for stage_label in _stage_display_labels(valid):
@@ -989,9 +986,27 @@ def write_and_compile_stage_group_factor_reports(
         )
         if stage_report is None:
             continue
-        compile_latex_document(stage_report)
         outputs.append(stage_report)
 
     return outputs
 
 
+
+
+def write_group_factor_reports(records: list[RunRecord], *, report_root: Path) -> tuple[list[Path], list[dict]]:
+    """Write all stage TeX, augment F-first C12 factors, then compile once."""
+    from Reports.C12GroupFactorPDF import refresh_stage_group_factor_pdfs
+
+    outputs = write_stage_group_factor_reports(records, report_root=report_root)
+    c12 = refresh_stage_group_factor_pdfs(records, outputs, compile_pdf=False)
+    for path in outputs:
+        compile_latex_document(path)
+    for row in c12:
+        if not Path(row["pdf"]).is_file():
+            raise RuntimeError(f"PDF compilation did not produce {row['pdf']}")
+    return outputs, c12
+
+
+def write_and_compile_stage_group_factor_reports(records: list[RunRecord], *, report_root: Path) -> list[Path]:
+    """Compatibility entry point returning just the generated TeX paths."""
+    return write_group_factor_reports(records, report_root=report_root)[0]

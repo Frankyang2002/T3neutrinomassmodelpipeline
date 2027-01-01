@@ -104,8 +104,7 @@ def generate(records: list[RunRecord], destination: Path) -> dict:
         write_and_compile_eft1_rge_comparison,
         write_and_compile_final_eft_rge_comparison,
     )
-    from Reports.GroupFactorReports import write_and_compile_stage_group_factor_reports
-    from Reports.C12GroupFactorPDF import refresh_stage_group_factor_pdfs
+    from Reports.GroupFactorReports import write_group_factor_reports
 
     destination.mkdir(parents=True, exist_ok=True)
     created = []
@@ -121,12 +120,9 @@ def generate(records: list[RunRecord], destination: Path) -> dict:
         write_and_compile_eft1_rge_comparison(records, report_root=destination),
         write_and_compile_final_eft_rge_comparison(records, report_root=destination),
     ))
-    group_factor_tex = write_and_compile_stage_group_factor_reports(
+    group_factor_tex, c12_pdf_reports = write_group_factor_reports(
         records, report_root=destination,
     )
-    # Preserve the existing GroupFactors TeX/PDF names. Project each model's
-    # own saved Wilson tensor and insert the C12 section before recompilation.
-    c12_pdf_reports = refresh_stage_group_factor_pdfs(records, group_factor_tex)
     created.extend(str(p) for p in group_factor_tex)
     result = {"status": "Complete", "models": [r.name for r in records],
               "source_runs": [str(r.output_dir) for r in records],

@@ -19,7 +19,7 @@ coefficient.  Heavy-operator self-running followed by scalar-loop matching would
 first enter at two-loop order and is therefore excluded from the one-loop result.
 
 Independent regressions and alternative checks do not live here; see
-``validation/rge/IntermediateEFTValidation.py``.
+``validation/rge/Interval.py``.
 """
 
 from __future__ import annotations
@@ -35,13 +35,13 @@ from RGE.running.intermediate.DirectWeinbergRunning import (
     build_direct_weinberg_running,
     export_direct_weinberg_insertion,
 )
-from RGE.running.intermediate.ScalarOnlyWilsonFlow import export_full_flavor_wilson_boundary
+from RGE.running.intermediate.WilsonFlavorBoundary import export_full_flavor_wilson_boundary
 from RGE.running.rgbeta.RGBetaT3Running import run_rgbeta_t3_scalar_only
-from RGE.running.intermediate.ScalarOnlyWilsonTensorRGE import run_scalar_only_wilson_rge
+from RGE.running.intermediate.WilsonRGEConstruction import run_scalar_only_wilson_rge
 from Lagrangian.matching.ScalarThresholdMatching import resume_scalar_threshold_with_running
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RUN_THRESHOLD_STAGE_SCRIPT = PROJECT_ROOT / "Lagrangian" / "matching" / "RunThresholdStage.wl"
 
 BACKEND_NAME = "scalar_only_after_fermion_d5"

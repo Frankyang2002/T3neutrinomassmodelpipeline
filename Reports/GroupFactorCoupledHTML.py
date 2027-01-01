@@ -161,8 +161,8 @@ forward contribution. The coupled solver is an <strong>opt-in leading-log
 resummation</strong>; its first corrections and reverse feedback are higher-order
 Wilson-running effects, not a complete NLO matching result.</p>
 <p><strong>Evidence:</strong> scalar basis and operator mixing from
-<code>RGE/general/WilsonTensorRGE.py</code>; charged-lepton flavour action from
-<code>RGE/general/AnomalousDimensions.py</code>; diagonal Weinberg matrix action
+<code>RGE/running/intermediate/tensors/WilsonTensorRGE.py</code>; charged-lepton flavour action from
+<code>RGE/running/intermediate/tensors/WilsonTensorRGE.py</code>; diagonal Weinberg matrix action
 from <code>RGE/running/weinberg/WeinbergRGE.py</code>.
 The numerical benchmark's retained two-operator sector has passed one-generation
 checks, but complete three-generation operator closure and higher-order

@@ -1,5 +1,7 @@
 # Inputs, maintenance and generated-output ownership
 
+The earlier cache migration described below was superseded by the [output reset](OUTPUT_RESET.md). The cumulative installer does not recreate retired runtime seeds.
+
 ## Current layout
 
 - `configs/defaults/`: general numerical pipeline configuration.

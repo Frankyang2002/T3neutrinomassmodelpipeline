@@ -7,7 +7,7 @@ The test suites check different levels of evidence. A successful software test d
 Run from the repository root in Windows PowerShell:
 
 ```powershell
-.\tools\RunTests.ps1
+.\tests\RunTests.ps1
 ```
 
 This executes a selected group of tests for model identities, charge and threshold conventions, pipeline orchestration, numerical state representations, Weinberg running, coupling inventories and the fermion-first intermediate EFT.
@@ -17,10 +17,18 @@ The last locally reported execution on 8 November 2026 completed **189 tests suc
 ## Extended suite
 
 ```powershell
-.\tools\RunTests.ps1 -Full
+.\tests\RunTests.ps1 -Full
 ```
 
-The extended suite includes model-specific calculations, older study interfaces, numerical references, generated-artifact integration checks and source-dependent tests. Some tests assume saved Matchete/RGBeta exports or certificates exist at particular paths. A missing artifact should be reported separately from a wrong numerical result.
+The extended suite includes model-specific calculations, numerical references, synthetic interfaces and saved native-artifact checks. Explicitly marked artifact tests skip if their required independently generated files do not exist. Present but malformed artifacts still fail. To require the marked saved artifacts, run `.\tests\RunTests.ps1 -Artifacts`.
+
+## Native suite
+
+```powershell
+.\tests\RunTests.ps1 -Native
+```
+
+Requires WolframScript, Matchete and RGBeta. Runs native package/load, group conventions, UV beta and tensor export regressions plus a fresh smoke matching/C5 check. Direct normalization of individual saved outputs can be run with `wolframscript -file tests/wolfram/TestWeinberg.wl <run-directory>`. Native tests are not part of the portable default suite.
 
 At the last local extended run reported on 8 November 2026, **4,453 tests passed, 73 failed, 51 were skipped and one had a collection error**. These results belong to that checkout and are not a claim about the current status of every environment. The historical diagnostic record is in `TEST_FAILURE_TRIAGE_2026_11_08.md`.
 

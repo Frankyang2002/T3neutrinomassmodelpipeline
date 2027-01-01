@@ -1,5 +1,7 @@
 # Numerical organisation: phases 1–7 (complete)
 
+**Superseded layout:** see [four-phase numerical consolidation](NUMERICAL_ALL_PHASES.md) for the current paths and Cartesian scan/fit backend.
+
 Subsequent RGE consolidation: [RGE phases 1–3](RGE_PHASE_1_3.md). The counts and verification below describe the numerical-organisation release; the later RGE cleanup adds sources/WilsonContracts.py and brings both opt-in numerical Wilson candidates into running/WilsonBeta.py.
 The required order is UV -> integrate out all F -> scalar EFT ->
 integrate out all S at one common threshold -> SMEFT.

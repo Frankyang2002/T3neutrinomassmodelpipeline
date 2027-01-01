@@ -16,6 +16,12 @@ ClearAll[
     T3RGBetaGaugeRep,
     T3RGBetaYukawaInvariant,
     T3RGBetaBuild,
+    T3RGBetaInitialiseActiveModel,
+    T3RGBetaBuildOrdinaryActive,
+    T3RGBetaBuildSharedActive,
+    T3RGBetaSMOneLoopBetas,
+    T3RGBetaOrdinaryActiveBetas,
+    T3RGBetaSharedActiveBetas,
     T3RGBetaAddSM,
     T3RGBetaAddHeavyFermion,
     T3RGBetaAddT3Yukawas,
@@ -693,151 +699,81 @@ T3RGBetaAddRGClosedQuartics[
 
 
 (* We get our UV built here and stored in T3RGBetaLastBuild *)
-T3RGBetaBuild[
-    dS1_Integer,
-    dS2_Integer,
-    dF_Integer,
-    alpha_Integer
-] := Module[
-    {yS1, yS2, yF},
-
-    If[
-        !And @@ (T3RGBetaSupportedDimensionQ /@ {dS1, dS2, dF}),
-        Return[$Failed]
-    ];
-
-    yS1 = alpha/2;
-    yF  = (alpha + 1)/2;
-    yS2 = (alpha + 2)/2;
-
+(* The active field content controls registration; no heavy fermion or
+   heavy Yukawa is registered in the intermediate EFT. *)
+T3RGBetaInitialiseActiveModel[fermionActive_, dF_Integer, yF_] := Module[{},
     ResetModel[];
-
     T3RGBetaAddSM[];
+    If[TrueQ[fermionActive], T3RGBetaAddHeavyFermion[dF, yF]];
+];
 
-    T3RGBetaAddHeavyFermion[dF, yF];
+T3RGBetaBuildOrdinaryActive[
+    dS1_Integer, dS2_Integer, dF_Integer, alpha_Integer, fermionActive_
+] := Module[{yS1 = alpha/2, yF = (alpha + 1)/2, yS2 = (alpha + 2)/2,
+             meta, scalarMeta},
 
-    AddScalar[
-        S1,
-        GaugeRep -> T3RGBetaGaugeRep[dS1, yS1]
-    ];
-
-    AddScalar[
-        S2,
-        GaugeRep -> T3RGBetaGaugeRep[dS2, yS2]
-    ];
-
-    T3RGBetaAddT3Yukawas[dS1, dS2, dF, yF];
-    (* Extension is opt-in; disabled mode produces the original five Yukawas. *)
-    If[T3RGBetaAddGeneralFermionYukawas[dS1, dS2, dF, yF] === $Failed,
+    If[!And @@ (T3RGBetaSupportedDimensionQ /@ {dS1, dS2, dF}),
         Return[$Failed]
     ];
-    T3RGBetaAddMasses[dS1, dS2, dF, yF];
+
+    T3RGBetaInitialiseActiveModel[fermionActive, dF, yF];
+
+    AddScalar[S1, GaugeRep -> T3RGBetaGaugeRep[dS1, yS1]];
+    AddScalar[S2, GaugeRep -> T3RGBetaGaugeRep[dS2, yS2]];
+
+    If[TrueQ[fermionActive],
+        T3RGBetaAddT3Yukawas[dS1, dS2, dF, yF];
+        (* Optional independent conjugate Yukawa extension remains UV-only. *)
+        If[T3RGBetaAddGeneralFermionYukawas[dS1, dS2, dF, yF] === $Failed,
+            Return[$Failed]
+        ];
+        T3RGBetaAddMasses[dS1, dS2, dF, yF],
+        T3RGBetaAddScalarMasses[dS1, dS2]
+    ];
 
     T3RGBetaAddBasicQuartics[dS1, dS2];
     T3RGBetaAddMixingQuartic[dS1, dS2];
     T3RGBetaAddRGClosedQuartics[dS1, dS2, dF, alpha];
 
-    T3RGBetaLastBuild = <|
-        "dS1" -> dS1,
-        "dS2" -> dS2,
-        "dF" -> dF,
-        "alpha" -> alpha
-    |>;
+    meta = <|"dS1" -> dS1, "dS2" -> dS2, "dF" -> dF, "alpha" -> alpha|>;
+    scalarMeta = Join[meta, <|"YS1" -> yS1, "YS2" -> yS2|>];
 
-    <|
-        "dS1" -> dS1,
-        "dS2" -> dS2,
-        "dF" -> dF,
-        "alpha" -> alpha,
-        "YS1" -> yS1,
-        "YS2" -> yS2,
-        "YF" -> yF,
-        "MajoranaFermion" -> (yF === 0)
-    |>
+    If[TrueQ[fermionActive],
+        T3RGBetaLastBuild = meta;
+        Join[scalarMeta, <|"YF" -> yF, "MajoranaFermion" -> (yF === 0)|>],
+        T3RGBetaLastEFT1Build = meta;
+        Join[scalarMeta, <|"IntegratedField" -> "F", "ActiveBSMFields" -> {"S1", "S2"}|>]
+    ]
 ];
 
+(* Public entry points and return metadata remain unchanged. *)
+T3RGBetaBuild[dS1_Integer, dS2_Integer, dF_Integer, alpha_Integer] :=
+    T3RGBetaBuildOrdinaryActive[dS1, dS2, dF, alpha, True];
 
-(* ---------------------------------------------------------------------- *)
-(* Intermediate EFT after integrating out F  
-    We dont do int S first due to dim 6 operator cbb                      *)
-(* ---------------------------------------------------------------------- *)
-
-T3RGBetaBuildEFT1[
-    dS1_Integer,
-    dS2_Integer,
-    dF_Integer,
-    alpha_Integer
-] := Module[
-    {yS1, yS2},
-
-    If[
-        !And @@ (T3RGBetaSupportedDimensionQ /@ {dS1, dS2, dF}),
-        Return[$Failed]
-    ];
-
-    yS1 = alpha/2;
-    yS2 = (alpha + 2)/2;
-
-    ResetModel[];
-
-    (* Active renormalisable theory between the two thresholds:
-         SM + S1 + S2.
-       The fermion F, its Yukawas y1/y2, and MF are absent because F has
-       already been integrated out.  Higher-dimensional operators generated
-       by the F threshold are handled by the separate EFT1 Wilson-coefficient
-       RGE stage; RGBeta here supplies the renormalisable running only. *)
-    T3RGBetaAddSM[];
-
-    AddScalar[
-        S1,
-        GaugeRep -> T3RGBetaGaugeRep[dS1, yS1]
-    ];
-
-    AddScalar[
-        S2,
-        GaugeRep -> T3RGBetaGaugeRep[dS2, yS2]
-    ];
-
-    T3RGBetaAddScalarMasses[dS1, dS2];
-    T3RGBetaAddBasicQuartics[dS1, dS2];
-    T3RGBetaAddMixingQuartic[dS1, dS2];
-    T3RGBetaAddRGClosedQuartics[dS1, dS2, dF, alpha];
-
-    T3RGBetaLastEFT1Build = <|
-        "dS1" -> dS1,
-        "dS2" -> dS2,
-        "dF" -> dF,
-        "alpha" -> alpha
-    |>;
-
-    <|
-        "dS1" -> dS1,
-        "dS2" -> dS2,
-        "dF" -> dF,
-        "alpha" -> alpha,
-        "YS1" -> yS1,
-        "YS2" -> yS2,
-        "IntegratedField" -> "F",
-        "ActiveBSMFields" -> {"S1", "S2"}
-    |>
-];
+T3RGBetaBuildEFT1[dS1_Integer, dS2_Integer, dF_Integer, alpha_Integer] :=
+    T3RGBetaBuildOrdinaryActive[dS1, dS2, dF, alpha, False];
 
 (* We get our RGBetas *)
-T3RGBetaEFT1OneLoopBetas[] := Module[
-    {result, meta, dS1, dS2, alpha},
-
-    meta = T3RGBetaLastEFT1Build;
-    dS1 = meta["dS1"];
-    dS2 = meta["dS2"];
-    alpha = meta["alpha"];
-
-    result = <|
+T3RGBetaSMOneLoopBetas[] := <|
         "gY" -> Quiet[BetaTerm[gY, 1]],
         "g2" -> Quiet[BetaTerm[g2, 1]],
         "g3" -> Quiet[BetaTerm[g3, 1]],
         "yu" -> Quiet[BetaTerm[yu, 1]],
         "yd" -> Quiet[BetaTerm[yd, 1]],
-        "ye" -> Quiet[BetaTerm[ye, 1]],
+        "ye" -> Quiet[BetaTerm[ye, 1]]
+|>;
+
+T3RGBetaOrdinaryActiveBetas[meta_Association, fermionActive_] := Module[
+    {result, dS1 = meta["dS1"], dS2 = meta["dS2"], alpha = meta["alpha"]},
+
+    result = Join[
+        T3RGBetaSMOneLoopBetas[],
+        If[TrueQ[fermionActive], <|
+            "y1" -> Quiet[BetaTerm[y1, 1]],
+            "y2" -> Quiet[BetaTerm[y2, 1]],
+            "MF" -> Quiet[BetaTerm[MF, 1]]
+        |>, <||>],
+        <|
         "mS1Sq" -> Quiet[BetaTerm[mS1Sq, 1]],
         "mS2Sq" -> Quiet[BetaTerm[mS2Sq, 1]],
         "lambdaH" -> Quiet[BetaTerm[lambdaH, 1]],
@@ -847,7 +783,8 @@ T3RGBetaEFT1OneLoopBetas[] := Module[
         "lambdaH2" -> Quiet[BetaTerm[lambdaH2, 1]],
         "lambda12" -> Quiet[BetaTerm[lambda12, 1]],
         "lambdaT3" -> Quiet[BetaTerm[lambdaT3, 1]]
-    |>;
+        |>
+    ];
 
     (* Other couplings that only exist with conditions *)
     If[dS1 > 1,
@@ -912,111 +849,25 @@ T3RGBetaEFT1OneLoopBetas[] := Module[
         ];
     ];
 
+    If[TrueQ[fermionActive],
+        (* These one-loop beta functions must be included in the same UV system
+           if their independent flavour matrices have been registered. *)
+        If[KeyExistsQ[$yukawas, y1Conj],
+            AssociateTo[result, "y1Conj" -> Quiet[BetaTerm[y1Conj, 1]]]
+        ];
+        If[KeyExistsQ[$yukawas, y2Conj],
+            AssociateTo[result, "y2Conj" -> Quiet[BetaTerm[y2Conj, 1]]]
+        ];
+    ];
+
     result
 ];
 
+T3RGBetaEFT1OneLoopBetas[] :=
+    T3RGBetaOrdinaryActiveBetas[T3RGBetaLastEFT1Build, False];
 
-T3RGBetaOneLoopBetas[] := Module[
-    {result, meta, dS1, dS2, alpha},
-
-    meta = T3RGBetaLastBuild;
-    dS1 = meta["dS1"];
-    dS2 = meta["dS2"];
-    alpha = meta["alpha"];
-
-    result = <|
-        "gY" -> Quiet[BetaTerm[gY, 1]],
-        "g2" -> Quiet[BetaTerm[g2, 1]],
-        "g3" -> Quiet[BetaTerm[g3, 1]],
-        "yu" -> Quiet[BetaTerm[yu, 1]],
-        "yd" -> Quiet[BetaTerm[yd, 1]],
-        "ye" -> Quiet[BetaTerm[ye, 1]],
-        "y1" -> Quiet[BetaTerm[y1, 1]],
-        "y2" -> Quiet[BetaTerm[y2, 1]],
-        "MF" -> Quiet[BetaTerm[MF, 1]],
-        "mS1Sq" -> Quiet[BetaTerm[mS1Sq, 1]],
-        "mS2Sq" -> Quiet[BetaTerm[mS2Sq, 1]],
-        "lambdaH" -> Quiet[BetaTerm[lambdaH, 1]],
-        "lambdaS1" -> Quiet[BetaTerm[lambdaS1, 1]],
-        "lambdaS2" -> Quiet[BetaTerm[lambdaS2, 1]],
-        "lambdaH1" -> Quiet[BetaTerm[lambdaH1, 1]],
-        "lambdaH2" -> Quiet[BetaTerm[lambdaH2, 1]],
-        "lambda12" -> Quiet[BetaTerm[lambda12, 1]],
-        "lambdaT3" -> Quiet[BetaTerm[lambdaT3, 1]]
-    |>;
-
-    If[dS1 > 1,
-        AssociateTo[
-            result,
-            "lambdaH1Adj" -> Quiet[BetaTerm[lambdaH1Adj, 1]]
-        ];
-    ];
-
-    If[dS2 > 1,
-        AssociateTo[
-            result,
-            "lambdaH2Adj" -> Quiet[BetaTerm[lambdaH2Adj, 1]]
-        ];
-    ];
-
-    If[dS1 == 3,
-        AssociateTo[
-            result,
-            "lambdaS1Adj" -> Quiet[BetaTerm[lambdaS1Adj, 1]]
-        ];
-    ];
-
-    If[dS2 == 3,
-        AssociateTo[
-            result,
-            "lambdaS2Adj" -> Quiet[BetaTerm[lambdaS2Adj, 1]]
-        ];
-    ];
-
-    If[dS1 > 1 && dS2 > 1,
-        AssociateTo[
-            result,
-            "lambda12Adj" -> Quiet[BetaTerm[lambda12Adj, 1]]
-        ];
-    ];
-
-    If[dS1 == 3 && dS2 == 3,
-        AssociateTo[
-            result,
-            "lambda12Cross" -> Quiet[BetaTerm[lambda12Cross, 1]]
-        ];
-    ];
-
-    If[dS1 == 2 && dS2 == 2 && alpha == -1,
-        AssociateTo[
-            result,
-            <|
-                "lambdaHHdagS2S2" ->
-                    Quiet[BetaTerm[lambdaHHdagS2S2, 1]],
-                "lambdaHHdagS1barS1bar" ->
-                    Quiet[BetaTerm[lambdaHHdagS1barS1bar, 1]],
-                "lambdaS1bar2S2bar2" ->
-                    Quiet[BetaTerm[lambdaS1bar2S2bar2, 1]],
-                "lambdaS1barS2S2bar2" ->
-                    Quiet[BetaTerm[lambdaS1barS2S2bar2, 1]],
-                "lambdaS1S1bar2S2bar" ->
-                    Quiet[BetaTerm[lambdaS1S1bar2S2bar, 1]],
-                "lambdaHHdagS1barS2barCross" ->
-                    Quiet[BetaTerm[lambdaHHdagS1barS2barCross, 1]]
-            |>
-        ];
-    ];
-
-    (* These one-loop beta functions must be included in the same UV system
-       if their independent flavour matrices have been registered. *)
-    If[KeyExistsQ[$yukawas, y1Conj],
-        AssociateTo[result, "y1Conj" -> Quiet[BetaTerm[y1Conj, 1]]]
-    ];
-    If[KeyExistsQ[$yukawas, y2Conj],
-        AssociateTo[result, "y2Conj" -> Quiet[BetaTerm[y2Conj, 1]]]
-    ];
-    result
-];
+T3RGBetaOneLoopBetas[] :=
+    T3RGBetaOrdinaryActiveBetas[T3RGBetaLastBuild, True];
 
 (* ---------------------------------------------------------------------- *)
 (* If shared scalars we use the following instead                         *)
@@ -1073,74 +924,57 @@ T3RGBetaAddSharedQuartics[] := Module[{},
     ];
 ];
 
-T3RGBetaBuildShared[dS_Integer, dF_Integer] := Module[{},
+T3RGBetaBuildSharedActive[dS_Integer, dF_Integer, fermionActive_] :=
+  Module[{meta, scalarMeta},
     If[dS =!= 2 || !MemberQ[{1, 3}, dF], Return[$Failed]];
-    ResetModel[];
-    T3RGBetaAddSM[];
-    T3RGBetaAddHeavyFermion[dF, 0];
+
+    T3RGBetaInitialiseActiveModel[fermionActive, dF, 0];
     AddScalar[S, GaugeRep -> {U1Y[1/2], SU2L[fund]}];
-    T3RGBetaAddSharedYukawa[dS, dF];
+    If[TrueQ[fermionActive], T3RGBetaAddSharedYukawa[dS, dF]];
     T3RGBetaAddSharedScalarMass[dS];
-    AddFermionMass[
-        MF, {F, F},
-        GroupInvariant -> If[dF === 1, (1 &), (del[T3RGBetaRep[dF], #1, #2] &)],
-        MassIndices -> ({heavy[#1], heavy[#2]} &),
-        Chirality -> Right
+    If[TrueQ[fermionActive],
+        AddFermionMass[
+            MF, {F, F},
+            GroupInvariant -> If[dF === 1, (1 &), (del[T3RGBetaRep[dF], #1, #2] &)],
+            MassIndices -> ({heavy[#1], heavy[#2]} &),
+            Chirality -> Right
+        ]
     ];
     T3RGBetaAddSharedQuartics[];
-    T3RGBetaLastSharedBuild = <|"dS" -> dS, "dF" -> dF|>;
+
+    meta = <|"dS" -> dS, "dF" -> dF|>;
+    scalarMeta = <|"SharedScalar" -> True, "dS" -> dS, "dF" -> dF,
+                   "alpha" -> -1, "YS" -> 1/2|>;
+    If[TrueQ[fermionActive],
+        T3RGBetaLastSharedBuild = meta;
+        Join[scalarMeta, <|"YF" -> 0, "MajoranaFermion" -> True|>],
+        T3RGBetaLastSharedEFT1Build = meta;
+        Join[scalarMeta, <|"IntegratedField" -> "F", "ActiveBSMFields" -> {"S"}|>]
+    ]
+];
+
+T3RGBetaBuildShared[dS_Integer, dF_Integer] :=
+    T3RGBetaBuildSharedActive[dS, dF, True];
+
+T3RGBetaBuildSharedEFT1[dS_Integer, dF_Integer] :=
+    T3RGBetaBuildSharedActive[dS, dF, False];
+
+T3RGBetaSharedActiveBetas[fermionActive_] := Join[
+    T3RGBetaSMOneLoopBetas[],
+    If[TrueQ[fermionActive], <|
+        "h" -> Quiet[BetaTerm[h, 1]],
+        "MF" -> Quiet[BetaTerm[MF, 1]]
+    |>, <||>],
     <|
-        "SharedScalar" -> True,
-        "dS" -> dS, "dF" -> dF, "alpha" -> -1,
-        "YS" -> 1/2, "YF" -> 0, "MajoranaFermion" -> True
+        "mSSq" -> Quiet[BetaTerm[mSSq, 1]],
+        "lambdaH" -> Quiet[BetaTerm[lambdaH, 1]],
+        "lambdaS" -> Quiet[BetaTerm[lambdaS, 1]],
+        "lambda3" -> Quiet[BetaTerm[lambda3, 1]],
+        "lambda4" -> Quiet[BetaTerm[lambda4, 1]],
+        "lambda5" -> Quiet[BetaTerm[lambda5, 1]]
     |>
 ];
 
-T3RGBetaBuildSharedEFT1[dS_Integer, dF_Integer] := Module[{},
-    If[dS =!= 2 || !MemberQ[{1, 3}, dF], Return[$Failed]];
-    ResetModel[];
-    T3RGBetaAddSM[];
-    AddScalar[S, GaugeRep -> {U1Y[1/2], SU2L[fund]}];
-    T3RGBetaAddSharedScalarMass[dS];
-    T3RGBetaAddSharedQuartics[];
-    T3RGBetaLastSharedEFT1Build = <|"dS" -> dS, "dF" -> dF|>;
-    <|
-        "SharedScalar" -> True,
-        "dS" -> dS, "dF" -> dF, "alpha" -> -1,
-        "YS" -> 1/2, "IntegratedField" -> "F",
-        "ActiveBSMFields" -> {"S"}
-    |>
-];
+T3RGBetaSharedOneLoopBetas[] := T3RGBetaSharedActiveBetas[True];
 
-T3RGBetaSharedOneLoopBetas[] := <|
-    "gY" -> Quiet[BetaTerm[gY, 1]],
-    "g2" -> Quiet[BetaTerm[g2, 1]],
-    "g3" -> Quiet[BetaTerm[g3, 1]],
-    "yu" -> Quiet[BetaTerm[yu, 1]],
-    "yd" -> Quiet[BetaTerm[yd, 1]],
-    "ye" -> Quiet[BetaTerm[ye, 1]],
-    "h" -> Quiet[BetaTerm[h, 1]],
-    "MF" -> Quiet[BetaTerm[MF, 1]],
-    "mSSq" -> Quiet[BetaTerm[mSSq, 1]],
-    "lambdaH" -> Quiet[BetaTerm[lambdaH, 1]],
-    "lambdaS" -> Quiet[BetaTerm[lambdaS, 1]],
-    "lambda3" -> Quiet[BetaTerm[lambda3, 1]],
-    "lambda4" -> Quiet[BetaTerm[lambda4, 1]],
-    "lambda5" -> Quiet[BetaTerm[lambda5, 1]]
-|>;
-
-T3RGBetaSharedEFT1OneLoopBetas[] := <|
-    "gY" -> Quiet[BetaTerm[gY, 1]],
-    "g2" -> Quiet[BetaTerm[g2, 1]],
-    "g3" -> Quiet[BetaTerm[g3, 1]],
-    "yu" -> Quiet[BetaTerm[yu, 1]],
-    "yd" -> Quiet[BetaTerm[yd, 1]],
-    "ye" -> Quiet[BetaTerm[ye, 1]],
-    "mSSq" -> Quiet[BetaTerm[mSSq, 1]],
-    "lambdaH" -> Quiet[BetaTerm[lambdaH, 1]],
-    "lambdaS" -> Quiet[BetaTerm[lambdaS, 1]],
-    "lambda3" -> Quiet[BetaTerm[lambda3, 1]],
-    "lambda4" -> Quiet[BetaTerm[lambda4, 1]],
-    "lambda5" -> Quiet[BetaTerm[lambda5, 1]]
-|>;
-
+T3RGBetaSharedEFT1OneLoopBetas[] := T3RGBetaSharedActiveBetas[False];
